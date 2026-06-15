@@ -210,6 +210,23 @@ function packBubbles(bubbles: Bubble[]): Bubble[] {
   return bubbles;
 }
 
+/**
+ * True below the phone breakpoint (≤640px). The packed-bubble canvas is a wide
+ * desktop layout; on a phone it shrinks to fit width and the labels become
+ * unreadable, so we swap in a stacked ranked list instead.
+ */
+function useIsMobile(): boolean {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return isMobile;
+}
+
 export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
   // null = overview (per problem); a category index = detail (per community).
   const [selected, setSelected] = useState<number | null>(null);
@@ -219,6 +236,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
   const metric: Metric = props.primaryMetric ?? "count";
   const bare = props.bare ?? false;
   const sizeScale = props.sizeScale ?? 1;
+  const isMobile = useIsMobile();
 
   const initial = useMemo(
     () =>
@@ -248,6 +266,21 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
     };
   }, [initial]);
 
+  // Ranked rows for the mobile list. `initial` is already sorted by metric
+  // (descending), so the first item is the largest; we scale each bar against it.
+  const listItems = useMemo(() => {
+    const items = initial.map((b) => ({
+      id: b.id,
+      label: b.label,
+      count: b.count,
+      pct: b.pct,
+    }));
+    const metricOf = (it: { count: number; pct: number }) =>
+      metric === "pct" ? it.pct : it.count;
+    const maxV = items.reduce((m, it) => Math.max(m, metricOf(it)), 0) || 1;
+    return { items, maxV, metricOf };
+  }, [initial, metric]);
+
   const isDetail = selected !== null;
   const problemLabel = isDetail
     ? FULL_LABEL[props.categories[selected]] ?? props.categories[selected]
@@ -273,8 +306,21 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                   setHoverId(null);
                   setSelected(null);
                 }}
-                className="hover:text-foreground transition-colors"
+                className="flex items-center gap-1 text-accent hover:text-foreground transition-colors"
               >
+                <svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
                 Problems
               </button>
               <span className="text-foreground/30">›</span>
@@ -289,10 +335,83 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
             ? "Click Problems to go back"
             : `Click a problem to see it by ${entity.singular}`}
         </span>
+        {!isDetail && (
+          <span className="sm:hidden shrink-0 text-[10px] uppercase tracking-[0.22em] text-accent">
+            Tap to explore
+          </span>
+        )}
       </div>
       )}
 
       <div className={bare ? "" : "px-3 pb-3 pt-1 md:px-4"}>
+        {isMobile ? (
+          <ul
+            className={
+              bare
+                ? "grid grid-cols-2 gap-2"
+                : "grid grid-cols-2 gap-2 px-3 pb-1"
+            }
+          >
+            {listItems.items.map((it) => {
+              const big =
+                metric === "pct" ? it.pct : it.count.toLocaleString();
+              const interactive = !bare && !isDetail;
+              const drill = () => {
+                if (!interactive) return;
+                const ci = props.categories.indexOf(it.id);
+                if (ci >= 0) {
+                  setHoverId(null);
+                  setSelected(ci);
+                }
+              };
+              return (
+                <li key={it.id} className="min-w-0">
+                  <button
+                    type="button"
+                    disabled={!interactive}
+                    onClick={drill}
+                    aria-label={
+                      interactive
+                        ? `${it.label}: ${it.count} (${it.pct}%). View by ${entity.singular}.`
+                        : `${it.label}: ${it.count} (${it.pct}%)`
+                    }
+                    className={`flex h-full w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left transition-colors disabled:cursor-default focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                      interactive
+                        ? "border-foreground/15 hover:border-accent/60 hover:bg-accent/[0.04] active:bg-accent/[0.08]"
+                        : "border-foreground/10"
+                    }`}
+                  >
+                    <span className="truncate text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/85">
+                      {it.label}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1">
+                      <span className="text-base font-light leading-none tabular-nums text-foreground">
+                        {big}
+                      </span>
+                      {interactive && (
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-accent/70"
+                          aria-hidden
+                        >
+                          <path d="M9 18l6-6-6-6" />
+                        </svg>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+        <>
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           preserveAspectRatio="xMidYMid meet"
@@ -500,6 +619,8 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
             </li>
           ))}
         </ul>
+        </>
+        )}
       </div>
 
       {/* Footer total — mirrors the matrix grand-total line. */}

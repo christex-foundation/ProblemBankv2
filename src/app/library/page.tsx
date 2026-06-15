@@ -420,7 +420,9 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
       : null;
 
   return (
-    <article className="group h-full flex flex-col md:flex-row">
+    <article className="group h-full flex flex-col">
+      {/* Text + stats row; the read-more link sits below it. */}
+      <div className="flex flex-1 flex-col md:flex-row">
       {/* Left column — the link. Title, summary beneath it, then footer meta. */}
       <Link
         href={`/library/${entry.slug}`}
@@ -462,12 +464,16 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           >
             {URGENCY_LABELS[entry.urgency]}
           </span>
-          <span aria-hidden className="text-foreground/20">
-            ·
-          </span>
-          <span className="text-foreground/55 num">
-            {builders} {builders === 1 ? 'builder' : 'builders'}
-          </span>
+          {builders > 0 && (
+            <>
+              <span aria-hidden className="text-foreground/20">
+                ·
+              </span>
+              <span className="text-foreground/55 num">
+                {builders} {builders === 1 ? 'builder' : 'builders'}
+              </span>
+            </>
+          )}
           <span
             className={`ml-auto ${
               entry.origin === 'community' ? 'text-accent' : 'text-foreground/45'
@@ -490,6 +496,28 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           />
         </div>
       )}
+      </div>
+
+      {/* Read more — its own link, below the text and the stats. */}
+      <Link
+        href={`/library/${entry.slug}`}
+        className="inline-flex items-center gap-1.5 px-7 md:px-10 pb-7 md:pb-10 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent transition-soft group-hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+      >
+        Read more
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </Link>
     </article>
   );
 }

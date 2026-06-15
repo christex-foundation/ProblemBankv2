@@ -134,8 +134,11 @@ export function ProblemRose({
   // half size and the desktop label size becomes unreadable. Size labels up
   // there; line spacing is derived from the font so the block stays tidy.
   const isMobile = useIsMobile();
-  const labelFont = isMobile ? 18 : 8;
+  const labelFont = isMobile ? 23 : 8;
   const lineGap = labelFont * 1.25;
+  // On phones the rose renders fully bloomed with no scroll-driven reveal
+  // animation: every petal is open from the start.
+  const reveal = isMobile ? 1 : progress;
 
   const W = 620;
   const cx = W / 2;
@@ -188,7 +191,7 @@ export function ProblemRose({
             (lines.length === 2 ? labelFont * 0.75 : 0) -
             (Math.sin(p.aMid) < -0.6 ? labelFont : 0);
           // petal i owns the scroll window [i/n, (i+1)/n]; t is its local 0→1
-          const t = Math.min(1, Math.max(0, progress * n - i));
+          const t = Math.min(1, Math.max(0, reveal * n - i));
           const eased = 1 - Math.pow(1 - t, 2); // easeOut
           return (
             <g key={p.label}>

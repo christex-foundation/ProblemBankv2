@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { SiteNav } from '@/components/SiteNav';
 import { Footer } from '@/components/Footer';
 import { Section, Container } from '@/design/primitives';
@@ -472,7 +471,7 @@ export default function CommunityNeedsAssessmentPage() {
             <ProblemRoseScene
               mirror
               flip
-              topClassName="-mt-[35vh] md:-mt-[8vh] lg:-mt-[52vh] xl:-mt-[8vh]"
+              topClassName="-mt-[55vh] md:-mt-[8vh] lg:-mt-[52vh] xl:-mt-[8vh]"
               stickyTopClassName="top-30 md:top-[10rem] lg:top-30"
               roseGapClassName="mt-6 lg:-mt-44 xl:-mt-12"
               roseMaxClassName="max-w-[min(1300px,62vh)] xl:max-w-[min(1300px,92vh)]"
@@ -1165,22 +1164,12 @@ export default function CommunityNeedsAssessmentPage() {
                     segments={COLOPHON_BASE}
                     className="mt-5 max-w-[52ch] font-serif text-base md:text-lg text-foreground/70 leading-[1.55]"
                   />
-                  {/* Logo slot — drop /public/logo.svg to render the mark. */}
-                  <span
-                    className="mt-auto inline-flex h-9 items-center pt-8 text-foreground/40"
-                    aria-label="Christex Foundation"
-                  >
-                    {/* SVG: not processed by the image optimizer, so unoptimized.
-                        width/height set the intrinsic ratio; h-9 w-auto sizes it. */}
-                    <Image
-                      src="/logo.svg"
-                      alt=""
-                      width={120}
-                      height={36}
-                      className="h-9 w-auto"
-                      unoptimized
-                    />
-                  </span>
+                  {/* Logo slot — hidden until a logo file is in place. To
+                      restore: add /public/logo.svg (or point src at an existing
+                      asset) and re-render the mark here, e.g.
+                      <span className="mt-auto inline-flex h-9 items-center pt-8 text-foreground/40" aria-label="Christex Foundation">
+                        <Image src="/logo.svg" alt="" width={120} height={36} className="h-9 w-auto" unoptimized />
+                      </span> */}
                 </div>
 
                 {/* Right: report meta, set right per the screenshot — a muted
