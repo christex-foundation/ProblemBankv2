@@ -142,6 +142,12 @@ body {
   .grain-overlay-motion { animation: none; }
 }
 
+/* On phones the constant grain jitter can read as motion sickness, so freeze
+ * it: the grain texture stays but stops moving. */
+@media (max-width: 640px) {
+  .grain-overlay-motion { animation: none; }
+}
+
 /* ─── Whisper motion system ───────────────────────────────────────────────
  * Editorial-scale fades + lifts. Durations and easings come from CSS
  * custom properties at :root, which mirror motion in src/design/tokens.ts.
@@ -341,6 +347,16 @@ body {
   color: transparent;
   -webkit-text-fill-color: transparent;
   animation: water-sweep 6s linear infinite;
+}
+
+/* On phones the endless sweep can read as motion sickness, so drop it: the
+ * headline shows plain foreground text instead of the moving gradient. */
+@media (max-width: 640px) {
+  .water-text {
+    animation: none;
+    color: var(--foreground);
+    -webkit-text-fill-color: var(--foreground);
+  }
 }
 
 /* Liquid-fill gauge: a wave tile (80px wide) drifts one wavelength so the

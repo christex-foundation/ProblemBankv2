@@ -307,6 +307,75 @@ function Chain({
   );
 }
 
+/**
+ * Mobile presentation: a clean vertical timeline instead of the toppling
+ * dominoes. One straight thread connects a labelled node per step — causes
+ * first, then the costs they topple into, with the connector turning coral as
+ * the cascade reaches the human costs. Calm and readable at phone width.
+ */
+function WaterChainTimeline({ causes, effects }: { causes: string[]; effects: string[] }) {
+  const steps = [
+    ...causes.map((label) => ({ label, cost: false })),
+    ...effects.map((label) => ({ label, cost: true })),
+  ];
+  const n = steps.length;
+  const { ref, progress: p } = useScrollProgress<HTMLOListElement>();
+  return (
+    <ol ref={ref} className="mx-auto max-w-[22rem]">
+      {steps.map((s, i) => {
+        const last = i === n - 1;
+        // when the drawing front reaches this node, and how far it has drawn
+        // along the connector running to the next one
+        const tPos = n > 1 ? i / (n - 1) : 0;
+        const reached = p >= tPos - 0.001;
+        const fill = n > 1 ? clamp((p - tPos) * (n - 1)) : 1;
+        return (
+          <li key={s.label} className="relative flex gap-4 pb-7 last:pb-0">
+            {/* connector to the next node: a muted track with the coral thread
+                drawing over it as the scroll front passes through */}
+            {!last && (
+              <>
+                <span
+                  aria-hidden
+                  className="absolute left-[5px] top-3 bottom-0 w-px bg-foreground/15"
+                />
+                <span
+                  aria-hidden
+                  className="absolute left-[5px] top-3 bottom-0 w-px origin-top bg-accent transition-transform duration-100 ease-linear"
+                  style={{ transform: `scaleY(${fill})` }}
+                />
+              </>
+            )}
+            {/* node dot: lights up (coral for a cost, foreground for a cause)
+                as the thread reaches it, muted until then */}
+            <span
+              aria-hidden
+              className={`relative z-10 mt-[5px] h-[11px] w-[11px] shrink-0 rounded-full transition-colors duration-200 ${
+                reached ? (s.cost ? 'bg-accent' : 'bg-foreground/55') : 'bg-foreground/20'
+              }`}
+            />
+            <div
+              className="min-w-0 transition-opacity duration-300"
+              style={{ opacity: reached ? 1 : 0.4 }}
+            >
+              <div
+                className={`text-[10px] uppercase tracking-[0.2em] ${
+                  s.cost ? 'text-accent' : 'text-foreground/40'
+                }`}
+              >
+                {s.cost ? 'Cost' : 'Cause'}
+              </div>
+              <div className="mt-0.5 text-[15px] font-semibold leading-snug text-foreground">
+                {s.label}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function WaterChainThread({ causes, effects }: { causes: string[]; effects: string[] }) {
   const summary = `${causes.join(', then ')}, toppling into ${effects.join(', ')}.`;
   return (
@@ -315,7 +384,7 @@ export function WaterChainThread({ causes, effects }: { causes: string[]; effect
         <Chain causes={causes} effects={effects} orientation="horizontal" />
       </div>
       <div className="md:hidden">
-        <Chain causes={causes} effects={effects} orientation="vertical" />
+        <WaterChainTimeline causes={causes} effects={effects} />
       </div>
       {/* accessible fallback */}
       <ol className="sr-only">
