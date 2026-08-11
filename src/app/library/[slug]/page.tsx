@@ -21,10 +21,9 @@ import {
 import { SAMPLE_LIBRARY_ENTRIES } from '@/data/sampleLibraryEntries';
 
 export async function generateStaticParams() {
-  // community-needs-assessment has its own bespoke route at
-  // /library/community-needs-assessment, so it must not also be generated here.
+  // Bespoke reports have their own routes, so they must not also be generated here.
   return SAMPLE_LIBRARY_ENTRIES.filter(
-    (e) => e.slug !== 'community-needs-assessment',
+    (e) => !['community-needs-assessment', 'gig-economy-feasibility'].includes(e.slug),
   ).map((e) => ({ slug: e.slug }));
 }
 
