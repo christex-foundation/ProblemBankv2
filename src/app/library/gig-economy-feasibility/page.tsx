@@ -21,9 +21,9 @@ const oceanTheme = {
 function SectionHeading({ number, eyebrow, title, copy, inverse = false }: { number: string; eyebrow: string; title: string; copy?: string; inverse?: boolean }) {
   return (
     <div className="grid gap-6 md:grid-cols-[8rem_1fr] md:gap-10">
-      <Reveal className="num text-sm text-accent">{number}</Reveal>
+      <Reveal className={`num text-sm ${inverse ? 'text-[#f8f0e7]/75' : 'text-accent'}`}>{number}</Reveal>
       <div>
-        <Reveal><Eyebrow tone="accent" size="sm">{eyebrow}</Eyebrow></Reveal>
+        <Reveal><Eyebrow tone="accent" size="sm" className={inverse ? 'text-[#f8f0e7]/80' : undefined}>{eyebrow}</Eyebrow></Reveal>
         <Reveal delay={80}>
           <h2 className={`mt-5 max-w-[16ch] text-4xl font-black leading-[0.98] tracking-[-0.035em] md:text-6xl ${inverse ? 'text-[#f8f0e7]' : 'text-foreground'}`}>{title}</h2>
         </Reveal>
@@ -138,9 +138,9 @@ export default function GigEconomyFeasibilityPage() {
 
         <Section pad="lg" className="bg-accent text-background"><Container size="wide">
           <div style={{ '--foreground': '#f8f0e7', '--background': '#087f9f' } as CSSProperties}>
-            <SectionHeading number="07" eyebrow="Policy roadmap" title="Protect the worker. Enable the market." />
+            <SectionHeading number="07" eyebrow="Policy roadmap" title="Protect the worker. Enable the market." inverse />
             <ol className="mt-14 grid gap-px bg-white/25 md:grid-cols-2">
-              {report.policy.map((item, index) => <Reveal as="li" key={item} delay={index * 45} className="flex gap-5 bg-accent p-6 md:p-8"><span className="num text-sm text-background/55">0{index + 1}</span><span className="text-xl font-semibold leading-snug">{item}</span></Reveal>)}
+              {report.policy.map((item, index) => <Reveal as="li" key={item} delay={index * 45} className="flex gap-5 bg-accent p-6 md:p-8"><span className="num text-sm text-[#f8f0e7]/65">0{index + 1}</span><span className="text-xl font-semibold leading-snug text-[#f8f0e7]">{item}</span></Reveal>)}
             </ol>
           </div>
         </Container></Section>
