@@ -142,10 +142,9 @@ body {
   .grain-overlay-motion { animation: none; }
 }
 
-/* On phones the constant grain jitter can read as motion sickness, so freeze
- * it: the grain texture stays but stops moving. */
+/* Keep phone layouts clean and avoid spending paint time on the grain layer. */
 @media (max-width: 640px) {
-  .grain-overlay-motion { animation: none; }
+  .grain-overlay-motion { display: none; }
 }
 
 /* ─── Whisper motion system ───────────────────────────────────────────────
@@ -467,5 +466,4 @@ body {
     -webkit-text-fill-color: var(--foreground);
   }
 }
-
 

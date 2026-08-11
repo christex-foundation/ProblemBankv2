@@ -30,6 +30,26 @@ export interface SampleLibraryEntry {
 
 export const SAMPLE_LIBRARY_ENTRIES: SampleLibraryEntry[] = [
   {
+    id: 'lib-gig-economy-feasibility',
+    slug: 'gig-economy-feasibility',
+    title: 'Gig Economy Feasibility Report',
+    problemStatement: `
+      <p>A national feasibility study asks whether digital gig work can create
+      inclusive employment for Sierra Leone's youth, women and persons with
+      disabilities. The country has strong language and time-zone advantages,
+      but unreliable infrastructure, skills gaps and missing worker protections
+      keep present readiness low.</p>
+    `,
+    sector: 'Economy',
+    urgency: 'high',
+    origin: 'research',
+    publishedAt: '2025-04-30',
+    kitUrl: null,
+    demoUrl: null,
+    infographicUrl: null,
+    builders: [],
+  },
+  {
     id: 'lib-community-needs-assessment',
     slug: 'community-needs-assessment',
     title: 'Community Survey 2026',
