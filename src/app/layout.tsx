@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-import { GrainOverlay, PageTransition } from "@/design";
+import { PageTransition } from "@/design";
 import SessionProviderWrapper from "@/components/SessionProviderWrapper";
 import { RaiseModalProvider } from "@/components/feed/RaiseModalProvider";
 import { auth } from "@/lib/auth";
@@ -30,10 +30,6 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        {/* Outside <PageTransition> so it never re-mounts on navigation and
-            never sits inside the transition wrapper's transform (a transformed
-            ancestor would capture this fixed overlay and stretch the page). */}
-        <GrainOverlay />
         <SessionProviderWrapper>
           <RaiseModalProvider signedIn={signedIn}>
             <PageTransition>{children}</PageTransition>

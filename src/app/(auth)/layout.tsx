@@ -5,7 +5,7 @@ import { Footer } from '@/components/Footer';
 /**
  * Shared shell for the auth routes (/signin, /signup, /reset, /reset/confirm).
  * Gives every auth page the same editorial chrome as the rest of the product
- * (background + grain, slim nav, footer) and a centred, focused form column.
+ * (background, slim nav, footer) and a centred, focused form column.
  */
 export default function AuthLayout({
   children,

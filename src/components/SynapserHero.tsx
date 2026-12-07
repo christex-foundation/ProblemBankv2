@@ -68,6 +68,8 @@ export default function SynapserHero({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     // Entrance animation timing (ms).
     const ENTER_DELAY = 700;
     const STAGGER_AMOUNT = 1500;
@@ -206,6 +208,7 @@ export default function SynapserHero({
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (motionQuery.matches) return;
       const p = localPoint(e.clientX, e.clientY);
       mouse.x = p.x;
       mouse.y = p.y;
@@ -232,6 +235,7 @@ export default function SynapserHero({
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (motionQuery.matches) return;
       const target = e.target as HTMLElement | null;
       const idx = target ? wordRefs.current.indexOf(target as HTMLDivElement) : -1;
       if (idx < 0) return;
@@ -276,18 +280,23 @@ export default function SynapserHero({
           Math.max(topInset, height - b.h),
         );
       }
+      applyScrollFade();
+      syncAnimation();
     };
     window.addEventListener("resize", onResize);
 
     // The headline SVG may not have its final size on the first paint
     // (web font swaps, layout settles). Re-measure on the next frame.
-    requestAnimationFrame(updateTitle);
+    const titleRaf = requestAnimationFrame(() => {
+      updateTitle();
+      syncAnimation();
+    });
 
     // Reveal centered overlay + caption after a short settle.
     const revealId = window.setTimeout(() => {
       if (overlayEl) overlayEl.style.opacity = "1";
       if (captionEl) captionEl.style.opacity = "0.5";
-    }, 450);
+    }, motionQuery.matches ? 0 : 450);
 
     const REPEL_RADIUS = 110;
     const REPEL_STRENGTH = 700;
@@ -304,12 +313,16 @@ export default function SynapserHero({
     const startedAt = performance.now();
     let last = startedAt;
     let raf = 0;
+    let heroVisible = false;
     const step = (now: number) => {
+      raf = 0;
       const dt = Math.min(0.04, (now - last) / 1000);
       last = now;
 
       // Advance the staggered entrance for each word.
-      const elapsed = now - startedAt - ENTER_DELAY;
+      const elapsed = motionQuery.matches
+        ? Infinity
+        : now - startedAt - ENTER_DELAY;
       for (const b of bodies) {
         const p = Math.max(
           0,
@@ -323,7 +336,7 @@ export default function SynapserHero({
 
       for (const b of bodies) {
         if (b.grabbed) continue;
-        if (mouse.active) {
+        if (mouse.active && !motionQuery.matches) {
           const cx = b.x + b.w / 2;
           const cy = b.y + b.h / 2;
           const dx = cx - mouse.x;
@@ -354,8 +367,10 @@ export default function SynapserHero({
           }
         }
 
-        b.x += b.vx;
-        b.y += b.vy;
+        if (!motionQuery.matches) {
+          b.x += b.vx;
+          b.y += b.vy;
+        }
 
         // Title-box collision: words can never enter the headline rectangle.
         // Resolve overlap along the shorter axis and reverse that velocity
@@ -404,7 +419,7 @@ export default function SynapserHero({
 
       // Determine the cursor-focused word (nearest body within HOVER_RADIUS).
       let focused: Body | null = null;
-      if (mouse.active) {
+      if (mouse.active && !motionQuery.matches) {
         let best = HOVER_RADIUS * HOVER_RADIUS;
         for (const b of bodies) {
           const cx = b.x + b.w / 2;
@@ -527,9 +542,22 @@ export default function SynapserHero({
         b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0)`;
       }
 
-      raf = requestAnimationFrame(step);
+      if (!motionQuery.matches) raf = requestAnimationFrame(step);
     };
-    raf = requestAnimationFrame(step);
+
+    const syncAnimation = () => {
+      if (!heroVisible || document.hidden || motionQuery.matches) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        onPointerLeave();
+        if (heroVisible && !document.hidden && motionQuery.matches) {
+          step(performance.now());
+        }
+      } else if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    };
 
     // Scroll-driven fade: opacity decays from 1 to 0 as the user scrolls
     // through the hero. The section is sticky inside a taller wrapper, so
@@ -544,18 +572,28 @@ export default function SynapserHero({
       const vh = window.innerHeight;
       const progress = Math.min(1, Math.max(0, -wrect.top / vh));
       container.style.opacity = String(1 - progress);
+      const visible = progress < 1 && wrect.bottom > 0 && wrect.top < vh;
+      if (visible !== heroVisible) {
+        heroVisible = visible;
+        syncAnimation();
+      }
     };
     const onScroll = () => {
       if (scrollRaf) return;
       scrollRaf = requestAnimationFrame(applyScrollFade);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", syncAnimation);
+    motionQuery.addEventListener("change", syncAnimation);
     applyScrollFade();
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(titleRaf);
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
       window.clearTimeout(revealId);
+      document.removeEventListener("visibilitychange", syncAnimation);
+      motionQuery.removeEventListener("change", syncAnimation);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerup", onPointerUp);
@@ -591,7 +629,7 @@ export default function SynapserHero({
 
       <div
         ref={overlayRef}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-full max-w-[1100px] px-6 md:px-10 pointer-events-none flex flex-col items-center"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-full max-w-[1100px] px-6 md:px-10 pointer-events-none flex flex-col items-center motion-reduce:transition-none!"
         style={{ opacity: 0, transition: "opacity 900ms ease-out" }}
       >
         {children}
@@ -599,7 +637,7 @@ export default function SynapserHero({
 
       <div
         ref={captionRef}
-        className="absolute bottom-8 left-0 right-0 z-20 text-center text-[10px] sm:text-xs uppercase tracking-[0.22em] pointer-events-none"
+        className="absolute bottom-8 left-0 right-0 z-20 text-center text-[10px] sm:text-xs uppercase tracking-[0.22em] pointer-events-none motion-reduce:transition-none!"
         style={{ opacity: 0, transition: "opacity 900ms ease-out" }}
       >
         {caption}

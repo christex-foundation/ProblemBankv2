@@ -216,15 +216,4 @@ export const effect = {
     description:
       "Translucent accent tint so highlighted text stays readable on light and dark surfaces.",
   },
-
-  /** Synapser-style film grain. Mirrors .grain-overlay in globals.css. */
-  grain: {
-    opacity: 0.34,
-    blendMode: "multiply" as const,
-    tileSize: 220,
-    baseFrequency: 0.85,
-    numOctaves: 2,
-    animationDuration: "1.8s",
-    animationSteps: 8,
-  },
 } as const;

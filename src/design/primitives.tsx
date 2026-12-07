@@ -2,8 +2,6 @@ import Link from "next/link";
 import { createElement } from "react";
 import type { ComponentProps, ElementType, ReactNode } from "react";
 
-import { effect } from "./tokens";
-
 function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
 }
@@ -494,37 +492,6 @@ export function RuleColumn({
     <div
       aria-hidden
       className={cx("w-px h-full", toneClass, className)}
-    />
-  );
-}
-
-/**
- * Subtle film-grain overlay. Mounted once in the root layout, outside
- * <PageTransition>: it is position-fixed, so it must never sit under an
- * ancestor with a transform (the transform would become its containing
- * block, un-fix it, and stretch the page past the footer).
- *
- * The static look (opacity, blend-mode, tile size, noise frequency) is
- * driven by `effect.grain` in tokens.ts so a single edit propagates
- * everywhere. The flicker animation lives in globals.css (@keyframes
- * grain-shift) because keyframes cannot be inlined cleanly.
- */
-export function GrainOverlay() {
-  const g = effect.grain;
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${g.tileSize}' height='${g.tileSize}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${g.baseFrequency}' numOctaves='${g.numOctaves}' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>`;
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed z-[60] grain-overlay-motion"
-      style={{
-        inset: "-12%",
-        opacity: g.opacity,
-        mixBlendMode: g.blendMode,
-        backgroundImage: `url("data:image/svg+xml;utf8,${svg}")`,
-        backgroundSize: `${g.tileSize}px ${g.tileSize}px`,
-        backgroundRepeat: "repeat",
-        willChange: "transform",
-      }}
     />
   );
 }
