@@ -33,13 +33,9 @@ Browser checks require a running app and Playwright Chromium (`npx playwright in
 Set `TEST_URL` to test another origin and `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use
 an existing Chromium installation. The scripts do not start a server themselves.
 
-`scripts/shot.mjs` and `scripts/shot-rose.mjs` are optional visual-review helpers for
-the community report. They expect the app on port 3000 and Playwright Chromium.
-They are not part of the production build.
-
 ## Operations
 
 See `QA_CHECKLIST.md`, `LAUNCH_RUNBOOK.md`, and `docs/endpoints/` for the current site.
-The old design documents, weekly plans, `archive/`, and `supabase/migrations/` are
-historical references, not deployment requirements. No database migration is
-needed for this version; existing stored data has not been altered or deleted.
+Old design documents and `archive/` are historical references, not deployment
+requirements. No database migration is needed for this version; existing stored
+data has not been altered or deleted.
