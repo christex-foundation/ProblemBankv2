@@ -54,6 +54,68 @@ try {
     assert.ok(await page.locator('main').innerText(), `Public content renders: ${path}`);
     assert.equal(await page.locator('a[href="/signin"], a[href="/feed"]').count(), 0, path);
   }
+  await page.goto(new URL('/library/community-needs-assessment', base).href, { waitUntil: 'networkidle' });
+  const bloom = await page.evaluate(async () => {
+    const chart = document.querySelector('svg[aria-label^="Problems named"]');
+    const track = chart.closest('[class*="120vh"]');
+    const top = track.getBoundingClientRect().top + scrollY;
+    const petal = chart.querySelector('path');
+    const scale = () => new DOMMatrixReadOnly(getComputedStyle(petal).transform).a;
+    const sample = () => new Promise((resolve) => {
+      const values = [];
+      const start = performance.now();
+      const tick = (now) => {
+        values.push(scale());
+        if (now - start < 650) requestAnimationFrame(tick);
+        else resolve(values);
+      };
+      requestAnimationFrame(tick);
+    });
+    scrollTo(0, top - 10);
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    const closed = scale();
+    // Skip the entire reveal window in one wheel-sized step.
+    scrollTo(0, top + (track.offsetHeight - innerHeight) * 0.8);
+    const opening = await sample();
+    scrollTo(0, top - 10);
+    const closing = await sample();
+    return { closed, opening, closing };
+  });
+  assert.ok(bloom.closed < 0.05, 'Rose starts closed');
+  for (const [direction, values] of Object.entries({ opening: bloom.opening, closing: bloom.closing })) {
+    assert.ok(values.filter((v) => v > 0.05 && v < 0.95).length >= 3, `Rose ${direction} must pass through intermediate sizes`);
+  }
+  assert.ok(bloom.opening.at(-1) > 0.99, 'Rose finishes opening');
+  assert.ok(bloom.closing.at(-1) < 0.05, 'Rose finishes closing');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const staticRose = await page.locator('svg[aria-label^="Problems named"]').first().evaluate((chart) => ({
+    scales: [...chart.querySelectorAll('path')].map((p) => new DOMMatrixReadOnly(getComputedStyle(p).transform).a),
+    labels: [...chart.querySelectorAll('g[style]')].map((g) => Number(getComputedStyle(g).opacity)),
+  }));
+  assert.ok(staticRose.scales.every((v) => v === 1), 'Reduced motion shows every petal fully open');
+  assert.ok(staticRose.labels.every((v) => v === 1), 'Reduced motion shows every label');
+  for (const [width, height] of [[320, 568], [390, 844], [430, 932]]) {
+    await page.setViewportSize({ width, height });
+    const spacing = await page.evaluate(() => {
+      const sections = [...document.querySelectorAll('main > article > section')];
+      const gaps = sections.slice(1).map((section, i) =>
+        section.firstElementChild.getBoundingClientRect().top -
+        sections[i].firstElementChild.getBoundingClientRect().bottom);
+      const charts = [...document.querySelectorAll('svg[aria-label^="Problems named"]')];
+      const secondScene = charts[1].closest('[class*="120vh"]');
+      return {
+        gaps,
+        betweenCharts: secondScene.getBoundingClientRect().top - charts[0].getBoundingClientRect().bottom,
+        afterCharts: sections[3].firstElementChild.getBoundingClientRect().top - secondScene.getBoundingClientRect().bottom,
+      };
+    });
+    // The hero keeps its separately authored spacing; body sections stay compact.
+    assert.ok(spacing.gaps.slice(1).every((gap) => gap >= 0 && gap <= 96), `Section spacing stays compact without overlap at ${width}px`);
+    assert.ok(spacing.betweenCharts >= 24 && spacing.betweenCharts <= 80, `First two mobile charts stay together at ${width}px`);
+    assert.ok(spacing.afterCharts >= 24 && spacing.afterCharts <= 96, `No empty scroll track after mobile charts at ${width}px`);
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(new URL('/library?sector=Infrastructure', base).href, { waitUntil: 'networkidle' });
   assert.ok(await page.locator('a[href="/library/community-needs-assessment"]').count());
   assert.equal(await page.locator('a[href="/library/gig-economy-feasibility"]').count(), 0);

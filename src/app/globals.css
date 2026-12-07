@@ -405,6 +405,21 @@ body {
 .wave-drift-rev { animation: wave-drift-rev 20s linear infinite; }
 .wave-drift-rev-slow { animation: wave-drift-rev 34s linear infinite; }
 
+/* Wheel scrolls can skip a petal's entire reveal window; interpolate the
+   transform rather than snapping straight to the new scroll position. */
+.rose-petal {
+  transition: transform var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.rose-label {
+  transition: opacity var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .rose-petal { transform: none !important; transition: none; }
+  .rose-label { opacity: 1 !important; transition: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal="out"],
   [data-reveal="in"],
