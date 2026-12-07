@@ -1,39 +1,17 @@
 # Health
 
-`GET /api/health`
+`GET /api/health` is a public application-liveness endpoint. It accepts no input
+and returns HTTP 200 with:
 
-Liveness + readiness check. Used by uptime monitors and the launch runbook.
-
-## Auth
-
-None — public.
-
-## Request
-
-No body, query, or path params.
-
-## Response
-
-```ts
+```json
 {
-  ok: boolean,
-  checks: Record<string, { ok: boolean, error?: string }>,
-  timestamp: string  // ISO 8601
+  "ok": true,
+  "checks": {},
+  "timestamp": "2026-12-07T00:00:00.000Z"
 }
 ```
 
-Schema: `src/app/api/health/_schemas.ts` → `HealthResponseSchema`.
-
-### Status codes
-
-- `200` — `ok: true`, every check passed.
-- `503` — `ok: false`, at least one check failed. The response body still uses the same shape; the failing check has `ok: false` and may include an `error` string.
-
-### Checks
-
-- `db` — service-role connection to Supabase, count-only query on `User`.
-- `env_<NAME>` — presence (not value) of `NEXTAUTH_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `CLOUDINARY_API_KEY`.
-
-## Notes
-
-This endpoint deliberately does **not** use the standard `{ error: { code, message } }` envelope. External monitors and dashboards consume the `{ ok, checks }` shape; treating "one env missing" as an API error would force callers to special-case the parse. The 503 status code carries the "something is unhealthy" signal.
+The timestamp is generated for each request. The previous response envelope is
+preserved, but database and environment checks have been removed: the public
+library no longer depends on those services. This endpoint does not claim to
+validate report content, external links, or hosting-provider readiness.
