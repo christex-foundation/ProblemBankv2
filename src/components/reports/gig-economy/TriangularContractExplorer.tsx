@@ -1,0 +1,600 @@
+'use client';
+
+/**
+ * Section 03 — Interactive Figure 1: The Triangular Gig Contract
+ * fused with the 5 Digital Platform Models (PDF §1.2, pp. 10–12).
+ *
+ * Instead of separating Figure 1 (Client ↔ Platform ↔ Worker) from a static
+ * list of 5 platform types, switching between the 5 models dynamically updates
+ * the flow arrows, platform examples, contract pattern, and Sierra Leone
+ * implications directly on the triangle.
+ */
+
+import { useState } from 'react';
+
+export interface PlatformTypeInput {
+  readonly name: string;
+  readonly examples: string;
+  readonly model: string;
+}
+
+type RoleId = 'platform' | 'client' | 'worker';
+
+interface ModelMeta {
+  short: string;
+  mode: 'Cloud / Global' | 'Location-Based';
+  tone: 'emerald' | 'amber';
+  arrangement: string;
+  entryBar: string;
+  clientToPlatform: string;
+  platformToWorker: string;
+  workerToClient: string;
+  slImplication: string;
+}
+
+const MODEL_META: readonly ModelMeta[] = [
+  {
+    short: 'Freelance',
+    mode: 'Cloud / Global',
+    tone: 'emerald',
+    arrangement: 'Project-Based · Time-Based · Retainer',
+    entryBar: 'Mid — portfolio & ratings required',
+    clientToPlatform: 'Posts scope & funds escrow',
+    platformToWorker: 'Matches, rates & takes fee',
+    workerToClient: 'Delivers remote files & code',
+    slImplication:
+      'Highest foreign-exchange upside for Sierra Leonean youth without waiting on local demand—blocked today by costly data, power cuts, and cross-border payment friction.',
+  },
+  {
+    short: 'On-Demand',
+    mode: 'Location-Based',
+    tone: 'amber',
+    arrangement: 'Task-Based · Short-Term Gig',
+    entryBar: 'Low — smartphone + physical mobility',
+    clientToPlatform: 'Requests ride or delivery',
+    platformToWorker: 'Dispatches nearby worker',
+    workerToClient: 'Completes in-person service',
+    slImplication:
+      'Fastest-growing category in African cities (Uber, Bolt, Gozem). Immediately accessible in Freetown and regional towns, but needs transport safety and fair commission rules.',
+  },
+  {
+    short: 'Crowdsourcing',
+    mode: 'Cloud / Global',
+    tone: 'emerald',
+    arrangement: 'Task-Based (Micro-Tasks)',
+    entryBar: 'Entry — basic digital literacy',
+    clientToPlatform: 'Uploads bulk data/AI batch',
+    platformToWorker: 'Splits tasks & pays per unit',
+    workerToClient: 'Returns labelled micro-outputs',
+    slImplication:
+      'Accessible entry rung for first-time digital earners and PWDs working from home—yet carries lower pay per task and highest exposure to AI automation.',
+  },
+  {
+    short: 'Talent Agencies',
+    mode: 'Cloud / Global',
+    tone: 'emerald',
+    arrangement: 'Time-Based · Retainer',
+    entryBar: 'High — rigorous technical screening',
+    clientToPlatform: 'Requests vetted specialist',
+    platformToWorker: 'Screens, places & guarantees',
+    workerToClient: 'Embeds with remote team',
+    slImplication:
+      'Highest earnings and AI resilience (software engineers, data scientists, product designers). Requires university hubs and bootcamps (FBC, IPAM, Christex, iDT Labs) to build vetted pipelines.',
+  },
+  {
+    short: 'Creative Content',
+    mode: 'Cloud / Global',
+    tone: 'emerald',
+    arrangement: 'Commission · Royalty',
+    entryBar: 'Mid — original portfolio & IP',
+    clientToPlatform: 'Licenses or commissions asset',
+    platformToWorker: 'Hosts catalog & pays royalty',
+    workerToClient: 'Publishes original creative IP',
+    slImplication:
+      'Aligns with Sierra Leone’s growing music, design, and storytelling talent—requires IP awareness and reliable international payout channels to scale.',
+  },
+];
+
+const ROLE_NOTES: Record<RoleId, { title: string; subtitle: string; detail: string }> = {
+  platform: {
+    title: 'Digital Platform (Intermediary)',
+    subtitle: 'Algorithm · Escrow · Ratings · Commission',
+    detail:
+      'Connects buyers and workers, enforces reputation scores, processes payments, and sets matching rules—without carrying traditional employer liabilities.',
+  },
+  client: {
+    title: 'Client / Requester',
+    subtitle: 'Global SMEs · Corporates · Local Consumers',
+    detail:
+      'Buys flexible, on-demand capacity without fixed payroll overhead—creating cross-border demand for Sierra Leonean talent when trust and payment rails exist.',
+  },
+  worker: {
+    title: 'Gig Worker (Independent Contractor)',
+    subtitle: 'Flexible Schedule · Self-Managed Risk',
+    detail:
+      'Gains flexible income and global market access, but absorbs equipment, data, downtime, and social-protection risks unless national frameworks adapt (e.g., flexible NASSIT).',
+  },
+};
+
+const EMERALD = '#156144';
+const AMBER = '#B46916';
+
+export function TriangularContractExplorer({
+  platformTypes,
+}: {
+  platformTypes: readonly PlatformTypeInput[];
+}) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [focusedRole, setFocusedRole] = useState<RoleId | null>(null);
+
+  const activeModel = platformTypes[activeIdx] ?? platformTypes[0];
+  const meta = MODEL_META[activeIdx] ?? MODEL_META[0];
+  const accentColor = meta.tone === 'emerald' ? EMERALD : AMBER;
+
+  return (
+    <div className="border-t border-foreground/20 pt-10">
+      {/* Section Header */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div className="lg:col-span-7">
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+            Figure 1 · §1.2 Mechanics of Gig Work
+          </div>
+          <h3 className="mt-2.5 font-black tracking-[-0.035em] leading-[1.03] text-2xl sm:text-3xl md:text-4xl">
+            How a gig contract actually works—across five platform models.
+          </h3>
+        </div>
+        <p className="lg:col-span-5 font-serif text-base text-foreground/65 leading-relaxed">
+          Unlike traditional employment between two parties, gig work is a{' '}
+          <strong className="font-semibold text-foreground">triangular relationship</strong>. Switch models below to see how value, tasks, and risk shift between client, platform, and worker.
+        </p>
+      </div>
+
+      {/* 5 Platform Model Tabs — chromeless hairline strip */}
+      <div
+        className="mt-8 border-y border-foreground/15 flex flex-wrap gap-x-2 gap-y-1 py-2"
+        role="tablist"
+        aria-label="Five digital platform models"
+      >
+        {platformTypes.map((item, idx) => {
+          const isSel = idx === activeIdx;
+          const m = MODEL_META[idx] ?? MODEL_META[0];
+          return (
+            <button
+              key={item.name}
+              type="button"
+              role="tab"
+              aria-selected={isSel}
+              onClick={() => {
+                setActiveIdx(idx);
+                setFocusedRole(null);
+              }}
+              className={`px-3 py-2 text-left transition-colors cursor-pointer flex items-center gap-2 ${
+                isSel
+                  ? 'bg-accent text-background'
+                  : 'text-foreground/65 hover:text-foreground hover:bg-foreground/[0.04]'
+              }`}
+            >
+              <span
+                className={`font-mono text-[10px] tabular-nums ${
+                  isSel ? 'text-background/70' : 'text-foreground/35'
+                }`}
+              >
+                0{idx + 1}
+              </span>
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
+                {m.short}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Main Split: Left Architectural SVG Triangle (7 cols) + Right Dossier (5 cols) */}
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Interactive Figure 1 SVG Triangle */}
+        <div className="lg:col-span-7">
+          <svg
+            viewBox="0 0 640 410"
+            className="w-full h-auto block select-none"
+            role="img"
+            aria-label={`Triangular gig contract diagram for ${activeModel.name}`}
+          >
+            <defs>
+              <marker
+                id="tri-arrow-accent"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={accentColor} />
+              </marker>
+              <marker
+                id="tri-arrow-ink"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0E0E0D" fillOpacity="0.65" />
+              </marker>
+            </defs>
+
+            {/* Subtle structural inner triangle hairline */}
+            <polygon
+              points="320,84 150,318 490,318"
+              fill={accentColor}
+              fillOpacity={0.045}
+              stroke="#0E0E0D"
+              strokeOpacity={0.09}
+              strokeWidth={1}
+              strokeDasharray="2 4"
+            />
+
+            {/* Edge 1: Client (bottom-left) → Platform (top apex) */}
+            <path
+              d="M 162 288 Q 202 174 282 98"
+              fill="none"
+              stroke={accentColor}
+              strokeWidth={1.75}
+              markerEnd="url(#tri-arrow-accent)"
+            />
+            <text
+              x={182}
+              y={170}
+              textAnchor="end"
+              fill={accentColor}
+              fontSize="9.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              1 · DEMAND &amp; PAY
+            </text>
+            <text
+              x={182}
+              y={186}
+              textAnchor="end"
+              fill="#0E0E0D"
+              fillOpacity={0.75}
+              fontSize="11"
+              fontFamily="Georgia, serif"
+            >
+              {meta.clientToPlatform}
+            </text>
+
+            {/* Edge 2: Platform (top apex) → Worker (bottom-right) */}
+            <path
+              d="M 358 98 Q 438 174 478 288"
+              fill="none"
+              stroke={accentColor}
+              strokeWidth={1.75}
+              markerEnd="url(#tri-arrow-accent)"
+            />
+            <text
+              x={458}
+              y={170}
+              textAnchor="start"
+              fill={accentColor}
+              fontSize="9.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              2 · MATCH &amp; FEE
+            </text>
+            <text
+              x={458}
+              y={186}
+              textAnchor="start"
+              fill="#0E0E0D"
+              fillOpacity={0.75}
+              fontSize="11"
+              fontFamily="Georgia, serif"
+            >
+              {meta.platformToWorker}
+            </text>
+
+            {/* Edge 3: Worker (bottom-right) → Client (bottom-left) */}
+            <path
+              d="M 418 334 Q 320 366 222 334"
+              fill="none"
+              stroke="#0E0E0D"
+              strokeOpacity={0.55}
+              strokeWidth={1.6}
+              strokeDasharray="5 4"
+              markerEnd="url(#tri-arrow-ink)"
+            />
+            <text
+              x={320}
+              y={371}
+              textAnchor="middle"
+              fill="#0E0E0D"
+              fillOpacity={0.55}
+              fontSize="9.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              3 · SERVICE DELIVERY
+            </text>
+            <text
+              x={320}
+              y={388}
+              textAnchor="middle"
+              fill="#0E0E0D"
+              fillOpacity={0.78}
+              fontSize="11.5"
+              fontFamily="Georgia, serif"
+            >
+              {meta.workerToClient}
+            </text>
+
+            {/* Center Mode Badge inside triangle */}
+            <g transform="translate(320, 226)">
+              <circle
+                r={54}
+                fill="#F8F0E7"
+                stroke={accentColor}
+                strokeWidth={1.2}
+                strokeOpacity={0.35}
+              />
+              <text
+                y={-13}
+                textAnchor="middle"
+                fill={accentColor}
+                fontSize="8.5"
+                fontWeight="700"
+                letterSpacing="1.2"
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+              >
+                WORK MODE
+              </text>
+              <text
+                y={6}
+                textAnchor="middle"
+                fill="#0E0E0D"
+                fontSize="11.5"
+                fontWeight="800"
+                fontFamily="system-ui, -apple-system, sans-serif"
+              >
+                {meta.mode === 'Cloud / Global' ? 'Cloud / Global' : 'Location-Based'}
+              </text>
+              <text
+                y={22}
+                textAnchor="middle"
+                fill="#0E0E0D"
+                fillOpacity={0.55}
+                fontSize="8.5"
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+              >
+                {meta.mode === 'Cloud / Global' ? 'Exportable FX' : 'Local Urban'}
+              </text>
+            </g>
+
+            {/* NODE 1 — TOP APEX: DIGITAL PLATFORM */}
+            <g
+              transform="translate(320, 56)"
+              className="cursor-pointer"
+              onClick={() => setFocusedRole((r) => (r === 'platform' ? null : 'platform'))}
+              onMouseEnter={() => setFocusedRole('platform')}
+              onMouseLeave={() => setFocusedRole(null)}
+            >
+              <rect
+                x={-136}
+                y={-34}
+                width={272}
+                height={66}
+                fill={focusedRole === 'platform' ? accentColor : '#F8F0E7'}
+                stroke={accentColor}
+                strokeWidth={focusedRole === 'platform' ? 2 : 1.5}
+              />
+              <text
+                y={-13}
+                textAnchor="middle"
+                fill={focusedRole === 'platform' ? '#F8F0E7' : accentColor}
+                fontSize="9"
+                fontWeight="700"
+                letterSpacing="1.4"
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+              >
+                DIGITAL PLATFORM
+              </text>
+              <text
+                y={6}
+                textAnchor="middle"
+                fill={focusedRole === 'platform' ? '#F8F0E7' : '#0E0E0D'}
+                fontSize="12.5"
+                fontWeight="800"
+                fontFamily="system-ui, -apple-system, sans-serif"
+              >
+                {activeModel.name}
+              </text>
+              <text
+                y={22}
+                textAnchor="middle"
+                fill={focusedRole === 'platform' ? '#F8F0E7' : '#0E0E0D'}
+                fillOpacity={focusedRole === 'platform' ? 0.85 : 0.55}
+                fontSize="9"
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+              >
+                {activeModel.examples}
+              </text>
+            </g>
+
+            {/* NODE 2 — BOTTOM LEFT: CLIENT / REQUESTER */}
+            <g
+              transform="translate(146, 318)"
+              className="cursor-pointer"
+              onClick={() => setFocusedRole((r) => (r === 'client' ? null : 'client'))}
+              onMouseEnter={() => setFocusedRole('client')}
+              onMouseLeave={() => setFocusedRole(null)}
+            >
+              <rect
+                x={-88}
+                y={-28}
+                width={176}
+                height={56}
+                fill={focusedRole === 'client' ? '#0E0E0D' : '#F8F0E7'}
+                stroke="#0E0E0D"
+                strokeOpacity={focusedRole === 'client' ? 1 : 0.35}
+                strokeWidth={focusedRole === 'client' ? 2 : 1.3}
+              />
+              <text
+                y={-7}
+                textAnchor="middle"
+                fill={focusedRole === 'client' ? '#F8F0E7' : '#0E0E0D'}
+                fillOpacity={focusedRole === 'client' ? 0.72 : 0.5}
+                fontSize="8.5"
+                fontWeight="700"
+                letterSpacing="1.4"
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+              >
+                PARTY A · BUYER
+              </text>
+              <text
+                y={10}
+                textAnchor="middle"
+                fill={focusedRole === 'client' ? '#F8F0E7' : '#0E0E0D'}
+                fontSize="12.5"
+                fontWeight="800"
+                fontFamily="system-ui, -apple-system, sans-serif"
+              >
+                Client / Requester
+              </text>
+            </g>
+
+            {/* NODE 3 — BOTTOM RIGHT: GIG WORKER */}
+            <g
+              transform="translate(494, 318)"
+              className="cursor-pointer"
+              onClick={() => setFocusedRole((r) => (r === 'worker' ? null : 'worker'))}
+              onMouseEnter={() => setFocusedRole('worker')}
+              onMouseLeave={() => setFocusedRole(null)}
+            >
+              <rect
+                x={-88}
+                y={-28}
+                width={176}
+                height={56}
+                fill={focusedRole === 'worker' ? '#0E0E0D' : '#F8F0E7'}
+                stroke="#0E0E0D"
+                strokeOpacity={focusedRole === 'worker' ? 1 : 0.35}
+                strokeWidth={focusedRole === 'worker' ? 2 : 1.3}
+              />
+              <text
+                y={-7}
+                textAnchor="middle"
+                fill={focusedRole === 'worker' ? '#F8F0E7' : '#0E0E0D'}
+                fillOpacity={focusedRole === 'worker' ? 0.72 : 0.5}
+                fontSize="8.5"
+                fontWeight="700"
+                letterSpacing="1.4"
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+              >
+                PARTY B · SUPPLIER
+              </text>
+              <text
+                y={10}
+                textAnchor="middle"
+                fill={focusedRole === 'worker' ? '#F8F0E7' : '#0E0E0D'}
+                fontSize="12.5"
+                fontWeight="800"
+                fontFamily="system-ui, -apple-system, sans-serif"
+              >
+                Gig Worker
+              </text>
+            </g>
+          </svg>
+
+          <p className="mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
+            Hover or tap any vertex (Client · Platform · Worker) to inspect contract leverage
+          </p>
+        </div>
+
+        {/* Right Editorial Dossier — switches smoothly between active Model or hovered Vertex */}
+        <div
+          key={focusedRole ? `role-${focusedRole}` : `model-${activeIdx}`}
+          className="lg:col-span-5 panel-swap border-t lg:border-t-0 lg:border-l border-foreground/15 pt-6 lg:pt-0 lg:pl-8"
+        >
+          {focusedRole ? (
+            <div>
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+                Triangular Contract Role
+              </div>
+              <h4 className="mt-2 font-black tracking-[-0.03em] text-2xl text-foreground">
+                {ROLE_NOTES[focusedRole].title}
+              </h4>
+              <div className="mt-1.5 font-mono text-[11px] text-foreground/55">
+                {ROLE_NOTES[focusedRole].subtitle}
+              </div>
+              <p className="mt-4 font-serif text-[16.5px] leading-[1.6] text-foreground/80">
+                {ROLE_NOTES[focusedRole].detail}
+              </p>
+              <button
+                type="button"
+                onClick={() => setFocusedRole(null)}
+                className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent underline underline-offset-4 cursor-pointer"
+              >
+                ← Back to {activeModel.name}
+              </button>
+            </div>
+          ) : (
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+                  Model 0{activeIdx + 1} of 0{platformTypes.length}
+                </span>
+                <span
+                  className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em]"
+                  style={{ color: accentColor }}
+                >
+                  {meta.mode}
+                </span>
+              </div>
+
+              <h4 className="mt-2 font-black tracking-[-0.03em] text-2xl sm:text-[26px] leading-tight text-foreground">
+                {activeModel.name}
+              </h4>
+              <div className="mt-1.5 font-mono text-[11px] text-foreground/55">
+                Examples: {activeModel.examples}
+              </div>
+
+              <p className="mt-4 font-serif text-[16.5px] leading-[1.6] text-foreground/80">
+                {activeModel.model}
+              </p>
+
+              <dl className="mt-5 divide-y divide-foreground/12 border-y border-foreground/12">
+                <div className="py-3">
+                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
+                    Typical Contract Pattern
+                  </dt>
+                  <dd className="mt-1 font-mono text-xs font-medium text-foreground/85">
+                    {meta.arrangement}
+                  </dd>
+                </div>
+                <div className="py-3">
+                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
+                    Entry Barrier
+                  </dt>
+                  <dd className="mt-1 font-mono text-xs font-medium text-foreground/85">
+                    {meta.entryBar}
+                  </dd>
+                </div>
+                <div className="py-3">
+                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent">
+                    Sierra Leone Takeaway
+                  </dt>
+                  <dd className="mt-1.5 font-serif text-[15px] leading-[1.55] text-foreground/75">
+                    {meta.slImplication}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

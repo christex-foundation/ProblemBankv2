@@ -34,11 +34,11 @@ export const SAMPLE_LIBRARY_ENTRIES: SampleLibraryEntry[] = [
     slug: 'gig-economy-feasibility',
     title: 'Gig Economy Feasibility Report',
     problemStatement: `
-      <p>A national feasibility study asks whether digital gig work can create
-      inclusive employment for Sierra Leone's youth, women and persons with
-      disabilities. The country has strong language and time-zone advantages,
-      but unreliable infrastructure, skills gaps and missing worker protections
-      keep present readiness low.</p>
+      <p>Commissioned by the Ministry of Communication, Technology &amp; Innovation (MoCTI)
+      under the Sierra Leone Digital Transformation Project (SLDTP), this national feasibility
+      study combines 700+ regional surveys, 50+ key informant interviews, NatCA 2019–2023 telecom
+      records, and 16-country West African data benchmarks to test whether digital gig work can
+      create inclusive livelihoods for youth, women, and persons with disabilities.</p>
     `,
     sector: 'Economy',
     urgency: 'high',
