@@ -23,9 +23,7 @@ export interface LibraryQuery {
 }
 
 /**
- * The Library data seam. Today it serves curated sample entries so the
- * design prototype runs standalone. In production this is the swap point
- * for the Supabase-backed reader — same shape, real source.
+ * Public library entries are curated in the local data module.
  */
 export async function getLibraryEntries(
   query: LibraryQuery = {},

@@ -117,36 +117,6 @@ body {
   letter-spacing: 0;
 }
 
-/* Synapser-style ambient film grain.
- * Static appearance (opacity, blend, tile, noise) is set by <GrainOverlay />
- * from src/design/primitives.tsx, driven by effect.grain in tokens.ts.
- * Only the flicker animation lives here. */
-.grain-overlay-motion {
-  animation: grain-shift 1.8s steps(8) infinite;
-}
-
-@keyframes grain-shift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  10%      { transform: translate3d(-4%, -3%, 0); }
-  20%      { transform: translate3d(3%, -6%, 0); }
-  30%      { transform: translate3d(-2%, 4%, 0); }
-  40%      { transform: translate3d(5%, 1%, 0); }
-  50%      { transform: translate3d(-5%, 2%, 0); }
-  60%      { transform: translate3d(2%, -4%, 0); }
-  70%      { transform: translate3d(-3%, 5%, 0); }
-  80%      { transform: translate3d(4%, -2%, 0); }
-  90%      { transform: translate3d(-1%, 3%, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .grain-overlay-motion { animation: none; }
-}
-
-/* Keep phone layouts clean and avoid spending paint time on the grain layer. */
-@media (max-width: 640px) {
-  .grain-overlay-motion { display: none; }
-}
-
 /* ─── Whisper motion system ───────────────────────────────────────────────
  * Editorial-scale fades + lifts. Durations and easings come from CSS
  * custom properties at :root, which mirror motion in src/design/tokens.ts.
@@ -198,7 +168,7 @@ body {
 /* Page transition: keyed remount on route change. Fill mode must release
  * once the animation ends: a retained transform (fill-mode: both/forwards)
  * makes the wrapper the containing block for every fixed descendant
- * (grain overlay, modals), un-fixing them and stretching the page. */
+ * (such as modals), un-fixing them and stretching the page. */
 .motion-page-enter {
   animation: page-enter var(--motion-duration-deliberate) var(--motion-ease-standard) backwards;
 }
@@ -450,6 +420,21 @@ body {
   animation: panel-swap 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Wheel scrolls can skip a petal's entire reveal window; interpolate the
+   transform rather than snapping straight to the new scroll position. */
+.rose-petal {
+  transition: transform var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.rose-label {
+  transition: opacity var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .rose-petal { transform: none !important; transition: none; }
+  .rose-label { opacity: 1 !important; transition: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel-swap { animation: none; }
   [data-reveal="out"],
@@ -482,4 +467,3 @@ body {
     -webkit-text-fill-color: var(--foreground);
   }
 }
-

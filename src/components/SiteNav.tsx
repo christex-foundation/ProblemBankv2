@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-type ActiveKey = 'library' | 'feed' | null;
+type ActiveKey = 'library' | null;
 type Variant = 'sticky' | 'overlay';
 
 // `sticky` is the default top-of-page bar; `overlay` floats over a hero
@@ -14,10 +14,6 @@ const wrapperByVariant: Record<Variant, string> = {
  * Shared top nav: brand and the Library link. Used by every page so the nav
  * can't drift. Pass `active` to mark the current tab and `variant` to pick
  * sticky vs overlay.
- *
- * NOTE: the Feed link and the signed-in account menu / Sign in pill are
- * intentionally hidden from the UI for this milestone. The /feed and /signin
- * routes still work via direct URL; only the nav entry points are removed.
  */
 export async function SiteNav({
   active = null,

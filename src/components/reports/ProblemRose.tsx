@@ -25,12 +25,12 @@ const ACCENT = accentHex;
  * center, 1 once it has risen into the upper viewport. Drives the petals so
  * they bloom one at a time as the section passes through the centre.
  */
-function useScrollProgress<T extends Element>() {
+function useScrollProgress<T extends Element>(enabled: boolean) {
   const ref = useRef<T>(null);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || !enabled) return;
     let raf = 0;
     const measure = () => {
       raf = 0;
@@ -55,7 +55,7 @@ function useScrollProgress<T extends Element>() {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [enabled]);
   return { ref, progress };
 }
 
@@ -126,7 +126,7 @@ export function ProblemRose({
   /** Suffix on each petal's value (default '%'; pass '' for raw counts). */
   unit?: string;
 }) {
-  const internal = useScrollProgress<HTMLDivElement>();
+  const internal = useScrollProgress<HTMLDivElement>(externalProgress === undefined);
   const ref = internal.ref;
   const progress = externalProgress ?? internal.progress;
 
@@ -196,6 +196,7 @@ export function ProblemRose({
           return (
             <g key={p.label}>
               <path
+                className="rose-petal"
                 d={petalPath(cx, cy, p.a0, p.a1, p.r, sweep)}
                 fill={ACCENT}
                 fillOpacity={0.32 + 0.58 * (p.value / maxV)}
@@ -204,7 +205,7 @@ export function ProblemRose({
                   transformOrigin: `${cx}px ${cy}px`,
                 }}
               />
-              <g style={{ opacity: t }}>
+              <g className="rose-label" style={{ opacity: t }}>
                 <text
                   x={lx}
                   y={ty}

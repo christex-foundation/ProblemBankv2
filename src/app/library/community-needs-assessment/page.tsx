@@ -270,7 +270,7 @@ export default function CommunityNeedsAssessmentPage() {
     <main className="relative bg-background text-foreground min-h-screen flex flex-col">
       <SiteNav active="library" />
 
-      <article className="flex-1">
+      <article className="flex-1 max-md:[&>section]:py-8">
         {/* ─── Hero ──────────────────────────────────────────────── */}
         <Section pad="sm" className="!pt-[2vh] md:!pt-[4vh] !pb-[5vh] md:!pb-[7vh]">
           <Container size="wide">
@@ -420,7 +420,7 @@ export default function CommunityNeedsAssessmentPage() {
 
         {/* ─── 01 Problems vs support ────────────────────────────── */}
         {/* pulled up to tighten the gap after the About-this-survey section */}
-        <Section pad="md" className="-mt-[14vh] md:-mt-[26vh]">
+        <Section pad="md" className="md:-mt-[26vh]">
           <Container size="wide">
             {/* Hero-scale headline with the wave rippling through the words —
                 bespoke to this section, so the shared Beat is left untouched. */}
@@ -471,7 +471,7 @@ export default function CommunityNeedsAssessmentPage() {
             <ProblemRoseScene
               mirror
               flip
-              topClassName="-mt-[55vh] md:-mt-[8vh] lg:-mt-[52vh] xl:-mt-[8vh]"
+              topClassName="mt-12 md:-mt-[8vh] lg:-mt-[52vh] xl:-mt-[8vh]"
               stickyTopClassName="top-30 md:top-[10rem] lg:top-30"
               roseGapClassName="mt-6 lg:-mt-44 xl:-mt-12"
               roseMaxClassName="max-w-[min(1300px,62vh)] xl:max-w-[min(1300px,92vh)]"
@@ -495,7 +495,7 @@ export default function CommunityNeedsAssessmentPage() {
 
         {/* ─── The water chain ───────────────────────────────────── */}
         {/* pulled up to tighten the gap after the previous section */}
-        <Section pad="md" className="-mt-[52vh] md:-mt-[48vh] lg:-mt-[64vh] xl:-mt-[20vh]">
+        <Section pad="md" className="md:-mt-[48vh] lg:-mt-[64vh] xl:-mt-[20vh]">
           <Container size="wide">
             <Reveal>
               <h2 className="font-black leading-[0.95] tracking-[-0.03em] text-3xl md:text-[3.25rem]">
@@ -935,7 +935,7 @@ export default function CommunityNeedsAssessmentPage() {
 
         {/* ─── 06 Trust & barriers ───────────────────────────────── */}
         {/* pulled up to tighten the gap after the student-notes section */}
-        <Section pad="md" className="-mt-[8vh] md:-mt-[16vh]">
+        <Section pad="md" className="md:-mt-[16vh]">
           <Container size="wide">
             {/* Barriers as a full-size bloom (Figure 6). Headline rides inside
                 the pinned lede so it sits tight above the rose, matching the
@@ -970,7 +970,7 @@ export default function CommunityNeedsAssessmentPage() {
 
             {/* The voices that carry the finding, sitting under the rose;
                 pulled up to tighten the gap left by the pinned scene. */}
-            <div className="-mt-[30vh] md:-mt-[8vh] lg:-mt-[24vh] xl:mt-[12vh] grid sm:grid-cols-3 gap-8">
+            <div className="mt-8 md:-mt-[8vh] lg:-mt-[24vh] xl:mt-[12vh] grid sm:grid-cols-3 gap-8">
               {report.trust.quotes.map((q, i) => (
                 <Reveal
                   key={q.text}
@@ -1036,7 +1036,7 @@ export default function CommunityNeedsAssessmentPage() {
 
         {/* ─── 08 What comes next ────────────────────────────────── */}
         {/* pulled up to tighten the gap left by the pinned scene above */}
-        <Section pad="md" className="-mt-[38vh] md:-mt-[45vh] lg:-mt-[64vh] xl:-mt-[20vh]">
+        <Section pad="md" className="md:-mt-[45vh] lg:-mt-[64vh] xl:-mt-[20vh]">
           <Container size="wide">
             <Reveal once={false} {...CENTER_TRIGGER}>
               <Eyebrow tone="accent" size="sm">What comes next</Eyebrow>

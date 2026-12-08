@@ -2,20 +2,11 @@ import type { UrgencyKey } from '@/lib/enums';
 
 export type Origin = 'research' | 'community';
 
-export interface SampleBuilder {
-  id: string;
-  userId: string;
-  name: string;
-  githubUrl: string | null;
-  repoUrl: string | null;
-  registeredAt: string;
-}
-
 export interface SampleLibraryEntry {
   id: string;
   slug: string;
   title: string;
-  /** HTML, Tiptap-shaped. Rendered with dangerouslySetInnerHTML. */
+  /** Curated HTML. Rendered with dangerouslySetInnerHTML. */
   problemStatement: string;
   sector: string;
   urgency: UrgencyKey;
@@ -25,7 +16,6 @@ export interface SampleLibraryEntry {
   demoUrl: string | null;
   /** External infographic embed (data visualization). */
   infographicUrl: string | null;
-  builders: SampleBuilder[];
 }
 
 export const SAMPLE_LIBRARY_ENTRIES: SampleLibraryEntry[] = [
@@ -47,7 +37,6 @@ export const SAMPLE_LIBRARY_ENTRIES: SampleLibraryEntry[] = [
     kitUrl: null,
     demoUrl: null,
     infographicUrl: null,
-    builders: [],
   },
   {
     id: 'lib-community-needs-assessment',
@@ -68,6 +57,5 @@ export const SAMPLE_LIBRARY_ENTRIES: SampleLibraryEntry[] = [
     kitUrl: null,
     demoUrl: null,
     infographicUrl: null,
-    builders: [],
   },
 ];

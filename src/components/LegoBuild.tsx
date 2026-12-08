@@ -20,21 +20,21 @@ type Brick = {
 const COMMUNITY_BRICKS: Brick[] = [
   {
     id: "c1",
-    label: "Submitted through the community feed",
+    label: "Heard through community fieldwork",
     width: 280,
     studs: 5,
     threshold: 0.12,
   },
   {
     id: "c2",
-    label: "Getting Traction",
+    label: "Priorities identified",
     width: 280,
     studs: 5,
     threshold: 0.24,
   },
 ];
 
-// Christex-originated entries skip the public-feed stages and enter the
+// Christex-originated entries skip the fieldwork stages and enter the
 // shared pipeline directly, so this column has a single input brick.
 const CHRISTEX_BRICKS: Brick[] = [
   { id: "x1", label: "Identifies", width: 280, studs: 5, threshold: 0.24 },
@@ -102,8 +102,8 @@ export default function LegoBuild() {
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-16">
         <InputColumn
-          title="Community Feed"
-          subtitle="raised by communities"
+          title="Community Research"
+          subtitle="heard in the field"
           bricks={COMMUNITY_BRICKS}
           passed={passed}
           align="end"

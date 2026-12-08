@@ -84,10 +84,6 @@ export default async function LibraryIndexPage({
 
   const totalEntries = allEntries.length;
   const totalSectors = new Set(allEntries.map((e) => e.sector)).size;
-  const totalBuilders = allEntries.reduce(
-    (acc, e) => acc + e.builders.length,
-    0,
-  );
 
   return (
     <main className="relative bg-background text-foreground min-h-screen flex flex-col">
@@ -121,14 +117,14 @@ export default async function LibraryIndexPage({
                 <Lede tone="muted" className="mt-10 md:mt-12 max-w-[60ch]">
                   A working index of Sierra Leone&rsquo;s unsolved problems.
                   Each entry has been studied, written up, and packaged with
-                  the documents a team needs to start building. Two doors fill
-                  these shelves: Christex Foundation research, and problems the
-                  community raised in the feed.
+                  the documents a team needs to start building. These shelves
+                  bring together Christex Foundation research and priorities
+                  heard through community fieldwork.
                 </Lede>
               </Reveal>
 
               {/* Stat strip — full column width, directly under the lede. */}
-              <Reveal delay={270} className="mt-10 md:mt-12 grid grid-cols-3 border-t border-foreground/15">
+              <Reveal delay={270} className="mt-10 md:mt-12 grid grid-cols-2 border-t border-foreground/15">
                 <StatCell
                   value={String(totalEntries).padStart(2, '0')}
                   label="Entries on the shelf"
@@ -136,11 +132,6 @@ export default async function LibraryIndexPage({
                 <StatCell
                   value={String(totalSectors).padStart(2, '0')}
                   label="Sectors covered"
-                />
-                <StatCell
-                  value={String(totalBuilders).padStart(2, '0')}
-                  label="Builders engaged"
-                  accent
                 />
               </Reveal>
             </div>
@@ -250,11 +241,6 @@ export default async function LibraryIndexPage({
           )}
         </Container>
       </Section>
-
-      {/* ─── Closer ─────────────────────────────────────────────────── */}
-      {/* The feed-themed closer ("Raise it on the feed", Visit the feed /
-          Raise a problem) is hidden for this milestone while the feed and
-          sign-in flows are off the UI. The /feed route still works directly. */}
 
       </div>
 
@@ -404,14 +390,13 @@ function StatCell({
 /**
  * Horizontal shelf card. Left (the clickable link): serial, display title,
  * the summary stacked directly beneath it (matched width), then footer meta
- * (sector, urgency, builders, origin). Right: the problem-bubble viz for
+ * (sector, urgency, origin). Right: the problem-bubble viz for
  * entries that carry one, kept a sibling of the link so bubble interactions
  * don't fight the card's navigation. Stacks vertically on small screens.
  */
 function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
   const urgency = urgencyBadge(entry.urgency);
   const preview = problemStatementPreview(entry.problemStatement, 320);
-  const builders = entry.builders.length;
   const originLabel =
     entry.slug === 'gig-economy-feasibility'
       ? 'MoCTI · GoSL'
@@ -469,16 +454,6 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           >
             {URGENCY_LABELS[entry.urgency]}
           </span>
-          {builders > 0 && (
-            <>
-              <span aria-hidden className="text-foreground/20">
-                ·
-              </span>
-              <span className="text-foreground/55 num">
-                {builders} {builders === 1 ? 'builder' : 'builders'}
-              </span>
-            </>
-          )}
           <span
             className={`ml-auto ${
               entry.origin === 'community' ? 'text-accent' : 'text-foreground/45'
@@ -589,7 +564,6 @@ function EmptyState({ hasFilters }: { hasFilters: boolean }) {
             ? 'Try a different sector, urgency, or source, or clear the filters.'
             : 'The first Library entry will appear here once Christex publishes it.'}
         </p>
-        {/* "Visit the feed" link hidden for this milestone. */}
         {hasFilters && (
           <div className="flex flex-wrap gap-3 justify-center mt-4">
             <Link

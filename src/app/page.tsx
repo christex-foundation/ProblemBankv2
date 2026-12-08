@@ -1,8 +1,3 @@
-import Link from "next/link";
-import { loadResponses, loadMapUniverse } from "@/lib/load";
-import { MAP_LABELS } from "@/lib/communities";
-import { ProblemScrolly, type ProblemScene } from "@/components/ProblemScrolly";
-import type { Problem } from "@/lib/types";
 import { Footer } from "@/components/Footer";
 import LegoBuild from "@/components/LegoBuild";
 import SynapserHero from "@/components/SynapserHero";
@@ -17,52 +12,17 @@ import {
   type ScrollWordSegment,
 } from "@/design";
 
-// One representative respondent per problem. Order = scroll order.
-const PROBLEM_DISPLAY: { key: Problem; label: string }[] = [
-  { key: "Water or sanitation problems", label: "Water & sanitation" },
-  { key: "Unemployment", label: "Unemployment" },
-  { key: "Poor education", label: "Education" },
-  { key: "Poor healthcare", label: "Healthcare" },
-  { key: "Poverty", label: "Poverty" },
-  { key: "Drug or substance abuse", label: "Drug & substance abuse" },
-  { key: "Insecurity", label: "Insecurity" },
-  { key: "Mental health challenges", label: "Mental health" },
-  { key: "Gender-based violence", label: "Gender-based violence" },
+const PROBLEM_LABELS = [
+  "Water & sanitation",
+  "Unemployment",
+  "Education",
+  "Healthcare",
+  "Poverty",
+  "Drug & substance abuse",
+  "Insecurity",
+  "Mental health",
+  "Gender-based violence",
 ];
-
-const PROBLEM_LABELS = PROBLEM_DISPLAY.map((p) => p.label);
-
-function buildProblemScenes(): ProblemScene[] {
-  const responses = loadResponses();
-  const scenes: ProblemScene[] = [];
-  for (const { key, label } of PROBLEM_DISPLAY) {
-    const pick = responses.find(
-      (r) =>
-        r.biggestProblems.includes(key) &&
-        r.whyUrgent &&
-        r.whyUrgent.trim().length >= 25 &&
-        r.whyUrgent.trim().length <= 220,
-    );
-    if (!pick) continue;
-
-    // All respondents who flagged this problem — used to light the map dots.
-    const focusIds = responses
-      .filter((r) => r.biggestProblems.includes(key))
-      .map((r) => r.id);
-
-    scenes.push({
-      problem: label,
-      problemKey: key,
-      quote: pick.whyUrgent.trim(),
-      respondentId: pick.id,
-      community: pick.community,
-      ageBand: pick.ageBand,
-      gender: pick.gender || "",
-      focusIds,
-    });
-  }
-  return scenes;
-}
 
 export default async function LandingPage() {
   return (
@@ -88,7 +48,6 @@ export default async function LandingPage() {
         {/* CTA pair. pointer-events-auto re-enables clicks inside the
             SynapserHero overlay (which is pointer-events-none so the word
             physics underneath stays interactive). */}
-        {/* "Raise a problem" CTA hidden for this milestone (feed flow). */}
         <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 pointer-events-auto">
           <ButtonLink href="/library" variant="accent">
             Browse the library
@@ -134,7 +93,6 @@ function GetInformedBuildShip() {
           </span>
         </Reveal>
 
-        {/* "Raise a problem" CTA hidden for this milestone (feed flow). */}
         <Reveal delay={180} className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-4">
           <ButtonLink href="/library" variant="inverse">
             Browse the library
@@ -148,9 +106,9 @@ function GetInformedBuildShip() {
 const ENTRIES_ARRIVE_SEGMENTS: ScrollWordSegment[] = [
   "The Library is built to fill from ",
   { text: "two doors", strong: true },
-  ": problems raised by the community, and problems Christex Foundation researches directly. Today, every entry comes from ",
+  ": priorities heard through community fieldwork, and problems Christex Foundation researches directly. Every entry comes from ",
   { text: "Christex research", strong: true },
-  ". As the community feed opens, problems raised there will run through the same pipeline and land on the same shelf.",
+  ". Both sources go through the same process: research, evidence, and documentation before they land on the shelf.",
 ];
 
 function TwoPathsOneLibrary() {
