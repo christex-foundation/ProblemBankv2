@@ -626,7 +626,7 @@ export function MountSlideReveal({
  * mount (initial page load / hard refresh) is NOT animated, so the fade
  * does not stack on top of in-page entrance animations like SynapserHero's
  * own overlay fade. Leave outside <PageTransition> anything that should
- * not re-mount on navigation (e.g. <GrainOverlay />).
+ * not re-mount on navigation.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();

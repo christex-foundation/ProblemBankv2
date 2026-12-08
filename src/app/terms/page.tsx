@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 // Hardcoded so the legal document carries a fixed effective date rather than
 // being stamped with whatever date it happens to be rendered on.
-const LAST_UPDATED = '11 June 2026';
+const LAST_UPDATED = '7 December 2026';
 
 const CONTACT_EMAIL = 'hello@christex.foundation';
 
@@ -40,7 +40,7 @@ const SECTIONS: Part[] = [
       {
         heading: 'Acceptance of these terms',
         paras: [
-          'Problem Bank is operated by Christex Foundation. By accessing or using the site, creating an account, or submitting content, you agree to be bound by these Terms of Use and by the Privacy Policy below. If you do not agree, please do not use the site.',
+          'Problem Bank is operated by Christex Foundation. By accessing or using the site, you agree to be bound by these Terms of Use and by the Privacy Policy below. If you do not agree, please do not use the site.',
           'If you use Problem Bank on behalf of an organisation, you represent that you are authorised to accept these terms on its behalf.',
         ],
       },
@@ -52,30 +52,15 @@ const SECTIONS: Part[] = [
         ],
       },
       {
-        heading: 'Accounts & eligibility',
-        paras: [
-          'Some features require an account. You agree to provide accurate information, to keep your credentials secure, and to be responsible for activity that occurs under your account. Notify us promptly of any unauthorised use.',
-          'You must be old enough to form a binding contract in your jurisdiction to create an account. If you are under the age of majority, you may use Problem Bank only with the involvement of a parent or guardian.',
-        ],
-      },
-      {
         heading: 'Acceptable use',
         paras: [
-          'You agree not to misuse Problem Bank. In particular, you will not: post unlawful, misleading, defamatory, or infringing content; harass or impersonate others; attempt to gain unauthorised access to the site or its systems; scrape, overload, or disrupt the service; or use it to violate the rights of others or any applicable law.',
-          'We may remove content or suspend accounts that we reasonably believe breach these terms, without prior notice.',
-        ],
-      },
-      {
-        heading: 'Your submissions & content licence',
-        paras: [
-          'Problem Bank lets you submit problems, comments, profile details, and other contributions ("submissions"). You retain ownership of your submissions.',
-          'By submitting content, you grant Christex Foundation a worldwide, non-exclusive, royalty-free licence to host, store, reproduce, adapt for display, publish, and distribute that content in connection with operating and promoting Problem Bank. You represent that you have the rights necessary to grant this licence and that your submissions do not infringe the rights of any third party.',
+          'You agree not to misuse Problem Bank. In particular, you will not attempt to gain unauthorised access to the site or its systems; overload or disrupt the service; or use it to violate the rights of others or any applicable law.',
         ],
       },
       {
         heading: 'Intellectual property',
         paras: [
-          'Except for user submissions, the Problem Bank name, branding, design, text, and software are owned by or licensed to Christex Foundation and are protected by intellectual-property laws. You may not copy, modify, or create derivative works from them except as permitted by these terms or by law.',
+          'The Problem Bank name, branding, design, text, and software are owned by or licensed to Christex Foundation and are protected by intellectual-property laws. You may not copy, modify, or create derivative works from them except as permitted by these terms or by law.',
         ],
       },
       {
@@ -126,39 +111,39 @@ const SECTIONS: Part[] = [
       {
         heading: 'Information we collect',
         paras: [
-          'Account information: when you create an account, we collect details such as your name, email address, and the credentials or third-party sign-in identifiers you choose.',
-          'Content you provide: the problems, comments, profile details, and other submissions you contribute, along with any information you include in them.',
-          'Usage information: basic technical data such as your device and browser type, pages viewed, and approximate location derived from your IP address, collected to operate and improve the service.',
+          'The public library does not offer user accounts, sign-in, or forms for submitting content.',
+          'If you contact Christex Foundation by email, we receive the contact details and information you choose to send.',
+          'Hosting providers may process technical information such as IP addresses, requested pages, and browser details to deliver the site and maintain security.',
         ],
       },
       {
         heading: 'How we use information',
         paras: [
-          'We use the information we collect to provide and maintain Problem Bank; to create and manage your account; to display your submissions; to communicate with you about the service; to keep the site secure and prevent abuse; to understand how the library is used and improve it; and to comply with our legal obligations.',
+          'We use information to provide and maintain Problem Bank, respond to enquiries, keep the site secure, prevent abuse, and comply with our legal obligations.',
         ],
       },
       {
         heading: 'Sharing of information',
         paras: [
-          'We do not sell your personal information. We may share it with service providers who help us operate Problem Bank (for example hosting and infrastructure providers), bound by confidentiality obligations; with other users where you choose to make content public, such as published submissions or profile details; and where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
+          'We do not sell your personal information. We may share it with service providers who help us operate Problem Bank (for example hosting and infrastructure providers), bound by confidentiality obligations, and where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
         ],
       },
       {
         heading: 'Cookies & analytics',
         paras: [
-          'Problem Bank uses cookies and similar technologies to keep you signed in, remember your preferences, and understand how the site is used. You can control cookies through your browser settings, though disabling them may affect some features.',
+          'The application does not set sign-in cookies or include an analytics tracker. Linked third-party sites have their own cookie and privacy policies.',
         ],
       },
       {
         heading: 'Data retention',
         paras: [
-          'We keep personal information for as long as your account is active or as needed to provide the service, and afterwards as required to comply with our legal obligations, resolve disputes, and enforce our agreements. Published submissions may remain visible after an account is closed unless you ask us to remove them.',
+          'We keep correspondence and operational information only as needed to respond to enquiries, operate the service, meet legal obligations, resolve disputes, and enforce our agreements.',
         ],
       },
       {
         heading: 'Your rights & choices',
         paras: [
-          'Depending on your location, you may have the right to access, correct, export, or delete your personal information, and to object to or restrict certain processing. You can update much of your information directly in your account, or contact us to make a request. We will respond in line with applicable law.',
+          'Depending on your location, you may have the right to access, correct, export, or delete your personal information, and to object to or restrict certain processing. Contact us to make a request. We will respond in line with applicable law.',
         ],
       },
       {

@@ -5,7 +5,8 @@
  * sticky, viewport-tall stage; the lede and rose stay fixed on screen while
  * the scroll through the track is spent revealing the petals one at a time.
  * Once all petals are shown (a short hold follows), the stage unpins and
- * scrolls away. The lede is passed in so the page keeps owning its copy.
+ * scrolls away. On phones the fully open rose uses natural document flow.
+ * The lede is passed in so the page keeps owning its copy.
  */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -18,7 +19,7 @@ export function ProblemRoseScene({
   flip = false,
   caption,
   unit = '%',
-  topClassName = 'mt-16 md:mt-24',
+  topClassName = 'mt-0 md:mt-24',
   roseGapClassName = 'mt-6 md:-mt-44',
   roseMaxClassName = 'max-w-[min(1300px,62vh)] xl:max-w-[min(1300px,80vh)]',
   captionGapClassName = '-mt-48',
@@ -36,7 +37,7 @@ export function ProblemRoseScene({
   /** Suffix on each petal's value (default '%'; pass '' for raw counts). */
   unit?: string;
   /** Top-margin utility for the track; override to tighten/loosen the gap
-   * above the scene (default 'mt-16 md:mt-24'). */
+   * above the scene (default 'mt-0 md:mt-24'). */
   topClassName?: string;
   /** Margin utility on the rose wrapper; controls the gap between the lede
    * and the rose. More-negative pulls the rose up closer to the headline
@@ -86,12 +87,12 @@ export function ProblemRoseScene({
   const bloom = Math.min(1, progress / 0.8);
 
   return (
-    <div ref={trackRef} className={`relative ${topClassName} h-[120vh]`}>
+    <div ref={trackRef} className={`relative ${topClassName} md:h-[120vh]`}>
       {/* z-20 keeps the pinned rose + its caption above the next section,
           which is pulled up with a negative margin to tighten the gap; without
           it that section paints over the figure caption while the scene is
           still pinned. */}
-      <div className={`z-20 sticky ${stickyTopClassName} h-screen flex items-start overflow-hidden`}>
+      <div className={`z-20 md:sticky ${stickyTopClassName} md:h-screen flex items-start md:overflow-hidden`}>
         <div className="w-full">
           <div
             className={`relative z-10 max-w-[37.5rem] ${mirror ? "ml-auto text-right" : ""}`}
@@ -112,7 +113,7 @@ export function ProblemRoseScene({
           </div>
           {/* caption sits centered in the viewport, independent of the rose's
               side, when one is provided */}
-          {caption && <div className={`${captionGapClassName} text-center`}>{caption}</div>}
+          {caption && <div className={`${captionGapClassName} max-md:mt-4 text-center`}>{caption}</div>}
         </div>
       </div>
     </div>

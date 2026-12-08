@@ -236,14 +236,14 @@ export default async function LibraryEntryPage({
           </Section>
         )}
 
-        {/* ─── The Registry — tagline-style, mirror of PoC but left-aligned. */}
+        {/* ─── Build on the research ───────────────────────────────── */}
         <Section pad="sm">
           <Container size="wide">
             <div className="grid grid-cols-12 gap-6 md:gap-10">
               <div className="col-span-12 md:col-span-10 text-left">
                 <Reveal>
                   <Eyebrow tone="accent" size="sm">
-                    The registry
+                    Build on the research
                   </Eyebrow>
                 </Reveal>
                 <Reveal delay={90}>
@@ -253,16 +253,9 @@ export default async function LibraryEntryPage({
                 </Reveal>
                 <Reveal delay={180}>
                   <p className="mt-2 font-black text-accent text-3xl md:text-4xl tracking-[-0.02em] leading-[1.1] max-w-[20ch]">
-                    {entry.builders.length === 0
-                      ? 'Christex builds the first proof. You take it further.'
-                      : `${entry.builders.length} ${entry.builders.length === 1 ? 'builder' : 'builders'} on this entry.`}
+                    Christex builds the first proof. You take it further.
                   </p>
                 </Reveal>
-                {/* The "I'm building this" registration CTA + repo/badge copy
-                    are hidden for this milestone (they require sign-in, which
-                    is off the UI). The builder count above stays as social
-                    proof; the registry still works for signed-in users who
-                    reach /library/[slug] with an active session. */}
               </div>
               <div className="hidden md:block md:col-span-2" />
             </div>

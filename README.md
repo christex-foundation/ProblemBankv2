@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Problem Bank
 
-## Getting Started
+Christex Foundation's public research library, built with Next.js 16 and React 19.
+The site serves the landing page, library index, research reports, and Terms & Privacy.
+Accounts, authentication, the community feed, voting, comments, builder profiles,
+and the build registry have been retired. Their pages and API endpoints return 404.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No database or service credentials are required. The only optional environment
+variable is `NEXT_PUBLIC_BASE_URL`, used for sitemap and robots URLs. See
+`.env.local.example`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/sampleLibraryEntries.ts`: the curated public library index.
+- `src/data/reports/`: report figures and copy; bespoke report pages live in `src/app/library/`.
+- `src/data/responses.tsv`: preserved source survey data, not processed by the build.
 
-## Learn More
+The old map/universe generator and its generated JSON have been removed. `d3-force`
+is still used by the community report's interactive problem matrix.
 
-To learn more about Next.js, take a look at the following resources:
+## Build and checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run build`: production build, including route generation and TypeScript checks.
+- `npm start`: serve the production build.
+- `npm run test:public`: public routes, retired endpoints, health, sitemap, filters, and no auth requests.
+- `npm run test:hero`: hero pause/resume, reduced motion, resize, and grain removal.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Browser checks require a running app and Playwright Chromium (`npx playwright install chromium`).
+Set `TEST_URL` to test another origin and `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use
+an existing Chromium installation. The scripts do not start a server themselves.
 
-## Deploy on Vercel
+## Operations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `QA_CHECKLIST.md`, `LAUNCH_RUNBOOK.md`, and `docs/endpoints/` for the current site.
+Old design documents and `archive/` are historical references, not deployment
+requirements. No database migration is needed for this version; existing stored
+data has not been altered or deleted.
