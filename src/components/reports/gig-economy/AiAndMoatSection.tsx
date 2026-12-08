@@ -1,13 +1,13 @@
 'use client';
 
 /**
- * Section 06 — AI Impact vs. Sierra Leone's Moat (PDF pp. 13–15, p. 28, p. 29)
- * Zero-click, plain-English editorial layout anchored on two urgent questions:
+ * Section 06: AI Impact and Sierra Leone's Edge (PDF pp. 13-15, p. 28, p. 29)
+ * Zero-click, plain-English editorial layout anchored on two core questions:
  *
- *   Q1: "Even if we get online, isn't AI already wiping out entry-level remote jobs?"
- *       → Direct answer + 6-row AI vs. Human Staircase + 8 MoCTI AI Policy Guardrails.
- *   Q2: "So where does Sierra Leone actually have a real edge?"
- *       → Direct answer + side-by-side distinction between:
+ *   Q1: "Even if we get online, is AI already wiping out entry-level remote jobs?"
+ *       -> Direct answer + 6-row AI vs. Human Staircase + 8 MoCTI AI Policy Guardrails.
+ *   Q2: "Where does Sierra Leone hold a lasting edge in remote work?"
+ *       -> Direct answer + side-by-side distinction between:
  *           Left:  4 Natural Assets Sierra Leone Already Has (English, Krio, GMT, Cost)
  *           Right: 4 Concrete Businesses & Niches You Can Build With Them
  */
@@ -35,7 +35,7 @@ const STAIRCASE_META: readonly {
 }[] = [
   { aiPct: 78, aiLabel: 'OCR & speech-to-text automate routine entry', humanLabel: 'Local accents & Krio' },
   { aiPct: 72, aiLabel: 'Chatbots absorb routine FAQs & scripts', humanLabel: 'Complex human escalation' },
-  { aiPct: 50, aiLabel: 'Algorithms filter bulk volume', humanLabel: 'Cultural nuance & safety judgment' },
+  { aiPct: 50, aiLabel: 'Algorithms filter bulk volume', humanLabel: 'Cultural context & safety judgment' },
   { aiPct: 30, aiLabel: 'Literal draft translation', humanLabel: 'Krio, Mende, Temne & Caribbean nuance' },
   { aiPct: 26, aiLabel: 'Rough drafts & generic assets', humanLabel: 'Original taste & West African authenticity' },
   { aiPct: 24, aiLabel: 'Boilerplate code generation', humanLabel: 'System design, shipping & GMT teams' },
@@ -76,7 +76,7 @@ export function AiAndMoatSection({
   return (
     <div>
       {/* ═══════════════════════════════════════════════════════════
-          QUESTION 01 — ISN'T AI WIPING OUT ENTRY-LEVEL REMOTE JOBS?
+          QUESTION 01: IS AI WIPING OUT ENTRY-LEVEL REMOTE JOBS?
           ═══════════════════════════════════════════════════════════ */}
       <div className="border-t border-foreground/20 pt-10">
         <div className="max-w-3xl">
@@ -84,23 +84,23 @@ export function AiAndMoatSection({
             Question 01 · Automation Risk (§1.4, pp. 13–15)
           </div>
           <h3 className="mt-2.5 font-black tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl md:text-4xl text-foreground">
-            “Even if we get online, isn’t AI already wiping out entry-level remote jobs?”
+            “Even if we get online, is AI already wiping out entry-level remote jobs?”
           </h3>
 
           <div className="mt-5 space-y-4 font-serif text-lg md:text-[20px] leading-[1.6] text-foreground/80">
             <p>
-              <strong className="font-bold text-[#C8442A]">Yes, at the bottom rung.</strong> Routine{' '}
+              <strong className="font-bold text-[#C8442A]">At the bottom rung, yes.</strong> Optical character recognition, speech-to-text tools, and chatbots already handle routine{' '}
               <strong className="font-semibold text-foreground">
-                data entry, transcription, and scripted customer service
-              </strong>{' '}
-              are already being automated by OCR, speech-to-text, and chatbots. Training thousands of youth solely for those tasks is training them for shrinking work.
+                data entry, basic transcription, and scripted customer service
+              </strong>
+              . Training thousands of young people for those tasks alone prepares them for shrinking work.
             </p>
             <p>
-              <strong className="font-bold text-accent">What holds up:</strong> Culturally nuanced moderation and{' '}
+              <strong className="font-bold text-accent">Higher rungs hold up.</strong> Context-heavy moderation and{' '}
               <strong className="font-semibold text-foreground">
                 human-led tracks (localization, creative industries, and software development)
-              </strong>
-              —backed by eight AI policy guardrails so workers use AI as a lever instead of getting replaced by it.
+              </strong>{' '}
+              still depend on human judgment. MoCTI pairs those tracks with eight AI policy guardrails so Sierra Leonean workers command AI tools and move into skilled contracts.
             </p>
           </div>
         </div>
@@ -170,7 +170,7 @@ export function AiAndMoatSection({
           </ol>
         </div>
 
-        {/* 8 MoCTI AI Policy Guardrails — placed directly with Question 01 where AI risk is discussed */}
+        {/* 8 MoCTI AI Policy Guardrails placed with Question 01 where AI risk is discussed */}
         <div className="mt-12">
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
             Policy Guardrails · 8 Ways MoCTI Recommends Cushioning AI Disruption (PDF pp. 14–15)
@@ -194,28 +194,28 @@ export function AiAndMoatSection({
       </div>
 
       {/* ═══════════════════════════════════════════════════════════
-          QUESTION 02 — WHERE DOES SIERRA LEONE ACTUALLY HAVE AN EDGE?
-          Clean contrast: What We Already Have (Assets) vs. What You Can Build (Niches)
+          QUESTION 02: WHERE DOES SIERRA LEONE HOLD A LASTING EDGE?
+          Side-by-side: What We Already Have (Assets) vs. What You Can Build (Niches)
           ═══════════════════════════════════════════════════════════ */}
       <div className="mt-20 md:mt-24 border-t border-foreground/20 pt-10">
         <div className="max-w-3xl">
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-            Question 02 · Comparative Moat &amp; Local Niches (§3.1.4, pp. 28–29)
+            Question 02 · National Strengths &amp; Local Niches (§3.1.4, pp. 28–29)
           </div>
           <h3 className="mt-2.5 font-black tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl md:text-4xl text-foreground">
-            “So where does Sierra Leone actually have a real edge?”
+            “Where does Sierra Leone hold a lasting edge in remote work?”
           </h3>
 
           <p className="mt-5 font-serif text-lg md:text-[20px] leading-[1.6] text-foreground/80">
-            Sierra Leone is not starting empty-handed. MoCTI separates{' '}
+            MoCTI separates{' '}
             <strong className="font-semibold text-foreground">
-              four natural assets the country already possesses
+              four natural assets Sierra Leone already holds
             </strong>{' '}
-            (English, Krio, GMT alignment, and cost competitiveness) from{' '}
+            (English, Krio, GMT alignment, and competitive labour costs) from{' '}
             <strong className="font-semibold text-accent">
               four concrete, AI-resilient business niches
             </strong>{' '}
-            founders and freelancers can build directly on top of them.
+            that founders and freelancers can build on top of them.
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 /**
- * Section 09 — System Readiness (Table 3) & Existing Ecosystem (§3.3, PDF pp. 32–36)
+ * Section 09: System Readiness (Table 3) & Existing Ecosystem (§3.3, PDF pp. 32–36)
  * Option 01: 3-Stat Legal Shock Strip + Side-by-Side Gap → Fix Audit + Existing Ecosystem Strip.
  * Zero-click, zero client JS, chromeless hairlines on warm paper (#F8F0E7).
  */
@@ -50,7 +50,7 @@ export function SystemReadinessSection({
           </div>
           <p className="mt-2.5 font-serif text-[14.5px] leading-[1.52] text-foreground/70">
             Below Sub-Saharan Africa’s{' '}
-            <strong className="font-semibold text-foreground">{ssaLabourAvg}/100</strong> average; existing labour law ignores digital gig workers.
+            <strong className="font-semibold text-foreground">{ssaLabourAvg}/100</strong> average. Sierra Leone’s labour code omits digital gig workers.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ export function SystemReadinessSection({
             <span className="text-lg font-semibold text-foreground/40"> / 100</span>
           </div>
           <p className="mt-2.5 font-serif text-[14.5px] leading-[1.52] text-foreground/70">
-            Independent gig workers currently lack clear classification, a fair-pay floor, and portable social protection.
+            Independent gig workers lack legal classification, a fair-pay floor, and portable social protection.
           </p>
         </div>
 
@@ -75,12 +75,12 @@ export function SystemReadinessSection({
             None
           </div>
           <p className="mt-2.5 font-serif text-[14.5px] leading-[1.52] text-foreground/70">
-            Sierra Leone currently has no Data Protection Act governing cross-border platforms or worker privacy.
+            Sierra Leone has no Data Protection Act governing cross-border platforms or worker privacy.
           </p>
         </div>
       </div>
 
-      {/* 2. Table 3 — Three Pillar Audit Bands (Current Gap → MoCTI Required Fix) */}
+      {/* 2. Table 3: Three Pillar Audit Bands (Current Gap → MoCTI Required Fix) */}
       <div className="divide-y divide-foreground/20 border-b border-foreground/20">
         {pillars.map((pillar, pIdx) => {
           const verdictColor =
@@ -104,9 +104,9 @@ export function SystemReadinessSection({
               {/* Column micro-headers on desktop */}
               <div className="hidden lg:grid lg:grid-cols-[180px_1fr_24px_1fr] gap-6 pb-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-foreground/45">
                 <span>Area</span>
-                <span>Where Sierra Leone Stands</span>
+                <span>Current Baseline</span>
                 <span aria-hidden className="text-center text-accent">→</span>
-                <span className="text-accent">What Must Change</span>
+                <span className="text-accent">Required Fix</span>
               </div>
 
               <ol className="divide-y divide-foreground/12 border-t border-foreground/12">
@@ -139,14 +139,14 @@ export function SystemReadinessSection({
         })}
       </div>
 
-      {/* 3. §3.3 — Who Is Already Building on the Ground */}
+      {/* 3. §3.3: Existing Ecosystem Actors */}
       <div className="mt-14">
         <div className="max-w-3xl">
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
             §3.3 · Existing Ecosystem (PDF pp. 35–36)
           </div>
           <h3 className="mt-2 font-black tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl text-foreground">
-            Sierra Leone is not starting from zero—the pieces just aren’t connected yet.
+            Active universities, training hubs, NGOs, and telcos need shared national coordination.
           </h3>
         </div>
 

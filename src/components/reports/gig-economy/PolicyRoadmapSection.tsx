@@ -19,10 +19,10 @@ interface RoadmapPhase {
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 const PHASE_NOTES: readonly string[] = [
-  'Launch immediately without waiting for heavy CapEx: adapt Kenya’s NTSA 8h/4h fatigue cap, flex NASSIT for irregular earnings, simplify NRA freelancer tax via mobile-money APIs, and urgently pass a Data Protection Act (informed by the 2016 Uber 57M-record breach).',
-  'Upgrade hubs and co-fund demand-driven skills PPPs with MBSSE, DSTI, NYS, and private platforms—expanding regional Gig Hubs outside Freetown with UDL accessibility for women and PWDs.',
-  'Deploy capital-intensive foundations in parallel: rural solar power, telco mast collocation, segmented urban/rural broadband pricing, computer/smartphone duty waivers, and earnings-backed FinTech device loans.',
-  'Sustain momentum through joint family/SME awareness campaigns, niche pilot funds (Krio media & regional AI annotation), continuous worker-rights monitoring, and lifelong AI reskilling.',
+  'Start these reforms before heavy capital spending begins. Parliament and the Ministry of Labour adapt Kenya’s NTSA 8h/4h fatigue cap, flex NASSIT for irregular earnings, simplify NRA freelancer tax via mobile-money APIs, and pass a Data Protection Act informed by the 2016 Uber 57M-record breach.',
+  'MBSSE, DSTI, NYS, and private platforms co-fund demand-driven skills PPPs and upgrade existing centers. Regional partners open Gig Hubs outside Freetown with UDL accessibility for women and PWDs.',
+  'Government, telcos, and FinTech lenders build capital-intensive foundations in parallel through rural solar power, telco mast collocation, segmented urban/rural broadband pricing, computer and smartphone duty waivers, and earnings-backed device loans.',
+  'Public and private partners back joint family and SME awareness campaigns, fund Krio media and regional AI annotation pilots, audit worker rights on an ongoing schedule, and update lifelong AI reskilling tracks.',
 ];
 
 export function PolicyRoadmapSection({
@@ -179,15 +179,15 @@ export function PolicyRoadmapSection({
           Shared Execution &amp; Validation Consensus (§5 &amp; Annex II)
         </div>
         <p className="mt-3 font-serif text-[17.5px] md:text-[18.5px] leading-[1.64] text-foreground/80">
-          Delivering this roadmap takes a clear split of work: government sets the legal floor and incentives—streamlining CAC registration, simplifying NRA freelancer taxes, granting{' '}
+          All four Annex II validation groups backed a clear split of work. Government sets the legal floor and fiscal incentives through faster CAC registration, simplified NRA freelancer taxes,{' '}
           <strong className="font-semibold text-foreground">
-            import duty waivers on laptops and accessible PWD devices
+            import duty waivers and lower taxes on laptops, smartphones, and customized accessible PWD devices
           </strong>
-          , and offering tax credits to SMEs hiring local youth—while telcos, banks, NGOs, and platforms co-build{' '}
+          , and tax credits for SMEs hiring local youth. Telcos, banks, NGOs, and platforms build the operating rails through{' '}
           <strong className="font-semibold text-foreground">
-            regional solar Gig Hubs, telco mast collocation, low-interest hub loans, earnings-backed device credit, and swift FinTech payment rails
-          </strong>{' '}
-          to back up qualified local trainers.
+            regional solar Gig Hubs, telco mast collocation, low-interest bank loans for SMEs building Digital Skill Hubs, earnings-backed device credit, and swift FinTech payment rails
+          </strong>
+          , and partner with ministries to close Sierra Leone’s shortage of qualified local trainers.
         </p>
       </div>
     </div>

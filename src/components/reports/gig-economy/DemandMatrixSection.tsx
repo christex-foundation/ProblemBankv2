@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Section 07 — Who Is Buying: Demand Map (Table 1, PDF pp. 26–27)
+ * Section 07: Who Is Buying - Demand Map (Table 1, PDF pp. 26-27)
  * Option 01: Zero-Click Feltron / Swiss Grid Skill × Buyer Dot Matrix.
  *
  * Structure (following our calm report rhythm):
@@ -158,21 +158,25 @@ export function DemandMatrixSection({
       {/* 2. Single Focused Plain-English Takeaway directly below */}
       <div className="mt-8 max-w-3xl">
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-          What This Means for Sierra Leonean Talent &amp; Hubs
+          Channel Split for Sierra Leonean Talent &amp; Hubs
         </div>
         <h3 className="mt-2 font-black tracking-[-0.025em] leading-[1.15] text-xl sm:text-2xl text-foreground">
-          Stop funnelling everyone onto Fiverr and Upwork—half of global and local demand hires elsewhere.
+          Seven of the 12 buyer groups hire outside open freelance marketplaces.
         </h3>
         <p className="mt-2.5 font-serif text-[16.5px] leading-[1.6] text-foreground/75">
-          Every major digital skill track cuts across at least{' '}
-          <strong className="font-semibold text-foreground">6 to 9 of the 12 buyer categories</strong>. While{' '}
-          <strong className="font-semibold text-foreground">SMEs, E-Commerce, and Ad Agencies</strong> offer the fastest entry ground for portfolios,{' '}
-          <strong className="font-semibold text-foreground">NGOs &amp; International Agencies</strong>—already major employers inside Sierra Leone—recruit heavily on{' '}
-          <em>Idealist, Catchafire, and internal rosters</em> for grant writing, research, translation, and web support.
+          Table 1 lists{' '}
+          <strong className="font-semibold text-foreground">Support &amp; Ops across 9 of 12 buyer categories</strong>{' '}
+          and{' '}
+          <strong className="font-semibold text-foreground">Writing &amp; Grants across 7 of 12</strong>, while Web &amp; IT, Design &amp; Media, Marketing &amp; SMM, and Data &amp; Research span{' '}
+          <strong className="font-semibold text-foreground">6 of 12 each</strong>.{' '}
+          <strong className="font-semibold text-foreground">SMEs</strong> recruit on Fiverr, Upwork, and PeoplePerHour;{' '}
+          <strong className="font-semibold text-foreground">e-commerce stores and ad agencies</strong> hire across global, regional, and freelance marketplaces.{' '}
+          <strong className="font-semibold text-foreground">NGOs &amp; International Agencies</strong> (UNICEF, WHO, UNHCR, World Bank, IMF) recruit through{' '}
+          <em>Idealist, Catchafire, ProBono.net, and internal rosters</em> for grant writing, research, translation, data analysis, and web development.
         </p>
       </div>
 
-      {/* 3. Calm Raw Reference List — Exact Table 1 Services & Hiring Drivers */}
+      {/* 3. Calm Raw Reference List: Exact Table 1 Services & Hiring Drivers */}
       <div className="mt-16 border-t border-foreground/20 pt-8">
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
           Raw Reference · Table 1 Exact Services &amp; Hiring Drivers (All 12 Categories)

@@ -87,7 +87,6 @@ export function SierraLeoneStudySection({
   medianAge,
   peakCohort,
   regions,
-  deskSources,
 }: {
   womenPct: number;
   menPct: number;
@@ -96,7 +95,6 @@ export function SierraLeoneStudySection({
   medianAge: string;
   peakCohort: string;
   regions: readonly SampleRegion[];
-  deskSources: readonly string[];
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -255,34 +253,34 @@ export function SierraLeoneStudySection({
   const humanRatios: HumanRatio[] = [
     {
       id: 'age',
-      headline: 'Over 5 were in their 20s',
+      headline: 'More than 5 are in their 20s',
       stat: `${peakCohort} · median ${medianAge}`,
-      detail: 'Ages ranged 15–59 nationwide, peaking sharply in 20–29.',
+      detail: 'Respondents ranged from 15 to 59 across all five regions, with over half aged 20 to 29.',
       filled: 5,
       halfDot: true,
       tone: 'emerald',
     },
     {
       id: 'women',
-      headline: '3 were women',
+      headline: '3 are women',
       stat: `${womenPct}% Women · ${menPct}% Men`,
-      detail: 'Nearly one-third female across online and paper surveys.',
+      detail: 'Women accounted for close to a third of responses across online and paper surveys.',
       filled: 3,
       tone: 'emerald',
     },
     {
       id: 'neet',
-      headline: '2 were NEET',
+      headline: '2 are NEET',
       stat: `${neetPct}% NEET`,
-      detail: 'Not in Education, Employment, or Training.',
+      detail: '19.4% of respondents were Not in Education, Employment, or Training.',
       filled: 2,
       tone: 'terracotta',
     },
     {
       id: 'pwd',
-      headline: '1 was a person with a disability',
+      headline: '1 is a person with a disability',
       stat: `${pwdPct}% PWDs`,
-      detail: 'Deliberate outreach to surface accessibility barriers.',
+      detail: 'Targeted outreach brought persons with disabilities into the sample to record access barriers.',
       filled: 1,
       tone: 'emerald',
     },
@@ -295,53 +293,50 @@ export function SierraLeoneStudySection({
       {/* 1. Editorial Header + Plain-English 3-Pillar Fieldwork Summary (Zero clicks required) */}
       <div className="max-w-[52rem]">
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-          Section 02 · Research Design, Sample &amp; 5 Regions (PDF pp. 18–22)
+          Section 02 · How the Study Was Conducted
         </div>
         <h2 className="mt-3 font-black tracking-[-0.035em] leading-[0.98] text-[clamp(2.2rem,5vw,3.75rem)]">
-          How MoCTI studied the whole country—not just Freetown.
+          How this study was conducted across Sierra Leone.
         </h2>
-        <p className="mt-4 font-serif text-lg md:text-xl leading-relaxed text-foreground/72 max-w-[60ch]">
-          Before acting on any national study, founders need to know how the data was gathered, where fieldwork reached, and who actually answered.
-        </p>
       </div>
 
       <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-8 border-t-[1.5px] border-b border-foreground/20 py-7">
         <div className="md:pr-6 md:border-r md:border-foreground/12">
           <div className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-accent">
-            01 · On the ground
+            01 · Field surveys &amp; FGDs
           </div>
           <div className="mt-2 font-black tracking-[-0.03em] text-2xl md:text-[26px] leading-tight">
-            700+ surveyed{' '}
+            700+ surveys{' '}
             <span className="font-normal text-foreground/45 text-lg">+ Rural FGDs</span>
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/70">
-            Administered online and on paper in offline districts across all five regions, paired with rural focus groups for youth, women, and persons with disabilities.
+            Enumerators ran online forms and printed questionnaires across offline districts in all five regions. Rural focus groups brought youth, women, and persons with disabilities into the sample.
           </p>
         </div>
 
         <div className="md:pr-6 md:border-r md:border-foreground/12 pt-5 md:pt-0 border-t md:border-t-0 border-foreground/12">
           <div className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-accent">
-            02 · Inside institutions
+            02 · Stakeholder interviews
           </div>
           <div className="mt-2 font-black tracking-[-0.03em] text-2xl md:text-[26px] leading-tight">
             50+ interviews{' '}
             <span className="font-normal text-foreground/45 text-lg">(KIIs)</span>
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/70">
-            In-depth interviews across four pillars: Public Sector MDAs, private employers, digital training hubs, and civil society advocates.
+            Researchers interviewed leaders across four stakeholder groups: public ministries and agencies, private employers, digital training hubs, and civil society advocates.
           </p>
         </div>
 
         <div className="pt-5 md:pt-0 border-t md:border-t-0 border-foreground/12">
           <div className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-foreground/75">
-            03 · Beyond borders
+            03 · Benchmarks &amp; desk review
           </div>
           <div className="mt-2 font-black tracking-[-0.03em] text-2xl md:text-[26px] leading-tight">
             11 peer nations{' '}
             <span className="font-normal text-foreground/45 text-lg">+ 10 sources</span>
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/70">
-            Benchmarked against 5 African gig leaders (GH, NG, UG, KE, ZA), 6 ECOWAS neighbors, and 10 global research institutions.
+            Analysts compared Sierra Leone against 5 African gig leaders (GH, NG, UG, KE, ZA), 6 ECOWAS neighbors, and 10 global research institutions.
           </p>
         </div>
       </div>
@@ -457,12 +452,6 @@ export function SierraLeoneStudySection({
                   );
                 })}
               </div>
-
-              {!reduced && (
-                <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-foreground/40">
-                  Scroll to pan across all 5 provinces · or click any region on the map
-                </p>
-              )}
             </div>
 
             {/* Right Side (7 cols): Large Pinned Cartographic Sierra Leone Map */}
@@ -734,7 +723,7 @@ export function SierraLeoneStudySection({
               Who answered the 700+ surveys (Figure 2, p. 20)
             </div>
             <h3 className="mt-2 font-black tracking-[-0.03em] leading-[1.06] text-2xl md:text-3xl text-foreground">
-              Out of every 10 people surveyed…
+              Out of every 10 people interviewed…
             </h3>
           </div>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/45">
@@ -791,16 +780,6 @@ export function SierraLeoneStudySection({
             );
           })}
         </div>
-      </div>
-
-      {/* Desk Review Institutional Colophon */}
-      <div className="mt-12 pt-5 border-t border-foreground/12 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-foreground/62">
-        <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-foreground/80">
-          Desk Evidence Base (10):
-        </span>
-        <span className="font-serif text-[15px] leading-relaxed">
-          {deskSources.join(' · ')}
-        </span>
       </div>
     </div>
   );

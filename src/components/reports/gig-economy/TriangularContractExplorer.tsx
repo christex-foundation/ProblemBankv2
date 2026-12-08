@@ -10,7 +10,7 @@
  * implications directly on the triangle.
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export interface PlatformTypeInput {
   readonly name: string;
@@ -38,19 +38,19 @@ const MODEL_META: readonly ModelMeta[] = [
     mode: 'Cloud / Global',
     tone: 'emerald',
     arrangement: 'Project-Based · Time-Based · Retainer',
-    entryBar: 'Mid — portfolio & ratings required',
+    entryBar: 'Mid: portfolio & ratings required',
     clientToPlatform: 'Posts scope & funds escrow',
     platformToWorker: 'Matches, rates & takes fee',
     workerToClient: 'Delivers remote files & code',
     slImplication:
-      'Highest foreign-exchange upside for Sierra Leonean youth without waiting on local demand—blocked today by costly data, power cuts, and cross-border payment friction.',
+      'Highest foreign-exchange upside for Sierra Leonean youth without waiting on local demand, blocked today by costly data, power cuts, and cross-border payment friction.',
   },
   {
     short: 'On-Demand',
     mode: 'Location-Based',
     tone: 'amber',
     arrangement: 'Task-Based · Short-Term Gig',
-    entryBar: 'Low — smartphone + physical mobility',
+    entryBar: 'Low: smartphone + physical mobility',
     clientToPlatform: 'Requests ride or delivery',
     platformToWorker: 'Dispatches nearby worker',
     workerToClient: 'Completes in-person service',
@@ -62,36 +62,36 @@ const MODEL_META: readonly ModelMeta[] = [
     mode: 'Cloud / Global',
     tone: 'emerald',
     arrangement: 'Task-Based (Micro-Tasks)',
-    entryBar: 'Entry — basic digital literacy',
+    entryBar: 'Entry: basic digital literacy',
     clientToPlatform: 'Uploads bulk data/AI batch',
     platformToWorker: 'Splits tasks & pays per unit',
     workerToClient: 'Returns labelled micro-outputs',
     slImplication:
-      'Accessible entry rung for first-time digital earners and PWDs working from home—yet carries lower pay per task and highest exposure to AI automation.',
+      'Accessible entry rung for first-time digital earners and PWDs working from home, with lower pay per task and high exposure to AI automation.',
   },
   {
     short: 'Talent Agencies',
     mode: 'Cloud / Global',
     tone: 'emerald',
     arrangement: 'Time-Based · Retainer',
-    entryBar: 'High — rigorous technical screening',
+    entryBar: 'High: rigorous technical screening',
     clientToPlatform: 'Requests vetted specialist',
     platformToWorker: 'Screens, places & guarantees',
     workerToClient: 'Embeds with remote team',
     slImplication:
-      'Highest earnings and AI resilience (software engineers, data scientists, product designers). Requires university hubs and bootcamps (FBC, IPAM, Christex, iDT Labs) to build vetted pipelines.',
+      'Vetted placements yield the strongest earnings and highest AI resilience. Meeting international screening standards depends on university hubs and bootcamps at FBC, IPAM, Christex, and iDT Labs.',
   },
   {
     short: 'Creative Content',
     mode: 'Cloud / Global',
     tone: 'emerald',
     arrangement: 'Commission · Royalty',
-    entryBar: 'Mid — original portfolio & IP',
+    entryBar: 'Mid: original portfolio & IP',
     clientToPlatform: 'Licenses or commissions asset',
     platformToWorker: 'Hosts catalog & pays royalty',
     workerToClient: 'Publishes original creative IP',
     slImplication:
-      'Aligns with Sierra Leone’s growing music, design, and storytelling talent—requires IP awareness and reliable international payout channels to scale.',
+      'Aligns with Sierra Leone’s growing music, design, and storytelling talent. Scaling requires IP awareness and reliable international payout channels.',
   },
 ];
 
@@ -100,13 +100,13 @@ const ROLE_NOTES: Record<RoleId, { title: string; subtitle: string; detail: stri
     title: 'Digital Platform (Intermediary)',
     subtitle: 'Algorithm · Escrow · Ratings · Commission',
     detail:
-      'Connects buyers and workers, enforces reputation scores, processes payments, and sets matching rules—without carrying traditional employer liabilities.',
+      'Connects buyers and workers, enforces reputation scores, processes payments, and sets matching rules, without carrying traditional employer liabilities.',
   },
   client: {
     title: 'Client / Requester',
     subtitle: 'Global SMEs · Corporates · Local Consumers',
     detail:
-      'Buys flexible, on-demand capacity without fixed payroll overhead—creating cross-border demand for Sierra Leonean talent when trust and payment rails exist.',
+      'Buys flexible, on-demand capacity without fixed payroll overhead, creating cross-border demand for Sierra Leonean talent when trust and payment rails exist.',
   },
   worker: {
     title: 'Gig Worker (Independent Contractor)',
@@ -124,15 +124,73 @@ export function TriangularContractExplorer({
 }: {
   platformTypes: readonly PlatformTypeInput[];
 }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [focusedRole, setFocusedRole] = useState<RoleId | null>(null);
+  const [inView, setInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+
+  useEffect(() => {
+    if (typeof matchMedia === 'undefined') return;
+    const mq = matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((e) => e.isIntersecting));
+      },
+      { threshold: 0.2 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const syncVisibility = () => setTabHidden(document.hidden);
+    syncVisibility();
+    document.addEventListener('visibilitychange', syncVisibility);
+    return () => document.removeEventListener('visibilitychange', syncVisibility);
+  }, []);
+
+  const canAutoAdvance =
+    inView &&
+    !isPaused &&
+    !isHovered &&
+    focusedRole === null &&
+    !tabHidden &&
+    !reduced &&
+    platformTypes.length > 1;
+
+  useEffect(() => {
+    if (!canAutoAdvance) return;
+    const id = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setActiveIdx((prev) => (prev + 1) % platformTypes.length);
+    }, 5500);
+    return () => window.clearInterval(id);
+  }, [canAutoAdvance, platformTypes.length]);
 
   const activeModel = platformTypes[activeIdx] ?? platformTypes[0];
   const meta = MODEL_META[activeIdx] ?? MODEL_META[0];
   const accentColor = meta.tone === 'emerald' ? EMERALD : AMBER;
 
   return (
-    <div className="border-t border-foreground/20 pt-10">
+    <div ref={wrapRef} className="border-t border-foreground/20 pt-10">
       {/* Section Header */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
         <div className="lg:col-span-7">
@@ -140,57 +198,82 @@ export function TriangularContractExplorer({
             Figure 1 · §1.2 Mechanics of Gig Work
           </div>
           <h3 className="mt-2.5 font-black tracking-[-0.035em] leading-[1.03] text-2xl sm:text-3xl md:text-4xl">
-            How a gig contract actually works—across five platform models.
+            How a gig contract works across five platform models.
           </h3>
         </div>
         <p className="lg:col-span-5 font-serif text-base text-foreground/65 leading-relaxed">
           Unlike traditional employment between two parties, gig work is a{' '}
-          <strong className="font-semibold text-foreground">triangular relationship</strong>. Switch models below to see how value, tasks, and risk shift between client, platform, and worker.
+          <strong className="font-semibold text-foreground">triangular relationship</strong>. Models cycle automatically below, or you can select any tab to see how value, tasks, and risk shift between client, platform, and worker.
         </p>
       </div>
 
-      {/* 5 Platform Model Tabs — chromeless hairline strip */}
-      <div
-        className="mt-8 border-y border-foreground/15 flex flex-wrap gap-x-2 gap-y-1 py-2"
-        role="tablist"
-        aria-label="Five digital platform models"
-      >
-        {platformTypes.map((item, idx) => {
-          const isSel = idx === activeIdx;
-          const m = MODEL_META[idx] ?? MODEL_META[0];
-          return (
-            <button
-              key={item.name}
-              type="button"
-              role="tab"
-              aria-selected={isSel}
-              onClick={() => {
-                setActiveIdx(idx);
-                setFocusedRole(null);
-              }}
-              className={`px-3 py-2 text-left transition-colors cursor-pointer flex items-center gap-2 ${
-                isSel
-                  ? 'bg-accent text-background'
-                  : 'text-foreground/65 hover:text-foreground hover:bg-foreground/[0.04]'
-              }`}
-            >
-              <span
-                className={`font-mono text-[10px] tabular-nums ${
-                  isSel ? 'text-background/70' : 'text-foreground/35'
+      {/* 5 Platform Model Tabs + Auto-Cycle Control — chromeless hairline strip */}
+      <div className="mt-8 border-y border-foreground/15 flex flex-wrap items-center justify-between gap-2 py-2">
+        <div
+          className="flex flex-wrap gap-x-2 gap-y-1"
+          role="tablist"
+          aria-label="Five digital platform models"
+        >
+          {platformTypes.map((item, idx) => {
+            const isSel = idx === activeIdx;
+            const m = MODEL_META[idx] ?? MODEL_META[0];
+            return (
+              <button
+                key={item.name}
+                type="button"
+                role="tab"
+                aria-selected={isSel}
+                onClick={() => {
+                  setActiveIdx(idx);
+                  setFocusedRole(null);
+                  setIsPaused(true);
+                }}
+                className={`px-3 py-2 text-left transition-colors cursor-pointer flex items-center gap-2 ${
+                  isSel
+                    ? 'bg-accent text-background'
+                    : 'text-foreground/65 hover:text-foreground hover:bg-foreground/[0.04]'
                 }`}
               >
-                0{idx + 1}
-              </span>
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
-                {m.short}
-              </span>
-            </button>
-          );
-        })}
+                <span
+                  className={`font-mono text-[10px] tabular-nums ${
+                    isSel ? 'text-background/70' : 'text-foreground/35'
+                  }`}
+                >
+                  0{idx + 1}
+                </span>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
+                  {m.short}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {!reduced && (
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            aria-pressed={isPaused}
+            aria-label={isPaused ? 'Resume automatic model cycling' : 'Pause automatic model cycling'}
+            className="ml-auto px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/60 hover:text-foreground border border-foreground/15 hover:border-foreground/35 transition-colors cursor-pointer flex items-center gap-2"
+          >
+            <span
+              aria-hidden="true"
+              className={`inline-block h-1.5 w-1.5 rounded-full ${
+                isPaused ? 'bg-foreground/30' : 'bg-accent'
+              }`}
+            />
+            {isPaused ? 'Resume' : 'Pause'}
+          </button>
+        )}
       </div>
 
       {/* Main Split: Left Architectural SVG Triangle (7 cols) + Right Dossier (5 cols) */}
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div
+        className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
         {/* Interactive Figure 1 SVG Triangle */}
         <div className="lg:col-span-7">
           <svg

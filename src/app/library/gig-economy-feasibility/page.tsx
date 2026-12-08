@@ -39,53 +39,23 @@ const gigTheme = {
 const VERDICT_PARA_1: ScrollWordSegment[] = [
   'Commissioned under the ',
   { text: 'Sierra Leone Digital Transformation Project (SLDTP)', strong: true },
-  ', this study evaluates whether digital gig work can create inclusive employment for ',
+  ', this study evaluates gig-work feasibility for ',
   { text: 'youth, women, and persons with disabilities', strong: true },
   ' by pairing primary field research across all five administrative regions with national telecom and regional benchmark data.',
 ];
 
 const VERDICT_PARA_2: ScrollWordSegment[] = [
-  'The opportunity is unmistakable: a large underemployed youth base backed by ',
-  { text: 'English proficiency, Krio linguistic reach, and a GMT workday', strong: true },
-  ' aligned with Europe. Yet ',
-  { text: 'underdeveloped infrastructure, fragmented training, and an unadapted legal floor', strong: true },
-  ' keep present readiness low.',
+  'Sierra Leone holds clear export strength with a young workforce, ',
+  { text: 'official English, Krio ties across West Africa, and a GMT workday', strong: true },
+  ' matching Europe. Yet ',
+  { text: 'power and broadband gaps, scattered training, and outdated labour law', strong: true },
+  ' keep national readiness low.',
 ];
 
 const VERDICT_PARA_3: ScrollWordSegment[] = [
-  'The evidence points to one decision rule for builders and policymakers: the gig economy is feasible only if ',
-  { text: 'reliable access, market-aligned skills, and worker protections arrive together', strong: true },
-  '. Without that system, digital flexibility risks becoming another form of vulnerability.',
-];
-
-// Section 02 methodology prose (PDF §2.1–2.5, pp. 18–22)
-const METHOD_PARA_1: ScrollWordSegment[] = [
-  'To avoid mistaking Freetown’s tech bubble for the whole country, the study paired ',
-  { text: '700+ online and paper surveys across all five regions', strong: true },
-  ' with rural focus groups and ',
-  { text: '50+ key informant interviews', strong: true },
-  ' spanning government, private employers, training hubs, and civil society advocates.',
-];
-
-const METHOD_PARA_2: ScrollWordSegment[] = [
-  'Field findings were then pressure-tested against ',
-  { text: 'five African benchmark markets (Ghana, Nigeria, Uganda, Kenya, and South Africa)', strong: true },
-  ' and six ECOWAS connectivity peers—grounding every recommendation in proven regional regulation rather than abstract theory.',
-];
-
-// Section 03 global context prose (PDF §1.1–1.2, §1.5, §3.1, pp. 10–17 & 23–25)
-const GLOBAL_PARA_1: ScrollWordSegment[] = [
-  'The global gig economy is on track to more than triple—from ',
-  { text: '$561.25 billion in 2024 to $1,704.69 billion by 2031', strong: true },
-  '—yet Middle East and Africa currently capture just ',
-  { text: '$11.22 billion (2.0%)', strong: true },
-  '. The headroom for exportable remote work is enormous.',
-];
-
-const GLOBAL_PARA_2: ScrollWordSegment[] = [
-  'For Sierra Leonean founders and policymakers, the crucial distinction is ',
-  { text: 'location-based platforms vs. cloud work', strong: true },
-  ': urban transport and delivery build domestic activity fast, while digital freelancing and vetted specialist agencies bring in foreign currency—if national connectivity, skills, and trust can carry the load.',
+  'The path to feasible gig employment requires ',
+  { text: 'affordable access, practical skills, and statutory worker protections', strong: true },
+  ' built on one schedule. Without those three pieces in place, platform jobs reproduce the insecurity of informal work.',
 ];
 
 // Mode tags for the 6 high-demand African sectors (aligned to MoCTI §3.1, pp. 24–25)
@@ -100,15 +70,15 @@ const AFRICAN_SECTOR_MODES = [
 
 // Section 04 connectivity reality prose (PDF §3.2.1, pp. 29–32)
 const TELECOM_PARA_1: ScrollWordSegment[] = [
-  'NatCA’s five-year records prove demand is not the problem: ',
-  { text: 'mobile internet surged +89% from 2019 to 2023 as Orange overtook Africell', strong: true },
+  'NatCA’s five-year records show demand is not the problem, with a steady shift from voice to data: ',
+  { text: 'mobile internet usage surged +89% from 2019 to 2023', strong: true },
   ', even while legacy voice SIMs dropped 28% from their 2020 peak.',
 ];
 
 const TELECOM_PARA_2: ScrollWordSegment[] = [
-  'What holds freelancers back is physical infrastructure—only ',
-  { text: '1,619 fiber-to-home lines nationwide, intermittent grid electricity, and unaffordable devices', strong: true },
-  '—locking 99% of users onto metered mobile bundles and exposing them to West Africa’s steep data prices.',
+  'What holds freelancers back is physical infrastructure: ',
+  { text: 'only 1,619 fiber-to-home lines nationwide, intermittent grid electricity, and unaffordable devices', strong: true },
+  '. That leaves 99% of users on metered mobile bundles, exposed to West Africa’s steep data prices.',
 ];
 
 export default function GigEconomyFeasibilityPage() {
@@ -217,33 +187,20 @@ export default function GigEconomyFeasibilityPage() {
               medianAge={report.sample.medianAge}
               peakCohort={report.sample.peakCohort}
               regions={report.sample.regions}
-              deskSources={report.sample.deskSources}
             />
 
-            {/* Alternating ScrollWordReveal methodology prose */}
-            <div className="mt-20 md:mt-28 space-y-16 md:space-y-24">
-              <ScrollWordReveal
-                segments={METHOD_PARA_1}
-                className="max-w-[40rem] font-serif text-2xl md:text-3xl text-foreground/75 leading-[1.5]"
-              />
-              <ScrollWordReveal
-                segments={METHOD_PARA_2}
-                className="ml-auto max-w-[42rem] text-right font-serif text-2xl md:text-3xl text-foreground/75 leading-[1.5]"
-              />
-            </div>
-
             {/* Study Limitations — open ghost-numbered hairline ledger (PDF §2.5, p. 22) */}
-            <div className="mt-20 md:mt-28 border-t border-foreground/20 pt-10">
+            <div className="mt-16 md:mt-20 border-t border-foreground/20 pt-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 <div className="lg:col-span-4">
                   <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
                     §2.5 · Evidence Boundaries
                   </div>
                   <h3 className="mt-3 font-black tracking-[-0.03em] leading-[1.06] text-2xl md:text-3xl">
-                    Four study limitations to weigh.
+                    Four limits on regional reach.
                   </h3>
                   <p className="mt-3 font-serif text-base text-foreground/65 leading-relaxed">
-                    Data-driven decisions depend on knowing where the evidence is thinnest—not pretending gaps do not exist.
+                    Fieldwork spanned all five administrative regions, yet four practical barriers narrowed data depth in remote areas.
                   </p>
                 </div>
 
@@ -280,16 +237,13 @@ export default function GigEconomyFeasibilityPage() {
         <Section pad="lg" className="border-t border-foreground/15">
           <Container size="wide">
             {/* Section 03 Header */}
-            <div className="max-w-3xl">
+            <div className="max-w-4xl">
               <Eyebrow tone="accent" size="sm">
                 Section 03 · Global Market &amp; Mechanics
               </Eyebrow>
-              <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                A $1.70 trillion wave—and Africa holds 2%.
+              <h2 className="mt-4 font-bold tracking-[-0.025em] leading-[1.18] text-2xl sm:text-3xl md:text-[34px] text-foreground">
+                Business Research Insights projects global gig spending to reach $1.70 trillion by 2031, while Middle East and Africa captured just $11.22 billion in 2024.
               </h2>
-              <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.55]">
-                Before diagnosing Sierra Leone’s telecom and legal bottlenecks, see how fast the global gig economy is expanding, how small Africa’s current slice is, and how digital gig contracts actually operate.
-              </p>
             </div>
 
             {/* 1. Interactive Scrubbable Global Market Trajectory (2024–2031) */}
@@ -395,20 +349,8 @@ export default function GigEconomyFeasibilityPage() {
               </div>
             </div>
 
-            {/* 4. Alternating ScrollWordReveal Editorial Prose */}
-            <div className="mt-20 md:mt-28 space-y-16 md:space-y-24">
-              <ScrollWordReveal
-                segments={GLOBAL_PARA_1}
-                className="max-w-[40rem] font-serif text-2xl md:text-3xl text-foreground/75 leading-[1.5]"
-              />
-              <ScrollWordReveal
-                segments={GLOBAL_PARA_2}
-                className="ml-auto max-w-[42rem] text-right font-serif text-2xl md:text-3xl text-foreground/75 leading-[1.5]"
-              />
-            </div>
-
-            {/* 5. MoCTI's 3 Analytical Frameworks — Open 3-Column Hairline Ledger (§1.5, pp. 15–17) */}
-            <div className="mt-20 md:mt-28 border-t border-foreground/20 pt-10">
+            {/* 4. MoCTI's 3 Analytical Frameworks — Open 3-Column Hairline Ledger (§1.5, pp. 15–17) */}
+            <div className="mt-16 md:mt-20 border-t border-foreground/20 pt-10">
               <div className="max-w-2xl">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
                   §1.5 · MoCTI Analytical Frameworks
@@ -417,7 +359,7 @@ export default function GigEconomyFeasibilityPage() {
                   The three lenses used to test Sierra Leone’s readiness.
                 </h3>
                 <p className="mt-3 font-serif text-base text-foreground/65 leading-relaxed">
-                  Every finding that follows—from telecom cables and mobile data cost to skills training and NASSIT reform—is scored against these three interdependent pillars.
+                  This study evaluates Sierra Leone’s capacity for local urban apps and cross-border cloud work across three interdependent frameworks.
                 </p>
               </div>
 
@@ -460,10 +402,10 @@ export default function GigEconomyFeasibilityPage() {
                 Section 04 · Connectivity Reality (NatCA 2019–2023)
               </Eyebrow>
               <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                Mobile data doubled—yet the nation runs on 1,619 fiber lines.
+                Mobile internet grew 89% in four years, while only 1,619 homes and offices have wired fiber.
               </h2>
               <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.55]">
-                Follow Sierra Leone’s internet from international capacity to last-mile access—and see what those numbers actually mean for anyone trying to earn online.
+                Without wired home internet, almost every freelancer has to run client calls, file uploads, and daily work on prepaid phone data bundles, paying per gigabyte on crowded mobile networks.
               </p>
             </div>
 
@@ -555,10 +497,10 @@ export default function GigEconomyFeasibilityPage() {
                 Section 05 · West Africa Data Cost Shock (Annex I)
               </Eyebrow>
               <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                $0.71 per GB looks cheap—until you earn $42 a month.
+                $0.71 per GB looks cheap until you earn $42 a month.
               </h2>
               <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.55]">
-                When 99% of citizens depend on mobile bundles instead of home fiber, data affordability decides who can even reach the starting line of remote work.
+                With 99% of internet users on metered mobile bundles, data cost decides who can work online.
               </p>
             </div>
 
@@ -585,10 +527,10 @@ export default function GigEconomyFeasibilityPage() {
                 Section 06 · AI Impact vs. Sierra Leone’s Moat
               </Eyebrow>
               <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                AI is shrinking the bottom rung—not Sierra Leone’s edge.
+                AI automates routine tasks while Sierra Leone’s core niches stay human-led.
               </h2>
               <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.55]">
-                Right after Sections 04 &amp; 05 expose our internet and data-cost barriers, any founder, student, or policymaker asks two urgent questions.
+                Founders, students, and policymakers evaluating remote work face two immediate tests: which digital roles AI is compressing, and which English, Krio, and GMT-aligned markets Sierra Leonean teams can win.
               </p>
             </div>
 
@@ -620,10 +562,10 @@ export default function GigEconomyFeasibilityPage() {
                 Section 07 · Who Is Buying (Table 1)
               </Eyebrow>
               <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                Twelve kinds of buyers—and the six skills they pay for.
+                Twelve buyer groups and the six skills they pay for.
               </h2>
               <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.55]">
-                Global gig demand feels abstract until you see who signs the checks, which skills cut across the widest buyer base, and where each organization actually recruits.
+                MoCTI’s Table 1 maps twelve international and domestic buyer groups, showing which six skills cut across the widest demand and which platforms each organization uses to hire.
               </p>
             </div>
 
@@ -651,10 +593,10 @@ export default function GigEconomyFeasibilityPage() {
                 Section 08 · Inclusion &amp; Programme Design (Table 2 &amp; §4.1)
               </Eyebrow>
               <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                One generic bootcamp won’t reach everyone.
+                A Freetown bootcamp built for connected men misses most of the workforce.
               </h2>
               <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.58]">
-                Most digital-jobs initiatives fail because they build for young urban men in Freetown and treat everyone else as an afterthought. MoCTI’s fieldwork shows that youth, women, and persons with disabilities face distinct barriers—and need distinct pathways and support.
+                Digital-jobs programmes in Sierra Leone default to urban male graduates with laptops and steady power. MoCTI’s fieldwork across five regions shows that youth, women, and persons with disabilities hit separate entry barriers and need tailored training designs.
               </p>
             </div>
 
@@ -671,16 +613,17 @@ export default function GigEconomyFeasibilityPage() {
                 </div>
                 <div className="lg:col-span-8 space-y-3 font-serif text-[17.5px] md:text-[18.5px] leading-[1.62] text-foreground/80">
                   <p>
-                    Young Sierra Leoneans bring demographic momentum and social-media fluency—yet{' '}
-                    <strong className="font-semibold text-foreground">70% face structural unemployment</strong> because school and university ICT remains largely theoretical and disconnected from employer demand.
+                    Young people under 35 make up{' '}
+                    <strong className="font-semibold text-foreground">74.5% of Sierra Leone’s population</strong>, and more than half of MoCTI’s respondents fall between ages 20 and 29. Across the country,{' '}
+                    <strong className="font-semibold text-foreground">70% of youth face structural unemployment</strong>, while{' '}
+                    <strong className="font-semibold text-foreground">19.4% of the surveyed sample are NEETs</strong> (Not in Education, Employment, or Training). School and university ICT courses teach classroom theory far removed from paid client briefs.
                   </p>
                   <p>
-                    <strong className="font-semibold text-foreground">What fits &amp; what unlocks them:</strong>{' '}
-                    Entry micro-tasking, location-based gigs, chat support, and social-media management open the door, while front-end web development, graphic design, and SEO/SEM offer durable global pay. Turning energy into income requires{' '}
+                    Data entry, micro-tasking, chat support, basic social-media management, and location-based gigs (driving, plumbing, delivery, trades) open an early rung, paired with upskilling past automated work. Durable global pay sits in front-end web development, graphic design, and specialized digital marketing (SEO, SEM, paid social). Programmes bridge school to earnings through{' '}
                     <strong className="font-semibold text-accent">
-                      portfolio-led employer curricula, shared regional BYOD Gig Campuses (backup power + fiber), and practical gig financial literacy
+                      portfolio-led curricula co-designed with platforms and impact-sourcing employers, shared regional BYOD Gig Campuses with backup power and fiber, and practical gig finance training
                     </strong>{' '}
-                    (pricing, invoicing, and mobile-money tax).
+                    covering pricing, invoicing, negotiation, and mobile-money tax.
                   </p>
                 </div>
               </li>
@@ -696,17 +639,17 @@ export default function GigEconomyFeasibilityPage() {
                 </div>
                 <div className="lg:col-span-8 space-y-3 font-serif text-[17.5px] md:text-[18.5px] leading-[1.62] text-foreground/80">
                   <p>
-                    Flexible digital work can create real financial autonomy for Sierra Leonean women—but{' '}
+                    Women made up{' '}
+                    <strong className="font-semibold text-foreground">30.7% of MoCTI’s survey sample</strong>. Unpaid{' '}
                     <strong className="font-semibold text-foreground">
-                      domestic care loads, school dropout, unequal access to device finance, and online harassment
+                      domestic care loads, school dropout, early marriage and pregnancy, unequal access to devices and credit, and online harassment
                     </strong>{' '}
-                    currently push women out or trap them in lower-paid tasks.
+                    push women out of digital work or hold them inside low-paid tasks.
                   </p>
                   <p>
-                    <strong className="font-semibold text-foreground">What fits &amp; what unlocks them:</strong>{' '}
-                    Flexible remote roles (chat support, micro-tasking), online sales of crafts and handmade goods, and app-dispatched services provide immediate entry—while reaching higher-paid digital tracks requires{' '}
+                    Flexible chat support, micro-tasking, app-dispatched driving and hairdressing, and online sales of crafts and handmade goods fit household schedules and put direct earnings in the hands of local women artisans. Reaching higher-rate digital roles depends on{' '}
                     <strong className="font-semibold text-accent">
-                      part-time/evening modular schedules, childcare and transport stipends, safe physical hubs with anti-harassment rules, and women mentorship rings backed by tool grants
+                      blended modular schedules (part-time, evening, and weekend slots), childcare and transport stipends, safe physical hubs backed by strict platform anti-harassment rules, women mentorship rings, and micro-finance tool grants
                     </strong>
                     .
                   </p>
@@ -724,17 +667,17 @@ export default function GigEconomyFeasibilityPage() {
                 </div>
                 <div className="lg:col-span-8 space-y-3 font-serif text-[17.5px] md:text-[18.5px] leading-[1.62] text-foreground/80">
                   <p>
-                    Remote gig work can bypass physical mobility barriers that exclude PWDs from traditional offices—yet{' '}
+                    Persons with disabilities accounted for{' '}
+                    <strong className="font-semibold text-foreground">11.4% of surveyed respondents</strong>. Remote gig platforms bypass the physical mobility barriers of office buildings, yet{' '}
                     <strong className="font-semibold text-foreground">
-                      stigma, websites incompatible with screen readers, uncaptioned training, and unaffordable assistive devices
+                      social stigma, websites that break screen readers, uncaptioned lessons, and costly assistive hardware
                     </strong>{' '}
-                    still lock them out, especially in rural districts.
+                    still block entry. Rural residents face dual physical and digital exclusion.
                   </p>
                   <p>
-                    <strong className="font-semibold text-foreground">What fits &amp; what unlocks them:</strong>{' '}
-                    Accessible remote tracks such as chat-based customer service and data work become viable only when programmes{' '}
+                    Accessible chat-based customer service and data entry become viable across visual, hearing, and motor impairments once programmes design for access on day one. MoCTI recommends{' '}
                     <strong className="font-semibold text-accent">
-                      co-design from day one with DPOs and SLePDA under Universal Design for Learning (screen readers, captions, sign language, large print), subsidize assistive tech, and run employer anti-stigma campaigns
+                      co-designing curricula with Disabled Peoples Organizations (DPOs) and SLePDA under Universal Design for Learning (screen readers, captions, sign language, and large print), subsidizing assistive gear and customized secure devices, and pairing accessible hubs with employer anti-stigma campaigns
                     </strong>
                     .
                   </p>
@@ -746,10 +689,10 @@ export default function GigEconomyFeasibilityPage() {
             <div className="mt-16 md:mt-20">
               <div className="max-w-3xl">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
-                  §4.1 · Four-Part Blueprint for Any Inclusive Gig Programme (PDF pp. 37–39)
+                  §4.1 · Four-Part Blueprint for Inclusive Gig Programmes (PDF pp. 37–39)
                 </div>
                 <p className="mt-2 font-serif text-base text-foreground/65 leading-relaxed">
-                  Every ministry, donor, NGO, and training hub building digital-livelihood cohorts in Sierra Leone is advised to sequence these four layers together:
+                  MoCTI recommends that ministries, donors, NGOs, and training hubs running digital-livelihood cohorts in Sierra Leone deliver four connected layers in sequence:
                 </p>
               </div>
 
@@ -794,10 +737,10 @@ export default function GigEconomyFeasibilityPage() {
                 Section 09 · System Readiness &amp; Ecosystem (Table 3 &amp; §3.3)
               </Eyebrow>
               <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                The foundation isn’t ready—but the builders are already here.
+                Infrastructure and labour laws lag behind Sierra Leone’s active local hubs.
               </h2>
               <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.58]">
-                MoCTI’s readiness audit scores Sierra Leone’s physical infrastructure, laws, and social norms side-by-side—then maps the hubs, universities, NGOs, and telcos already working on the ground.
+                MoCTI’s Table 3 audit scores Sierra Leone’s physical infrastructure, legal framework, and social norms side by side, then maps the universities, hubs, NGOs, and telcos active on the ground.
               </p>
             </div>
 
@@ -830,10 +773,10 @@ export default function GigEconomyFeasibilityPage() {
                 Section 10 · National Implementation Roadmap (Fig 4 &amp; §5)
               </Eyebrow>
               <h2 className="mt-4 font-black tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl md:text-6xl">
-                Fix the laws and hubs now—don’t wait five years for fiber.
+                Pass legal reforms and expand hubs first while power and broadband scale.
               </h2>
               <p className="mt-5 font-serif text-lg md:text-xl text-foreground/70 leading-[1.58]">
-                MoCTI’s roadmap puts low-capital legal reforms and skills upgrades in the short term so Sierra Leone builds real momentum while heavy broadband and power investments scale behind them.
+                MoCTI’s four-phase roadmap puts statutory reforms and skills hubs in the short term so training and worker protections take hold while medium-term power, fiber, and device investments scale.
               </p>
             </div>
 
@@ -862,11 +805,11 @@ export default function GigEconomyFeasibilityPage() {
                   §6 Conclusion · The Decision Rule (PDF p. 44)
                 </p>
                 <p className="mt-4 font-serif text-xl md:text-2xl leading-[1.52] max-w-[64ch]">
-                  Sierra Leone’s gig economy is genuinely feasible—and capable of creating inclusive livelihoods for youth, women, and persons with disabilities—only if{' '}
+                  Digital gig work can build inclusive livelihoods for Sierra Leone’s youth, women, and persons with disabilities when{' '}
                   <strong className="font-semibold text-background">
-                    reliable access, market-aligned skills, and adapted legal protections arrive together
+                    affordable access, market-aligned skills, and statutory worker protections arrive together
                   </strong>
-                  . Treating any single pillar in isolation risks turning digital flexibility into another form of exclusion.
+                  . Funding one pillar without the other two leaves workers facing steep data costs, fragmented training, and unadapted labour laws.
                 </p>
               </div>
             </Reveal>
@@ -931,7 +874,7 @@ export default function GigEconomyFeasibilityPage() {
                     <strong className="font-semibold text-foreground">
                       Ministry of Communication, Technology &amp; Innovation (MoCTI), Government of Sierra Leone
                     </strong>{' '}
-                    under the Sierra Leone Digital Transformation Project (SLDTP)—combining 700+ regional surveys, 50+ key informant interviews, NatCA 2019–2023 telecom records, and Annex I World Bank / Cable.co.uk benchmarks. Packaged for builders on Problem Bank.
+                    under the Sierra Leone Digital Transformation Project (SLDTP). The study combines 700+ regional surveys, 50+ key informant interviews, NatCA 2019–2023 telecom records, and Annex I World Bank and Cable.co.uk benchmarks. Formatted for readers and builders on Problem Bank.
                   </p>
                 </div>
 

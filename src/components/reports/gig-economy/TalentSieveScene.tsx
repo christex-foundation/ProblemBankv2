@@ -662,7 +662,7 @@ export function TalentSieveScene({
       <ol className="sr-only">
         {steps.map((s) => (
           <li key={s.id}>
-            {s.eyebrow}: {s.display} — {s.headline} {s.body} ({s.source})
+            {s.eyebrow}: {s.display}. {s.headline} {s.body} ({s.source})
           </li>
         ))}
       </ol>

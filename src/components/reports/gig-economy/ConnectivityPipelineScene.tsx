@@ -62,23 +62,23 @@ const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const YEAR_CAPTIONS: Record<number, { headline: string; body: string }> = {
   2019: {
     headline: 'In 2019, Africell led mobile internet while only 1.21M people were online.',
-    body: 'Africell carried 753K mobile data users—more than double Orange’s 342K—while challenger Qcell launched with 111K. Voice SIMs stood at 6.72M, meaning fewer than one in five active SIMs used mobile internet.',
+    body: 'Africell carried 753K mobile data users, more than twice Orange’s 342K, while challenger Qcell entered with 111K. Voice SIMs stood at 6.72M, so fewer than one in five active SIMs used mobile internet.',
   },
   2020: {
     headline: 'In 2020, voice SIMs peaked at 8.12M as mobile internet climbed to 1.52M (17%).',
-    body: 'Pandemic demand accelerated mobile internet adoption by +26% in a single year, yet more than four in five Sierra Leoneans still remained offline.',
+    body: 'Mobile internet grew +26% in a single year to reach 17% national penetration. More than four in five Sierra Leoneans remained offline.',
   },
   2021: {
-    headline: 'In 2021, voice SIMs dropped 19%—yet mobile internet jumped +27% to 1.93M.',
-    body: 'SIM registration cleanups trimmed duplicate voice lines from 8.12M to 6.58M, while active internet users kept climbing (21% penetration) as Orange surged to 779K.',
+    headline: 'In 2021, voice SIMs dropped 19%, while mobile internet jumped +27% to 1.93M.',
+    body: 'Total voice lines fell from 8.12M to 6.58M across operators, while active mobile internet users climbed to 21% penetration as Orange grew from 495K to 779K.',
   },
   2022: {
-    headline: '2022 was the crossover year: Orange overtook Africell in mobile internet.',
-    body: 'Orange reached 847K data subscribers while Africell slipped to 733K—a decisive shift toward data-first mobile networks as national penetration reached 23%.',
+    headline: 'In 2022, Orange overtook Africell in mobile internet.',
+    body: 'Orange reached 847K data subscribers while Africell slipped to 733K. Qcell climbed to 416K, and national mobile internet penetration reached 23%.',
   },
   2023: {
-    headline: '69.1 Gbps feeds ~8.8M people—and 99% of them connect on metered mobile data.',
-    body: 'That entire international pipe equals barely ~30 kbps per active internet user at peak—less than a single mid-sized European university. With only 1,619 fiber-to-home lines nationwide (1,404 mobile users for every 1 fiber line), freelancers cannot rely on flat-rate home Wi-Fi.',
+    headline: '99% of online work runs on prepaid mobile data drawn from a 69.13 Gbps national pipe.',
+    body: 'Divide Sierra Leone’s 69.13 Gbps of international bandwidth by 2.27 million active mobile internet users and you get about 30 kbps per person at peak. Because 1,619 premises have fiber nationwide (1,404 mobile users for every fiber line), remote workers pay per gigabyte on mobile networks with no flat-rate home Wi-Fi.',
   },
 };
 
@@ -230,30 +230,30 @@ export function ConnectivityPipelineScene({
         eyebrow: `Orange SL · ${activeNet.year}`,
         tone: EMERALD,
         headline: `Tripled its data users (+202% from 2019–2023) and carries one-third of Sierra Leone’s bandwidth.`,
-        body: `Serves ${fmtK(activeNet.orange)} mobile internet users (out of ${fmtK(activeVoice.orange)} voice SIMs) on 23.0 Gbps international capacity, plus 20,628 fixed lines (20,367 WLL) and 110 FTTH fiber lines.`,
+        body: `Serves ${fmtK(activeNet.orange)} mobile internet users out of ${fmtK(activeVoice.orange)} voice SIMs on 23.0 Gbps international capacity, plus 20,628 fixed lines (20,367 WLL) and 110 FTTH fiber lines.`,
       };
     }
     if (focused === 'africell') {
       return {
         eyebrow: `Africell SL · ${activeNet.year}`,
         tone: SIGNAL,
-        headline: `Still holds two-thirds of Sierra Leone’s fiber lines (1,100 FTTH), yet mobile internet flatlined.`,
-        body: `Serves ${fmtK(activeNet.africell)} mobile internet users alongside ${fmtK(activeVoice.africell)} voice SIMs and 17.5 Gbps bandwidth. Voice lines fell 43% between 2019 and 2023 while mobile data stayed flat.`,
+        headline: `Still holds two-thirds of Sierra Leone’s fiber lines (1,100 FTTH), while mobile internet dipped 1%.`,
+        body: `Serves ${fmtK(activeNet.africell)} mobile internet users alongside ${fmtK(activeVoice.africell)} voice SIMs on 17.5 Gbps bandwidth. Voice lines fell 43% between 2019 and 2023 while mobile data slipped from its 831K peak in 2021.`,
       };
     }
     if (focused === 'qcell') {
       return {
         eyebrow: `Qcell SL · ${activeNet.year}`,
         tone: AMBER,
-        headline: `Grew 4.5× since 2019—and 100% of its SIMs are active on mobile internet.`,
-        body: `Every Qcell line (${fmtK(activeNet.qcell)} in ${activeNet.year}) is data-active on 9.0 Gbps of capacity—proving that competitive data pricing rapidly pulls new users online.`,
+        headline: `Grew 347% since 2019, and 100% of its SIMs are active on mobile internet.`,
+        body: `All ${fmtK(activeNet.qcell)} Qcell lines in ${activeNet.year} are data-active on 9.0 Gbps of capacity. Between 2019 and 2023, Qcell expanded from 111K to 496K accounts.`,
       };
     }
     if (focused === 'isps') {
       return {
         eyebrow: 'Government & 5 ISPs · 19.63 Gbps (28.4%)',
         tone: SLATE,
-        headline: 'Six non-mobile entities share under 20 Gbps for ministries, enterprises, and niche fiber.',
+        headline: 'Six non-mobile holders share 19.63 Gbps outside the three cellular networks.',
         body: '2023 breakdown: GoSL 4.91 Gbps · K3 Telecom 4.20 Gbps · Other ISP 4.12 Gbps · MOHCOM 2.60 Gbps · Afcom 2.00 Gbps · Limeline 1.81 Gbps.',
       };
     }
@@ -262,23 +262,23 @@ export function ConnectivityPipelineScene({
         eyebrow: `Mobile Internet · ${activeNet.year}`,
         tone: EMERALD,
         headline: '99% of Sierra Leone’s internet runs over metered cellular towers.',
-        body: `Mobile internet grew +89% from 2019 (1.21M) to 2023 (2.27M), lifting penetration from 17% to 25%. Because almost nobody has home fiber, per-GB mobile bundle costs directly tax gig workers’ earnings.`,
+        body: `Mobile internet grew +89% from 2019 (1.21M) to 2023 (2.27M), and penetration rose from 17% in 2020 to 25% in 2023. With scarce home fiber, per-GB mobile bundle costs take a direct cut from gig workers’ earnings.`,
       };
     }
     if (focused === 'fixed') {
       return {
         eyebrow: 'Fixed & Wireless Local Loop · 2023',
         tone: AMBER,
-        headline: 'Only 22,606 fixed/WLL connections exist across the entire country.',
-        body: 'Orange operates 20,628 fixed lines (20,367 via wireless local loop) and Africell operates 1,978—covering less than 1% of internet users nationwide.',
+        headline: 'Only 22,606 fixed and WLL connections exist nationwide.',
+        body: 'Orange operates 20,628 fixed lines (20,367 via wireless local loop) and Africell operates 1,978. Together they cover 1% of internet connections nationwide.',
       };
     }
     if (focused === 'ftth') {
       return {
         eyebrow: 'Fiber-to-the-Home (FTTH) · 2023',
         tone: SIGNAL,
-        headline: 'Barely 1,619 premises nationwide have fiber—1,404 mobile users for every 1 fiber line.',
-        body: 'All four providers combined: Africell 1,100 · SigCon 375 · Orange 110 · Diakem 34. This scarcity is why MoCTI prioritizes shared BYOD Gig Campuses over waiting for home fiber.',
+        headline: 'Only 1,619 premises nationwide have fiber: 1,404 mobile users for every fiber line.',
+        body: 'All four providers combined: Africell 1,100 · SigCon 375 · Orange 110 · Diakem 34. To work around that gap, MoCTI prioritizes shared BYOD Gig Campuses ahead of waiting for home fiber.',
       };
     }
     const yCap = YEAR_CAPTIONS[activeNet.year] ?? YEAR_CAPTIONS[2023];

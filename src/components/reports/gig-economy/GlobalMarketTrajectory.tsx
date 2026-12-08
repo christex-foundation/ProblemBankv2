@@ -51,13 +51,6 @@ function fmtBillions(val: number): string {
   return `$${val.toFixed(2)}B`;
 }
 
-function fmtBillionsExact(val: number): string {
-  return `$${val.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}B`;
-}
-
 /** Build a smooth Catmull-Rom-like monotone cubic bezier path through data points. */
 function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {
   if (pts.length === 0) return '';
@@ -191,13 +184,8 @@ export function GlobalMarketTrajectory({
           </div>
           <div className="mt-2 flex items-baseline gap-3 flex-wrap">
             <span className="font-black tracking-[-0.04em] leading-none text-4xl sm:text-5xl tabular-nums text-foreground">
-              {fmtBillionsExact(active.val)}
+              {fmtBillions(active.val)}
             </span>
-            {active.val >= 1000 && (
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                ({fmtBillions(active.val)})
-              </span>
-            )}
           </div>
         </div>
 
@@ -249,7 +237,7 @@ export function GlobalMarketTrajectory({
         aria-valuemin={series[0]?.year ?? 2024}
         aria-valuemax={series[series.length - 1]?.year ?? 2031}
         aria-valuenow={active.year}
-        aria-valuetext={`${active.year}: ${fmtBillionsExact(active.val)}`}
+        aria-valuetext={`${active.year}: ${fmtBillions(active.val)}`}
         onKeyDown={handleKeyDown}
       >
         <svg
@@ -477,7 +465,7 @@ export function GlobalMarketTrajectory({
               fontSize="10"
               fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
             >
-              2031: ${y2031.toLocaleString('en-US', { maximumFractionDigits: 2 })}B
+              2031: {fmtBillions(y2031)}
             </text>
           )}
         </svg>
@@ -520,8 +508,8 @@ export function GlobalMarketTrajectory({
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/75">
             Global gig work is projected to expand from{' '}
             <strong className="font-semibold text-foreground">$561.25B (2024)</strong> to{' '}
-            <strong className="font-semibold text-foreground">$1,704.69B (2031)</strong> at{' '}
-            <strong className="font-semibold text-foreground">17.20% CAGR</strong>—adding over $1.14 trillion in annual digital and on-demand spending.
+            <strong className="font-semibold text-foreground">$1.70T (2031)</strong> at{' '}
+            <strong className="font-semibold text-foreground">17.20% CAGR</strong>, adding over $1.14 trillion in annual digital and on-demand spending.
           </p>
         </div>
 
@@ -541,7 +529,7 @@ export function GlobalMarketTrajectory({
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/75">
             Roughly{' '}
-            <strong className="font-semibold text-foreground">{usEuShare}</strong> of the US and European workforce already participates in independent work—meaning global buyers are already comfortable hiring remote talent across borders.
+            <strong className="font-semibold text-foreground">{usEuShare}</strong> of the US and European workforce already participates in independent work. Global buyers are already comfortable hiring remote talent across borders.
           </p>
         </div>
       </div>

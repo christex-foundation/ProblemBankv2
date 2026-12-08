@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Section 05 — West Africa Data Cost Shock (Annex I, PDF pp. 47–48)
+ * Section 05: West Africa Data Cost Shock (Annex I, PDF pp. 47–48)
  * Style 02: Tufte-inspired Marginalia Essay ("Text Left, Little Proofs in the Margin")
  * followed by a calm, compact 16-country verbatim Annex I raw-stats reference list.
  *
@@ -58,22 +58,22 @@ export function DataCostEssaySection({
     <div>
       {/* ─── STYLE 02: THREE-BEAT MARGINALIA ESSAY ─── */}
       <div className="divide-y divide-foreground/15 border-y border-foreground/20">
-        {/* Beat 01 — The Sticker-Price Illusion */}
+        {/* Beat 01: The Sticker-Price Illusion */}
         <div className="py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/45">
               01 · The Sticker-Price Illusion
             </div>
             <p className="mt-3 font-serif text-xl md:text-[23px] leading-[1.58] text-foreground/82">
-              Look only at the telco bundle price and Sierra Leone looks reasonably competitive:{' '}
-              <strong className="font-bold text-foreground">$0.71 per GB</strong> is cheaper than eleven other West African countries—including Côte d’Ivoire ($0.74), Liberia ($0.90), and Cabo Verde ($1.13). Yet Sierra Leone still ranks{' '}
-              <strong className="font-bold text-[#C8442A]">#15 out of 16</strong> in West Africa for affordability.
+              On a telco tariff sheet, Sierra Leone looks competitive. At{' '}
+              <strong className="font-bold text-foreground">$0.71 per GB</strong>, mobile data undercuts eleven West African neighbors, including Côte d’Ivoire ($0.74), Liberia ($0.90), and Cabo Verde ($1.13). Measured against monthly income, that same gigabyte places Sierra Leone{' '}
+              <strong className="font-bold text-[#C8442A]">#15 out of 16</strong> in West Africa at 1.67% of monthly GNI.
             </p>
           </div>
 
           <aside className="lg:col-span-5 lg:border-l lg:border-foreground/12 lg:pl-8">
             <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-foreground/45 mb-3">
-              1 GB Sticker Price vs. Real Income Share
+              1 GB Sticker Price vs. Monthly GNI Share
             </div>
             <div className="divide-y divide-dashed divide-foreground/18 font-mono text-xs tabular-nums">
               <div className="py-2 flex items-baseline justify-between gap-3">
@@ -94,22 +94,22 @@ export function DataCostEssaySection({
               </div>
             </div>
             <p className="mt-2.5 font-mono text-[10px] text-foreground/45">
-              5th cheapest sticker price—yet second-hardest to afford.
+              5th cheapest sticker price in West Africa, ranked #15 of 16 on affordability.
             </p>
           </aside>
         </div>
 
-        {/* Beat 02 — The Starting-Line Handicap */}
+        {/* Beat 02: The Starting-Line Handicap */}
         <div className="py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8442A]">
               02 · The Starting-Line Handicap
             </div>
             <p className="mt-3 font-serif text-xl md:text-[23px] leading-[1.58] text-foreground/82">
-              The difference is income. With West Africa’s lowest GNI per capita (
-              <strong className="font-bold text-foreground">$510/year, or ~$42.50/month</strong>), buying mobile data in Sierra Leone eats{' '}
-              <strong className="font-bold text-[#C8442A]">8.8× more of a person’s income</strong> than in Ghana (#1) and{' '}
-              <strong className="font-bold text-foreground">8.0× more</strong> than in Nigeria (#2)—the very regional peers Sierra Leonean youth compete against for remote gigs.
+              Income opens the gap. Sierra Leone has West Africa’s lowest GNI per capita at{' '}
+              <strong className="font-bold text-foreground">$510 a year ($42.50 a month)</strong>. Buying 1 GB of mobile data takes{' '}
+              <strong className="font-bold text-[#C8442A]">8.8x more monthly income</strong> here than in Ghana (#1) and{' '}
+              <strong className="font-bold text-foreground">8.0x more</strong> than in Nigeria (#2). Sierra Leonean youth compete against freelancers in both countries for the same remote gigs.
             </p>
           </div>
 
@@ -166,17 +166,17 @@ export function DataCostEssaySection({
           </aside>
         </div>
 
-        {/* Beat 03 — What This Means in Practice */}
+        {/* Beat 03: The 20 GB Work Month */}
         <div className="py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-              03 · What This Means in Practice
+              03 · The 20 GB Work Month
             </div>
             <p className="mt-3 font-serif text-xl md:text-[23px] leading-[1.58] text-foreground/82">
-              Because 99% of citizens lack home fiber (Section 04), an active remote worker using{' '}
+              With 1,619 home fiber lines nationwide, 99% of citizens rely on mobile bundles. An active remote worker using{' '}
               <strong className="font-bold text-foreground">20 GB a month</strong> spends{' '}
-              <strong className="font-bold text-foreground">$14.20</strong>—roughly{' '}
-              <strong className="font-bold text-[#C8442A]">one-third of average monthly income</strong>—before landing a single client. For founders, that means designing low-bandwidth products; for government and training hubs, it is the core case for{' '}
+              <strong className="font-bold text-foreground">$14.20</strong>, taking{' '}
+              <strong className="font-bold text-[#C8442A]">33.4% of average monthly income</strong> before landing a first client (compared to 3.8% in Ghana). Founders building for this market must ship low-bandwidth products. Government and training hubs have the economic case for{' '}
               <strong className="font-bold text-accent">
                 shared subsidized Wi-Fi and BYOD Gig Campuses
               </strong>
@@ -186,7 +186,7 @@ export function DataCostEssaySection({
 
           <aside className="lg:col-span-5 lg:border-l lg:border-foreground/12 lg:pl-8">
             <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-foreground/45 mb-3">
-              A Freelancer’s 20 GB Reality Check
+              20 GB Remote Work Budget
             </div>
             <div className="divide-y divide-dashed divide-foreground/18 font-mono text-xs tabular-nums">
               <div className="py-2 flex items-baseline justify-between gap-3">
@@ -236,7 +236,7 @@ export function DataCostEssaySection({
       <div className="mt-16 md:mt-20">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/55">
-            Raw Figures · Annex I — West Africa Mobile Data Affordability (Verbatim Ranks #1–#16)
+            Raw Figures · Annex I · West Africa Mobile Data Affordability (Verbatim Ranks #1–#16)
           </div>
           <div className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/40">
             Source: World Bank &amp; Cable.co.uk · MoCTI PDF pp. 47–48
@@ -303,7 +303,7 @@ export function DataCostEssaySection({
         </div>
 
         <p className="mt-3 font-mono text-[10px] leading-relaxed text-foreground/45">
-          Note: Ranks #1–#16 are preserved verbatim from MoCTI’s published Annex I table rather than re-sorted (the published table places Burkina Faso at #11 [0.92%] below The Gambia [#10, 1.78%], and Niger at #16 [1.66%] below Sierra Leone [#15, 1.67%]).
+          Note: This table keeps ranks #1–#16 verbatim from MoCTI’s published Annex I without re-sorting. The published order places Burkina Faso at #11 (0.92%) below The Gambia at #10 (1.78%), and Niger at #16 (1.66%) below Sierra Leone at #15 (1.67%).
         </p>
       </div>
     </div>
