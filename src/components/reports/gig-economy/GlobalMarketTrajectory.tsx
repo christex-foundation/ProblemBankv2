@@ -78,14 +78,12 @@ export function GlobalMarketTrajectory({
   mea2024,
   y2031,
   cagr,
-  usEuShare,
 }: {
   series: readonly YearPoint[];
   y2024: number;
   mea2024: number;
   y2031: number;
   cagr: number;
-  usEuShare: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -471,7 +469,7 @@ export function GlobalMarketTrajectory({
         </svg>
 
         {/* Accessible year switcher strip + scrub hint */}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/12 pt-3">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3 pt-2">
           <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Select projection year">
             {series.map((item, idx) => {
               const isSel = idx === activeIdx;
@@ -494,43 +492,8 @@ export function GlobalMarketTrajectory({
             })}
           </div>
           <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
-            Hover or scrub across years · Source: Business Research Insights / MoCTI §1.1 &amp; §3.1
+            Hover or scrub across years · Source: Business Research Insights (cited by MoCTI)
           </span>
-        </div>
-      </div>
-
-      {/* Three plain-English takeaways directly below (chromeless hairline columns) */}
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-foreground/15 pt-7">
-        <div>
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
-            3.04× in Seven Years
-          </div>
-          <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/75">
-            Global gig work is projected to expand from{' '}
-            <strong className="font-semibold text-foreground">$561.25B (2024)</strong> to{' '}
-            <strong className="font-semibold text-foreground">$1.70T (2031)</strong> at{' '}
-            <strong className="font-semibold text-foreground">17.20% CAGR</strong>, adding over $1.14 trillion in annual digital and on-demand spending.
-          </p>
-        </div>
-
-        <div className="md:border-l md:border-foreground/12 md:pl-7">
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8442A]">
-            Africa’s 2.0% Headroom
-          </div>
-          <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/75">
-            The entire Middle East &amp; Africa region accounts for only{' '}
-            <strong className="font-semibold text-foreground">$11.22B</strong> today. For Sierra Leone, capturing even a tiny fraction of remote demand can transform youth earnings.
-          </p>
-        </div>
-
-        <div className="md:border-l md:border-foreground/12 md:pl-7">
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground/60">
-            Mature Demand Anchor
-          </div>
-          <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/75">
-            Roughly{' '}
-            <strong className="font-semibold text-foreground">{usEuShare}</strong> of the US and European workforce already participates in independent work. Global buyers are already comfortable hiring remote talent across borders.
-          </p>
         </div>
       </div>
     </div>

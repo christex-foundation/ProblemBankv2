@@ -55,7 +55,7 @@ const MODEL_META: readonly ModelMeta[] = [
     platformToWorker: 'Dispatches nearby worker',
     workerToClient: 'Completes in-person service',
     slImplication:
-      'Fastest-growing category in African cities (Uber, Bolt, Gozem). Immediately accessible in Freetown and regional towns, but needs transport safety and fair commission rules.',
+      'Fastest-growing category in African cities (Uber, Bolt, Gozem). Accessible right away in Freetown and regional towns, provided transport safety and fair commission rules hold.',
   },
   {
     short: 'Crowdsourcing',
@@ -112,7 +112,7 @@ const ROLE_NOTES: Record<RoleId, { title: string; subtitle: string; detail: stri
     title: 'Gig Worker (Independent Contractor)',
     subtitle: 'Flexible Schedule · Self-Managed Risk',
     detail:
-      'Gains flexible income and global market access, but absorbs equipment, data, downtime, and social-protection risks unless national frameworks adapt (e.g., flexible NASSIT).',
+      'Gains flexible income and global market access, but absorbs equipment, data, downtime, and social-protection risks unless national frameworks adapt (such as flexible NASSIT social security).',
   },
 };
 
@@ -190,27 +190,24 @@ export function TriangularContractExplorer({
   const accentColor = meta.tone === 'emerald' ? EMERALD : AMBER;
 
   return (
-    <div ref={wrapRef} className="border-t border-foreground/20 pt-10">
-      {/* Section Header */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-        <div className="lg:col-span-7">
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-            Figure 1 · §1.2 Mechanics of Gig Work
-          </div>
-          <h3 className="mt-2.5 font-black tracking-[-0.035em] leading-[1.03] text-2xl sm:text-3xl md:text-4xl">
-            How a gig contract works across five platform models.
-          </h3>
+    <div ref={wrapRef} className="pt-2">
+      {/* Section Header + Explanation stacked directly below */}
+      <div className="max-w-3xl">
+        <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+          Mechanics of Gig Work
         </div>
-        <p className="lg:col-span-5 font-serif text-base text-foreground/65 leading-relaxed">
-          Unlike traditional employment between two parties, gig work is a{' '}
-          <strong className="font-semibold text-foreground">triangular relationship</strong>. Models cycle automatically below, or you can select any tab to see how value, tasks, and risk shift between client, platform, and worker.
+        <h3 className="mt-2.5 font-black tracking-[-0.025em] leading-[1.12] text-xl sm:text-2xl">
+          How a gig contract works across five platform models.
+        </h3>
+        <p className="mt-3 font-serif text-base md:text-lg text-foreground/75 leading-relaxed">
+          Traditional employment links an employer directly to a worker. Gig platforms sit in the middle across five models: freelance marketplaces for remote projects, location-based apps for rides and delivery, crowdsourcing sites for micro-tasks, vetted agencies for specialist engineers and designers, and creative platforms paying royalties on original work.
         </p>
       </div>
 
-      {/* 5 Platform Model Tabs + Auto-Cycle Control — chromeless hairline strip */}
-      <div className="mt-8 border-y border-foreground/15 flex flex-wrap items-center justify-between gap-2 py-2">
+      {/* 5 Platform Model Tabs + Auto-Cycle Control */}
+      <div className="mt-6 border-b border-foreground/12 flex flex-wrap items-center justify-between gap-2 pb-2">
         <div
-          className="flex flex-wrap gap-x-2 gap-y-1"
+          className="flex flex-wrap gap-x-1.5 sm:gap-x-2 gap-y-1"
           role="tablist"
           aria-label="Five digital platform models"
         >
@@ -228,7 +225,7 @@ export function TriangularContractExplorer({
                   setFocusedRole(null);
                   setIsPaused(true);
                 }}
-                className={`px-3 py-2 text-left transition-colors cursor-pointer flex items-center gap-2 ${
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-left transition-colors cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
                   isSel
                     ? 'bg-accent text-background'
                     : 'text-foreground/65 hover:text-foreground hover:bg-foreground/[0.04]'
@@ -241,7 +238,7 @@ export function TriangularContractExplorer({
                 >
                   0{idx + 1}
                 </span>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
+                <span className="font-mono text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.11em]">
                   {m.short}
                 </span>
               </button>
@@ -268,9 +265,9 @@ export function TriangularContractExplorer({
         )}
       </div>
 
-      {/* Main Split: Left Architectural SVG Triangle (7 cols) + Right Dossier (5 cols) */}
+      {/* Main Split: Compact Simultaneous Diagram + Explanation on Mobile, Side-by-Side on Desktop */}
       <div
-        className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+        className="mt-4 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
@@ -278,7 +275,7 @@ export function TriangularContractExplorer({
         <div className="lg:col-span-7">
           <svg
             viewBox="0 0 640 410"
-            className="w-full h-auto block select-none"
+            className="w-full h-auto max-h-[215px] sm:max-h-[270px] lg:max-h-none mx-auto block select-none"
             role="img"
             aria-label={`Triangular gig contract diagram for ${activeModel.name}`}
           >
@@ -591,34 +588,34 @@ export function TriangularContractExplorer({
             </g>
           </svg>
 
-          <p className="mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
-            Hover or tap any vertex (Client · Platform · Worker) to inspect contract leverage
+          <p className="mt-1 lg:mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
+            Hover or tap Client, Platform, or Worker to see who carries the risk.
           </p>
         </div>
 
-        {/* Right Editorial Dossier — switches smoothly between active Model or hovered Vertex */}
+        {/* Right Editorial Dossier — visible immediately beneath diagram on mobile so both appear together */}
         <div
           key={focusedRole ? `role-${focusedRole}` : `model-${activeIdx}`}
-          className="lg:col-span-5 panel-swap border-t lg:border-t-0 lg:border-l border-foreground/15 pt-6 lg:pt-0 lg:pl-8"
+          className="lg:col-span-5 panel-swap border-t lg:border-t-0 lg:border-l border-foreground/15 pt-3.5 lg:pt-0 lg:pl-8"
         >
           {focusedRole ? (
             <div>
               <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
                 Triangular Contract Role
               </div>
-              <h4 className="mt-2 font-black tracking-[-0.03em] text-2xl text-foreground">
+              <h4 className="mt-1.5 font-black tracking-[-0.03em] text-xl sm:text-2xl text-foreground">
                 {ROLE_NOTES[focusedRole].title}
               </h4>
-              <div className="mt-1.5 font-mono text-[11px] text-foreground/55">
+              <div className="mt-1 font-mono text-[11px] text-foreground/55">
                 {ROLE_NOTES[focusedRole].subtitle}
               </div>
-              <p className="mt-4 font-serif text-[16.5px] leading-[1.6] text-foreground/80">
+              <p className="mt-2.5 lg:mt-4 font-serif text-[15.5px] lg:text-[16.5px] leading-[1.55] lg:leading-[1.6] text-foreground/80">
                 {ROLE_NOTES[focusedRole].detail}
               </p>
               <button
                 type="button"
                 onClick={() => setFocusedRole(null)}
-                className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent underline underline-offset-4 cursor-pointer"
+                className="mt-3 lg:mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent underline underline-offset-4 cursor-pointer"
               >
                 ← Back to {activeModel.name}
               </button>
@@ -637,39 +634,41 @@ export function TriangularContractExplorer({
                 </span>
               </div>
 
-              <h4 className="mt-2 font-black tracking-[-0.03em] text-2xl sm:text-[26px] leading-tight text-foreground">
+              <h4 className="mt-1.5 lg:mt-2 font-black tracking-[-0.03em] text-xl sm:text-2xl lg:text-[26px] leading-tight text-foreground">
                 {activeModel.name}
               </h4>
-              <div className="mt-1.5 font-mono text-[11px] text-foreground/55">
+              <div className="mt-1 font-mono text-[11px] text-foreground/55">
                 Examples: {activeModel.examples}
               </div>
 
-              <p className="mt-4 font-serif text-[16.5px] leading-[1.6] text-foreground/80">
+              <p className="mt-2.5 lg:mt-4 font-serif text-[15px] lg:text-[16.5px] leading-[1.5] lg:leading-[1.6] text-foreground/80">
                 {activeModel.model}
               </p>
 
-              <dl className="mt-5 divide-y divide-foreground/12 border-y border-foreground/12">
-                <div className="py-3">
-                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
-                    Typical Contract Pattern
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs font-medium text-foreground/85">
-                    {meta.arrangement}
-                  </dd>
+              <dl className="mt-3 lg:mt-5 divide-y divide-foreground/12 border-t border-foreground/12">
+                <div className="py-2.5 lg:py-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3">
+                  <div>
+                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
+                      Typical Contract Pattern
+                    </dt>
+                    <dd className="mt-0.5 font-mono text-[11px] lg:text-xs font-medium text-foreground/85">
+                      {meta.arrangement}
+                    </dd>
+                  </div>
+                  <div className="lg:border-t lg:border-foreground/12 lg:pt-3">
+                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
+                      Entry Barrier
+                    </dt>
+                    <dd className="mt-0.5 font-mono text-[11px] lg:text-xs font-medium text-foreground/85">
+                      {meta.entryBar}
+                    </dd>
+                  </div>
                 </div>
-                <div className="py-3">
-                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
-                    Entry Barrier
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs font-medium text-foreground/85">
-                    {meta.entryBar}
-                  </dd>
-                </div>
-                <div className="py-3">
+                <div className="py-2.5 lg:py-3">
                   <dt className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent">
                     Sierra Leone Takeaway
                   </dt>
-                  <dd className="mt-1.5 font-serif text-[15px] leading-[1.55] text-foreground/75">
+                  <dd className="mt-1 font-serif text-[14px] lg:text-[15px] leading-[1.5] lg:leading-[1.55] text-foreground/75">
                     {meta.slImplication}
                   </dd>
                 </div>

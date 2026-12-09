@@ -1,6 +1,6 @@
 /**
- * Section 09: System Readiness (Table 3) & Existing Ecosystem (§3.3, PDF pp. 32–36)
- * Option 01: 3-Stat Legal Shock Strip + Side-by-Side Gap → Fix Audit + Existing Ecosystem Strip.
+ * System Readiness & Existing Local Ecosystem
+ * 3-Stat Legal Shock Strip + Side-by-Side Gap → Fix Audit + Existing Local Ecosystem Strip.
  * Zero-click, zero client JS, chromeless hairlines on warm paper (#F8F0E7).
  */
 
@@ -80,13 +80,13 @@ export function SystemReadinessSection({
         </div>
       </div>
 
-      {/* 2. Table 3: Three Pillar Audit Bands (Current Gap → MoCTI Required Fix) */}
-      <div className="divide-y divide-foreground/20 border-b border-foreground/20">
+      {/* 2. Three Pillar Audit Bands (Current Gap → MoCTI Required Fix) */}
+      <div className="divide-y divide-foreground/20">
         {pillars.map((pillar, pIdx) => {
           const verdictColor =
             pillar.tone === 'terracotta' ? 'text-[#C8442A]' : 'text-[#B46916]';
           return (
-            <div key={pillar.pillar} className="py-10">
+            <div key={pillar.pillar} className="py-7 md:py-8">
               <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
                 <h3 className="font-black tracking-[-0.025em] text-xl sm:text-2xl text-foreground">
                   <span className="font-mono text-sm font-semibold text-foreground/35 mr-2.5 tabular-nums">
@@ -139,13 +139,13 @@ export function SystemReadinessSection({
         })}
       </div>
 
-      {/* 3. §3.3: Existing Ecosystem Actors */}
-      <div className="mt-14">
+      {/* 3. Existing Local Ecosystem Actors */}
+      <div className="mt-10">
         <div className="max-w-3xl">
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-            §3.3 · Existing Ecosystem (PDF pp. 35–36)
+            Existing Local Ecosystem
           </div>
-          <h3 className="mt-2 font-black tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl text-foreground">
+          <h3 className="mt-2 font-bold tracking-[-0.02em] leading-[1.2] text-xl sm:text-2xl text-foreground">
             Active universities, training hubs, NGOs, and telcos need shared national coordination.
           </h3>
         </div>

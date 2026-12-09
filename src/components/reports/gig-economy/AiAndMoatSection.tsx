@@ -1,15 +1,13 @@
 'use client';
 
 /**
- * Section 06: AI Impact and Sierra Leone's Edge (PDF pp. 13-15, p. 28, p. 29)
- * Zero-click, plain-English editorial layout anchored on two core questions:
+ * Chapter 6: AI Automation Risk & Where Sierra Leone Can Compete
+ * Zero-click, plain-English editorial layout:
  *
- *   Q1: "Even if we get online, is AI already wiping out entry-level remote jobs?"
- *       -> Direct answer + 6-row AI vs. Human Staircase + 8 MoCTI AI Policy Guardrails.
- *   Q2: "Where does Sierra Leone hold a lasting edge in remote work?"
- *       -> Direct answer + side-by-side distinction between:
- *           Left:  4 Natural Assets Sierra Leone Already Has (English, Krio, GMT, Cost)
- *           Right: 4 Concrete Businesses & Niches You Can Build With Them
+ *   1. "Is AI already wiping out entry-level remote jobs?"
+ *      -> Tight 2-sentence lead + 6-row AI vs. Human Staircase + 8 MoCTI AI Policy Guardrails.
+ *   2. "Four local strengths paired with four human-led niches."
+ *      -> 4 row-matched side-by-side pairs (National Asset -> Target Niche).
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -76,43 +74,39 @@ export function AiAndMoatSection({
   return (
     <div>
       {/* ═══════════════════════════════════════════════════════════
-          QUESTION 01: IS AI WIPING OUT ENTRY-LEVEL REMOTE JOBS?
+          PART 1: AUTOMATION RISK
           ═══════════════════════════════════════════════════════════ */}
-      <div className="border-t border-foreground/20 pt-10">
+      <div>
         <div className="max-w-3xl">
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8442A]">
-            Question 01 · Automation Risk (§1.4, pp. 13–15)
+            Automation Risk
           </div>
-          <h3 className="mt-2.5 font-black tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl md:text-4xl text-foreground">
-            “Even if we get online, is AI already wiping out entry-level remote jobs?”
-          </h3>
+          <h2 className="mt-3 font-black tracking-[-0.035em] leading-[1.02] text-3xl sm:text-4xl md:text-5xl text-foreground">
+            Even if we get online, is AI already wiping out entry-level remote jobs?
+          </h2>
 
-          <div className="mt-5 space-y-4 font-serif text-lg md:text-[20px] leading-[1.6] text-foreground/80">
+          <div className="mt-5 space-y-4 font-serif text-lg md:text-[20px] leading-[1.64] text-foreground/80">
             <p>
-              <strong className="font-bold text-[#C8442A]">At the bottom rung, yes.</strong> Optical character recognition, speech-to-text tools, and chatbots already handle routine{' '}
-              <strong className="font-semibold text-foreground">
-                data entry, basic transcription, and scripted customer service
-              </strong>
-              . Training thousands of young people for those tasks alone prepares them for shrinking work.
+              For workers spending scarce money on mobile data and training, this is a serious risk. Software tools can now pull text from scanned pages, transcribe clear speech, and answer routine support chats automatically. Training large groups only for basic data typing, standard transcription, or scripted support prepares them for roles that are already shrinking.
             </p>
             <p>
-              <strong className="font-bold text-accent">Higher rungs hold up.</strong> Context-heavy moderation and{' '}
+              Work that depends on{' '}
               <strong className="font-semibold text-foreground">
-                human-led tracks (localization, creative industries, and software development)
+                human judgment, cultural context, or building live systems
               </strong>{' '}
-              still depend on human judgment. MoCTI pairs those tracks with eight AI policy guardrails so Sierra Leonean workers command AI tools and move into skilled contracts.
+              holds up better. Reviewing regional slang in content moderation, translating local languages, creating original media, and developing software still require people on the ground. The breakdown below tracks six common gig categories from highest automation risk down to the most human-led work.
             </p>
           </div>
         </div>
 
         {/* Zero-Click Visual Proof: 6-Row AI vs. Human Balance Staircase */}
-        <div ref={stairRef} className="mt-10 border-t border-foreground/15 pt-4">
+        <div ref={stairRef} className="mt-7 pt-2">
           <div className="flex items-center justify-between gap-4 py-2.5 border-b border-foreground/12 font-mono text-[9.5px] font-bold uppercase tracking-[0.18em]">
             <span className="text-[#C8442A]">← What AI Automates</span>
             <span className="text-accent">What Humans Still Own →</span>
           </div>
 
-          <ol className="divide-y divide-foreground/12 border-b border-foreground/15">
+          <ol className="divide-y divide-foreground/12">
             {aiImpact.map((item, idx) => {
               const meta = STAIRCASE_META[idx] ?? { aiPct: 50, aiLabel: '', humanLabel: '' };
               const expColor =
@@ -170,21 +164,39 @@ export function AiAndMoatSection({
           </ol>
         </div>
 
-        {/* 8 MoCTI AI Policy Guardrails placed with Question 01 where AI risk is discussed */}
+        {/* 8 MoCTI AI Policy Guardrails — single vertical progressive timeline list */}
         <div className="mt-12">
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
-            Policy Guardrails · 8 Ways MoCTI Recommends Cushioning AI Disruption (PDF pp. 14–15)
+          <div className="max-w-3xl">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+              Cushioning AI Disruption
+            </div>
+            <h3 className="mt-2 font-black tracking-[-0.025em] leading-[1.1] text-2xl sm:text-3xl text-foreground">
+              Eight Policy Guardrails to Cushion AI Disruption
+            </h3>
           </div>
-          <ol className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-10 border-y border-foreground/12 divide-y md:divide-y-0 divide-foreground/10">
+
+          <ol className="mt-8 relative max-w-3xl">
             {aiMitigations.map((item, idx) => (
               <li
                 key={item}
-                className="py-3.5 grid grid-cols-[32px_1fr] gap-3 items-baseline md:border-b md:border-foreground/10"
+                className="relative grid grid-cols-[44px_24px_1fr] sm:grid-cols-[56px_32px_1fr] items-start pb-6 last:pb-0"
               >
-                <span className="font-mono text-[10.5px] font-semibold tabular-nums text-foreground/35">
-                  0{idx + 1}
+                <span className="font-mono text-xl sm:text-2xl font-bold tabular-nums leading-none text-foreground/18 pt-0.5">
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
-                <p className="font-serif text-[15px] leading-[1.5] text-foreground/78">
+                <div className="relative self-stretch flex justify-center">
+                  {idx < aiMitigations.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-3 bottom-0 w-px bg-foreground/15"
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="relative mt-2 h-2 w-2 rounded-full bg-accent"
+                  />
+                </div>
+                <p className="font-serif text-[16.5px] sm:text-[17.5px] leading-[1.58] text-foreground/82 pb-1">
                   {item}
                 </p>
               </li>
@@ -194,40 +206,28 @@ export function AiAndMoatSection({
       </div>
 
       {/* ═══════════════════════════════════════════════════════════
-          QUESTION 02: WHERE DOES SIERRA LEONE HOLD A LASTING EDGE?
-          Side-by-side: What We Already Have (Assets) vs. What You Can Build (Niches)
+          PART 2: WHERE SIERRA LEONE CAN COMPETE
+          4 Matched Pairs: National Asset -> Target Niche
           ═══════════════════════════════════════════════════════════ */}
-      <div className="mt-20 md:mt-24 border-t border-foreground/20 pt-10">
+      <div className="mt-12 md:mt-14 pt-2">
         <div className="max-w-3xl">
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-            Question 02 · National Strengths &amp; Local Niches (§3.1.4, pp. 28–29)
+            Where Sierra Leone Can Compete
           </div>
-          <h3 className="mt-2.5 font-black tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl md:text-4xl text-foreground">
-            “Where does Sierra Leone hold a lasting edge in remote work?”
+          <h3 className="mt-2.5 font-black tracking-[-0.025em] leading-[1.1] text-2xl sm:text-3xl text-foreground">
+            Four local strengths paired with four human-led niches.
           </h3>
-
-          <p className="mt-5 font-serif text-lg md:text-[20px] leading-[1.6] text-foreground/80">
-            MoCTI separates{' '}
-            <strong className="font-semibold text-foreground">
-              four natural assets Sierra Leone already holds
-            </strong>{' '}
-            (English, Krio, GMT alignment, and competitive labour costs) from{' '}
-            <strong className="font-semibold text-accent">
-              four concrete, AI-resilient business niches
-            </strong>{' '}
-            that founders and freelancers can build on top of them.
-          </p>
         </div>
 
-        {/* Side-by-Side Matched Pairs: Left (What Sierra Leone Already Has) → Right (What You Can Build) */}
-        <div className="mt-10">
-          <div className="hidden lg:grid lg:grid-cols-[1fr_28px_1fr] gap-8 pb-3 border-b border-foreground/20 font-mono text-[10px] font-semibold uppercase tracking-[0.22em]">
-            <span className="text-foreground/55">What Sierra Leone Already Has · 4 Assets (p. 28)</span>
+        {/* Side-by-Side Matched Pairs: National Asset -> Target Niche */}
+        <div className="mt-8">
+          <div className="hidden lg:grid lg:grid-cols-[1fr_28px_1fr] gap-8 pb-3 border-b border-foreground/15 font-mono text-[10px] font-semibold uppercase tracking-[0.22em]">
+            <span className="text-foreground/55">National Asset</span>
             <span aria-hidden className="text-center text-accent">→</span>
-            <span className="text-accent">What You Can Build With It · 4 Niches (p. 29)</span>
+            <span className="text-accent">Target Niche</span>
           </div>
 
-          <ol className="divide-y divide-foreground/12 border-b border-foreground/15 lg:border-t-0 border-t">
+          <ol className="divide-y divide-foreground/12">
             {([
               { asset: advantages[1], niche: niches[0] }, // Krio → Krio & Local-Language Media
               { asset: advantages[0], niche: niches[1] }, // English → West African Cultural Consulting (for global NGOs/MNCs)
@@ -245,7 +245,7 @@ export function AiAndMoatSection({
                   </span>
                   <div>
                     <div className="lg:hidden font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45 mb-1">
-                      Asset
+                      National Asset
                     </div>
                     <div className="font-bold text-[15.5px] tracking-[-0.01em] text-foreground">
                       {asset.title}
@@ -271,7 +271,7 @@ export function AiAndMoatSection({
                   </span>
                   <div>
                     <div className="lg:hidden font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent mb-1">
-                      Matched Niche
+                      Target Niche
                     </div>
                     <div className="font-bold text-[15.5px] tracking-[-0.01em] text-foreground">
                       {niche.title}

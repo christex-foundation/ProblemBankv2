@@ -560,13 +560,13 @@ export function TalentSieveScene({
   return (
     <div
       ref={trackRef}
-      className={reduced ? 'relative py-12' : 'relative h-[265vh]'}
+      className={reduced ? 'relative py-8' : 'relative h-[230vh]'}
     >
       <div
         className={
           reduced
-            ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center'
-            : 'sticky top-0 min-h-screen flex items-center py-12'
+            ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center'
+            : 'sticky top-0 lg:min-h-[88vh] flex items-center py-6 md:py-8'
         }
       >
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -637,7 +637,7 @@ export function TalentSieveScene({
 
             {!reduced && (
               <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-foreground/40">
-                Scroll or click any gate to trace the filtration
+                Scroll or tap any gate to inspect the drop-off
               </p>
             )}
           </div>

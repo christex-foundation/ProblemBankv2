@@ -77,10 +77,14 @@ const YEAR_CAPTIONS: Record<number, { headline: string; body: string }> = {
     body: 'Orange reached 847K data subscribers while Africell slipped to 733K. Qcell climbed to 416K, and national mobile internet penetration reached 23%.',
   },
   2023: {
-    headline: '99% of online work runs on prepaid mobile data drawn from a 69.13 Gbps national pipe.',
+    headline: 'In 2023, 2.27 million mobile internet users shared 69.13 Gbps.',
     body: 'Divide Sierra Leone’s 69.13 Gbps of international bandwidth by 2.27 million active mobile internet users and you get about 30 kbps per person at peak. Because 1,619 premises have fiber nationwide (1,404 mobile users for every fiber line), remote workers pay per gigabyte on mobile networks with no flat-rate home Wi-Fi.',
   },
 };
+
+function clamp(v: number, lo = 0, hi = 1) {
+  return Math.min(hi, Math.max(lo, v));
+}
 
 function fmtK(k: number): string {
   return k >= 1000 ? `${(k / 1000).toFixed(2)}M` : `${k}K`;
@@ -112,9 +116,53 @@ export function ConnectivityPipelineScene({
   fixed2023: FixedBreakdown;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [yearIdx, setYearIdx] = useState(mobileInternetK.length - 1);
   const [focused, setFocused] = useState<InspectId | null>(null);
   const [inView, setInView] = useState(false);
+  const [manualLock, setManualLock] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (typeof matchMedia === 'undefined') return;
+    const mq = matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Scroll advances active year (2019 → 2023) smoothly across the pinned pipeline runway
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || reduced) return;
+
+    const onScroll = () => {
+      if (manualLock) return;
+      const rect = track.getBoundingClientRect();
+      const span = Math.max(1, rect.height - window.innerHeight);
+      const progress = clamp(-rect.top / span, 0, 1);
+      const nextIdx = Math.min(mobileInternetK.length - 1, Math.floor(progress * mobileInternetK.length));
+      setYearIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [mobileInternetK.length, manualLock, reduced]);
+
+  // Release manual click lock once the reader scrolls past it
+  useEffect(() => {
+    if (!manualLock) return;
+    const startY = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 70) {
+        setManualLock(false);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [manualLock]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -278,12 +326,12 @@ export function ConnectivityPipelineScene({
         eyebrow: 'Fiber-to-the-Home (FTTH) · 2023',
         tone: SIGNAL,
         headline: 'Only 1,619 premises nationwide have fiber: 1,404 mobile users for every fiber line.',
-        body: 'All four providers combined: Africell 1,100 · SigCon 375 · Orange 110 · Diakem 34. To work around that gap, MoCTI prioritizes shared BYOD Gig Campuses ahead of waiting for home fiber.',
+        body: 'All four providers combined: Africell 1,100 · SigCon 375 · Orange 110 · Diakem 34. This scarcity is why MoCTI prioritizes shared bring-your-own-device (BYOD) Gig Campuses rather than waiting for residential fiber.',
       };
     }
     const yCap = YEAR_CAPTIONS[activeNet.year] ?? YEAR_CAPTIONS[2023];
     return {
-      eyebrow: `${activeNet.year} · What the Pipeline Shows`,
+      eyebrow: `${activeNet.year} · Pipeline Summary`,
       tone: EMERALD,
       headline: yCap.headline,
       body: yCap.body,
@@ -295,59 +343,72 @@ export function ConnectivityPipelineScene({
 
   return (
     <div ref={wrapRef}>
-      {/* Single quiet top bar: Year pills left, concise live stat right */}
-      <div className="border-t border-foreground/20 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-1" role="tablist" aria-label="Select NatCA year">
-          {mobileInternetK.map((item, idx) => {
-            const sel = idx === yearIdx;
-            return (
-              <button
-                key={item.year}
-                type="button"
-                role="tab"
-                aria-selected={sel}
-                onClick={() => {
-                  setYearIdx(idx);
-                  setFocused(null);
-                }}
-                className={`px-3 py-1 font-mono text-[11px] tabular-nums transition-colors cursor-pointer ${
-                  sel
-                    ? 'bg-accent text-background font-semibold'
-                    : 'text-foreground/55 hover:text-foreground'
-                }`}
-              >
-                {item.year}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="font-mono text-[11px] tabular-nums text-foreground/65 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span>
-            <strong className="text-accent font-bold">{fmtK(activeNet.total)}</strong> mobile internet
-            {netGrowthPct > 0 ? ` (+${netGrowthPct}%)` : ''}
-          </span>
-          <span className="text-foreground/30">·</span>
-          <span>
-            Voice SIMs: <strong className="text-foreground">{fmtK(activeVoice.total)}</strong>
-          </span>
-          {activePen && (
-            <>
-              <span className="text-foreground/30">·</span>
-              <span>{activePen.market}% penetration</span>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Breathing Sankey Pipeline SVG */}
-      <div className="border-y border-foreground/12 py-6">
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="w-full h-auto block select-none"
-          role="img"
-          aria-label={`National connectivity pipeline showing 69.13 Gbps international bandwidth flowing into ${fmtK(activeNet.total)} mobile internet subscribers, 22,606 fixed lines, and 1,619 fiber-to-home lines in ${activeNet.year}`}
+      <div
+        ref={trackRef}
+        className={reduced ? 'relative' : 'relative h-[155vh] md:h-[175vh]'}
+      >
+        <div
+          className={
+            reduced
+              ? 'relative py-2'
+              : 'sticky top-4 py-1'
+          }
         >
+          {/* Single quiet top bar: Year pills left, concise live stat right */}
+          <div className="py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+            <div className="flex items-center gap-1" role="tablist" aria-label="Select NatCA year">
+              {mobileInternetK.map((item, idx) => {
+                const sel = idx === yearIdx;
+                return (
+                  <button
+                    key={item.year}
+                    type="button"
+                    role="tab"
+                    aria-selected={sel}
+                    onClick={() => {
+                      setManualLock(true);
+                      setYearIdx(idx);
+                      setFocused(null);
+                    }}
+                    className={`px-2.5 sm:px-3 py-1 font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-colors cursor-pointer ${
+                      sel
+                        ? 'bg-accent text-background font-semibold'
+                        : 'text-foreground/55 hover:text-foreground'
+                    }`}
+                  >
+                    {item.year}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="font-mono text-[10.5px] sm:text-[11px] tabular-nums text-foreground/65 flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
+              <span>
+                <strong className="text-accent font-bold">{fmtK(activeNet.total)}</strong> mobile internet
+                {netGrowthPct > 0 ? ` (+${netGrowthPct}%)` : ''}
+              </span>
+              <span className="text-foreground/30">·</span>
+              <span>
+                Voice SIMs: <strong className="text-foreground">{fmtK(activeVoice.total)}</strong>
+              </span>
+              {activePen && (
+                <>
+                  <span className="text-foreground/30">·</span>
+                  <span>{activePen.market}% penetration</span>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Breathing Sankey Pipeline SVG — scaled so diagram and breakdown fit together on mobile */}
+          <div className="py-2 sm:py-3">
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              preserveAspectRatio="xMidYMid meet"
+              className="w-full h-auto max-h-[34vh] sm:max-h-[42vh] lg:max-h-[360px] block select-none"
+              role="img"
+              aria-label={`National connectivity pipeline showing 69.13 Gbps international bandwidth flowing into ${fmtK(activeNet.total)} mobile internet subscribers, 22,606 fixed lines, and 1,619 fiber-to-home lines in ${activeNet.year}`}
+            >
           {/* Column Headers */}
           <text
             x={10}
@@ -359,7 +420,7 @@ export function ConnectivityPipelineScene({
             fillOpacity={0.48}
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
           >
-            1 · INT’L PIPE (2023 · 69.1 Gbps)
+            1 · INT’L PIPE (2023 · 69.13 Gbps)
           </text>
           <text
             x={xM + wBar / 2}
@@ -555,38 +616,40 @@ export function ConnectivityPipelineScene({
         </svg>
       </div>
 
-      {/* ONE single focused plain-English explanation block below the diagram */}
-      <div
-        key={focused ?? `year-${activeNet.year}`}
-        className="mt-7 panel-swap max-w-3xl"
-      >
-        <div className="flex items-center justify-between gap-4">
-          <span
-            className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em]"
-            style={{ color: caption.tone }}
+          {/* ONE single focused plain-English explanation visible simultaneously below the graph */}
+          <div
+            key={focused ?? `year-${activeNet.year}`}
+            className="mt-3.5 sm:mt-5 panel-swap max-w-3xl"
           >
-            {caption.eyebrow}
-          </span>
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/40">
-            {focused ? (
-              <button
-                type="button"
-                onClick={() => setFocused(null)}
-                className="text-accent underline underline-offset-4 cursor-pointer"
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+              <span
+                className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em]"
+                style={{ color: caption.tone }}
               >
-                Reset view
-              </button>
-            ) : (
-              'Hover or tap any bar to inspect · Source: NatCA (2019–2023)'
-            )}
-          </span>
+                {caption.eyebrow}
+              </span>
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-foreground/40">
+                {focused ? (
+                  <button
+                    type="button"
+                    onClick={() => setFocused(null)}
+                    className="text-accent underline underline-offset-4 cursor-pointer"
+                  >
+                    Reset view
+                  </button>
+                ) : (
+                  'Scroll through years or tap any bar · NatCA (2019–2023)'
+                )}
+              </span>
+            </div>
+            <h3 className="mt-1.5 font-bold tracking-[-0.02em] leading-[1.22] text-base sm:text-lg text-foreground">
+              {caption.headline}
+            </h3>
+            <p className="mt-1.5 font-serif text-[14.5px] sm:text-[16px] leading-[1.52] sm:leading-[1.58] text-foreground/75">
+              {caption.body}
+            </p>
+          </div>
         </div>
-        <h3 className="mt-2 font-black tracking-[-0.025em] leading-[1.15] text-xl sm:text-2xl text-foreground">
-          {caption.headline}
-        </h3>
-        <p className="mt-2.5 font-serif text-[16.5px] leading-[1.6] text-foreground/75">
-          {caption.body}
-        </p>
       </div>
     </div>
   );

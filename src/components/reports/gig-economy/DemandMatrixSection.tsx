@@ -8,8 +8,8 @@
  * 1. Zero-click 12 Buyers × 6 Core Services dot matrix + exact hiring platforms
  *    visible directly on every row, with emerald column totals in the footer.
  * 2. One focused plain-English explanation right below the matrix.
- * 3. Calm 2-column raw Table 1 reference list (exact services & hiring drivers)
- *    so zero MoCTI data is hidden behind clicks.
+ * 3. Collapsible 2-column buyer reference drawer (exact services & hiring drivers)
+ *    keeping full MoCTI buyer data available on demand without interrupting story flow.
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -148,7 +148,7 @@ export function DemandMatrixSection({
                 </td>
               ))}
               <td className="py-3.5 pl-4 text-left text-[9.5px] font-normal uppercase tracking-[0.14em] text-foreground/45">
-                Source: MoCTI Table 1 (pp. 26–27)
+                Source: MoCTI Buyer Demand Analysis
               </td>
             </tr>
           </tfoot>
@@ -156,55 +156,54 @@ export function DemandMatrixSection({
       </div>
 
       {/* 2. Single Focused Plain-English Takeaway directly below */}
-      <div className="mt-8 max-w-3xl">
+      <div className="mt-7 max-w-3xl">
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-          Channel Split for Sierra Leonean Talent &amp; Hubs
+          Where Local Cohorts Miss Budgets
         </div>
-        <h3 className="mt-2 font-black tracking-[-0.025em] leading-[1.15] text-xl sm:text-2xl text-foreground">
-          Seven of the 12 buyer groups hire outside open freelance marketplaces.
+        <h3 className="mt-2 font-bold tracking-[-0.02em] leading-[1.18] text-xl sm:text-2xl text-foreground">
+          Training hubs default to Fiverr and Upwork while institutional buyers hire elsewhere.
         </h3>
         <p className="mt-2.5 font-serif text-[16.5px] leading-[1.6] text-foreground/75">
-          Table 1 lists{' '}
-          <strong className="font-semibold text-foreground">Support &amp; Ops across 9 of 12 buyer categories</strong>{' '}
-          and{' '}
-          <strong className="font-semibold text-foreground">Writing &amp; Grants across 7 of 12</strong>, while Web &amp; IT, Design &amp; Media, Marketing &amp; SMM, and Data &amp; Research span{' '}
-          <strong className="font-semibold text-foreground">6 of 12 each</strong>.{' '}
-          <strong className="font-semibold text-foreground">SMEs</strong> recruit on Fiverr, Upwork, and PeoplePerHour;{' '}
-          <strong className="font-semibold text-foreground">e-commerce stores and ad agencies</strong> hire across global, regional, and freelance marketplaces.{' '}
-          <strong className="font-semibold text-foreground">NGOs &amp; International Agencies</strong> (UNICEF, WHO, UNHCR, World Bank, IMF) recruit through{' '}
-          <em>Idealist, Catchafire, ProBono.net, and internal rosters</em> for grant writing, research, translation, data analysis, and web development.
+          Small businesses, e-commerce shops, and ad agencies offer the quickest first portfolios on open marketplaces. Meanwhile,{' '}
+          <strong className="font-semibold text-foreground">NGOs and multilateral offices</strong> already operating in Sierra Leone (UNICEF, WHO, UNHCR, World Bank, IMF) recruit grant writers, researchers, translators, and web developers through{' '}
+          <em>Idealist, Catchafire, ProBono.net, and internal rosters</em>.
         </p>
       </div>
 
-      {/* 3. Calm Raw Reference List: Exact Table 1 Services & Hiring Drivers */}
-      <div className="mt-16 border-t border-foreground/20 pt-8">
-        <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
-          Raw Reference · Table 1 Exact Services &amp; Hiring Drivers (All 12 Categories)
-        </div>
+      {/* 3. Collapsible Full Buyer Reference Drawer */}
+      <div className="mt-8 border-t border-foreground/15">
+        <details className="group py-5">
+          <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
+            <span>View Full Buyer Reference · All 12 Organization Categories</span>
+            <span className="text-foreground/40 group-open:rotate-45 transition-transform text-base leading-none">
+              +
+            </span>
+          </summary>
 
-        <ol className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-x-10 border-y border-foreground/12">
-          {orgs.map((org, idx) => (
-            <li
-              key={org.org}
-              className="py-4 border-b border-foreground/10 grid grid-cols-[30px_1fr] gap-3 items-baseline"
-            >
-              <span className="font-mono text-[10.5px] font-semibold tabular-nums text-foreground/35">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <div className="font-bold text-[15px] tracking-[-0.01em] text-foreground">
-                  {org.org}
+          <ol className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-x-10">
+            {orgs.map((org, idx) => (
+              <li
+                key={org.org}
+                className="py-4 border-b border-foreground/10 grid grid-cols-[30px_1fr] gap-3 items-baseline"
+              >
+                <span className="font-mono text-[10.5px] font-semibold tabular-nums text-foreground/35">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <div className="font-bold text-[15px] tracking-[-0.01em] text-foreground">
+                    {org.org}
+                  </div>
+                  <p className="mt-1 font-serif text-[14.5px] leading-[1.52] text-foreground/78">
+                    <strong className="font-semibold text-foreground/90">Buys:</strong> {org.services}
+                  </p>
+                  <p className="mt-0.5 font-serif text-[14px] leading-[1.5] text-foreground/60">
+                    <strong className="font-semibold text-foreground/75">Why:</strong> {org.drivers}
+                  </p>
                 </div>
-                <p className="mt-1 font-serif text-[14.5px] leading-[1.52] text-foreground/78">
-                  <strong className="font-semibold text-foreground/90">Buys:</strong> {org.services}
-                </p>
-                <p className="mt-0.5 font-serif text-[14px] leading-[1.5] text-foreground/60">
-                  <strong className="font-semibold text-foreground/75">Why:</strong> {org.drivers}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </details>
       </div>
     </div>
   );

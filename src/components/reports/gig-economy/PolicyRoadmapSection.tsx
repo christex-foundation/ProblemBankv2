@@ -18,13 +18,6 @@ interface RoadmapPhase {
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-const PHASE_NOTES: readonly string[] = [
-  'Start these reforms before heavy capital spending begins. Parliament and the Ministry of Labour adapt Kenya’s NTSA 8h/4h fatigue cap, flex NASSIT for irregular earnings, simplify NRA freelancer tax via mobile-money APIs, and pass a Data Protection Act informed by the 2016 Uber 57M-record breach.',
-  'MBSSE, DSTI, NYS, and private platforms co-fund demand-driven skills PPPs and upgrade existing centers. Regional partners open Gig Hubs outside Freetown with UDL accessibility for women and PWDs.',
-  'Government, telcos, and FinTech lenders build capital-intensive foundations in parallel through rural solar power, telco mast collocation, segmented urban/rural broadband pricing, computer and smartphone duty waivers, and earnings-backed device loans.',
-  'Public and private partners back joint family and SME awareness campaigns, fund Krio media and regional AI annotation pilots, audit worker rights on an ongoing schedule, and update lifelong AI reskilling tracks.',
-];
-
 export function PolicyRoadmapSection({
   roadmap,
 }: {
@@ -79,17 +72,17 @@ export function PolicyRoadmapSection({
       {/* 1. Scroll-Linked Serpentine 4-Phase Implementation Chain (Figure 4) */}
       <div
         ref={chainRef}
-        className="relative border-y border-foreground/20 py-12 md:py-16"
+        className="relative border-y border-foreground/20 py-8 md:py-10"
       >
         {/* Background hairline track */}
         <div
           aria-hidden
-          className="absolute left-[22px] md:left-1/2 md:-ml-px top-14 bottom-14 w-[2px] bg-foreground/12"
+          className="absolute left-[22px] md:left-1/2 md:-ml-px top-10 bottom-10 w-[2px] bg-foreground/12"
         />
         {/* Active scroll-drawn emerald → amber → ink thread */}
         <div
           aria-hidden
-          className="absolute left-[22px] md:left-1/2 md:-ml-px top-14 bottom-14 w-[2px] origin-top"
+          className="absolute left-[22px] md:left-1/2 md:-ml-px top-10 bottom-10 w-[2px] origin-top"
           style={{
             background:
               'linear-gradient(to bottom, #156144 0%, #156144 48%, #B46916 76%, #0E0E0D 100%)',
@@ -98,18 +91,29 @@ export function PolicyRoadmapSection({
           }}
         />
 
-        <ol className="space-y-12 md:space-y-16">
+        <ol className="space-y-8 md:space-y-12">
           {roadmap.map((phase, idx) => {
             const isLeft = idx % 2 === 0;
+            const isOngoing = phase.step === '04' || phase.horizon === 'Long-Term';
+            const isCapital = phase.cost && !isOngoing;
+            const badgeLabel = isCapital
+              ? ' · Capital-Intensive'
+              : isOngoing
+                ? ' · Ongoing Governance'
+                : ' · Policy & Hub Quick Win';
             const threshold = idx / Math.max(1, roadmap.length - 0.5);
             const lit = reduced || progress >= threshold * 0.85;
-            const nodeTone = phase.cost
+            const nodeTone = isCapital
               ? lit
                 ? 'border-[#B46916] bg-[#B46916] text-background'
                 : 'border-[#B46916]/50 bg-background text-[#B46916]'
-              : lit
-                ? 'border-accent bg-accent text-background'
-                : 'border-accent/50 bg-background text-accent';
+              : isOngoing
+                ? lit
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-foreground/45 bg-background text-foreground'
+                : lit
+                  ? 'border-accent bg-accent text-background'
+                  : 'border-accent/50 bg-background text-accent';
 
             return (
               <li
@@ -134,18 +138,22 @@ export function PolicyRoadmapSection({
                 >
                   <div
                     className={`font-mono text-[10px] font-bold uppercase tracking-[0.2em] ${
-                      phase.cost ? 'text-[#B46916]' : 'text-accent'
+                      isCapital
+                        ? 'text-[#B46916]'
+                        : isOngoing
+                          ? 'text-foreground/70'
+                          : 'text-accent'
                     }`}
                   >
                     Phase {phase.step} · {phase.horizon}
-                    {phase.cost ? ' · Capital-Intensive' : ' · Policy & Hub Quick Win'}
+                    {badgeLabel}
                   </div>
 
                   <h3 className="mt-2 font-black tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl text-foreground">
                     {phase.title}
                   </h3>
 
-                  <ul className="mt-3.5 space-y-1.5 font-serif text-[15.5px] leading-[1.55] text-foreground/80">
+                  <ul className="mt-3.5 space-y-2 font-serif text-[15.5px] leading-[1.58] text-foreground/80">
                     {phase.items.map((item) => (
                       <li key={item}>
                         {isLeft ? (
@@ -162,10 +170,6 @@ export function PolicyRoadmapSection({
                       </li>
                     ))}
                   </ul>
-
-                  <p className="mt-3.5 font-serif text-[14.5px] leading-[1.58] text-foreground/60">
-                    {PHASE_NOTES[idx]}
-                  </p>
                 </div>
               </li>
             );
@@ -173,21 +177,17 @@ export function PolicyRoadmapSection({
         </ol>
       </div>
 
-      {/* Single unified closing paragraph blending §5.1–§5.2 execution & Annex II validation consensus */}
-      <div className="mt-14 max-w-3xl">
+      {/* Single unified closing paragraph covering validation-workshop consensus not repeated above */}
+      <div className="mt-10 max-w-3xl">
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-          Shared Execution &amp; Validation Consensus (§5 &amp; Annex II)
+          Shared Execution &amp; Stakeholder Consensus
         </div>
         <p className="mt-3 font-serif text-[17.5px] md:text-[18.5px] leading-[1.64] text-foreground/80">
-          All four Annex II validation groups backed a clear split of work. Government sets the legal floor and fiscal incentives through faster CAC registration, simplified NRA freelancer taxes,{' '}
-          <strong className="font-semibold text-foreground">
-            import duty waivers and lower taxes on laptops, smartphones, and customized accessible PWD devices
-          </strong>
-          , and tax credits for SMEs hiring local youth. Telcos, banks, NGOs, and platforms build the operating rails through{' '}
-          <strong className="font-semibold text-foreground">
-            regional solar Gig Hubs, telco mast collocation, low-interest bank loans for SMEs building Digital Skill Hubs, earnings-backed device credit, and swift FinTech payment rails
-          </strong>
-          , and partner with ministries to close Sierra Leone’s shortage of qualified local trainers.
+          Across all four national validation workshops, stakeholders backed a clear split between government rules and private investment.{' '}
+          <strong className="font-semibold text-foreground">Ministries and Parliament</strong>{' '}
+          clear business friction through faster CAC platform registration, targeted tax holidays, and tax credits for Sierra Leonean SMEs hiring local youth.{' '}
+          <strong className="font-semibold text-foreground">Banks, FinTechs, and NGOs</strong>{' '}
+          supply zero- or low-interest loans for SMEs building Digital Skill Hubs, swift cross-border payment rails, and a stronger pipeline of qualified local trainers.
         </p>
       </div>
     </div>

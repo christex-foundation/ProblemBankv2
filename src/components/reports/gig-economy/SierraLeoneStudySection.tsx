@@ -30,10 +30,6 @@ const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
-const AXIS_MIN = 15;
-const AXIS_MAX = 60;
-const pctPos = (age: number) => ((age - AXIS_MIN) / (AXIS_MAX - AXIS_MIN)) * 100;
-
 interface CameraBox {
   x: number;
   y: number;
@@ -272,7 +268,7 @@ export function SierraLeoneStudySection({
       id: 'neet',
       headline: '2 are NEET',
       stat: `${neetPct}% NEET`,
-      detail: '19.4% of respondents were Not in Education, Employment, or Training.',
+      detail: 'Not in Education, Employment, or Training, reached across online and paper forms.',
       filled: 2,
       tone: 'terracotta',
     },
@@ -292,15 +288,12 @@ export function SierraLeoneStudySection({
     <div>
       {/* 1. Editorial Header + Plain-English 3-Pillar Fieldwork Summary (Zero clicks required) */}
       <div className="max-w-[52rem]">
-        <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-          Section 02 · How the Study Was Conducted
-        </div>
-        <h2 className="mt-3 font-black tracking-[-0.035em] leading-[0.98] text-[clamp(2.2rem,5vw,3.75rem)]">
+        <h2 className="font-black tracking-[-0.035em] leading-[0.98] text-[clamp(2.2rem,5vw,3.75rem)]">
           How this study was conducted across Sierra Leone.
         </h2>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-8 border-t-[1.5px] border-b border-foreground/20 py-7">
+      <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-8 border-t border-foreground/15 py-6">
         <div className="md:pr-6 md:border-r md:border-foreground/12">
           <div className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-accent">
             01 · Field surveys &amp; FGDs
@@ -332,11 +325,11 @@ export function SierraLeoneStudySection({
             03 · Benchmarks &amp; desk review
           </div>
           <div className="mt-2 font-black tracking-[-0.03em] text-2xl md:text-[26px] leading-tight">
-            11 peer nations{' '}
+            9 peer nations{' '}
             <span className="font-normal text-foreground/45 text-lg">+ 10 sources</span>
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/70">
-            Analysts compared Sierra Leone against 5 African gig leaders (GH, NG, UG, KE, ZA), 6 ECOWAS neighbors, and 10 global research institutions.
+            Analysts benchmarked Sierra Leone against 5 African gig leaders (GH, NG, UG, KE, ZA) and 6 ECOWAS neighbors (including Ghana and Nigeria), alongside 10 global research institutions.
           </p>
         </div>
       </div>
@@ -344,13 +337,13 @@ export function SierraLeoneStudySection({
       {/* 2. Pinned Scroll-Choreographed Sierra Leone 5-Region Map Tour */}
       <div
         ref={trackRef}
-        className={reduced ? 'relative py-12' : 'relative h-[320vh] mt-4'}
+        className={reduced ? 'relative py-6' : 'relative h-[200vh] md:h-[230vh] mt-2'}
       >
         <div
           className={
             reduced
-              ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-end'
-              : 'sticky top-0 min-h-screen flex items-center py-10 md:py-12'
+              ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-end'
+              : 'sticky top-6 py-4'
           }
         >
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
@@ -363,8 +356,8 @@ export function SierraLeoneStudySection({
                 >
                   Region {String(activeIdx + 1).padStart(2, '0')} of 05 · Fieldwork Tour
                 </span>
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/40">
-                  {activeRegion.range} yrs
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
+                  Ages {activeRegion.range} · Median {activeRegion.medianApprox}
                 </span>
               </div>
 
@@ -372,35 +365,6 @@ export function SierraLeoneStudySection({
                 <h3 className="font-black tracking-[-0.035em] leading-[0.98] text-[clamp(2rem,4vw,3.1rem)] text-foreground">
                   {activeRegion.name}
                 </h3>
-
-                {/* Single clean inline age-span ruler right inside the region dossier */}
-                <div className="mt-5 border-y border-foreground/14 py-3.5">
-                  <div className="flex items-baseline justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
-                    <span className="text-foreground/50">Surveyed age span (15–60y)</span>
-                    <span className="font-bold num" style={{ color: activeAccent }}>
-                      Ages {activeRegion.range} · Median {activeRegion.medianApprox}
-                    </span>
-                  </div>
-                  <div className="mt-2.5 relative h-3.5 w-full">
-                    <div className="absolute inset-x-0 top-1/2 h-px bg-foreground/15 -translate-y-1/2" />
-                    <div
-                      className="absolute top-1/2 h-[3px] -translate-y-1/2"
-                      style={{
-                        left: `${pctPos(activeRegion.minAge)}%`,
-                        width: `${pctPos(activeRegion.maxAge) - pctPos(activeRegion.minAge)}%`,
-                        backgroundColor: activeAccent,
-                      }}
-                    />
-                    <span
-                      className="absolute top-1/2 h-3 w-3 rounded-full border-2 border-background"
-                      style={{
-                        left: `${pctPos(activeRegion.medianAge)}%`,
-                        backgroundColor: activeAccent,
-                        transform: 'translate(-50%, -50%)',
-                      }}
-                    />
-                  </div>
-                </div>
 
                 <p className="mt-5 font-serif text-lg md:text-[20px] leading-[1.55] text-foreground/80 max-w-[42ch]">
                   {activeRegion.note}
@@ -414,43 +378,6 @@ export function SierraLeoneStudySection({
                     {activeRegion.hubs}
                   </div>
                 </div>
-              </div>
-
-              {/* Interactive 5-region step pills */}
-              <div
-                role="tablist"
-                aria-label="Sierra Leone administrative regions"
-                className="mt-7 flex flex-wrap gap-2"
-              >
-                {regions.map((r, idx) => {
-                  const isAct = idx === activeIdx;
-                  const col = r.medianAge <= 23 ? SIGNAL : EMERALD;
-                  return (
-                    <button
-                      key={r.name}
-                      type="button"
-                      role="tab"
-                      aria-selected={isAct}
-                      onClick={() => handleSelectRegion(r.name)}
-                      className="cursor-pointer px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] border transition-all duration-200"
-                      style={
-                        isAct
-                          ? {
-                              backgroundColor: col,
-                              borderColor: col,
-                              color: '#F8F0E7',
-                            }
-                          : {
-                              backgroundColor: 'transparent',
-                              borderColor: 'rgba(14,14,13,0.18)',
-                              color: 'rgba(14,14,13,0.58)',
-                            }
-                      }
-                    >
-                      0{idx + 1} · {r.shortName}
-                    </button>
-                  );
-                })}
               </div>
             </div>
 
@@ -712,17 +639,17 @@ export function SierraLeoneStudySection({
         </ol>
       </div>
 
-      {/* 3. Human-Scale Sample Ratios ("Out of every 10 people surveyed..." — Figure 2) */}
+      {/* 3. Human-Scale Sample Ratios ("Out of every 10 people interviewed..." — Figure 2) */}
       <div
         ref={ratiosRef}
-        className="mt-8 md:mt-12 border-t border-foreground/20 pt-10"
+        className="mt-6 md:mt-8 pt-2"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent">
-              Who answered the 700+ surveys (Figure 2, p. 20)
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+              Inside the 700+ sample
             </div>
-            <h3 className="mt-2 font-black tracking-[-0.03em] leading-[1.06] text-2xl md:text-3xl text-foreground">
+            <h3 className="mt-2 font-normal tracking-[-0.02em] leading-[1.12] text-2xl md:text-3xl text-foreground">
               Out of every 10 people interviewed…
             </h3>
           </div>
@@ -731,18 +658,18 @@ export function SierraLeoneStudySection({
           </span>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+        <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
           {humanRatios.map((item, rowIdx) => {
             const col = item.tone === 'terracotta' ? SIGNAL : EMERALD;
             return (
-              <div key={item.id} className="border-t border-foreground/15 pt-4">
+              <div key={item.id} className="pt-1">
                 <div
-                  className="font-mono num text-[11px] font-bold uppercase tracking-[0.12em]"
+                  className="font-mono num text-[11px] font-normal uppercase tracking-[0.12em]"
                   style={{ color: col }}
                 >
                   {item.stat}
                 </div>
-                <div className="mt-1.5 text-[16px] font-extrabold tracking-[-0.015em] leading-snug text-foreground">
+                <div className="mt-1.5 text-[16px] font-normal tracking-[-0.01em] leading-snug text-foreground">
                   {item.headline}
                 </div>
                 <p className="mt-1.5 font-serif text-[14.5px] leading-snug text-foreground/65">

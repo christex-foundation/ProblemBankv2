@@ -129,8 +129,8 @@ export const gigEconomyReport = {
       pct: 74.5,
       display: '74.5%',
       headline: 'Three-quarters of Sierra Leone is under 35.',
-      body: 'A large, resourceful young population actively seeking income, while 70% of young people face structural unemployment and 65% of working-age citizens lack secure, sustainable jobs.',
-      source: 'IOM (2023) · Cited in §3.2.3 & Executive Summary',
+      body: 'A large young population needs work, while 70% of youth face structural unemployment and 65% of working-age citizens lack steady jobs.',
+      source: 'Source: IOM (2023)',
       tone: 'emerald',
     },
     {
@@ -140,7 +140,7 @@ export const gigEconomyReport = {
       display: '66.7%',
       headline: 'Two-thirds hold an active mobile subscription.',
       body: '5.86 million active mobile subscriptions show broad baseline telephony reach. Smartphone penetration lags due to affordability, and personal computer ownership remains low outside urban centers.',
-      source: 'National Communications Authority (NatCA, 2023) · §3.2.1',
+      source: 'Source: National Communications Authority (NatCA, 2023)',
       tone: 'emerald',
     },
     {
@@ -149,8 +149,8 @@ export const gigEconomyReport = {
       pct: 26.4,
       display: '26.4%',
       headline: 'Only one in four reaches the internet.',
-      body: 'Approximately 2.32 million internet users, far below Africa’s 43% median. Unreliable electricity, sparse rural fiber, and West Africa’s second-least affordable mobile data narrow the funnel sharply.',
-      source: 'NatCA (2023) & Annex I (World Bank / Cable.co.uk) · §3.2.1',
+      body: 'Only 2.32 million citizens are online, 16.6 points below Africa’s 43% median. Grid outages, sparse rural fiber, and unaffordable mobile data narrow the pool here.',
+      source: 'Source: NatCA (2023), World Bank & Cable.co.uk',
       tone: 'terracotta',
     },
     {
@@ -158,9 +158,9 @@ export const gigEconomyReport = {
       eyebrow: '04 · Active digital footprint',
       pct: 9.0,
       display: '9.0%',
-      headline: 'Fewer than one in ten are active on social platforms.',
-      body: 'Roughly 779,800 active social media users as of January 2023. Turning Sierra Leone’s youth dividend into global digital earnings means building infrastructure, market-aligned skills, and legal protections together.',
-      source: 'DataReportal (Jan 2023) · §3.2.1 & §6 Conclusion',
+      headline: 'Fewer than one in ten citizens are active on social platforms.',
+      body: 'DataReportal recorded 779,800 active social media users in January 2023, showing how small Sierra Leone’s active digital base remains.',
+      source: 'Source: DataReportal (January 2023)',
       tone: 'terracotta',
     },
   ] as readonly CapacityStep[],
@@ -196,7 +196,7 @@ export const gigEconomyReport = {
       {
         title: 'Structured Surveys',
         count: '700+',
-        body: 'Administered online and on paper (in offline districts) to employed youth, NEETs, women, and persons with disabilities—exploring digital literacy, skills pathways, aspirations, and access barriers.',
+        body: 'Administered online and on paper (in offline districts) to employed youth, NEETs, women, and persons with disabilities, covering digital literacy, skills pathways, aspirations, and access barriers.',
       },
       {
         title: 'Focus Group Discussions',
@@ -224,7 +224,7 @@ export const gigEconomyReport = {
         maxAge: 59,
         range: '15–59',
         hubs: 'FBC · IPAM · Christex Foundation · iDT Labs · Innovation SL',
-        note: 'Primary concentration of online gig workers, fiber infrastructure, and digital hubs.',
+        note: 'Western Area concentrates most active online gig workers, fiber connections, and established digital hubs.',
         highlight: true,
       },
       {
@@ -258,7 +258,7 @@ export const gigEconomyReport = {
         maxAge: 57,
         range: '17–57',
         hubs: 'NGO & telco mobile hubs',
-        note: 'Heavy concentration of informal and location-based gigs; uneven electrification.',
+        note: 'Northern Province sees mostly informal, location-based gigs alongside uneven grid power and mobile hub outreach.',
       },
       {
         name: 'North-Western Province',
@@ -323,15 +323,15 @@ export const gigEconomyReport = {
     frameworks: [
       {
         name: 'Supply & Demand',
-        items: 'Supply: labour force (74.5% <35), worker preferences, tech access (lowest ECOWAS internet), regulation (59.5/100). Demand: business agility, slow cloud/FinTech adoption, globalization, cost cycles.',
+        items: 'Tests whether Sierra Leone’s young workforce and slow domestic digital adoption can meet growing global remote demand.',
       },
       {
         name: 'Skills Requirements',
-        items: 'Technical: foundational digital literacy, specialized skills (dev, design, writing, data), industry-specific skills. Soft: communication, self-management, problem-solving, adaptability, entrepreneurial/financial literacy.',
+        items: 'Measures basic digital literacy, specialized technical and creative craft, and the pricing and client skills freelancers need to get paid.',
       },
       {
         name: 'Infrastructure Needs',
-        items: 'Physical: reliable electricity, transport, co-working spaces / BYOD Gig Campuses. Digital: affordable broadband, devices, secure payment rails. Social: training, NASSIT safety nets, mentorship.',
+        items: 'Checks whether electricity, affordable broadband, devices, payment rails, and portable social protection can support steady remote work.',
       },
     ] as const,
   },
@@ -402,12 +402,12 @@ export const gigEconomyReport = {
 
   // Section 06 — AI Impact vs. Sierra Leone's Moat (PDF pp. 13–15, p. 28, p. 29)
   aiImpact: [
-    { label: 'Data Entry & Transcription', short: 'Data Entry', exposure: 'High', note: 'AI OCR and speech recognition automate routine manual entry and transcription.' },
-    { label: 'Customer Service', short: 'Customer Service', exposure: 'High', note: 'AI chatbots handle routine inquiries and shrink demand for basic agents, while complex cases still require human escalation.' },
-    { label: 'Content Moderation', short: 'Moderation', exposure: 'Moderate', note: 'AI algorithms filter high volume, while human reviewers handle complex cases that depend on cultural context.' },
-    { label: 'Translation & Localization', short: 'Localization', exposure: 'Human-led', note: 'AI translation improves, yet human translators remain essential for cultural sensitivity and Krio/local nuance.' },
-    { label: 'Creative Industries', short: 'Creative', exposure: 'Human-led', note: 'AI drafts music, art, and writing, while human creativity and cultural authenticity drive high-quality work.' },
-    { label: 'Software Development', short: 'Software Dev', exposure: 'Human-led', note: 'Code generation automates boilerplate, while human engineers remain essential to design and ship complex systems.' },
+    { label: 'Data Entry & Transcription', short: 'Data Entry', exposure: 'High', note: 'Basic data work stays an accessible starting rung for trainees, so hubs must pair it with steady upskilling into AI-assisted roles.' },
+    { label: 'Customer Service', short: 'Customer Service', exposure: 'High', note: 'Global employers cut scripted call-center headcount while hiring English-speaking chat and support agents who resolve billing disputes and edge cases.' },
+    { label: 'Content Moderation', short: 'Moderation', exposure: 'Moderate', note: 'Platforms still need local reviewers who recognize West African slang, Krio phrasing, and regional misinformation that automated filters miss.' },
+    { label: 'Translation & Localization', short: 'Localization', exposure: 'Human-led', note: 'NGOs, media outlets, and multinationals pay local specialists for Krio, Mende, Temne, and Limba outreach where automated tools break down.' },
+    { label: 'Creative Industries', short: 'Creative', exposure: 'Human-led', note: 'Agencies and brands hire Sierra Leonean writers, designers, and video editors for West African campaigns, storytelling, and original media.' },
+    { label: 'Software Development', short: 'Software Dev', exposure: 'Human-led', note: 'Startups and international enterprises hire engineers who use AI coding assistants to ship production web apps, APIs, and data tools during European work hours.' },
   ] as const,
 
   aiMitigations: [
@@ -422,10 +422,10 @@ export const gigEconomyReport = {
   ] as const,
 
   advantages: [
-    { title: 'English opens global services', body: 'Widespread English as an official language opens international writing, support, research, and software markets, giving Sierra Leone an advantage over non-Anglophone regional peers.' },
+    { title: 'English opens global services', body: 'Widespread English as an official language opens international writing, support, research, and software markets, giving Sierra Leone an advantage over French- and Portuguese-speaking regional neighbors.' },
     { title: 'Krio bridges West Africa & the Caribbean', body: 'Close to Nigerian Pidgin and understood across The Gambia, Cameroon, Equatorial Guinea, Senegal, and Guinea, Krio also connects Sierra Leone to Creole-speaking Caribbean markets.' },
     { title: 'GMT aligns with Europe & US East', body: 'Real-time workday collaboration with London and European business hours, plus partial afternoon overlap with the US Eastern time zone.' },
-    { title: 'Cost competitiveness & resilience', body: 'Lower labour costs attract international clients seeking cost-effective delivery, backed by proven local adaptability and resourcefulness.' },
+    { title: 'Competitive local rates & grit', body: 'Lower operating costs attract international clients looking for reliable delivery, backed by proven local adaptability.' },
   ] as const,
 
   niches: [
@@ -511,10 +511,10 @@ export const gigEconomyReport = {
   ] as readonly TargetCohort[],
 
   programmePillars: [
-    { num: '4.1.1', title: 'Overall Inclusive Design (UDL)', body: 'Involve youth, women’s groups, and DPOs from the outset; enforce UDL accessibility across digital and physical venues; adopt blended/evening modular schedules; provide mentorship, childcare, transport, data stipends, and device loan schemes.' },
-    { num: '4.1.2', title: 'Foundational Digital Literacy', body: 'Contextualized local-language training covering basic ICT, internet navigation, email etiquette, online safety, platform familiarity, built-in accessibility tools, peer educators, and Data Protection Act basics.' },
-    { num: '4.1.3', title: 'Market-Driven Specialized Skills', body: 'Practical, portfolio-driven cohorts in SEO/SMM, Krio/cultural content, front-end web dev, virtual assistance, local translation, and AI-aware annotation, paired with micro-internships and employer matching.' },
-    { num: '4.1.4', title: 'Gig Business & Financial Literacy', body: 'Rate pricing, quotes/invoices, online payments, bookkeeping, simplified freelancer tax guidance, client negotiation, personal branding, worker rights, and links to micro-finance/grants.' },
+    { num: '01', title: 'Overall Inclusive Design (UDL)', body: 'Co-design programmes from day one with youth, women’s groups, and disabled persons’ organizations. Apply Universal Design for Learning across digital and physical rooms, offer evening modular schedules, and fund childcare, transport, data stipends, and device loans.' },
+    { num: '02', title: 'Foundational Digital Literacy', body: 'Teach core ICT, internet navigation, email etiquette, online safety, platform basics, built-in accessibility tools, and data privacy in local languages with peer educators.' },
+    { num: '03', title: 'Market-Driven Specialized Skills', body: 'Run portfolio-driven cohorts in SEO, social media, Krio content, front-end web development, virtual assistance, local translation, and AI data annotation paired with micro-internships and employer matching.' },
+    { num: '04', title: 'Gig Business & Financial Literacy', body: 'Train freelancers to set rates, issue invoices, receive cross-border payments, keep books, handle simplified taxes, protect worker rights, and access micro-finance or tool grants.' },
   ] as const,
 
   // Section 09 — System Readiness (Table 3) & Existing Ecosystem (§3.3, PDF pp. 32–36)
@@ -528,9 +528,9 @@ export const gigEconomyReport = {
         verdict: 'Low',
         tone: 'terracotta' as const,
         rows: [
-          { item: 'Internet Access', status: '26.4% penetration, Rank 15/16 affordability ($0.71/GB), slow and uneven rural coverage.', action: 'Expand rural broadband, reduce mobile data cost via policy/competition, build community access centers.' },
-          { item: 'Electricity', status: 'Low rural electrification, frequent prolonged outages damaging devices, expensive generator reliance.', action: 'Extend rural grid & solar power solutions, invest in grid reliability, reduce electricity costs.' },
-          { item: 'Access to Devices', status: 'High smartphone and PC costs relative to $510 GNI/capita; limited computer ownership.', action: 'Launch device loan schemes, subsidized ownership, ICT duty waivers, and literacy training.' },
+          { item: 'Internet Access', status: 'Only 26.4% of citizens are online, rural networks stay thin, and mobile data ranks 15th of 16 in West Africa ($0.71/GB).', action: 'Expand rural broadband, lower mobile data prices through competition, and fund community access hubs.' },
+          { item: 'Electricity', status: 'Rural electrification lags, prolonged grid outages damage laptops and routers, and generators raise operating costs.', action: 'Extend rural grid and solar power while investing in steadier, lower-cost national supply.' },
+          { item: 'Access to Devices', status: 'Smartphones and laptops remain priced out of reach against a $510 annual GNI per capita.', action: 'Launch device-loan schemes, subsidized ownership, ICT import duty waivers, and core hardware literacy.' },
         ],
       },
       {
@@ -538,9 +538,9 @@ export const gigEconomyReport = {
         verdict: 'Unadapted',
         tone: 'terracotta' as const,
         rows: [
-          { item: 'Labour Laws', status: 'Regulation of Wages & Industrial Relations Act ignores gig work; 59.5/100 rating; unclear classification.', action: 'Establish gig-specific classification, fair wages, safe conditions, and stronger labour inspectorates.' },
-          { item: 'Taxation Policies', status: 'Complex Income Tax Act for informal freelancers; difficult tracking and compliance.', action: 'Introduce a simplified freelancer tax regime built on mobile-money remittance APIs.' },
-          { item: 'Data Protection', status: 'Sierra Leone has NO Data Protection Act governing cross-border platforms.', action: 'Enact a Data Protection Act, fund an enforcement authority, and mandate algorithmic transparency.' },
+          { item: 'Labour Laws', status: 'The Regulation of Wages & Industrial Relations Act omits gig workers, leaving labour rights at 59.5/100 with unclear worker classification.', action: 'Create a gig-worker legal category with fair pay standards, safe working terms, and stronger labour inspectorates.' },
+          { item: 'Taxation Policies', status: 'The Income Tax Act is too complex for informal freelancers, making filing and compliance hard to track.', action: 'Introduce a simplified freelancer tax regime connected to mobile-money remittance APIs.' },
+          { item: 'Data Protection', status: 'Sierra Leone has no Data Protection Act governing how cross-border platforms collect or use worker data.', action: 'Enact a Data Protection Act, fund an enforcement authority, and require algorithmic transparency.' },
         ],
       },
       {
@@ -548,25 +548,25 @@ export const gigEconomyReport = {
         verdict: 'Moderate',
         tone: 'amber' as const,
         rows: [
-          { item: 'Cultural Attitudes', status: 'Strong preference for formal 9–5 careers and face-to-face trust; isolation risks in remote work.', action: 'Promote gig success stories, teach online client communication, and support peer communities.' },
-          { item: 'Gender Norms', status: 'Domestic care burden, unequal device/finance access, online harassment, lower-pay risk.', action: 'Affordable childcare, safe spaces, anti-harassment enforcement, women mentorship groups.' },
-          { item: 'Disability Inclusion', status: 'Stigma, inaccessible platforms/courses, limited employer awareness, costly assistive tech.', action: 'Mandate platform accessibility, subsidize assistive tech, run anti-stigma & employer campaigns.' },
+          { item: 'Cultural Attitudes', status: 'Families still favour formal 9-to-5 careers and face-to-face trust, while solo remote work creates isolation risks.', action: 'Spotlight verified local gig earners, teach online client communication, and back peer communities.' },
+          { item: 'Gender Norms', status: 'Care burdens, unequal device access, and online harassment restrict women to lower-paid digital tasks.', action: 'Fund affordable childcare, safe training hubs, anti-harassment enforcement, and women mentorship circles.' },
+          { item: 'Disability Inclusion', status: 'Stigma, inaccessible courses, limited employer awareness, and costly assistive gear block persons with disabilities.', action: 'Enforce platform accessibility, subsidize assistive tools, and run employer anti-stigma campaigns.' },
         ],
       },
     ],
     ecosystem: [
-      { group: 'Government & Universities', actors: 'National Youth Service (NYS), MBSSE school ICT, DSTI digital hubs at FBC, IPAM, ETU & Bo Digital Hub', gap: 'Often theoretical, under-resourced, and limited in rural scale.' },
-      { group: 'Local Hubs & NGOs', actors: 'Christex Foundation, Innovation SL, iDT Labs, World Vision, Plan International, Save the Children', gap: 'Strong gig bootcamps and hackathons, yet fragmented, project-based, and lacking standardization.' },
-      { group: 'Telcos & National Infrastructure', actors: 'Orange SL Foundation, Africell Impact Foundation, National Fiber Optic Backbone Project, Rural Electrification & Solar', gap: 'Fiber backbone faces operational gaps; 3G/4G expanding but data affordability and rural power lag.' },
+      { group: 'Government & Universities', actors: 'National Youth Service (NYS), MBSSE school ICT, DSTI digital hubs at FBC, IPAM, ETU & Bo Digital Hub', gap: 'Courses stay theoretical and under-resourced, with thin reach outside major urban campuses.' },
+      { group: 'Local Hubs & NGOs', actors: 'Christex Foundation, Innovation SL, iDT Labs, World Vision, Plan International, Save the Children', gap: 'Local hubs run strong gig bootcamps and hackathons, yet efforts stay fragmented and lack shared standards.' },
+      { group: 'Telcos & National Infrastructure', actors: 'Orange SL Foundation, Africell Impact Foundation, National Fiber Optic Backbone Project, Rural Electrification & Solar', gap: 'The fiber backbone faces operational gaps, while data affordability and rural power lag behind 3G/4G rollout.' },
     ] as const,
   },
 
   // Section 10 — Policy Roadmap, PPPs, Fig 4 & Annex II (PDF p. 6, pp. 40–43, p. 49)
   policy: {
     pillars: [
-      { title: 'Social Security & Work-Life Balance (§5.1.1)', benchmark: 'Kenya NTSA: 8h max / 4h lockout', body: 'Extend NASSIT through flexible contributions suited to irregular earnings; create a distinct gig-worker category; adapt Kenya’s NTSA fatigue caps (8 hours max/day followed by a 4-hour platform lockout).' },
-      { title: 'Fair Wages & Bargaining Power (§5.1.2)', benchmark: 'Living-cost fair pay & transparent fees', body: 'Clarify legal worker status, set fair-pay guidelines factoring operational costs (data, fuel, time), prohibit unfair deductions, mandate transparent fees, and strengthen low-cost dispute resolution.' },
-      { title: 'Data Protection & Privacy (§5.1.3)', benchmark: '2016 Uber breach: 57M records', body: 'Enact a Data Protection Act covering cross-border platform flows, establish an enforcement authority, and require algorithmic transparency on work assignment, pricing, and ratings.' },
+      { title: 'Social Security & Work-Life Balance', benchmark: 'Kenya NTSA: 8h max / 4h lockout', body: 'Extend NASSIT through flexible contributions suited to irregular earnings; create a distinct gig-worker category; adapt Kenya’s NTSA fatigue caps (8 hours max/day followed by a 4-hour platform lockout).' },
+      { title: 'Fair Wages & Bargaining Power', benchmark: 'Living-cost fair pay & transparent fees', body: 'Clarify legal worker status, set fair-pay guidelines factoring operational costs (data, fuel, time), prohibit unfair deductions, mandate transparent fees, and strengthen low-cost dispute resolution.' },
+      { title: 'Data Protection & Privacy', benchmark: '2016 Uber breach: 57M records', body: 'Enact a Data Protection Act covering cross-border platform flows, establish an enforcement authority, and require algorithmic transparency on work assignment, pricing, and ratings.' },
     ] as const,
     regulatoryReforms: [
       'Simplify business registration & operations for digital platforms (CAC / Ministry of Trade)',
@@ -584,10 +584,52 @@ export const gigEconomyReport = {
       { title: 'Niche Market Pilot Funds', body: 'Co-funded competitions and pilots growing Krio media, regional AI annotation, eco-tourism, and local-content niches.' },
     ] as const,
     roadmap: [
-      { step: '01', horizon: 'Short-Term', title: 'Legislate & Collaborate', cost: false, items: ['Amend Labour Laws to accommodate gig workers', 'Amend/simplify Tax Laws for the gig economy', 'Amend NASSIT social security for flexible contributions', 'Enact Data Protection Laws', 'Establish PPPs & enabling climate for platforms'] },
-      { step: '02', horizon: 'Short-Term', title: 'Develop Skills', cost: false, items: ['Develop market-relevant curricula', 'Expand existing digital hubs & create regional hubs', 'Lower financial & logistical barriers to training', 'Promote UDL inclusivity for women & PWDs'] },
-      { step: '03', horizon: 'Medium-Term', title: 'Invest in Infrastructure', cost: true, items: ['Improve internet access & data affordability', 'Improve grid & solar electricity supply', 'Make computers & smartphones affordable'] },
-      { step: '04', horizon: 'Long-Term', title: 'Adaptability & On-Going', cost: true, items: ['Drive cultural & attitudinal shift', 'Build a continuous lifelong learning culture', 'Keep monitoring worker rights & safety', 'Adapt ahead of AI & changing market needs'] },
+      {
+        step: '01',
+        horizon: 'Short-Term',
+        title: 'Legislate & Collaborate',
+        cost: false,
+        items: [
+          'Amend the Wages & Industrial Relations Act for gig status and adapt Kenya’s NTSA fatigue cap (8h/day max, 4h lockout)',
+          'Enact a Data Protection Act (informed by the 2016 Uber 57M-record breach) with algorithmic transparency',
+          'Launch a simplified NRA freelancer tax tied to mobile-money APIs and flex NASSIT for irregular earnings',
+          'Formalize public-private partnerships across ministries, telcos, and platforms',
+        ],
+      },
+      {
+        step: '02',
+        horizon: 'Short-Term',
+        title: 'Develop Skills',
+        cost: false,
+        items: [
+          'Co-fund employer-led, portfolio-based skills partnerships across MBSSE, DSTI, NYS, and private platforms',
+          'Expand existing urban hubs and open regional Gig Hubs outside Freetown',
+          'Lower financial and transport barriers through stipends and device-loan schemes',
+          'Enforce Universal Design for Learning accessibility for women and persons with disabilities',
+        ],
+      },
+      {
+        step: '03',
+        horizon: 'Medium-Term',
+        title: 'Invest in Infrastructure',
+        cost: true,
+        items: [
+          'Cut mobile data burdens through segmented urban/rural broadband pricing and telco mast collocation',
+          'Expand rural solar electrification and strengthen national grid reliability',
+          'Reduce laptop, smartphone, and accessible PWD device costs via import duty waivers and earnings-backed FinTech loans',
+        ],
+      },
+      {
+        step: '04',
+        horizon: 'Long-Term',
+        title: 'Adaptability & Ongoing',
+        cost: false,
+        items: [
+          'Run joint awareness campaigns normalizing digital careers for families and local SMEs',
+          'Fund niche market pilots in Krio media, regional AI annotation, and eco-tourism',
+          'Audit platform worker safety on an ongoing basis and update curricula as AI tools evolve',
+        ],
+      },
     ] as const,
     stakeholderGroups: [
       { group: 'Group 1', focus: 'Foundations, Power & Enforcement', points: ['Create short-term digital courses for youth', 'Treat digital infrastructure as paramount and reduce internet cost', 'Improve electricity supply', 'Formulate and enforce clear laws and regulations', 'Ensure digital platforms are user-friendly for easy transactions'] },
