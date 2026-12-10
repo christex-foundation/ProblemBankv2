@@ -1,7 +1,7 @@
 # Problem Bank
 
 Christex Foundation's public research library, built with Next.js 16 and React 19.
-The site serves the landing page, library index, research reports, and Terms & Privacy.
+The site serves the landing page, library index, research reports, private topic suggestions, and Terms & Privacy.
 Accounts, authentication, the community feed, voting, comments, builder profiles,
 and the build registry have been retired. Their pages and API endpoints return 404.
 
@@ -9,9 +9,11 @@ and the build registry have been retired. Their pages and API endpoints return 4
 
 Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-No database or service credentials are required. The only optional environment
-variable is `NEXT_PUBLIC_BASE_URL`, used for sitemap and robots URLs. See
-`.env.local.example`.
+No database is required. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
+Private suggestion delivery requires the server-only `DISCORD_WEBHOOK_URL` secret
+in `.env.local` and your hosting environment. Without it, browsing and builds work,
+but submissions report delivery unavailable. Never expose this secret with a
+`NEXT_PUBLIC_` prefix. See `.env.local.example` and `docs/endpoints/suggestions.md`.
 
 ## Content
 
@@ -27,6 +29,7 @@ is still used by the community report's interactive problem matrix.
 - `npm run build`: production build, including route generation and TypeScript checks.
 - `npm start`: serve the production build.
 - `npm run test:public`: public routes, retired endpoints, health, sitemap, filters, and no auth requests.
+- `npm run test:suggestions`: private delivery contract, validation, and failure handling (Node 22.18+ or Node 24; no real outbound messages).
 - `npm run test:hero`: hero pause/resume, reduced motion, resize, and grain removal.
 
 Browser checks require a running app and Playwright Chromium (`npx playwright install chromium`).

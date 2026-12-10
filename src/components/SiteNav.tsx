@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-type ActiveKey = 'library' | null;
+type ActiveKey = 'library' | 'suggest' | null;
 type Variant = 'sticky' | 'overlay';
 
 // `sticky` is the default top-of-page bar; `overlay` floats over a hero
@@ -11,7 +11,7 @@ const wrapperByVariant: Record<Variant, string> = {
 };
 
 /**
- * Shared top nav: brand and the Library link. Used by every page so the nav
+ * Shared top nav: brand, Library, and topic suggestions. Used by every page so the nav
  * can't drift. Pass `active` to mark the current tab and `variant` to pick
  * sticky vs overlay.
  */
@@ -27,7 +27,7 @@ export async function SiteNav({
     <nav
       className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm`}
     >
-      <div className="px-6 md:px-10 py-4 flex items-center justify-between max-w-[1300px] mx-auto w-full">
+      <div className="px-6 md:px-10 py-4 flex flex-wrap gap-x-6 gap-y-3 items-center justify-between max-w-[1300px] mx-auto w-full">
         <Link
           href="/"
           className="text-[11px] uppercase tracking-[0.22em] font-semibold"
@@ -41,6 +41,13 @@ export async function SiteNav({
             aria-current={active === 'library' ? 'page' : undefined}
           >
             Library
+          </Link>
+          <Link
+            href="/suggest"
+            className={`${linkBase} ${active === 'suggest' ? activeCls : inactive}`}
+            aria-current={active === 'suggest' ? 'page' : undefined}
+          >
+            Suggest a topic
           </Link>
         </div>
       </div>

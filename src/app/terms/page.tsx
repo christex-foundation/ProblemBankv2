@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 // Hardcoded so the legal document carries a fixed effective date rather than
 // being stamped with whatever date it happens to be rendered on.
-const LAST_UPDATED = '7 December 2026';
+const LAST_UPDATED = '10 December 2026';
 
 const CONTACT_EMAIL = 'hello@christex.foundation';
 
@@ -111,7 +111,7 @@ const SECTIONS: Part[] = [
       {
         heading: 'Information we collect',
         paras: [
-          'The public library does not offer user accounts, sign-in, or forms for submitting content.',
+          'The public library does not offer user accounts or sign-in. If you suggest a research topic, we receive the topic and any explanation, supporting files, name, email address, or phone number you choose to provide. Only the topic is required.',
           'If you contact Christex Foundation by email, we receive the contact details and information you choose to send.',
           'Hosting providers may process technical information such as IP addresses, requested pages, and browser details to deliver the site and maintain security.',
         ],
@@ -120,12 +120,13 @@ const SECTIONS: Part[] = [
         heading: 'How we use information',
         paras: [
           'We use information to provide and maintain Problem Bank, respond to enquiries, keep the site secure, prevent abuse, and comply with our legal obligations.',
+          'We review research suggestions to help inform Christex Foundation’s research priorities. If you provide contact details, we may use them to follow up about your suggestion. Submitting a topic does not guarantee a report.',
         ],
       },
       {
         heading: 'Sharing of information',
         paras: [
-          'We do not sell your personal information. We may share it with service providers who help us operate Problem Bank (for example hosting and infrastructure providers), bound by confidentiality obligations, and where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
+          'We do not sell your personal information or publish your research suggestions. We use hosting and private communication service providers to operate the site and deliver suggestions to the Christex team. These providers process submission content and any optional contact details you supply. We may also share information where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
         ],
       },
       {
