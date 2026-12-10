@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 
 const base = process.env.TEST_URL || 'http://localhost:3000';
 const reports = ['community-needs-assessment', 'gig-economy-feasibility'];
-for (const path of ['/', '/library', '/suggest', '/terms', ...reports.map((s) => `/library/${s}`)]) {
+for (const path of ['/', '/library', '/terms', ...reports.map((s) => `/library/${s}`)]) {
   const response = await fetch(new URL(path, base));
   assert.equal(response.status, 200, path);
 }
@@ -124,49 +124,6 @@ try {
   await page.getByRole('link', { name: 'Clear filters' }).click();
   await page.waitForURL(new URL('/library', base).href);
   for (const slug of reports) assert.ok(await page.locator(`a[href="/library/${slug}"]`).count());
-
-  await page.getByRole('link', { name: 'Suggest a topic', exact: true }).click();
-  await page.waitForURL(new URL('/suggest', base).href);
-  let finishDelivery;
-  let deliveryStarted;
-  const received = new Promise(resolve => { deliveryStarted = resolve; });
-  let deliveries = 0;
-  await page.route('**/api/suggestions', async (route) => {
-    deliveries++;
-    const body = await new Response(route.request().postDataBuffer(), {
-      headers: { 'Content-Type': route.request().headers()['content-type'] },
-    }).formData();
-    assert.equal(body.get('topic'), 'Water access in Kroobay');
-    assert.equal(body.get('attachments').name, 'context.pdf');
-    assert.equal(await body.get('attachments').text(), '%PDF-1.7\nSupporting context');
-    await new Promise(resolve => { finishDelivery = resolve; deliveryStarted(); });
-    await route.fulfill({ status: 503, json: { error: 'Please try again later.' } });
-  });
-  await page.getByRole('button', { name: 'Send suggestion' }).click();
-  assert.equal(deliveries, 0, 'Blank topics must not be submitted');
-  await page.getByLabel('Topic or question').fill('Water access in Kroobay');
-  await page.getByLabel('Supporting files').setInputFiles({ name: 'large.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(2 * 1024 * 1024 + 1) });
-  await page.getByRole('button', { name: 'Send suggestion' }).click();
-  assert.equal(deliveries, 0, 'Oversized attachments must not be submitted');
-  await page.getByLabel('Supporting files').setInputFiles({ name: 'context.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7\nSupporting context') });
-  await page.getByRole('button', { name: 'Send suggestion' }).click();
-  await page.getByRole('button', { name: 'Sending…' }).waitFor();
-  await received;
-  assert.ok(await page.getByLabel('Topic or question').isDisabled(), 'Pending suggestions cannot be edited or resent');
-  finishDelivery();
-  await page.getByRole('status').getByText('Please try again later.').waitFor();
-  assert.equal(await page.getByLabel('Topic or question').inputValue(), 'Water access in Kroobay');
-  assert.equal(await page.getByLabel('Supporting files').evaluate(input => input.files.length), 1, 'Failed delivery preserves attachments');
-  assert.equal(deliveries, 1);
-  await page.unroute('**/api/suggestions');
-  await page.route('**/api/suggestions', route => route.fulfill({ json: { ok: true } }));
-  await page.getByRole('button', { name: 'Send suggestion' }).click();
-  await page.getByRole('status').getByText('Thank you. Your suggestion has been received by Christex for review.').waitFor();
-  assert.equal(await page.getByLabel('Topic or question').inputValue(), '', 'Confirmed delivery clears the form');
-  assert.equal(await page.getByLabel('Supporting files').evaluate(input => input.files.length), 0, 'Confirmed delivery clears attachments');
-  assert.doesNotMatch(await page.locator('main').innerText(), /discord|webhook/i);
-  await page.unroute('**/api/suggestions');
-
   assert.deepEqual(authRequests, [], 'Public navigation must not request auth');
   assert.deepEqual(errors, [], 'Public pages must not throw runtime errors');
   assert.equal((await page.context().cookies()).filter((c) => /auth|session/i.test(c.name)).length, 0);

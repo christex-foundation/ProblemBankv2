@@ -69,9 +69,9 @@ export async function POST(request: Request) {
     return error('Please enter a valid email address or leave it blank.', 400);
   }
 
-  if (attachments.length > 3 || attachments.some((file) => file.size > 2 * 1024 * 1024)
+  if (attachments.length > 3
     || attachments.reduce((total, file) => total + file.size, 0) > 3 * 1024 * 1024) {
-    return error('Choose up to 3 files, 2 MB each and 3 MB in total.', 413);
+    return error('Choose up to 3 files. Maximum upload size: 3 MB.', 413);
   }
   for (const file of attachments) {
     const bytes = Buffer.from(await file.arrayBuffer());

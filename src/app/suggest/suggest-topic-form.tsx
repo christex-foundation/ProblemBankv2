@@ -80,13 +80,13 @@ export function SuggestTopicForm() {
             onChange={(event) => {
               const input = event.currentTarget;
               const files = Array.from(input.files ?? []);
-              const tooLarge = files.length > 3 || files.some((file) => file.size > 2 * 1024 * 1024)
+              const tooLarge = files.length > 3
                 || files.reduce((total, file) => total + file.size, 0) > 3 * 1024 * 1024;
-              input.setCustomValidity(tooLarge ? 'Choose up to 3 files, 2 MB each and 3 MB in total.' : '');
+              input.setCustomValidity(tooLarge ? 'Choose up to 3 files. Maximum upload size: 3 MB.' : '');
               input.reportValidity();
             }}
           />
-          <p id="attachments-hint" className="mt-2 text-xs leading-relaxed text-muted">PDF or Word (.doc, .docx). Up to 3 files. Please leave out sensitive personal information.</p>
+          <p id="attachments-hint" className="mt-2 text-xs leading-relaxed text-muted">PDF or Word (.doc, .docx). Up to 3 files. Maximum upload size: 3 MB.</p>
         </div>
 
         <fieldset className="mt-7 border-t border-foreground/15 pt-5">

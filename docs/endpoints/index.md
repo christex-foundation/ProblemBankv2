@@ -3,7 +3,7 @@
 The application is a public, locally sourced research library with private topic suggestions.
 
 - `GET /api/health`: application liveness; see [health.md](./health.md).
-- `POST /api/suggestions`: private research suggestions; see [suggestions.md](./suggestions.md).
+- `POST /api/suggestions`: private research suggestions with optional PDF or Word files.
 
 The authentication, submissions, votes, comments, builder profiles, build registry,
 GitHub activity, and registry badge endpoints have been removed. Old paths return
