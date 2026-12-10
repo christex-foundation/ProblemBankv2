@@ -21,6 +21,7 @@ import { CollapsibleFilters } from '@/components/library/CollapsibleFilters';
 import { Reveal } from '@/design/motion';
 import { CommunityProblemMatrix } from '@/components/reports/CommunityProblemMatrix';
 import { report as communityNeedsReport } from '@/data/reports/community-needs-assessment';
+import { gigEconomyReport } from '@/data/reports/gig-economy-feasibility';
 
 export const metadata: Metadata = {
   title: 'Library · Problem Bank',
@@ -397,12 +398,16 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
   const urgency = urgencyBadge(entry.urgency);
   const preview = problemStatementPreview(entry.problemStatement, 320);
   const originLabel =
-    entry.origin === 'community' ? 'Community' : 'Christex research';
-  // Only the community survey carries a problem-bubble figure today.
+    entry.slug === 'gig-economy-feasibility'
+      ? 'MoCTI · GoSL'
+      : entry.origin === 'community'
+        ? 'Community'
+        : 'Christex research';
   const bubbles =
     entry.slug === 'community-needs-assessment'
       ? communityNeedsReport.communityProblems
       : null;
+  const isGigReport = entry.slug === 'gig-economy-feasibility';
 
   return (
     <article className="group h-full flex flex-col">
@@ -459,8 +464,8 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </div>
       </Link>
 
-      {/* Right column — the problem-bubble figure, a sibling of the link so its
-         own hover/click interactions stay independent of card navigation. */}
+      {/* Right column — compact preview figure for reports that carry one, kept
+         a sibling of the link so interactions stay independent of navigation. */}
       {bubbles && (
         <div className="md:w-1/2 md:flex-shrink-0 p-5 md:p-6">
           <CommunityProblemMatrix
@@ -469,6 +474,11 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
             categories={bubbles.categories}
             series={bubbles.series}
           />
+        </div>
+      )}
+      {isGigReport && (
+        <div className="md:w-1/2 md:flex-shrink-0 p-7 md:p-10 md:border-l border-foreground/12 flex flex-col justify-center">
+          <GigShelfPreview />
         </div>
       )}
       </div>
@@ -494,6 +504,48 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </svg>
       </Link>
     </article>
+  );
+}
+
+function GigShelfPreview() {
+  const steps = gigEconomyReport.capacitySteps;
+  return (
+    <div>
+      <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#156144]">
+        National Digital Capacity Funnel · MoCTI 2025
+      </div>
+      <div className="mt-4 space-y-3">
+        {steps.map((s) => {
+          const isTerracotta = s.tone === 'terracotta';
+          return (
+            <div key={s.id} className="grid grid-cols-[126px_1fr_52px] gap-3 items-center">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-foreground/65 truncate">
+                {s.eyebrow.replace(/^\d+\s*·\s*/, '')}
+              </span>
+              <div className="h-2.5 bg-foreground/[0.08]">
+                <div
+                  className="h-full"
+                  style={{
+                    width: `${s.pct}%`,
+                    backgroundColor: isTerracotta ? '#C8442A' : '#156144',
+                  }}
+                />
+              </div>
+              <span
+                className="font-mono text-[11px] font-bold tabular-nums text-right"
+                style={{ color: isTerracotta ? '#C8442A' : '#156144' }}
+              >
+                {s.display}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-5 pt-3.5 border-t border-foreground/12 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/50 tabular-nums">
+        <span>Data cost: #15 / 16 West Africa</span>
+        <span className="text-[#156144] font-semibold">$1.70T global by 2031</span>
+      </div>
+    </div>
   );
 }
 
