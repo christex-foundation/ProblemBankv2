@@ -18,6 +18,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { SampleRegion } from '@/data/reports/gig-economy-feasibility';
+import { useAnchoredScrollIndex } from './useAnchoredScrollIndex';
 import {
   SL_DISTRICTS,
   SL_HUB_CITIES,
@@ -27,8 +28,6 @@ import {
 const EMERALD = '#156144';
 const SIGNAL = '#C8442A';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-
-const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
 interface CameraBox {
   x: number;
@@ -96,10 +95,13 @@ export function SierraLeoneStudySection({
   const svgRef = useRef<SVGSVGElement>(null);
   const ratiosRef = useRef<HTMLDivElement>(null);
 
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [manualLock, setManualLock] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [ratiosInView, setRatiosInView] = useState(false);
+  const [activeIdx, selectIndex] = useAnchoredScrollIndex({
+    trackRef,
+    count: regions.length,
+    reduced,
+  });
 
   // Smooth camera state (interpolates SVG viewBox directly without React re-renders)
   const camRef = useRef<CameraBox>({ ...(REGION_CAMERAS['Western Area'] ?? FULL_CAMERA) });
@@ -114,38 +116,6 @@ export function SierraLeoneStudySection({
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
-
-  // Scroll listener drives active region (0..4) across the pinned map runway
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || reduced) return;
-
-    const onScroll = () => {
-      if (manualLock) return;
-      const rect = track.getBoundingClientRect();
-      const span = Math.max(1, rect.height - window.innerHeight);
-      const progress = clamp(-rect.top / span, 0, 1);
-      const nextIdx = Math.min(regions.length - 1, Math.floor(progress * regions.length));
-      setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [regions.length, manualLock, reduced]);
-
-  // Release manual click lock once user scrolls meaningfully again
-  useEffect(() => {
-    if (!manualLock) return;
-    const startY = window.scrollY;
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - startY) > 70) {
-        setManualLock(false);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [manualLock]);
 
   // Smooth RAF camera glide whenever activeIdx changes (0% CPU once settled)
   useEffect(() => {
@@ -229,10 +199,7 @@ export function SierraLeoneStudySection({
 
   const handleSelectRegion = (regionName: string) => {
     const idx = regions.findIndex((r) => r.name === regionName);
-    if (idx >= 0) {
-      setManualLock(true);
-      setActiveIdx(idx);
-    }
+    if (idx >= 0) selectIndex(idx);
   };
 
   const activeRegion = regions[activeIdx] ?? regions[0];

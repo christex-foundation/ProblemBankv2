@@ -10,6 +10,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { useAnchoredScrollIndex } from './useAnchoredScrollIndex';
 
 interface TelecomYear {
   readonly year: number;
@@ -82,10 +83,6 @@ const YEAR_CAPTIONS: Record<number, { headline: string; body: string }> = {
   },
 };
 
-function clamp(v: number, lo = 0, hi = 1) {
-  return Math.min(hi, Math.max(lo, v));
-}
-
 function fmtK(k: number): string {
   return k >= 1000 ? `${(k / 1000).toFixed(2)}M` : `${k}K`;
 }
@@ -117,11 +114,15 @@ export function ConnectivityPipelineScene({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [yearIdx, setYearIdx] = useState(mobileInternetK.length - 1);
   const [focused, setFocused] = useState<InspectId | null>(null);
   const [inView, setInView] = useState(false);
-  const [manualLock, setManualLock] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [yearIdx, selectYear] = useAnchoredScrollIndex({
+    trackRef,
+    count: mobileInternetK.length,
+    reduced,
+    initialIndex: mobileInternetK.length - 1,
+  });
 
   useEffect(() => {
     if (typeof matchMedia === 'undefined') return;
@@ -131,38 +132,6 @@ export function ConnectivityPipelineScene({
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
-
-  // Scroll advances active year (2019 → 2023) smoothly across the pinned pipeline runway
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || reduced) return;
-
-    const onScroll = () => {
-      if (manualLock) return;
-      const rect = track.getBoundingClientRect();
-      const span = Math.max(1, rect.height - window.innerHeight);
-      const progress = clamp(-rect.top / span, 0, 1);
-      const nextIdx = Math.min(mobileInternetK.length - 1, Math.floor(progress * mobileInternetK.length));
-      setYearIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [mobileInternetK.length, manualLock, reduced]);
-
-  // Release manual click lock once the reader scrolls past it
-  useEffect(() => {
-    if (!manualLock) return;
-    const startY = window.scrollY;
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - startY) > 70) {
-        setManualLock(false);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [manualLock]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -366,8 +335,7 @@ export function ConnectivityPipelineScene({
                     role="tab"
                     aria-selected={sel}
                     onClick={() => {
-                      setManualLock(true);
-                      setYearIdx(idx);
+                      selectYear(idx);
                       setFocused(null);
                     }}
                     className={`px-2.5 sm:px-3 py-1 font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-colors cursor-pointer ${
