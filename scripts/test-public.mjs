@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 
 const base = process.env.TEST_URL || 'http://localhost:3000';
 const reports = ['community-needs-assessment', 'gig-economy-feasibility'];
-for (const path of ['/', '/library', '/terms', ...reports.map((s) => `/library/${s}`)]) {
+for (const path of ['/', '/library', '/library/upcoming', '/terms', ...reports.map((s) => `/library/${s}`)]) {
   const response = await fetch(new URL(path, base));
   assert.equal(response.status, 200, path);
 }
@@ -33,7 +33,7 @@ for (const path of [
 
 const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text();
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-assert.deepEqual(paths, ['/', '/library', ...reports.map((s) => `/library/${s}`), '/terms'].sort());
+assert.deepEqual(paths, ['/', '/library', '/library/upcoming', ...reports.map((s) => `/library/${s}`), '/terms'].sort());
 const robots = await (await fetch(new URL('/robots.txt', base))).text();
 assert.match(robots, /Disallow: \/api\//);
 assert.match(robots, /Sitemap: https?:\/\/.*\/sitemap.xml/);
@@ -49,11 +49,28 @@ try {
   page.on('request', (request) => {
     if (new URL(request.url()).pathname.startsWith('/api/auth')) authRequests.push(request.url());
   });
-  for (const path of ['/', '/library', '/terms', ...reports.map((s) => `/library/${s}`)]) {
+  for (const path of ['/', '/library', '/library/upcoming', '/terms', ...reports.map((s) => `/library/${s}`)]) {
     await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' });
     assert.ok(await page.locator('main').innerText(), `Public content renders: ${path}`);
     assert.equal(await page.locator('a[href="/signin"], a[href="/feed"]').count(), 0, path);
   }
+  await page.goto(new URL('/library', base).href, { waitUntil: 'networkidle' });
+  const upcomingLink = page.getByRole('link', { name: 'View upcoming reports' });
+  const shelf = page.locator('ul').filter({ has: page.locator('a[href="/library/gig-economy-feasibility"]') });
+  assert.ok(await upcomingLink.evaluate((link, shelf) =>
+    Boolean(shelf.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING),
+    await shelf.elementHandle()), 'Upcoming link follows the published reports');
+  await upcomingLink.click();
+  await page.waitForURL(new URL('/library/upcoming', base).href);
+  assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Upcoming reports');
+  assert.ok(await page.getByRole('heading', { name: 'No reports announced yet.' }).isVisible());
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Upcoming page fits ${width}px`);
+  }
+  await page.getByRole('link', { name: 'Browse published reports' }).click();
+  await page.waitForURL(new URL('/library', base).href);
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(new URL('/library/community-needs-assessment', base).href, { waitUntil: 'networkidle' });
   const bloom = await page.evaluate(async () => {
     const chart = document.querySelector('svg[aria-label^="Problems named"]');

@@ -15,7 +15,7 @@
 Deploy through the project's normal reviewed deployment process. This document
 does not authorize a production deployment or infrastructure changes.
 
-- Confirm `/`, `/library`, both research reports, and `/terms` load.
+- Confirm `/`, `/library`, `/library/upcoming`, both research reports, and `/terms` load.
 - Confirm `/api/health` returns 200 with `ok: true`. This is application liveness,
   not a database readiness check.
 - Confirm `/sitemap.xml` contains the public library and report URLs, not `/feed`.
