@@ -15,7 +15,6 @@ export function SuggestTopicForm() {
       className="bg-paper border border-foreground/15 p-6 md:p-8"
       action="/api/suggestions"
       method="post"
-      encType="multipart/form-data"
       aria-label="Suggest a research topic"
       aria-busy={sending}
       onChange={() => setFeedback('')}
@@ -29,7 +28,8 @@ export function SuggestTopicForm() {
         try {
           const response = await fetch('/api/suggestions', {
             method: 'POST',
-            body: values,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(values)),
           });
           const result = await response.json();
           if (response.ok && result.ok === true) {
@@ -67,28 +67,6 @@ export function SuggestTopicForm() {
           <p id="elaboration-hint" className="mt-2 text-xs leading-relaxed text-muted">A few sentences are enough. Please avoid sensitive personal details.</p>
         </div>
 
-        <div className="mt-5">
-          <label htmlFor="attachments" className="text-sm font-medium">Supporting files <span className="font-normal text-muted">(optional)</span></label>
-          <input
-            id="attachments"
-            name="attachments"
-            type="file"
-            multiple
-            accept=".pdf,.doc,.docx"
-            aria-describedby="attachments-hint"
-            className={`${fieldClass} text-sm file:mr-4 file:border-0 file:bg-shelf file:px-3 file:py-2 file:text-foreground file:cursor-pointer`}
-            onChange={(event) => {
-              const input = event.currentTarget;
-              const files = Array.from(input.files ?? []);
-              const tooLarge = files.length > 3
-                || files.reduce((total, file) => total + file.size, 0) > 3 * 1024 * 1024;
-              input.setCustomValidity(tooLarge ? 'Choose up to 3 files. Maximum upload size: 3 MB.' : '');
-              input.reportValidity();
-            }}
-          />
-          <p id="attachments-hint" className="mt-2 text-xs leading-relaxed text-muted">PDF or Word (.doc, .docx). Up to 3 files. Maximum upload size: 3 MB.</p>
-        </div>
-
         <fieldset className="mt-7 border-t border-foreground/15 pt-5">
           <legend className="sr-only">Optional name and contact details</legend>
           <h3 className="text-sm font-medium">Stay in touch <span className="font-normal text-muted">(optional)</span></h3>
@@ -111,7 +89,7 @@ export function SuggestTopicForm() {
 
         <div className="mt-7 border-t border-foreground/15 pt-5">
           <p className="mb-4 text-xs leading-relaxed text-muted">
-            Your suggestion, files, and any contact details are shared privately with Christex through our service providers. Read our <Link href="/terms#privacy" className="underline underline-offset-4 hover:text-foreground">privacy policy</Link>.
+            Your suggestion and any contact details are shared privately with Christex through our service providers. Read our <Link href="/terms#privacy" className="underline underline-offset-4 hover:text-foreground">privacy policy</Link>.
           </p>
           <button type="submit" disabled={sending} className="w-full sm:w-auto inline-flex items-center justify-center gap-6 bg-accent text-paper hover:bg-foreground focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 transition-soft disabled:opacity-60 disabled:cursor-wait px-6 py-3 text-sm font-medium">
             {sending ? 'Sending…' : 'Send suggestion'} <FiArrowUpRight size={18} aria-hidden />

@@ -111,7 +111,7 @@ const SECTIONS: Part[] = [
       {
         heading: 'Information we collect',
         paras: [
-          'The public library does not offer user accounts or sign-in. If you suggest a research topic, we receive the topic and any explanation, supporting files, name, email address, or phone number you choose to provide. Only the topic is required.',
+          'The public library does not offer user accounts or sign-in. If you suggest a research topic, we receive the topic and any explanation, name, email address, or phone number you choose to provide. Only the topic is required.',
           'If you contact Christex Foundation by email, we receive the contact details and information you choose to send.',
           'Hosting providers may process technical information such as IP addresses, requested pages, and browser details to deliver the site and maintain security.',
         ],
@@ -126,7 +126,7 @@ const SECTIONS: Part[] = [
       {
         heading: 'Sharing of information',
         paras: [
-          'We do not sell your personal information or publish your research suggestions. We use hosting and private communication service providers to operate the site and deliver suggestions to the Christex team. These providers process submission content and any optional contact details you supply. We may also share information where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
+          'We do not sell your personal information or publish your research suggestions. We use hosting and private data storage service providers to operate the site and store suggestions for the Christex team. These providers process submission content and any optional contact details you supply. We may also share information where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
         ],
       },
       {

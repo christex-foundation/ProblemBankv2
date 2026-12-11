@@ -10,15 +10,13 @@ export async function POST(request: Request) {
     return error('Please submit your suggestion through this website.', 403);
   }
   const contentType = request.headers.get('content-type') ?? '';
-  const multipart = contentType.split(';')[0].trim() === 'multipart/form-data';
-  if (!multipart && contentType.split(';')[0].trim() !== 'application/json') {
+  if (contentType.split(';')[0].trim() !== 'application/json') {
     return error('Please submit the suggestion form.', 415);
   }
 
   const reader = request.body?.getReader();
   if (!reader) return error('Please enter a topic.', 400);
   let input: unknown;
-  let attachments: File[] = [];
   try {
     const chunks: Uint8Array<ArrayBuffer>[] = [];
     let size = 0;
@@ -26,24 +24,13 @@ export async function POST(request: Request) {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > (multipart ? 3 * 1024 * 1024 + 16384 : 16384)) {
+      if (size > 16384) {
         await reader.cancel();
-        return error('Your suggestion is too large. Attachments must total 3 MB or less.', 413);
+        return error('Your suggestion is too large. Please shorten it.', 413);
       }
       chunks.push(value);
     }
-    const body = new Blob(chunks);
-    if (multipart) {
-      const form = await new Response(body, { headers: { 'Content-Type': contentType } }).formData();
-      const files = form.getAll('attachments');
-      if (files.some((file) => !(file instanceof File))) return error('Please choose PDF or Word files.', 400);
-      attachments = (files as File[]).filter((file) => file.name !== '' || file.size !== 0);
-      form.delete('attachments');
-      if ([...form.keys()].some((key) => form.getAll(key).length !== 1)) return error('Please check the form fields.', 400);
-      input = Object.fromEntries(form);
-    } else {
-      input = JSON.parse(await body.text());
-    }
+    input = JSON.parse(await new Blob(chunks).text());
   } catch {
     return error('We couldn’t read your suggestion. Please check the form.', 400);
   } finally {
@@ -69,65 +56,33 @@ export async function POST(request: Request) {
     return error('Please enter a valid email address or leave it blank.', 400);
   }
 
-  if (attachments.length > 3
-    || attachments.reduce((total, file) => total + file.size, 0) > 3 * 1024 * 1024) {
-    return error('Choose up to 3 files. Maximum upload size: 3 MB.', 413);
-  }
-  for (const file of attachments) {
-    const bytes = Buffer.from(await file.arrayBuffer());
-    const extension = file.name.split('.').pop()?.toLowerCase();
-    // Signature checks reject obvious mismatches; attachments are not malware-scanned.
-    const valid = extension === 'pdf' ? bytes.subarray(0, 5).toString() === '%PDF-'
-      : extension === 'doc' ? bytes.subarray(0, 8).equals(Buffer.from('d0cf11e0a1b11ae1', 'hex'))
-      : extension === 'docx' && bytes.subarray(0, 4).equals(Buffer.from('504b0304', 'hex'))
-        && bytes.includes(Buffer.from('[Content_Types].xml')) && bytes.includes(Buffer.from('word/document.xml'))
-        && !bytes.includes(Buffer.from('vbaProject.bin'));
-    if (!valid) return error('Attachments must be PDF or Word (.doc, .docx) files with matching contents.', 400);
-  }
-
   // This route owns delivery. Never import its configuration into a client component.
-  let destination: URL;
+  const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_URL ?? '';
+  const secret = process.env.GOOGLE_APPS_SCRIPT_SECRET ?? '';
   try {
-    destination = new URL(process.env.DISCORD_WEBHOOK_URL ?? '');
-    if (destination.origin !== 'https://discord.com'
-      || !/^\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+$/.test(destination.pathname)
-      || destination.username || destination.password || destination.hash) {
+    const url = new URL(scriptUrl);
+    if (!secret
+      || url.origin !== 'https://script.google.com'
+      || !/^\/macros\/s\/[\w-]+\/exec$/.test(url.pathname)
+      || url.search || url.hash || url.username || url.password) {
       return error(unavailable, 503);
     }
-    destination.search = '?wait=true';
   } catch {
     return error(unavailable, 503);
   }
 
   try {
-    const payload = JSON.stringify({
-      allowed_mentions: { parse: [] },
-      embeds: [{
-        title: values.topic,
-        description: values.elaboration || 'No additional details provided.',
-        fields: [
-          { name: 'Name', value: values.name || 'Not provided', inline: true },
-          { name: 'Email', value: values.email || 'Not provided', inline: true },
-          { name: 'Phone', value: values.phone || 'Not provided', inline: true },
-        ],
-      }],
-    });
-    const delivery = new FormData();
-    delivery.set('payload_json', payload);
-    attachments.forEach((file, index) => {
-      const filename = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-120);
-      delivery.append(`files[${index}]`, file, filename);
-    });
-    const response = await fetch(destination, {
+    const response = await fetch(scriptUrl, {
       method: 'POST',
-      redirect: 'error',
-      signal: AbortSignal.timeout(8000),
-      body: delivery,
+      // Apps Script redirects its JSON receipt to script.googleusercontent.com.
+      redirect: 'follow',
+      signal: AbortSignal.timeout(20000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret, ...values }),
     });
     if (!response.ok) return error(unavailable, 503);
-    const receipt: unknown = await response.json();
-    if (!receipt || typeof receipt !== 'object' || !('id' in receipt)
-      || typeof receipt.id !== 'string' || !receipt.id) throw new Error('Unconfirmed delivery');
+    const receipt = await response.json();
+    if (receipt?.ok !== true) return error(unavailable, 503);
     return Response.json({ ok: true });
   } catch {
     // A timed-out request may already have arrived. Do not retry automatically.

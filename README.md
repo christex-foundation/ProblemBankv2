@@ -10,8 +10,9 @@ and the build registry have been retired. Their pages and API endpoints return 4
 Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
 No database is required. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
-For private suggestions, set the server-only `DISCORD_WEBHOOK_URL` secret.
-See [webhook setup](LAUNCH_RUNBOOK.md#connect-the-private-suggestion-webhook).
+For suggestions, configure the server-only Apps Script URL and shared secret.
+The script saves responses to Google Sheets without Google Cloud setup or a third-party connector.
+See [Google Sheets setup](LAUNCH_RUNBOOK.md#connect-google-sheets).
 
 ## Content
 
