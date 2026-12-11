@@ -9,9 +9,9 @@ and the build registry have been retired. Their pages and API endpoints return 4
 
 Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-No database or service credentials are required. The only optional environment
-variable is `NEXT_PUBLIC_BASE_URL`, used for sitemap and robots URLs. See
-`.env.local.example`.
+No database is required. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
+Report notification signups use private Airtable storage; see
+[setup instructions](LAUNCH_RUNBOOK.md#connect-report-signups-to-airtable).
 
 ## Content
 

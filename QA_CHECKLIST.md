@@ -11,10 +11,11 @@
 - [ ] Landing page renders; hero pauses off-screen and resumes when revisited.
 - [ ] Reduced motion keeps the hero static; no grain overlay is present.
 - [ ] Library index lists both research reports; filters and clear-filter links work.
-- [ ] “View upcoming reports” appears below the published reports; it and the return link work, and `/library/upcoming` shows the announcement empty state.
+- [ ] “View upcoming reports” appears below the published reports; it and the return link work.
 - [ ] Library shows entry and sector counts, not retired builder-registration counts.
 - [ ] Both research reports render their charts, figures, and scroll reveals.
-- [ ] Terms & Privacy no longer promises accounts or user submissions.
+- [ ] Upcoming reports lists AI readiness in review; notification signups save privately to Airtable.
+- [ ] Terms & Privacy covers report signup storage in Airtable and removal requests.
 - [ ] Unknown slugs and retired auth, feed, and profile URLs show the custom 404.
 - [ ] Retired API paths reject GET and write requests with 404, rather than accepting anonymous writes.
 

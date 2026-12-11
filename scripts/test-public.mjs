@@ -63,7 +63,7 @@ try {
   await upcomingLink.click();
   await page.waitForURL(new URL('/library/upcoming', base).href);
   assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Upcoming reports');
-  assert.ok(await page.getByRole('heading', { name: 'No reports announced yet.' }).isVisible());
+  assert.ok(await page.getByRole('heading', { name: 'AI Readiness Report' }).isVisible());
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Upcoming page fits ${width}px`);
