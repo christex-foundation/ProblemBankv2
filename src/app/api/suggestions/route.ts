@@ -1,5 +1,6 @@
 const limits = { topic: 200, elaboration: 2000, name: 150, email: 254, phone: 50, website: 200 };
 const unavailable = 'We couldn’t send your suggestion right now. Please try again later.';
+const unconfirmed = 'We couldn’t confirm delivery. Please wait before trying again to avoid sending it twice.';
 
 function error(message: string, status: number) {
   return Response.json({ error: message }, { status });
@@ -57,35 +58,37 @@ export async function POST(request: Request) {
   }
 
   // This route owns delivery. Never import its configuration into a client component.
-  const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_URL ?? '';
-  const secret = process.env.GOOGLE_APPS_SCRIPT_SECRET ?? '';
-  try {
-    const url = new URL(scriptUrl);
-    if (!secret
-      || url.origin !== 'https://script.google.com'
-      || !/^\/macros\/s\/[\w-]+\/exec$/.test(url.pathname)
-      || url.search || url.hash || url.username || url.password) {
-      return error(unavailable, 503);
-    }
-  } catch {
+  const token = process.env.AIRTABLE_TOKEN?.trim();
+  const baseId = process.env.AIRTABLE_BASE_ID?.trim() ?? '';
+  const tableId = process.env.AIRTABLE_TABLE_ID?.trim() ?? '';
+  if (!token || !/^app[a-zA-Z0-9]+$/.test(baseId) || !/^tbl[a-zA-Z0-9]+$/.test(tableId)) {
     return error(unavailable, 503);
   }
 
   try {
-    const response = await fetch(scriptUrl, {
+    const response = await fetch(`https://api.airtable.com/v0/${baseId}/${tableId}`, {
       method: 'POST',
-      // Apps Script redirects its JSON receipt to script.googleusercontent.com.
-      redirect: 'follow',
+      redirect: 'error',
       signal: AbortSignal.timeout(20000),
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret, ...values }),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        fields: {
+          Topic: values.topic,
+          Explanation: values.elaboration,
+          Name: values.name,
+          Email: values.email,
+          Phone: values.phone,
+          'Submitted at': new Date().toISOString(),
+          Status: 'New',
+        },
+      }),
     });
     if (!response.ok) return error(unavailable, 503);
     const receipt = await response.json();
-    if (receipt?.ok !== true) return error(unavailable, 503);
+    if (typeof receipt?.id !== 'string' || !receipt.id) return error(unconfirmed, 504);
     return Response.json({ ok: true });
   } catch {
     // A timed-out request may already have arrived. Do not retry automatically.
-    return error('We couldn’t confirm delivery. Please wait before trying again to avoid sending it twice.', 504);
+    return error(unconfirmed, 504);
   }
 }
