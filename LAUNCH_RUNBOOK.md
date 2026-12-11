@@ -12,7 +12,7 @@
 
 ## Connect Google Sheets
 
-The website form stays unchanged. Its API sends submissions to a small script attached to your Google Sheet. No Google Cloud project, service account, Google Form, or third-party login is needed.
+The website sends suggestions to an Apps Script attached to your Google Sheet.
 
 1. Create a spreadsheet. At the **bottom-left of the cell grid**, double-click the worksheet tab (usually **Sheet1**), rename it to **Suggestions**, and press Enter. This is the worksheet tab, **not the spreadsheet title at the top**. The name must match exactly, including capitalization and no extra spaces. Set row 1 to **Submitted at | Topic | Explanation | Name | Email | Phone | Status** in columns A–G.
 2. In the Sheet, open **Extensions → Apps Script**. Replace the starter code with the contents of [`scripts/google-sheets-receiver.gs`](scripts/google-sheets-receiver.gs) and save.
@@ -25,16 +25,9 @@ The website form stays unchanged. Its API sends submissions to a small script at
 
 The web app must be reachable by **Anyone**, but the receiver rejects requests without the shared secret. The Sheet does not need public sharing; restrict its access because submissions may include contact details. No browser code receives the secret.
 
-For later script edits, use **Deploy → Manage deployments → Edit → New version → Deploy** to update the existing URL. Use a separate test Sheet and deployment for previews. Apps Script has execution quotas; configure shared hosting/firewall rate limiting for `POST /api/suggestions` before public launch. Remove obsolete `GOOGLE_SERVICE_ACCOUNT_JSON`, `GOOGLE_SHEETS_SPREADSHEET_ID`, and `DISCORD_WEBHOOK_URL` website settings after switching over.
+For later script edits, use **Deploy → Manage deployments → Edit → New version → Deploy** to update the existing URL. Use a separate test Sheet and deployment for previews. Apps Script has execution quotas; configure shared hosting/firewall rate limiting for `POST /api/suggestions` before public launch.
 
 Only the topic is required. File uploads are not supported. Keep suggestions private and delete personal details when no longer needed. An unconfirmed submission may already be saved, so do not retry automatically.
-
-### Troubleshooting
-
-- **Missing Suggestions tab:** the receiver does not create or rename tabs. A spreadsheet titled “Suggestions” with a worksheet still named “Sheet1” will not work. Rename the bottom worksheet tab to **Suggestions** in the spreadsheet identified by `SPREADSHEET_ID`. A tab rename does not require redeploying the script.
-- **Running doPost manually:** do not click Run on `doPost` in the Apps Script editor. It requires request data supplied by the website. Opening the deployed URL in a browser sends GET instead of POST and reports that `doGet` is missing; that is not a submission test.
-- **Google rejects a submission:** open **Apps Script → Executions**, select the `doPost` execution at the submission time, and look for `Suggestion failed:`. The script catches errors, so **Completed** alone does not mean a row was saved. Verify both Script properties, the exact tab name, and that the deployed version contains the saved code. Never share the secret in logs or screenshots.
-- **Local connection failure:** this network produced `ETIMEDOUT` for IPv4 and `ENETUNREACH` for IPv6 with Node's default 250 ms connection-attempt window. `npm run dev` now allows two seconds per connection attempt. It does not retry submissions. If the same issue occurs with a custom start command, add Node's `--network-family-autoselection-attempt-timeout=2000` flag. Check the Sheet before resubmitting an unconfirmed request.
 
 ## Deployment and smoke checks
 

@@ -11,7 +11,7 @@ Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
 No database is required. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
 For suggestions, configure the server-only Apps Script URL and shared secret.
-The script saves responses to Google Sheets without Google Cloud setup or a third-party connector.
+The script saves suggestions to Google Sheets.
 See [Google Sheets setup](LAUNCH_RUNBOOK.md#connect-google-sheets).
 
 ## Content
