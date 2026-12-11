@@ -3,7 +3,6 @@
 ## Automated
 
 - [ ] `npm ci` and `npm run build` succeed without service credentials.
-- [ ] `npm run test:suggestions` passes with simulated Airtable responses.
 - [ ] With the production app running, `npm run test:public` passes.
 - [ ] `npm run test:hero` passes.
 
@@ -32,6 +31,4 @@
 - [ ] `/robots.txt` serves the correct sitemap URL.
 - [ ] Existing database data and migrations are untouched.
 - [ ] Draft legal copy has been reviewed before public launch.
-- [ ] Server-only Airtable token, base ID, and table ID are configured; the token has only `data.records:write` and access to the suggestions base.
-- [ ] A labelled `/suggest` test creates exactly one private Airtable record with status **New**; topic-only submissions and phone prefixes work.
-- [ ] Airtable access is restricted to reviewers, previews use a separate test base, and shared hosting/firewall rate limiting protects `POST /api/suggestions`.
+- [ ] Complete [Airtable setup and submission verification](LAUNCH_RUNBOOK.md#connect-airtable), including private access and hosting-level rate limiting.

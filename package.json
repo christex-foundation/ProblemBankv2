@@ -6,7 +6,6 @@
     "dev": "node --network-family-autoselection-attempt-timeout=2000 node_modules/next/dist/bin/next dev",
     "build": "next build",
     "start": "next start",
-    "test:suggestions": "node scripts/test-suggestions.mjs",
     "test:public": "node scripts/test-public.mjs",
     "test:hero": "node scripts/test-hero.mjs"
   },

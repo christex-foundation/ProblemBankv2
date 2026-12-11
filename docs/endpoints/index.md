@@ -4,8 +4,7 @@ The application is a public, locally sourced research library with private topic
 
 - `GET /api/health`: application liveness; see [health.md](./health.md).
 - `POST /api/suggestions`: private text-only research suggestions stored in Airtable.
-  Requires server-only `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, and `AIRTABLE_TABLE_ID`;
-  returns `{ ok: true }` only after Airtable confirms a saved record ID.
+  Returns `{ ok: true }` only after Airtable confirms a saved record ID.
   Delivery failures return 503; unconfirmed delivery returns 504 without automatic retries.
   See [Airtable setup](../../LAUNCH_RUNBOOK.md#connect-airtable).
 

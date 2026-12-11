@@ -10,9 +10,7 @@ and the build registry have been retired. Their pages and API endpoints return 4
 Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
 No database is required. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
-For suggestions, configure the server-only `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`,
-and `AIRTABLE_TABLE_ID`. The server saves suggestions to a private Airtable table.
-See [Airtable setup](LAUNCH_RUNBOOK.md#connect-airtable).
+Suggestions use private Airtable storage; see [setup instructions](LAUNCH_RUNBOOK.md#connect-airtable).
 
 ## Content
 
@@ -27,7 +25,6 @@ is still used by the community report's interactive problem matrix.
 
 - `npm run build`: production build, including route generation and TypeScript checks.
 - `npm start`: serve the production build.
-- `npm run test:suggestions`: suggestion validation and delivery with simulated Airtable responses; requires Node.js 22.18+ or 24+ and no credentials.
 - `npm run test:public`: public routes, retired endpoints, health, sitemap, filters, and no auth requests.
 - `npm run test:hero`: hero pause/resume, reduced motion, resize, and grain removal.
 
