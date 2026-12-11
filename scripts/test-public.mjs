@@ -33,7 +33,7 @@ for (const path of [
 
 const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text();
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-assert.deepEqual(paths, ['/', '/library', ...reports.map((s) => `/library/${s}`), '/terms'].sort());
+assert.deepEqual(paths, ['/', '/library', '/library/upcoming', ...reports.map((s) => `/library/${s}`), '/terms'].sort());
 const robots = await (await fetch(new URL('/robots.txt', base))).text();
 assert.match(robots, /Disallow: \/api\//);
 assert.match(robots, /Sitemap: https?:\/\/.*\/sitemap.xml/);
@@ -54,6 +54,70 @@ try {
     assert.ok(await page.locator('main').innerText(), `Public content renders: ${path}`);
     assert.equal(await page.locator('a[href="/signin"], a[href="/feed"]').count(), 0, path);
   }
+  await page.goto(new URL('/library', base).href, { waitUntil: 'networkidle' });
+  await page.getByRole('link', { name: 'View upcoming reports' }).click();
+  await page.waitForURL(new URL('/library/upcoming', base).href);
+  const firstReport = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'AI Readiness Report' }) });
+  assert.equal(await page.getByRole('article').count(), 1, 'Only the confirmed project is listed');
+  assert.ok(await firstReport.getByText('In review', { exact: true }).isVisible());
+  assert.equal(await page.getByText('Illustrative preview.', { exact: true }).count(), 0);
+  const trigger = firstReport.getByRole('button', { name: 'Notify me when published' });
+  const dialog = page.getByRole('dialog', { name: 'Notify me when published' });
+  const email = dialog.getByLabel('Email address');
+  assert.equal(await dialog.count(), 0, 'Signup starts closed');
+  const submissions = [];
+  const trackSubmission = (request) => {
+    if (request.method() === 'POST' || request.url().includes('airtable.com')) submissions.push(request.url());
+  };
+  let acceptSignup = false;
+  await page.route('**/api/report-subscriptions', async (route) => {
+    assert.deepEqual(route.request().postDataJSON(), {
+      email: 'reader@example.com', reportId: 'ai-readiness', website: '',
+    });
+    await route.fulfill({
+      status: acceptSignup ? 200 : 503,
+      contentType: 'application/json',
+      body: JSON.stringify(acceptSignup ? { ok: true } : { error: 'Signup storage is unavailable. Please try again later.' }),
+    });
+  });
+  page.on('request', trackSubmission);
+  await trigger.focus();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+  const reportPosition = await firstReport.boundingBox();
+  await page.keyboard.press('Enter');
+  await email.waitFor({ state: 'visible' });
+  assert.equal(await email.evaluate((input) => document.activeElement === input), true, 'Modal focuses email');
+  assert.deepEqual(await firstReport.boundingBox(), reportPosition, 'Opening signup does not shift reports');
+  await dialog.getByRole('button', { name: 'Close notification signup', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await email.evaluate((input) => document.activeElement === input), true, 'Modal traps focus');
+  await email.fill('invalid-email');
+  await dialog.getByRole('button', { name: 'Notify me', exact: true }).click();
+  assert.equal(await email.evaluate((input) => input.validity.valid), false);
+  assert.equal(await dialog.getByRole('status').innerText(), '');
+  assert.equal(submissions.length, 0, 'Invalid email never submits');
+  await email.fill('reader@example.com');
+  await dialog.getByRole('button', { name: 'Notify me', exact: true }).click();
+  await dialog.getByRole('status').getByText('Signup storage is unavailable.', { exact: false }).waitFor();
+  assert.equal(await email.inputValue(), 'reader@example.com', 'Failure preserves email');
+  acceptSignup = true;
+  await dialog.getByRole('button', { name: 'Notify me', exact: true }).click();
+  await dialog.getByRole('status').getByText('You’re on the list', { exact: false }).waitFor();
+  assert.match(await dialog.getByRole('status').innerText(), /AI Readiness Report/);
+  assert.equal(await dialog.getByRole('button', { name: 'Subscribed', exact: true }).isDisabled(), true, 'Success prevents repeat submissions');
+  await page.keyboard.press('Escape');
+  assert.equal(await dialog.count(), 0, 'Escape closes signup');
+  assert.equal(await trigger.evaluate((button) => document.activeElement === button), true, 'Focus returns to trigger');
+  await trigger.click();
+  assert.ok(await dialog.getByText('AI Readiness Report', { exact: true }).isVisible(), 'Signup identifies selected report');
+  assert.equal(await dialog.getByRole('button', { name: 'Subscribed', exact: true }).isDisabled(), true, 'Reopening does not allow duplicate signup');
+  assert.equal(await dialog.getByLabel('Email address').inputValue(), '', 'Email is not kept after closing');
+  await dialog.getByRole('button', { name: 'Close notification signup', exact: true }).click();
+  assert.equal(await dialog.count(), 0, 'Close button dismisses signup');
+  assert.equal(submissions.length, 2, 'One rejected and one accepted signup');
+  assert.ok(submissions.every((url) => new URL(url).pathname === '/api/report-subscriptions'), 'Browser never calls Airtable directly');
+  page.off('request', trackSubmission);
+  await page.unroute('**/api/report-subscriptions');
   await page.goto(new URL('/library/community-needs-assessment', base).href, { waitUntil: 'networkidle' });
   const bloom = await page.evaluate(async () => {
     const chart = document.querySelector('svg[aria-label^="Problems named"]');

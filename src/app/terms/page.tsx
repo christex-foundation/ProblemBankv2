@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 // Hardcoded so the legal document carries a fixed effective date rather than
 // being stamped with whatever date it happens to be rendered on.
-const LAST_UPDATED = '7 December 2026';
+const LAST_UPDATED = '11 December 2026';
 
 const CONTACT_EMAIL = 'hello@christex.foundation';
 
@@ -111,7 +111,7 @@ const SECTIONS: Part[] = [
       {
         heading: 'Information we collect',
         paras: [
-          'The public library does not offer user accounts, sign-in, or forms for submitting content.',
+          'The public library does not offer user accounts or sign-in. If you request a report publication notification, we collect your email address, the report you selected, and the time of your request.',
           'If you contact Christex Foundation by email, we receive the contact details and information you choose to send.',
           'Hosting providers may process technical information such as IP addresses, requested pages, and browser details to deliver the site and maintain security.',
         ],
@@ -120,12 +120,14 @@ const SECTIONS: Part[] = [
         heading: 'How we use information',
         paras: [
           'We use information to provide and maintain Problem Bank, respond to enquiries, keep the site secure, prevent abuse, and comply with our legal obligations.',
+          'We use report notification signups only to contact you when the selected report is published. A signup does not subscribe you to a general mailing list.',
         ],
       },
       {
         heading: 'Sharing of information',
         paras: [
           'We do not sell your personal information. We may share it with service providers who help us operate Problem Bank (for example hosting and infrastructure providers), bound by confidentiality obligations, and where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
+          'Report notification signups are stored privately in Airtable for Christex Foundation to manage.',
         ],
       },
       {
@@ -138,6 +140,7 @@ const SECTIONS: Part[] = [
         heading: 'Data retention',
         paras: [
           'We keep correspondence and operational information only as needed to respond to enquiries, operate the service, meet legal obligations, resolve disputes, and enforce our agreements.',
+          'We keep report notification details until the publication notification has been handled or you ask us to remove your signup. Contact hello@christex.foundation to withdraw your request.',
         ],
       },
       {
