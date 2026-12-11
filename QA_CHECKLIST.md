@@ -11,6 +11,7 @@
 - [ ] Landing page renders; hero pauses off-screen and resumes when revisited.
 - [ ] Reduced motion keeps the hero static; no grain overlay is present.
 - [ ] Library index lists both research reports; filters and clear-filter links work.
+- [ ] “View upcoming reports” appears below the published reports; it and the return link work.
 - [ ] Library shows entry and sector counts, not retired builder-registration counts.
 - [ ] Both research reports render their charts, figures, and scroll reveals.
 - [ ] Upcoming reports lists AI readiness in review; notification signups save privately to Airtable.
@@ -20,7 +21,7 @@
 
 ## Responsive and accessible
 
-- [ ] Inspect landing, library, and reports on desktop and mobile with no horizontal overflow.
+- [ ] Inspect landing, library, upcoming, and reports on desktop and mobile with no horizontal overflow.
 - [ ] Links and filters work by keyboard and show visible focus.
 - [ ] Navigation, labels, and main content remain readable with reduced motion.
 - [ ] No runtime errors or auth-session requests appear in the browser.
@@ -28,7 +29,7 @@
 ## Operations
 
 - [ ] `/api/health` reports application liveness without database or auth secrets.
-- [ ] `/sitemap.xml` lists `/`, `/library`, `/terms`, and both report URLs.
+- [ ] `/sitemap.xml` lists `/`, `/library`, `/library/upcoming`, `/terms`, and both report URLs.
 - [ ] `/robots.txt` serves the correct sitemap URL.
 - [ ] Existing database data and migrations are untouched.
 - [ ] Draft legal copy has been reviewed before public launch.
