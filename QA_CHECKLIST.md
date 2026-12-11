@@ -13,9 +13,7 @@
 - [ ] Library index lists both research reports; filters and clear-filter links work.
 - [ ] Library shows entry and sector counts, not retired builder-registration counts.
 - [ ] Both research reports render their charts, figures, and scroll reveals.
-- [ ] Upcoming reports open a report-specific notification modal without shifting the list.
-- [ ] Signup rejects invalid emails, shows a saving state, and confirms only after storage succeeds.
-- [ ] Failed signup preserves the email; Escape, backdrop, and close button dismiss the modal.
+- [ ] Upcoming reports lists AI readiness in review; notification signups save privately to Airtable.
 - [ ] Terms & Privacy covers report signup storage in Airtable and removal requests.
 - [ ] Unknown slugs and retired auth, feed, and profile URLs show the custom 404.
 - [ ] Retired API paths reject GET and write requests with 404, rather than accepting anonymous writes.
@@ -30,7 +28,7 @@
 ## Operations
 
 - [ ] `/api/health` reports application liveness without database or auth secrets.
-- [ ] `/sitemap.xml` lists `/`, `/library`, `/library/upcoming`, `/terms`, and both report URLs.
+- [ ] `/sitemap.xml` lists `/`, `/library`, `/terms`, and both report URLs.
 - [ ] `/robots.txt` serves the correct sitemap URL.
 - [ ] Existing database data and migrations are untouched.
 - [ ] Draft legal copy has been reviewed before public launch.

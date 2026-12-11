@@ -26,18 +26,12 @@ Set `AIRTABLE_SUBSCRIPTIONS_TABLE_ID` to that table's `tbl…` ID in `.env.local
 and in the hosting environment, then restart or use the next approved deployment.
 Do not reuse the suggestions table's `AIRTABLE_TABLE_ID`.
 
-- The modal calls `POST /api/report-subscriptions`. Success requires an Airtable record ID.
-- Missing configuration or Airtable rejection shows an error and preserves the email.
-- Timeouts may have saved a row. Check Airtable before retrying; nothing retries automatically.
-- Each successful signup creates a row. Repeated signups can create duplicates; this endpoint does not verify email ownership.
-- Keep the upcoming report catalog current. Report IDs are internal catalog keys only; Airtable stores the report title.
-- Configure shared hosting/firewall rate limiting for `POST /api/report-subscriptions`. The origin check and spam trap do not replace it.
-- Restrict table access to the team. Honor removal requests and delete signup details after handling the publication notification.
+Submit once through `/library/upcoming` and confirm the email, report title, and
+timestamp appear in Airtable. An unconfirmed signup may already be saved; check
+the table before retrying. Repeated signups can create duplicate rows.
 
-Verify with `node scripts/test-report-subscriptions.mjs` and `npm run test:public`.
-These checks mock delivery and do not create live Airtable records. A live smoke
-test still needs a designated test address and confirmation of the saved row.
-Email delivery belongs to the team and is outside this feature.
+Keep the table private and configure hosting-level rate limiting for
+`POST /api/report-subscriptions` before launch. The team handles email delivery.
 
 ## Deployment and smoke checks
 

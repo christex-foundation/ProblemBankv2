@@ -9,9 +9,9 @@ and the build registry have been retired. Their pages and API endpoints return 4
 
 Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-No credentials are required to browse or build the site. Report notification
-signups need server-only Airtable settings; see `.env.local.example` and the
-setup steps in `LAUNCH_RUNBOOK.md`. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
+No database is required. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
+Report notification signups use private Airtable storage; see
+[setup instructions](LAUNCH_RUNBOOK.md#connect-report-signups-to-airtable).
 
 ## Content
 
@@ -28,7 +28,6 @@ is still used by the community report's interactive problem matrix.
 - `npm start`: serve the production build.
 - `npm run test:public`: public routes, retired endpoints, health, sitemap, filters, and no auth requests.
 - `npm run test:hero`: hero pause/resume, reduced motion, resize, and grain removal.
-- `node scripts/test-report-subscriptions.mjs`: signup validation and Airtable delivery with mocked responses; no live writes.
 
 Browser checks require a running app and Playwright Chromium (`npx playwright install chromium`).
 Set `TEST_URL` to test another origin and `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use
