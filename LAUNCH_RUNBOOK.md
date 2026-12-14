@@ -10,28 +10,42 @@
 - Library content ships from `src/data/`; publishing content requires a code deployment.
 - The draft Terms & Privacy text still needs review by qualified counsel.
 
-## Connect report signups to Airtable
+## Connect Airtable
 
-Reuse the private suggestions branch's `AIRTABLE_TOKEN` and `AIRTABLE_BASE_ID`.
-The token needs `data.records:write` and access to the base. Keep it server-only.
-Create a separate private **Subscriptions** table with these exact fields:
+The server saves suggestions directly to Airtable; the browser never receives the token.
 
-| Field | Type |
-|---|---|
-| Email | Single line text (primary field; validated as an email by the server) |
-| Report | Single line text |
-| Subscribed at | Editable Date with **Include time** enabled, not Created time or a formula |
+1. Create a private Airtable base and a table named **Suggestions**. Use these exact field names and types:
 
-Set `AIRTABLE_SUBSCRIPTIONS_TABLE_ID` to that table's `tbl…` ID in `.env.local`
-and in the hosting environment, then restart or use the next approved deployment.
-Do not reuse the suggestions table's `AIRTABLE_TABLE_ID`.
+   | Field | Type | Configuration |
+   |---|---|---|
+   | Topic | Single line text | Use as the primary field |
+   | Explanation | Long text | Plain text |
+   | Name | Single line text | Optional |
+   | Email | Email | Optional |
+   | Phone | Single line text | Not a number field; preserves `+` and leading zeroes |
+   | Submitted at | Date | Enable **Include time**; use an editable Date field, not Created time or a formula |
+   | Status | Single select | Add the option **New**, with no quotation marks or extra spaces |
 
-Submit once through `/library/upcoming` and confirm the email, report title, and
-timestamp appear in Airtable. An unconfirmed signup may already be saved; check
-the table before retrying. Repeated signups can create duplicate rows.
+2. At [Airtable's token page](https://airtable.com/create/tokens), create a token with only **`data.records:write`**. Under **Access**, explicitly add the Suggestions base. The token owner needs editor access. Do not grant all-base access or schema permissions; remove any temporary diagnostic read scope.
+3. Copy the base ID (starts with `app`) and table ID (starts with `tbl`) from the table's URL, typically `airtable.com/app…/tbl…/viw…`. Use the IDs, not the base or table names, and not the view ID.
+4. In `.env.local` or the hosting environment settings, add the following, replacing the placeholders privately. Never paste the token into chat or use a `NEXT_PUBLIC_` prefix.
 
-Keep the table private and configure hosting-level rate limiting for
-`POST /api/report-subscriptions` before launch. The team handles email delivery.
+   ```dotenv copy Copy Airtable Configuration
+   AIRTABLE_TOKEN=replace_with_your_personal_access_token
+   AIRTABLE_BASE_ID=appReplaceWithYourBaseId
+   AIRTABLE_TABLE_ID=tblReplaceWithYourTableId
+   ```
+
+5. Restart the local server or use the next approved deployment to apply the settings. Without valid Airtable configuration, suggestions report unavailable; the website does not fall back to Google Sheets.
+6. Submit a labelled test through `/suggest` and confirm that exactly one record appears with **Status = New**. Test a topic starting with `=` and phone numbers with a leading `+` and `0`; these should remain literal text. Submit once with just a topic and confirm optional fields can stay empty. The website must report success only after Airtable returns a saved record ID.
+
+Keep the base private, restrict access to reviewers, and delete personal details when no longer needed. Use a separate base and token for previews.
+
+Check Airtable's [API limits](https://support.airtable.com/docs/managing-api-call-limits-in-airtable) and configure shared hosting/firewall rate limiting for `POST /api/suggestions` before launch. The spam trap and origin check do not replace rate limiting.
+
+An unconfirmed submission may already be saved. Check the table before trying again; the server never retries automatically.
+
+API references: [Create records](https://airtable.com/developers/web/api/create-records) and [Authentication](https://airtable.com/developers/web/api/authentication).
 
 ## Deployment and smoke checks
 

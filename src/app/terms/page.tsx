@@ -111,7 +111,7 @@ const SECTIONS: Part[] = [
       {
         heading: 'Information we collect',
         paras: [
-          'The public library does not offer user accounts or sign-in. If you request a report publication notification, we collect your email address, the report you selected, and the time of your request.',
+          'The public library does not offer user accounts or sign-in. If you suggest a research topic, we receive the topic and any explanation, name, email address, or phone number you choose to provide. Only the topic is required.',
           'If you contact Christex Foundation by email, we receive the contact details and information you choose to send.',
           'Hosting providers may process technical information such as IP addresses, requested pages, and browser details to deliver the site and maintain security.',
         ],
@@ -120,14 +120,13 @@ const SECTIONS: Part[] = [
         heading: 'How we use information',
         paras: [
           'We use information to provide and maintain Problem Bank, respond to enquiries, keep the site secure, prevent abuse, and comply with our legal obligations.',
-          'We use report notification signups only to contact you when the selected report is published. A signup does not subscribe you to a general mailing list.',
+          'We review research suggestions to help inform Christex Foundation’s research priorities. If you provide contact details, we may use them to follow up about your suggestion. Submitting a topic does not guarantee a report.',
         ],
       },
       {
         heading: 'Sharing of information',
         paras: [
-          'We do not sell your personal information. We may share it with service providers who help us operate Problem Bank (for example hosting and infrastructure providers), bound by confidentiality obligations, and where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
-          'Report notification signups are stored privately in Airtable for Christex Foundation to manage.',
+          'We do not sell your personal information or publish your research suggestions. We use hosting and private data storage service providers to operate the site and store suggestions for the Christex team. These providers process submission content and any optional contact details you supply. We may also share information where required by law or to protect the rights, safety, and property of Christex Foundation and others.',
         ],
       },
       {

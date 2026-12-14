@@ -14,8 +14,7 @@
 - [ ] “View upcoming reports” appears below the published reports; it and the return link work.
 - [ ] Library shows entry and sector counts, not retired builder-registration counts.
 - [ ] Both research reports render their charts, figures, and scroll reveals.
-- [ ] Upcoming reports lists AI readiness in review; notification signups save privately to Airtable.
-- [ ] Terms & Privacy covers report signup storage in Airtable and removal requests.
+- [ ] Terms & Privacy describes private topic submissions and optional contact details, without promising accounts.
 - [ ] Unknown slugs and retired auth, feed, and profile URLs show the custom 404.
 - [ ] Retired API paths reject GET and write requests with 404, rather than accepting anonymous writes.
 
@@ -33,3 +32,4 @@
 - [ ] `/robots.txt` serves the correct sitemap URL.
 - [ ] Existing database data and migrations are untouched.
 - [ ] Draft legal copy has been reviewed before public launch.
+- [ ] Complete [Airtable setup and submission verification](LAUNCH_RUNBOOK.md#connect-airtable), including private access and hosting-level rate limiting.
