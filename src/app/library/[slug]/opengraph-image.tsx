@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { URGENCY_LABELS } from '@/lib/enums';
 import { getLibraryEntry, problemStatementPreview } from '@/lib/library';
+import { getMetadataBase } from '@/lib/site';
 import { paletteHex } from '@/design/tokens';
 
 export const alt = 'Problem Bank research library entry';
@@ -187,7 +188,7 @@ export default async function Image({
               color: paletteHex.ink,
             }}
           >
-            build.christex.foundation/library/{entry.slug}
+            {getMetadataBase().host}/library/{entry.slug}
           </span>
         </div>
       </div>
