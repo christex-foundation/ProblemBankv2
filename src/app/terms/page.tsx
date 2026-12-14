@@ -13,12 +13,16 @@ import { Eyebrow, Heading, Body, Lede } from '@/design/typography';
 import { Reveal } from '@/design/motion';
 import { SiteNav } from '@/components/SiteNav';
 import { Footer } from '@/components/Footer';
+import { buildPageMetadata, SITE_OG_IMAGE } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Terms & Privacy · Problem Bank',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms & Privacy',
+  socialTitle: 'Terms & Privacy · Problem Bank',
   description:
     'Terms of use and privacy policy for Problem Bank, a Christex Foundation research library focused on Sierra Leone.',
-};
+  path: '/terms',
+  image: SITE_OG_IMAGE,
+});
 
 // Hardcoded so the legal document carries a fixed effective date rather than
 // being stamped with whatever date it happens to be rendered on.

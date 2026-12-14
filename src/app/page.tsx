@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import LegoBuild from "@/components/LegoBuild";
 import SynapserHero from "@/components/SynapserHero";
 import { WorkBeforeWorkVisual } from "@/components/WorkBeforeWorkVisual";
 import { SiteNav } from "@/components/SiteNav";
+import {
+  buildPageMetadata,
+  SITE_DESCRIPTION,
+  SITE_OG_IMAGE,
+  SITE_TITLE,
+} from "@/lib/metadata";
 import {
   ButtonLink,
   MountSlideReveal,
@@ -11,6 +18,14 @@ import {
   ScrollWordReveal,
   type ScrollWordSegment,
 } from "@/design";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: { absolute: SITE_TITLE },
+  socialTitle: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  path: "/",
+  image: SITE_OG_IMAGE,
+});
 
 const PROBLEM_LABELS = [
   "Water & sanitation",

@@ -5,12 +5,17 @@ import { SiteNav } from '@/components/SiteNav';
 import { Footer } from '@/components/Footer';
 import { Container } from '@/design/primitives';
 import { SuggestTopicForm } from './suggest-topic-form';
+import { buildPageMetadata, SUGGEST_OG_IMAGE } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Suggest a topic · Problem Bank',
-  description: 'Help shape what Christex Foundation researches next. Suggest a topic or question that matters to you.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Suggest a topic',
+  socialTitle: 'Suggest a topic · Problem Bank',
+  description:
+    'Help shape what Christex Foundation researches next. Suggest a topic or question that matters to you.',
+  path: '/suggest',
+  image: SUGGEST_OG_IMAGE,
   robots: { index: false, follow: true },
-};
+});
 
 export default function SuggestTopicPage() {
   return (

@@ -18,11 +18,18 @@ import { DemandMatrixSection } from '@/components/reports/gig-economy/DemandMatr
 import { SystemReadinessSection } from '@/components/reports/gig-economy/SystemReadinessSection';
 import { PolicyRoadmapSection } from '@/components/reports/gig-economy/PolicyRoadmapSection';
 import { gigEconomyReport as report } from '@/data/reports/gig-economy-feasibility';
+import { buildPageMetadata, REPORT_OG_IMAGES } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: `${report.title} · Problem Bank`,
+export const metadata: Metadata = buildPageMetadata({
+  title: report.title,
+  socialTitle: `${report.title} · Problem Bank`,
   description: report.lede,
-};
+  path: `/library/${report.slug}`,
+  type: 'article',
+  publishedTime: '2025-04-30',
+  section: 'Economy',
+  image: REPORT_OG_IMAGES['gig-economy-feasibility'],
+});
 
 /**
  * Editorial Gig Emerald (#156144) anchored on Problem Bank's warm beige paper

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { getLibraryEntries } from '@/lib/library';
+import { getSiteOrigin } from '@/lib/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://build.christex.foundation';
+  const baseUrl = getSiteOrigin();
 
   const entries = await getLibraryEntries();
 

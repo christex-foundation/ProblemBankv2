@@ -25,12 +25,16 @@ import { CommunityProblemMatrix } from '@/components/reports/CommunityProblemMat
 import { report as communityNeedsReport } from '@/data/reports/community-needs-assessment';
 import { gigEconomyReport } from '@/data/reports/gig-economy-feasibility';
 import { UPCOMING_REPORTS } from '@/data/upcomingReports';
+import { buildPageMetadata, LIBRARY_OG_IMAGE } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Library · Problem Bank',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Library',
+  socialTitle: 'Library · Problem Bank',
   description:
     'A library of researched problems in Sierra Leone. Each entry sets out the problem and the evidence behind it.',
-};
+  path: '/library',
+  image: LIBRARY_OG_IMAGE,
+});
 
 interface SearchParams {
   sector?: string;

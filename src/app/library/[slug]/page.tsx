@@ -19,6 +19,7 @@ import {
   type LibraryEntry,
 } from '@/lib/library';
 import { SAMPLE_LIBRARY_ENTRIES } from '@/data/sampleLibraryEntries';
+import { buildPageMetadata, SITE_NAME } from '@/lib/metadata';
 
 export async function generateStaticParams() {
   // Bespoke reports have their own routes, so they must not also be generated here.
@@ -34,23 +35,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const entry = await getLibraryEntry(slug);
-  if (!entry) return { title: 'Not found · Problem Bank' };
+  if (!entry) {
+    return {
+      title: 'Not found',
+      robots: { index: false, follow: false },
+    };
+  }
   const description = problemStatementPreview(entry.problemStatement, 160);
-  return {
-    title: `${entry.title} · Problem Bank`,
+  // Omit `image` so Next.js resolves the colocated `opengraph-image.tsx` for dynamic entries.
+  return buildPageMetadata({
+    title: entry.title,
+    socialTitle: `${entry.title} · ${SITE_NAME}`,
     description,
-    openGraph: {
-      title: entry.title,
-      description,
-      type: 'article',
-      url: `/library/${slug}`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: entry.title,
-      description,
-    },
-  };
+    path: `/library/${slug}`,
+    type: 'article',
+    publishedTime: entry.publishedAt,
+    section: entry.sector,
+  });
 }
 
 export default async function LibraryEntryPage({

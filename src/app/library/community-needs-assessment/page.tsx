@@ -11,6 +11,7 @@ import { WaterChainThread } from '@/components/reports/WaterChainThread';
 import { SurveyDiagram } from '@/components/reports/SurveyDiagram';
 import { ProblemRoseScene } from '@/components/reports/ProblemRoseScene';
 import { report } from '@/data/reports/community-needs-assessment';
+import { buildPageMetadata, REPORT_OG_IMAGES } from '@/lib/metadata';
 
 // Method copy as word-reveal segments — keywords get the coral marker-highlight
 // that wipes in word-by-word on scroll (same treatment as the home page).
@@ -106,10 +107,16 @@ const SUPPORT_LEDE: ScrollWordSegment[] = [
 // threshold so any crossing of that centered line counts.
 const CENTER_TRIGGER = { rootMargin: '0px 0px -42% 0px', threshold: 0 } as const;
 
-export const metadata: Metadata = {
-  title: `${report.title} · Problem Bank`,
+export const metadata: Metadata = buildPageMetadata({
+  title: report.title,
+  socialTitle: `${report.title} · Problem Bank`,
   description: report.lede,
-};
+  path: `/library/${report.slug}`,
+  type: 'article',
+  publishedTime: '2026-05-20',
+  section: 'Infrastructure',
+  image: REPORT_OG_IMAGES['community-needs-assessment'],
+});
 
 // Per-community read of Figure 3, shown as a 2×2 under the matrix. Marker
 // colours match the bar-chart series (Kroobay highlighted in accent).
