@@ -19,7 +19,7 @@ export function ReportSignup({ reportId, title }: { reportId: string; title: str
         type="button"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="mt-7 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-accent transition-soft hover:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Notify me when published
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

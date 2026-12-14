@@ -47,12 +47,18 @@ An unconfirmed submission may already be saved. Check the table before trying ag
 
 API references: [Create records](https://airtable.com/developers/web/api/create-records) and [Authentication](https://airtable.com/developers/web/api/authentication).
 
+### Report notification signups
+
+Use a separate private Airtable table with **Email** (Email), **Report** (Single line text), and **Subscribed at** (Date with time enabled). Set `AIRTABLE_SUBSCRIPTIONS_TABLE_ID` to that table's `tbl…` ID in the same base, using the existing server-only token. Apply hosting-level rate limiting to `POST /api/report-subscriptions` as well.
+
+Each upcoming report's “Notify me when published” button collects signups for that report. The application stores the request; it does not send publication emails automatically. The team must handle those notifications when the report is published.
+
 ## Deployment and smoke checks
 
 Deploy through the project's normal reviewed deployment process. This document
 does not authorize a production deployment or infrastructure changes.
 
-- Confirm `/`, `/library`, `/library/upcoming`, both research reports, and `/terms` load.
+- Confirm `/`, `/library`, both research reports, and `/terms` load. Upcoming reports appear as gray entries in the library with notification signup buttons; `/library/upcoming` returns 404.
 - Confirm `/api/health` returns 200 with `ok: true`. This is application liveness,
   not a database readiness check.
 - Confirm `/sitemap.xml` contains the public library and report URLs, not `/feed`.
