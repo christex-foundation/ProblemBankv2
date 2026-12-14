@@ -253,7 +253,7 @@ function BuildWhatMattersHeadline() {
     <div
       className="@container w-full max-w-[min(760px,68vh)]"
       role="img"
-      aria-label="Sierra Leone's unsolved problems."
+      aria-label="Build what matters."
     >
       <MountSlideReveal
         from="left"
@@ -262,8 +262,8 @@ function BuildWhatMattersHeadline() {
         duration={900}
         className="block w-full"
       >
-        <div className="whitespace-nowrap text-right font-black leading-[0.82] tracking-[-0.045em] text-[13cqw] text-accent">
-          Sierra Leone&rsquo;s
+        <div className="whitespace-nowrap text-right font-black leading-[0.82] tracking-[-0.045em] text-[26cqw] text-accent">
+          BUILD
         </div>
       </MountSlideReveal>
 
@@ -274,8 +274,8 @@ function BuildWhatMattersHeadline() {
         duration={900}
         className="block w-full -mt-[1%]"
       >
-        <div className="whitespace-nowrap text-right font-black leading-[0.86] tracking-[-0.04em] text-[11cqw] text-foreground">
-          unsolved problems
+        <div className="whitespace-nowrap text-right font-black leading-[0.86] tracking-[-0.04em] text-[12.5cqw] text-foreground">
+          WHAT MATTERS
         </div>
       </MountSlideReveal>
     </div>
