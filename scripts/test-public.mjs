@@ -38,14 +38,109 @@ const robots = await (await fetch(new URL('/robots.txt', base))).text();
 assert.match(robots, /Disallow: \/api\//);
 assert.match(robots, /Sitemap: https?:\/\/.*\/sitemap.xml/);
 
+// Verify baseline security headers on pages and API routes.
+for (const path of ['/', '/library', '/api/health']) {
+  const res = await fetch(new URL(path, base));
+  assert.equal(res.status, 200, `Security header check status: ${path}`);
+  const csp = res.headers.get('content-security-policy') || '';
+  assert.match(csp, /default-src 'self'/, `CSP default-src on ${path}`);
+  assert.match(csp, /frame-ancestors 'none'/, `CSP frame-ancestors on ${path}`);
+  assert.match(csp, /object-src 'none'/, `CSP object-src on ${path}`);
+  assert.match(res.headers.get('strict-transport-security') || '', /max-age=63072000/, `HSTS on ${path}`);
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff', `nosniff on ${path}`);
+  assert.equal(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin', `Referrer-Policy on ${path}`);
+  assert.equal(res.headers.get('x-frame-options'), 'DENY', `X-Frame-Options on ${path}`);
+  assert.match(res.headers.get('permissions-policy') || '', /camera=\(\)/, `Permissions-Policy on ${path}`);
+  assert.equal(res.headers.get('x-powered-by'), null, `X-Powered-By disabled on ${path}`);
+  if (path.startsWith('/api/')) {
+    assert.match(res.headers.get('cache-control') || '', /\bno-store\b/, `Cache-Control no-store on ${path}`);
+  }
+}
+
+// Verify origin check (403), content-type check (415), and per-IP burst rate limiting (429)
+// using invalid payloads so test bursts never write to Airtable.
+const baseOrigin = new URL(base).origin;
+const isLocalTarget = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(baseOrigin);
+const runSeed = Date.now().toString(16);
+for (const endpoint of [
+  {
+    path: '/api/suggestions',
+    limit: 5,
+    invalidBody: JSON.stringify({ topic: '' }),
+    validBody: JSON.stringify({ topic: 'Rate limit verification' }),
+    testIp: `2001:db8:58:1::${runSeed.slice(-4)}`,
+  },
+  {
+    path: '/api/report-subscriptions',
+    limit: 10,
+    invalidBody: JSON.stringify({ email: 'invalid', reportId: 'missing' }),
+    validBody: JSON.stringify({ email: 'test@example.com', reportId: 'ai-readiness-diagnostic' }),
+    testIp: `2001:db8:58:2::${runSeed.slice(-4)}`,
+  },
+]) {
+  const wrongOrigin = await fetch(new URL(endpoint.path, base), {
+    method: 'POST',
+    headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' },
+    body: endpoint.invalidBody,
+  });
+  assert.equal(wrongOrigin.status, 403, `Cross-origin blocked on ${endpoint.path}`);
+
+  const wrongType = await fetch(new URL(endpoint.path, base), {
+    method: 'POST',
+    headers: { Origin: baseOrigin, 'Content-Type': 'text/plain' },
+    body: endpoint.invalidBody,
+  });
+  assert.equal(wrongType.status, 415, `Non-JSON blocked on ${endpoint.path}`);
+
+  let lastRes;
+  for (let i = 1; i <= endpoint.limit + 1; i++) {
+    const res = await fetch(new URL(endpoint.path, base), {
+      method: 'POST',
+      headers: {
+        Origin: baseOrigin,
+        'Content-Type': 'application/json',
+        'X-Forwarded-For': endpoint.testIp,
+      },
+      // Requests within the quota use an invalid payload (400 before Airtable);
+      // the overflow request uses a valid payload to prove 429 blocks before Airtable.
+      body: i <= endpoint.limit ? endpoint.invalidBody : endpoint.validBody,
+    });
+    if (i === 1 && isLocalTarget) {
+      assert.equal(res.status, 400, `${endpoint.path}: first burst request should pass rate limit`);
+      assert.equal(res.headers.get('x-ratelimit-remaining'), String(endpoint.limit - 1), `${endpoint.path}: remaining decremented`);
+    } else if (i <= endpoint.limit) {
+      assert.ok(res.status === 400 || res.status === 429, `${endpoint.path}: request ${i} returned ${res.status} (must not touch Airtable)`);
+    }
+    lastRes = res;
+  }
+  assert.equal(lastRes.status, 429, `${endpoint.path}: request ${endpoint.limit + 1} must be rate limited`);
+  assert.equal(lastRes.headers.get('x-ratelimit-limit'), String(endpoint.limit), `${endpoint.path}: X-RateLimit-Limit`);
+  assert.equal(lastRes.headers.get('x-ratelimit-remaining'), '0', `${endpoint.path}: X-RateLimit-Remaining`);
+  assert.ok(Number(lastRes.headers.get('retry-after')) >= 1, `${endpoint.path}: Retry-After >= 1`);
+  const limitedPayload = await lastRes.json();
+  assert.equal(typeof limitedPayload.error, 'string', `${endpoint.path}: 429 JSON error message`);
+  assert.ok(limitedPayload.error.length > 0, `${endpoint.path}: 429 JSON error non-empty`);
+}
+
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
 });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
+  const consoleErrors = [];
+  const cspViolations = [];
   const authRequests = [];
+  await page.exposeFunction('__recordCspViolation', (detail) => cspViolations.push(detail));
+  await page.addInitScript(() => {
+    window.addEventListener('securitypolicyviolation', (event) => {
+      window.__recordCspViolation(`${event.violatedDirective}: ${event.blockedURI || event.effectiveDirective}`);
+    });
+  });
   page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
   page.on('request', (request) => {
     if (new URL(request.url()).pathname.startsWith('/api/auth')) authRequests.push(request.url());
   });
@@ -148,6 +243,15 @@ try {
   await page.getByRole('link', { name: 'Clear filters' }).click();
   await page.waitForURL(new URL('/library', base).href);
   for (const slug of reports) assert.ok(await page.locator(`a[href="/library/${slug}"]`).count());
+  await page.goto(new URL('/suggest', base).href, { waitUntil: 'networkidle' });
+  assert.ok(await page.locator('form[aria-label="Suggest a research topic"]').isVisible(), 'Suggest form renders under CSP');
+  const loadedFonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
+  });
+  assert.ok(loadedFonts.some((family) => /inter/i.test(family)), `Self-hosted Inter font loaded under CSP (got: ${loadedFonts.join(', ')})`);
+  assert.deepEqual(cspViolations, [], 'Public pages must not trigger CSP violations');
+  assert.deepEqual(consoleErrors, [], 'Public pages must not log console errors');
   assert.deepEqual(authRequests, [], 'Public navigation must not request auth');
   assert.deepEqual(errors, [], 'Public pages must not throw runtime errors');
   assert.equal((await page.context().cookies()).filter((c) => /auth|session/i.test(c.name)).length, 0);

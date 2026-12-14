@@ -55,7 +55,18 @@ The server saves private topic suggestions and report notification signups direc
 
 Keep the base private, restrict access to reviewers, and delete personal details when no longer needed (including honoring signup removal requests). Use a separate base and token for previews.
 
-Check Airtable's [API limits](https://support.airtable.com/docs/managing-api-call-limits-in-airtable) and configure shared hosting/firewall rate limiting for both `POST /api/suggestions` and `POST /api/report-subscriptions` before launch. The spam trap and origin check do not replace rate limiting.
+## Security headers and rate limiting
+
+- **Response headers (`next.config.ts`)**: All routes send `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy`, and `Cross-Origin-Opener-Policy: same-origin`; `X-Powered-By` is disabled. All `/api/*` routes also send `Cache-Control: no-store`. On Vercel (`VERCEL=1`), CSP includes `upgrade-insecure-requests`.
+- **Application rate limiting (`src/lib/rateLimit.ts`)**: Both public write routes enforce per-IP fixed-window limits right after the same-origin (`403`) and JSON content-type (`415`) checks, before body parsing or Airtable requests:
+  - `POST /api/suggestions`: **5 requests per 10 minutes** per IP.
+  - `POST /api/report-subscriptions`: **10 requests per 10 minutes** per IP.
+  - Exceeded bursts return `429 Too Many Requests` with `Retry-After`, `X-RateLimit-*`, and a clear JSON `error` message without touching Airtable.
+- **Shared state across serverless instances (recommended for production)**: Without external store env vars, the app falls back to a bounded per-instance in-memory limiter (fine for local runs and light traffic, but not shared across concurrent serverless invocations). For multi-instance enforcement on Vercel, either:
+  1. **Upstash Redis REST (zero extra dependencies)**: Create an Upstash Redis database (or connect the Vercel Upstash integration) and set server-only `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel environment variables. The app automatically switches to atomic Redis counters (with a 2-second timeout and fail-open fallback to the in-memory limiter).
+  2. **Vercel Firewall / WAF rate limiting (edge layer)**: In **Vercel Dashboard → Project → Firewall → Configure → Custom Rules**, add edge rate-limit rules targeting `POST /api/suggestions` (5 req / 10 min per IP) and `POST /api/report-subscriptions` (10 req / 10 min per IP) returning `429` before traffic reaches serverless functions. Both layers can run together.
+
+Check Airtable's [API limits](https://support.airtable.com/docs/managing-api-call-limits-in-airtable) as well. The spam trap and origin check complement — and do not replace — rate limiting.
 
 An unconfirmed submission or signup may already be saved. Check the table before trying again; the server never retries automatically.
 
@@ -66,8 +77,8 @@ API references: [Create records](https://airtable.com/developers/web/api/create-
 Deploy through the project's normal reviewed deployment process. This document
 does not authorize a production deployment or infrastructure changes.
 
-- Confirm `/`, `/library`, `/suggest`, both research reports, and `/terms` load. Upcoming reports appear as gray entries in the library with notification signup buttons; `/library/upcoming` returns 404.
-- Confirm `/api/health` returns 200 with `ok: true`. This is application liveness,
+- Confirm `/`, `/library`, `/suggest`, both research reports, and `/terms` load with security headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) and zero CSP console violations. Upcoming reports appear as gray entries in the library with notification signup buttons; `/library/upcoming` returns 404.
+- Confirm `/api/health` returns 200 with `ok: true`, security headers, and `Cache-Control: no-store`. This is application liveness,
   not a database readiness check.
 - Confirm `/sitemap.xml` contains the public library and report URLs, not `/feed`.
 - Confirm `/robots.txt` points to the public sitemap.
