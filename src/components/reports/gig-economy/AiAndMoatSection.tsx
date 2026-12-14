@@ -52,8 +52,17 @@ export function AiAndMoatSection({
 }) {
   const stairRef = useRef<HTMLDivElement>(null);
   const [stairInView, setStairInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setReduced(true);
+      setStairInView(true);
+      return;
+    }
     if (typeof IntersectionObserver === 'undefined') {
       setStairInView(true);
       return;
@@ -113,14 +122,14 @@ export function AiAndMoatSection({
                 item.exposure === 'High'
                   ? 'text-[#8E2F22]'
                   : item.exposure === 'Moderate'
-                    ? 'text-[#B46916]'
+                    ? 'text-[#8A4B08]'
                     : 'text-accent';
 
               return (
                 <li key={item.label} className="py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-mono text-[10.5px] tabular-nums text-foreground/35 font-semibold">
+                      <span className="font-mono text-[10.5px] tabular-nums text-muted font-semibold">
                         0{idx + 1}
                       </span>
                       <span className="font-bold text-[16px] tracking-[-0.01em] text-foreground">
@@ -141,7 +150,7 @@ export function AiAndMoatSection({
                       className="bg-[#8E2F22]/16 border-r-2 border-foreground flex items-center px-2.5 overflow-hidden"
                       style={{
                         width: stairInView ? `${meta.aiPct}%` : '0%',
-                        transition: `width 750ms ${EASE} ${idx * 75}ms`,
+                        transition: reduced ? 'none' : `width 750ms ${EASE} ${idx * 75}ms`,
                       }}
                     >
                       <span className="font-mono text-[10px] font-semibold text-[#8E2F22] truncate">
@@ -181,7 +190,7 @@ export function AiAndMoatSection({
                 key={item}
                 className="relative grid grid-cols-[44px_24px_1fr] sm:grid-cols-[56px_32px_1fr] items-start pb-6 last:pb-0"
               >
-                <span className="font-mono text-xl sm:text-2xl font-bold tabular-nums leading-none text-foreground/18 pt-0.5">
+                <span className="font-mono text-xl sm:text-2xl font-bold tabular-nums leading-none text-muted pt-0.5">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div className="relative self-stretch flex justify-center">
@@ -222,7 +231,7 @@ export function AiAndMoatSection({
         {/* Side-by-Side Matched Pairs: National Asset -> Target Niche */}
         <div className="mt-8">
           <div className="hidden lg:grid lg:grid-cols-[1fr_28px_1fr] gap-8 pb-3 border-b border-foreground/15 font-mono text-[10px] font-semibold uppercase tracking-[0.22em]">
-            <span className="text-foreground/55">National Asset</span>
+            <span className="text-muted">National Asset</span>
             <span aria-hidden className="text-center text-accent">→</span>
             <span className="text-accent">Target Niche</span>
           </div>
@@ -240,11 +249,11 @@ export function AiAndMoatSection({
               >
                 {/* Left: Structural Asset */}
                 <div className="grid grid-cols-[32px_1fr] gap-3 items-baseline">
-                  <span className="font-mono text-[11px] font-semibold tabular-nums text-foreground/35">
+                  <span className="font-mono text-[11px] font-semibold tabular-nums text-muted">
                     0{idx + 1}
                   </span>
                   <div>
-                    <div className="lg:hidden font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45 mb-1">
+                    <div className="lg:hidden font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted mb-1">
                       National Asset
                     </div>
                     <div className="font-bold text-[15.5px] tracking-[-0.01em] text-foreground">

@@ -2,11 +2,17 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-/** Fires once when the element scrolls into view; drives the chart animations. */
+/** Fires once when the element scrolls into view; resolves immediately under reduced motion. */
 function useInView<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setReduced(true);
+      setInView(true);
+      return;
+    }
     const node = ref.current;
     if (!node || inView) return;
     if (typeof IntersectionObserver === 'undefined') {
@@ -25,7 +31,7 @@ function useInView<T extends HTMLElement>() {
     obs.observe(node);
     return () => obs.disconnect();
   }, [inView]);
-  return { ref, inView };
+  return { ref, inView, reduced };
 }
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -44,13 +50,13 @@ export function BarList({
   unit?: string;
   showCount?: boolean;
 }) {
-  const { ref, inView } = useInView<HTMLUListElement>();
+  const { ref, inView, reduced } = useInView<HTMLUListElement>();
   const top = max ?? Math.max(...items.map((i) => i.value));
   return (
     <ul ref={ref} className="space-y-3">
       {items.map((it, i) => (
         <li key={it.label} className="flex items-center gap-3">
-          <span className="w-[42%] shrink-0 text-[11px] md:text-xs text-foreground/70 leading-tight">
+          <span className="w-[42%] shrink-0 text-[11px] md:text-xs text-foreground/75 leading-tight">
             {it.label}
           </span>
           <div className="flex-1 h-2.5 bg-foreground/[0.08]">
@@ -58,7 +64,7 @@ export function BarList({
               className={`h-full ${it.accent ? 'bg-accent' : 'bg-foreground'}`}
               style={{
                 width: inView ? `${(it.value / top) * 100}%` : '0%',
-                transition: `width 900ms ${EASE} ${i * 65}ms`,
+                transition: reduced ? 'none' : `width 900ms ${EASE} ${i * 65}ms`,
               }}
             />
           </div>
@@ -66,7 +72,7 @@ export function BarList({
             {it.value}
             {unit}
             {showCount && it.count != null && (
-              <span className="text-foreground/40 font-normal"> ({it.count})</span>
+              <span className="text-muted font-normal"> ({it.count})</span>
             )}
           </span>
         </li>
@@ -87,11 +93,11 @@ function SeriesLegend({ series }: { series: Series[] }) {
       {series.map((s, si) => (
         <span
           key={s.name}
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-foreground/60"
+          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-muted"
         >
           <span className={`h-2.5 w-2.5 ${s.highlight ? 'bg-accent' : SERIES_BG[si % SERIES_BG.length]}`} />
           {s.name}
-          {s.n != null && <span className="text-foreground/35 normal-case tracking-normal">n={s.n}</span>}
+          {s.n != null && <span className="text-muted normal-case tracking-normal">n={s.n}</span>}
         </span>
       ))}
     </div>
@@ -119,7 +125,7 @@ export function GroupedBars({
   legend?: 'top' | 'bottom';
   axisLabel?: string;
 }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const { ref, inView, reduced } = useInView<HTMLDivElement>();
   const max = Math.max(...series.flatMap((s) => s.values));
   // Leave headroom above the tallest bar when value labels sit on top.
   const scale = valueLabels ? 0.86 : 1;
@@ -145,10 +151,10 @@ export function GroupedBars({
                   >
                     {valueLabels && (
                       <span
-                        className="mb-1.5 text-[10px] md:text-[11px] font-semibold tabular-nums text-foreground/70"
+                        className="mb-1.5 text-[10px] md:text-[11px] font-semibold tabular-nums text-foreground/75"
                         style={{
                           opacity: inView ? 1 : 0,
-                          transition: `opacity 500ms ${EASE} ${ci * 60 + si * 40 + 200}ms`,
+                          transition: reduced ? 'none' : `opacity 500ms ${EASE} ${ci * 60 + si * 40 + 200}ms`,
                         }}
                       >
                         {v}
@@ -159,7 +165,7 @@ export function GroupedBars({
                       className={`w-full ${color}`}
                       style={{
                         height: inView ? `${(v / max) * 100 * scale}%` : '0%',
-                        transition: `height 800ms ${EASE} ${ci * 60 + si * 40}ms`,
+                        transition: reduced ? 'none' : `height 800ms ${EASE} ${ci * 60 + si * 40}ms`,
                       }}
                     />
                   </div>
@@ -173,14 +179,14 @@ export function GroupedBars({
         {categories.map((cat) => (
           <span
             key={cat}
-            className="flex-1 text-center text-[9px] md:text-[10px] uppercase tracking-[0.08em] text-foreground/50 leading-tight"
+            className="flex-1 text-center text-[9px] md:text-[10px] uppercase tracking-[0.08em] text-muted leading-tight"
           >
             {cat}
           </span>
         ))}
       </div>
       {axisLabel && (
-        <div className="mt-3 text-[9px] md:text-[10px] uppercase tracking-[0.16em] text-foreground/40">
+        <div className="mt-3 text-[9px] md:text-[10px] uppercase tracking-[0.16em] text-muted">
           {axisLabel}
         </div>
       )}
@@ -201,7 +207,7 @@ export function WaterChain({
   steps: string[];
   outcomes: string[];
 }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const { ref, inView, reduced } = useInView<HTMLDivElement>();
   const node = (text: string, accent = false) => (
     <div
       key={text}
@@ -221,7 +227,7 @@ export function WaterChain({
       style={{
         opacity: inView ? 1 : 0,
         transform: inView ? 'none' : 'translateY(12px)',
-        transition: `opacity 700ms ${EASE}, transform 700ms ${EASE}`,
+        transition: reduced ? 'none' : `opacity 700ms ${EASE}, transform 700ms ${EASE}`,
       }}
     >
       <div className="space-y-3">
@@ -245,10 +251,14 @@ export function CountUp({
   prefix?: string;
   suffix?: string;
 }) {
-  const { ref, inView } = useInView<HTMLSpanElement>();
+  const { ref, inView, reduced } = useInView<HTMLSpanElement>();
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!inView) return;
+    if (reduced) {
+      setN(value);
+      return;
+    }
     const duration = 1100;
     let raf = 0;
     let start = 0;
@@ -261,7 +271,7 @@ export function CountUp({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value]);
+  }, [inView, reduced, value]);
   return (
     <span ref={ref} className={className}>
       {prefix}
@@ -284,7 +294,7 @@ export function PopIn({
   delay?: number;
   className?: string;
 }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const { ref, inView, reduced } = useInView<HTMLDivElement>();
   return (
     <div
       ref={ref}
@@ -292,11 +302,12 @@ export function PopIn({
       style={{
         opacity: inView ? 1 : 0,
         transform: inView ? 'none' : 'translateY(16px) scale(0.92)',
-        transition:
-          `opacity 480ms ${EASE} ${delay}ms, ` +
-          // overshoot easing gives the pop
-          `transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms`,
-        willChange: 'transform, opacity',
+        transition: reduced
+          ? 'none'
+          : `opacity 480ms ${EASE} ${delay}ms, ` +
+            // overshoot easing gives the pop
+            `transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms`,
+        willChange: reduced ? undefined : 'transform, opacity',
       }}
     >
       {children}
@@ -312,7 +323,7 @@ export function StackedBar({
 }: {
   segments: { label: string; value: number }[];
 }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const { ref, inView, reduced } = useInView<HTMLDivElement>();
   const total = segments.reduce((a, s) => a + s.value, 0);
   return (
     <div ref={ref}>
@@ -323,7 +334,7 @@ export function StackedBar({
             className={STACK_BG[i % STACK_BG.length]}
             style={{
               width: inView ? `${(s.value / total) * 100}%` : '0%',
-              transition: `width 900ms ${EASE} ${i * 120}ms`,
+              transition: reduced ? 'none' : `width 900ms ${EASE} ${i * 120}ms`,
             }}
           />
         ))}

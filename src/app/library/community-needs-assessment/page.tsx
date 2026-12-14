@@ -150,7 +150,7 @@ function Caption({
 }) {
   return (
     <p
-      className={`mt-6 text-[11px] leading-relaxed text-foreground/45 max-w-[60ch] ${className}`}
+      className={`mt-6 text-[11px] leading-relaxed text-muted max-w-[60ch] ${className}`}
     >
       {children}
     </p>
@@ -267,14 +267,15 @@ function WaveLine({ className = '' }: { className?: string }) {
 
 export default function CommunityNeedsAssessmentPage() {
   return (
-    <main className="relative bg-background text-foreground min-h-screen flex flex-col">
+    <div className="relative bg-background text-foreground min-h-screen flex flex-col">
       <SiteNav active="library" />
 
-      <article className="flex-1 max-md:[&>section]:py-8">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <article className="max-md:[&>section]:py-8">
         {/* ─── Hero ──────────────────────────────────────────────── */}
         <Section pad="sm" className="!pt-[2vh] md:!pt-[4vh] !pb-[5vh] md:!pb-[7vh]">
           <Container size="wide">
-            <Reveal className="mb-8 text-[11px] uppercase tracking-[0.22em] text-foreground/55">
+            <Reveal className="mb-8 text-[11px] uppercase tracking-[0.22em] text-muted">
               <Link href="/library" className="link-underline hover:text-foreground transition-soft">
                 ← Back to the Library
               </Link>
@@ -314,13 +315,13 @@ export default function CommunityNeedsAssessmentPage() {
               <div className="mt-12 w-full grid grid-cols-2 md:grid-cols-4 gap-px bg-background/20 border border-accent max-w-[920px] mx-auto">
                 {report.headline.map((h, i) => (
                   <PopIn key={h.key} delay={i * 90} className="bg-accent p-5 text-center">
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-background/65">
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-background/90">
                       {h.key}
                     </div>
                     <div className="mt-3 text-2xl md:text-3xl font-semibold tracking-[-0.01em] text-background">
                       {h.stat}
                     </div>
-                    <div className="mt-2 text-[11px] text-background/75 leading-snug">
+                    <div className="mt-2 text-[11px] text-background/90 leading-snug">
                       {h.note}
                     </div>
                   </PopIn>
@@ -328,7 +329,7 @@ export default function CommunityNeedsAssessmentPage() {
               </div>
 
               <Reveal delay={360}>
-                <p className="mt-6 text-[10px] uppercase tracking-[0.22em] text-foreground/40">
+                <p className="mt-6 text-[10px] uppercase tracking-[0.22em] text-muted">
                   <CountUp value={report.base} /> responses · {report.date} · {report.status}
                 </p>
               </Reveal>
@@ -391,13 +392,13 @@ export default function CommunityNeedsAssessmentPage() {
                   { key: 'Gendered gaps', stat: '2', note: 'drugs (63/49), jobs (51/39)' },
                 ].map((s, i) => (
                   <PopIn key={s.key} delay={i * 90} className="bg-accent p-5 text-center">
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-background/65">
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-background/90">
                       {s.key}
                     </div>
                     <div className="mt-3 text-2xl md:text-3xl font-semibold tracking-[-0.01em] text-background">
                       {s.stat}
                     </div>
-                    <div className="mt-2 text-[11px] leading-snug text-background/75">{s.note}</div>
+                    <div className="mt-2 text-[11px] leading-snug text-background/90">{s.note}</div>
                   </PopIn>
                 ))}
               </div>
@@ -439,7 +440,7 @@ export default function CommunityNeedsAssessmentPage() {
                   suffix="%"
                   className="font-black tabular-nums tracking-[-0.03em] text-accent text-5xl md:text-7xl leading-[0.72]"
                 />
-                <span className="text-sm md:text-base uppercase tracking-[0.22em] text-foreground/55 text-left leading-none">
+                <span className="text-sm md:text-base uppercase tracking-[0.22em] text-muted text-left leading-none">
                   Water or
                   <br />
                   Sanitation
@@ -505,7 +506,7 @@ export default function CommunityNeedsAssessmentPage() {
                 <br />
                 written answers.
               </h2>
-              <p className="mt-6 font-serif text-base md:text-lg leading-[1.55] text-foreground/55 max-w-[44ch]">
+              <p className="mt-6 font-serif text-base md:text-lg leading-[1.55] text-muted max-w-[44ch]">
                 No question asked how problems affect daily life, yet close to two hundred responses
                 volunteered the same chain unprompted: water is far, the trip eats the day, and the
                 cost falls on children and women.
@@ -523,7 +524,7 @@ export default function CommunityNeedsAssessmentPage() {
               {report.waterChain.quotes.map((q) => (
                 <Reveal key={q.text} className="border-l-2 border-accent/40 pl-4">
                   <p className="font-serif italic text-foreground/80 leading-[1.5]">“{q.text}”</p>
-                  <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                  <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-muted">
                     {q.who}
                   </p>
                 </Reveal>
@@ -531,7 +532,7 @@ export default function CommunityNeedsAssessmentPage() {
             </div>
 
             <Reveal>
-              <p className="mt-12 ml-auto border-t border-foreground/15 pt-5 text-right text-[11px] leading-relaxed text-foreground/45 max-w-[60ch]">
+              <p className="mt-12 ml-auto border-t border-foreground/15 pt-5 text-right text-[11px] leading-relaxed text-muted max-w-[60ch]">
                 <span className="text-accent">†</span> Because people raised this unprompted and
                 independently across different places, it carries more weight than any tick-box.
               </p>
@@ -666,7 +667,7 @@ export default function CommunityNeedsAssessmentPage() {
                   <blockquote className="font-serif italic text-lg md:text-xl text-foreground/85 leading-[1.5]">
                     “I have a welding shop but I lack the tools to use.”
                   </blockquote>
-                  <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                  <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                     Community respondent
                   </figcaption>
                 </figure>
@@ -698,7 +699,7 @@ export default function CommunityNeedsAssessmentPage() {
                     className="group relative grid grid-cols-[1fr_auto] items-baseline gap-x-5 md:gap-x-10 border-t border-foreground/12 last:border-b py-7 md:py-9 transition-colors duration-300 hover:bg-foreground/[0.03]"
                   >
                     <div className="flex items-baseline gap-3 md:gap-5 min-w-0">
-                      <span className="shrink-0 font-mono text-[10px] tabular-nums text-foreground/30 leading-none">
+                      <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted leading-none">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className="min-w-0 transition-transform duration-300 md:group-hover:translate-x-1">
@@ -721,7 +722,7 @@ export default function CommunityNeedsAssessmentPage() {
                           lead ? 'text-accent' : 'text-foreground'
                         }`}
                       />
-                      <span className="font-mono text-[11px] tabular-nums text-foreground/35 transition-colors duration-300 group-hover:text-foreground/65">
+                      <span className="font-mono text-[11px] tabular-nums text-muted transition-colors duration-300 group-hover:text-foreground">
                         ({item.count})
                       </span>
                     </div>
@@ -834,7 +835,7 @@ export default function CommunityNeedsAssessmentPage() {
                     </span>
                   ))}
                 </p>
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-background/55 md:text-right md:self-end">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-background/90 md:text-right md:self-end">
                   {report.leaderProposals.reachLabel}
                 </span>
               </div>
@@ -883,7 +884,7 @@ export default function CommunityNeedsAssessmentPage() {
                       <blockquote className="text-[12px] leading-[1.45] text-foreground/85">
                         &ldquo;{q.text}&rdquo;
                       </blockquote>
-                      <figcaption className="mt-2 font-mono text-[9px] uppercase tracking-[0.22em] text-foreground/45">
+                      <figcaption className="mt-2 font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
                         — {q.who}
                       </figcaption>
                     </figure>
@@ -924,7 +925,7 @@ export default function CommunityNeedsAssessmentPage() {
                   <p className="text-sm text-foreground/85 leading-[1.5]">
                     &ldquo;{q.text}&rdquo;
                   </p>
-                  <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.22em] text-foreground/45">
+                  <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
                     — {q.who}
                   </p>
                 </Reveal>
@@ -980,7 +981,7 @@ export default function CommunityNeedsAssessmentPage() {
                   <p className="italic text-base md:text-lg text-foreground/85 leading-[1.5]">
                     &ldquo;{q.text}&rdquo;
                   </p>
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                     {q.who}
                   </p>
                 </Reveal>
@@ -990,7 +991,7 @@ export default function CommunityNeedsAssessmentPage() {
             {/* Closing warning — the coral callout that ends the section. */}
             <Reveal delay={120} once={false} {...CENTER_TRIGGER} className="block mt-12 md:mt-16">
               <div className="rounded-lg bg-accent text-background p-7 md:p-10">
-                <p className="font-mono uppercase text-[10px] tracking-[0.22em] text-background/65">
+                <p className="font-mono uppercase text-[10px] tracking-[0.22em] text-background/90">
                   {report.trust.warning.eyebrow}
                 </p>
                 <p className="mt-4 font-serif text-xl md:text-2xl leading-[1.5] max-w-[70ch]">
@@ -1040,7 +1041,7 @@ export default function CommunityNeedsAssessmentPage() {
           <Container size="wide">
             <Reveal once={false} {...CENTER_TRIGGER}>
               <Eyebrow tone="accent" size="sm">What comes next</Eyebrow>
-              <p className="mt-6 font-serif text-lg md:text-xl text-foreground/55 leading-[1.6]">
+              <p className="mt-6 font-serif text-lg md:text-xl text-muted leading-[1.6]">
                 The findings here stand on their own and are ready to act on. The
                 fuller report still to come will add recorded interviews with a
                 broader range of residents, deepening the picture and testing the
@@ -1143,7 +1144,7 @@ export default function CommunityNeedsAssessmentPage() {
             {/* Water-chain note: the one connection that should frame the rest. */}
             <Reveal delay={120} once={false} {...CENTER_TRIGGER}>
               <div className="mt-12 md:mt-16 bg-accent text-background rounded-lg p-7 md:p-10">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-background/55">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-background/90">
                   {report.waterChainNote.label}
                 </p>
                 <p className="mt-5 font-serif text-lg md:text-xl leading-[1.55] max-w-[68ch]">
@@ -1175,18 +1176,18 @@ export default function CommunityNeedsAssessmentPage() {
                 {/* Right: report meta, set right per the screenshot — a muted
                     italic lead-in over a bold accent line. */}
                 <div className="md:text-right">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                     {report.colophon.rightLabel}
                   </p>
                   <div className="mt-4 font-serif leading-[1.2]">
-                    <p className="text-lg md:text-xl italic text-foreground/55">
+                    <p className="text-lg md:text-xl italic text-muted">
                       {report.colophon.rightTitle[0]}
                     </p>
                     <p className="text-lg md:text-xl font-bold text-accent">
                       {report.colophon.rightTitle[1]}
                     </p>
                   </div>
-                  <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                  <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                     {report.colophon.brandLine}
                   </p>
                 </div>
@@ -1195,8 +1196,9 @@ export default function CommunityNeedsAssessmentPage() {
           </Container>
         </Section>
       </article>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -117,7 +117,7 @@ const ROLE_NOTES: Record<RoleId, { title: string; subtitle: string; detail: stri
 };
 
 const EMERALD = '#156144';
-const AMBER = '#B46916';
+const AMBER = '#8A4B08';
 
 export function TriangularContractExplorer({
   platformTypes,
@@ -233,7 +233,7 @@ export function TriangularContractExplorer({
               >
                 <span
                   className={`font-mono text-[10px] tabular-nums ${
-                    isSel ? 'text-background/70' : 'text-foreground/35'
+                    isSel ? 'text-background/90' : 'text-muted'
                   }`}
                 >
                   0{idx + 1}
@@ -588,7 +588,7 @@ export function TriangularContractExplorer({
             </g>
           </svg>
 
-          <p className="mt-1 lg:mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
+          <p className="mt-1 lg:mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
             Hover or tap Client, Platform, or Worker to see who carries the risk.
           </p>
         </div>
@@ -606,7 +606,7 @@ export function TriangularContractExplorer({
               <h4 className="mt-1.5 font-black tracking-[-0.03em] text-xl sm:text-2xl text-foreground">
                 {ROLE_NOTES[focusedRole].title}
               </h4>
-              <div className="mt-1 font-mono text-[11px] text-foreground/55">
+              <div className="mt-1 font-mono text-[11px] text-muted">
                 {ROLE_NOTES[focusedRole].subtitle}
               </div>
               <p className="mt-2.5 lg:mt-4 font-serif text-[15.5px] lg:text-[16.5px] leading-[1.55] lg:leading-[1.6] text-foreground/80">
@@ -637,7 +637,7 @@ export function TriangularContractExplorer({
               <h4 className="mt-1.5 lg:mt-2 font-black tracking-[-0.03em] text-xl sm:text-2xl lg:text-[26px] leading-tight text-foreground">
                 {activeModel.name}
               </h4>
-              <div className="mt-1 font-mono text-[11px] text-foreground/55">
+              <div className="mt-1 font-mono text-[11px] text-muted">
                 Examples: {activeModel.examples}
               </div>
 
@@ -645,26 +645,24 @@ export function TriangularContractExplorer({
                 {activeModel.model}
               </p>
 
-              <dl className="mt-3 lg:mt-5 divide-y divide-foreground/12 border-t border-foreground/12">
-                <div className="py-2.5 lg:py-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3">
-                  <div>
-                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
-                      Typical Contract Pattern
-                    </dt>
-                    <dd className="mt-0.5 font-mono text-[11px] lg:text-xs font-medium text-foreground/85">
-                      {meta.arrangement}
-                    </dd>
-                  </div>
-                  <div className="lg:border-t lg:border-foreground/12 lg:pt-3">
-                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
-                      Entry Barrier
-                    </dt>
-                    <dd className="mt-0.5 font-mono text-[11px] lg:text-xs font-medium text-foreground/85">
-                      {meta.entryBar}
-                    </dd>
-                  </div>
+              <dl className="mt-3 lg:mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 border-t border-foreground/12">
+                <div className="py-2.5 lg:py-3 sm:pr-3 lg:pr-0 border-b border-foreground/12">
+                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
+                    Typical Contract Pattern
+                  </dt>
+                  <dd className="mt-0.5 font-mono text-[11px] lg:text-xs font-medium text-foreground/85">
+                    {meta.arrangement}
+                  </dd>
                 </div>
-                <div className="py-2.5 lg:py-3">
+                <div className="py-2.5 lg:py-3 sm:pl-3 lg:pl-0 border-b border-foreground/12">
+                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
+                    Entry Barrier
+                  </dt>
+                  <dd className="mt-0.5 font-mono text-[11px] lg:text-xs font-medium text-foreground/85">
+                    {meta.entryBar}
+                  </dd>
+                </div>
+                <div className="py-2.5 lg:py-3 sm:col-span-2 lg:col-span-1">
                   <dt className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent">
                     Sierra Leone Takeaway
                   </dt>

@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 export default function SuggestTopicPage() {
   return (
-    <main className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <SiteNav active="suggest" />
-      <section className="flex-1 px-6 md:px-10 py-10 md:py-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 px-6 md:px-10 py-10 md:py-16 focus:outline-none">
         <Container>
           <Link href="/library" className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-soft">
             <FiArrowLeft aria-hidden /> Back to the library
@@ -48,8 +48,8 @@ export default function SuggestTopicPage() {
             </div>
           </div>
         </Container>
-      </section>
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

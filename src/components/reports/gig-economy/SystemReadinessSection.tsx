@@ -46,7 +46,7 @@ export function SystemReadinessSection({
           </div>
           <div className="mt-2 font-black tracking-[-0.04em] leading-none text-4xl tabular-nums text-[#8E2F22]">
             {labourLawScore.toFixed(1)}
-            <span className="text-lg font-semibold text-foreground/40"> / 100</span>
+            <span className="text-lg font-semibold text-muted"> / 100</span>
           </div>
           <p className="mt-2.5 font-serif text-[14.5px] leading-[1.52] text-foreground/70">
             Below Sub-Saharan Africa’s{' '}
@@ -55,12 +55,12 @@ export function SystemReadinessSection({
         </div>
 
         <div className="border-t md:border-t-0 md:border-l border-foreground/12 pt-5 md:pt-0 md:pl-7">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#B46916]">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A4B08]">
             Decent Work Score
           </div>
-          <div className="mt-2 font-black tracking-[-0.04em] leading-none text-4xl tabular-nums text-[#B46916]">
+          <div className="mt-2 font-black tracking-[-0.04em] leading-none text-4xl tabular-nums text-[#8A4B08]">
             {decentWorkScore.toFixed(1)}
-            <span className="text-lg font-semibold text-foreground/40"> / 100</span>
+            <span className="text-lg font-semibold text-muted"> / 100</span>
           </div>
           <p className="mt-2.5 font-serif text-[14.5px] leading-[1.52] text-foreground/70">
             Independent gig workers lack legal classification, a fair-pay floor, and portable social protection.
@@ -84,12 +84,12 @@ export function SystemReadinessSection({
       <div className="divide-y divide-foreground/20">
         {pillars.map((pillar, pIdx) => {
           const verdictColor =
-            pillar.tone === 'terracotta' ? 'text-[#8E2F22]' : 'text-[#B46916]';
+            pillar.tone === 'terracotta' ? 'text-[#8E2F22]' : 'text-[#8A4B08]';
           return (
             <div key={pillar.pillar} className="py-7 md:py-8">
               <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
                 <h3 className="font-black tracking-[-0.025em] text-xl sm:text-2xl text-foreground">
-                  <span className="font-mono text-sm font-semibold text-foreground/35 mr-2.5 tabular-nums">
+                  <span className="font-mono text-sm font-semibold text-muted mr-2.5 tabular-nums">
                     0{pIdx + 1}
                   </span>
                   {pillar.pillar}
@@ -102,7 +102,7 @@ export function SystemReadinessSection({
               </div>
 
               {/* Column micro-headers on desktop */}
-              <div className="hidden lg:grid lg:grid-cols-[180px_1fr_24px_1fr] gap-6 pb-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-foreground/45">
+              <div className="hidden lg:grid lg:grid-cols-[180px_1fr_24px_1fr] gap-6 pb-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-muted">
                 <span>Area</span>
                 <span>Current Baseline</span>
                 <span aria-hidden className="text-center text-accent">→</span>

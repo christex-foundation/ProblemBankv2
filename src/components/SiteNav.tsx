@@ -20,14 +20,17 @@ export async function SiteNav({
   variant = 'sticky',
 }: { active?: ActiveKey; variant?: Variant } = {}) {
   const linkBase = 'transition-soft';
-  const inactive = 'text-foreground/55 hover:text-foreground';
+  const inactive = 'text-foreground/70 hover:text-foreground';
   const activeCls = 'text-foreground font-semibold';
 
   return (
-    <nav
+    <header
       className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm`}
     >
-      <div className="px-4 sm:px-6 md:px-10 py-3.5 sm:py-4 flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2.5 items-center justify-between max-w-[1300px] mx-auto w-full">
+      <nav
+        aria-label="Primary"
+        className="px-4 sm:px-6 md:px-10 py-3.5 sm:py-4 flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2.5 items-center justify-between max-w-[1300px] mx-auto w-full"
+      >
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <img
             src="/brand/mark.svg"
@@ -56,7 +59,7 @@ export async function SiteNav({
             Suggest a topic
           </Link>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

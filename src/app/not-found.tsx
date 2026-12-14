@@ -5,10 +5,15 @@ import { Footer } from "@/components/Footer";
 
 export default function NotFound() {
   return (
-    <main className="flex-1 flex flex-col bg-background text-foreground">
+    <div className="flex-1 flex flex-col bg-background text-foreground">
       <SiteNav variant="sticky" />
 
-      <section className="relative flex-1 flex flex-col items-center justify-center px-6 md:px-10 py-[10vh] md:py-[12vh] text-center">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="relative flex-1 flex flex-col items-center justify-center px-6 md:px-10 py-[10vh] md:py-[12vh] text-center focus:outline-none"
+      >
+        <h1 className="sr-only">404 — Page not found</h1>
         <MountSlideReveal from="left" distance="14%" delay={300} duration={700}>
           <Eyebrow tone="accent" align="center" className="mb-8 md:mb-12">
             Page not found
@@ -38,10 +43,10 @@ export default function NotFound() {
             </ButtonLink>
           </div>
         </MountSlideReveal>
-      </section>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }
 

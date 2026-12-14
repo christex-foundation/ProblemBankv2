@@ -49,8 +49,14 @@ export function DemandMatrixSection({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setReduced(true);
+      setInView(true);
+      return;
+    }
     const el = wrapRef.current;
     if (!el || inView) return;
     if (typeof IntersectionObserver === 'undefined') {
@@ -80,7 +86,7 @@ export function DemandMatrixSection({
       <div className="overflow-x-auto border-y border-foreground/20">
         <table className="w-full border-collapse min-w-[760px]">
           <thead>
-            <tr className="border-b border-foreground/20 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-foreground/45">
+            <tr className="border-b border-foreground/20 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-muted">
               <th className="py-3.5 pr-4 text-left w-[235px]">Buyer Category (12)</th>
               {SKILL_COLS.map((col) => (
                 <th key={col} className="py-3.5 px-2 text-center leading-tight">
@@ -103,7 +109,7 @@ export function DemandMatrixSection({
                     <div className="font-bold text-[14px] tracking-[-0.01em] text-foreground leading-snug">
                       {org.org}
                     </div>
-                    <div className="mt-0.5 font-mono text-[9.5px] text-foreground/45 leading-snug">
+                    <div className="mt-0.5 font-mono text-[9.5px] text-muted leading-snug">
                       {org.examples}
                     </div>
                   </td>
@@ -111,18 +117,25 @@ export function DemandMatrixSection({
                   {rowSkills.map((active, colIdx) => (
                     <td key={`${org.short}-${colIdx}`} className="py-3.5 px-2 text-center align-middle">
                       {active ? (
-                        <span
-                          aria-label={`${org.org} hires for ${SKILL_COLS[colIdx]}`}
-                          className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
-                          style={{
-                            transform: inView ? 'scale(1)' : 'scale(0.2)',
-                            opacity: inView ? 1 : 0,
-                            transition: `transform 420ms ${EASE} ${rowIdx * 30 + colIdx * 20}ms, opacity 420ms ${EASE} ${rowIdx * 30 + colIdx * 20}ms`,
-                          }}
-                        />
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
+                            style={{
+                              transform: inView ? 'scale(1)' : 'scale(0.2)',
+                              opacity: inView ? 1 : 0,
+                              transition: reduced
+                                ? 'none'
+                                : `transform 420ms ${EASE} ${rowIdx * 30 + colIdx * 20}ms, opacity 420ms ${EASE} ${rowIdx * 30 + colIdx * 20}ms`,
+                            }}
+                          />
+                          <span className="sr-only">
+                            {org.org} hires for {SKILL_COLS[colIdx]}
+                          </span>
+                        </>
                       ) : (
                         <span
-                          aria-hidden
+                          aria-hidden="true"
                           className="inline-block h-1 w-1 rounded-full bg-foreground/15"
                         />
                       )}
@@ -147,7 +160,7 @@ export function DemandMatrixSection({
                   {total}/12
                 </td>
               ))}
-              <td className="py-3.5 pl-4 text-left text-[9.5px] font-normal uppercase tracking-[0.14em] text-foreground/45">
+              <td className="py-3.5 pl-4 text-left text-[9.5px] font-normal uppercase tracking-[0.14em] text-muted">
                 Source: MoCTI Buyer Demand Analysis
               </td>
             </tr>
@@ -175,7 +188,7 @@ export function DemandMatrixSection({
         <details className="group py-5">
           <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
             <span>View Full Buyer Reference · All 12 Organization Categories</span>
-            <span className="text-foreground/40 group-open:rotate-45 transition-transform text-base leading-none">
+            <span aria-hidden="true" className="text-muted group-open:rotate-45 transition-transform text-base leading-none">
               +
             </span>
           </summary>
@@ -186,7 +199,7 @@ export function DemandMatrixSection({
                 key={org.org}
                 className="py-4 border-b border-foreground/10 grid grid-cols-[30px_1fr] gap-3 items-baseline"
               >
-                <span className="font-mono text-[10.5px] font-semibold tabular-nums text-foreground/35">
+                <span className="font-mono text-[10.5px] font-semibold tabular-nums text-muted">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div>

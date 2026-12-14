@@ -67,14 +67,15 @@ export default async function LibraryEntryPage({
   const lede = problemStatementPreview(entry.problemStatement, 240);
 
   return (
-    <main className="relative bg-background text-foreground min-h-screen flex flex-col">
+    <div className="relative bg-background text-foreground min-h-screen flex flex-col">
       <SiteNav active="library" />
 
-      <article className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <article>
         {/* ─── Hero ──────────────────────────────────────────────── */}
         <Section pad="sm" className="!pt-[2vh] md:!pt-[3vh]">
           <Container size="wide">
-            <Reveal className="mb-8 md:mb-12 text-[11px] uppercase tracking-[0.22em] text-foreground/55">
+            <Reveal className="mb-8 md:mb-12 text-[11px] uppercase tracking-[0.22em] text-muted">
               <Link
                 href="/library"
                 className="link-underline hover:text-foreground transition-soft"
@@ -92,7 +93,7 @@ export default async function LibraryEntryPage({
                   <Eyebrow tone="muted" size="sm" className="mt-2">
                     {entry.sector}
                   </Eyebrow>
-                  <p className="mt-6 text-[10px] uppercase tracking-[0.22em] text-foreground/45 num">
+                  <p className="mt-6 text-[10px] uppercase tracking-[0.22em] text-muted num">
                     Filed{' '}
                     {new Date(entry.publishedAt).toLocaleDateString(undefined, {
                       month: 'short',
@@ -128,7 +129,7 @@ export default async function LibraryEntryPage({
                       <Eyebrow tone="faint" size="sm">
                         Chart or dataset
                       </Eyebrow>
-                      <p className="mt-3 font-serif text-xl md:text-2xl text-foreground/55 max-w-[44ch] leading-[1.5]">
+                      <p className="mt-3 font-serif text-xl md:text-2xl text-muted max-w-[44ch] leading-[1.5]">
                         This entry will include a chart or dataset. The slot is
                         reserved for it.
                       </p>
@@ -197,7 +198,7 @@ export default async function LibraryEntryPage({
                     </p>
                   </Reveal>
                   <Reveal delay={270}>
-                    <p className="mt-6 text-base md:text-lg text-foreground/55 leading-[1.6] max-w-[55ch] ml-auto">
+                    <p className="mt-6 text-base md:text-lg text-muted leading-[1.6] max-w-[55ch] ml-auto">
                       You can run the code and adapt it for your own build.
                     </p>
                   </Reveal>
@@ -289,9 +290,10 @@ export default async function LibraryEntryPage({
           </Container>
         </Section>
       </article>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }
 

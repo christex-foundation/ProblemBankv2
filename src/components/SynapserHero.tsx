@@ -378,11 +378,17 @@ export default function SynapserHero({
       syncAnimation();
     });
 
-    // Reveal centered overlay + caption after a short settle.
-    const revealId = window.setTimeout(() => {
+    // Reveal centered overlay + caption after a short settle (immediately under reduced motion).
+    let revealId = 0;
+    if (motionQuery.matches) {
       if (overlayEl) overlayEl.style.opacity = "1";
-      if (captionEl) captionEl.style.opacity = "0.5";
-    }, motionQuery.matches ? 0 : 450);
+      if (captionEl) captionEl.style.opacity = "1";
+    } else {
+      revealId = window.setTimeout(() => {
+        if (overlayEl) overlayEl.style.opacity = "1";
+        if (captionEl) captionEl.style.opacity = "1";
+      }, 450);
+    }
 
     const REPEL_RADIUS = 110;
     const REPEL_STRENGTH = 700;
@@ -690,7 +696,7 @@ export default function SynapserHero({
 
       <div
         ref={captionRef}
-        className="absolute bottom-8 left-0 right-0 z-20 text-center text-[10px] sm:text-xs uppercase tracking-[0.22em] pointer-events-none motion-reduce:transition-none!"
+        className="absolute bottom-8 left-0 right-0 z-20 text-center text-[10px] sm:text-xs uppercase tracking-[0.22em] text-muted pointer-events-none motion-reduce:transition-none!"
         style={{ opacity: 0, transition: "opacity 900ms ease-out" }}
       >
         {caption}

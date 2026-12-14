@@ -32,7 +32,7 @@ export function CollapsibleFilters({
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="shelf-filters"
-          className="min-[1025px]:hidden flex items-baseline gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold transition-soft hover:text-accent focus-visible:outline-none focus-visible:text-accent focus-visible:underline underline-offset-4"
+          className="min-[1025px]:hidden flex items-baseline gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold transition-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent focus-visible:text-accent"
         >
           <span>Filters</span>
           {activeCount > 0 && (
@@ -40,7 +40,7 @@ export function CollapsibleFilters({
           )}
           <span
             aria-hidden
-            className={`inline-block text-[8px] text-foreground/40 transition-transform duration-200 ${
+            className={`inline-block text-[8px] text-muted transition-transform duration-200 ${
               open ? 'rotate-180' : ''
             }`}
           >

@@ -49,10 +49,20 @@ try {
   page.on('request', (request) => {
     if (new URL(request.url()).pathname.startsWith('/api/auth')) authRequests.push(request.url());
   });
-  for (const path of ['/', '/library', '/terms', ...reports.map((s) => `/library/${s}`)]) {
+  for (const path of ['/', '/library', '/suggest', '/terms', ...reports.map((s) => `/library/${s}`)]) {
     await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' });
-    assert.ok(await page.locator('main').innerText(), `Public content renders: ${path}`);
+    assert.ok(await page.locator('main#main-content').innerText(), `Public content renders: ${path}`);
     assert.equal(await page.locator('a[href="/signin"], a[href="/feed"]').count(), 0, path);
+    const a11y = await page.evaluate(() => ({
+      skipLink: Boolean(document.querySelector('a.skip-link[href="#main-content"]')),
+      headerInsideMain: Boolean(document.querySelector('main header')),
+      footerInsideMain: Boolean(document.querySelector('main footer')),
+      h1Count: document.querySelectorAll('h1').length,
+    }));
+    assert.equal(a11y.skipLink, true, `Skip link present: ${path}`);
+    assert.equal(a11y.headerInsideMain, false, `Header outside main: ${path}`);
+    assert.equal(a11y.footerInsideMain, false, `Footer outside main: ${path}`);
+    assert.equal(a11y.h1Count, 1, `Single h1 present: ${path}`);
   }
   await page.goto(new URL('/library', base).href, { waitUntil: 'networkidle' });
   const shelf = page.locator('ul').filter({ has: page.locator('a[href="/library/gig-economy-feasibility"]') });

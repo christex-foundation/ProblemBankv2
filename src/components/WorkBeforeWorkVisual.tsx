@@ -40,7 +40,7 @@ export function WorkBeforeWorkVisual({
 
         <ScrollWordReveal
           segments={TAGLINE_SEGMENTS}
-          className="mt-16 md:mt-24 font-serif italic text-foreground/55 text-2xl md:text-3xl tracking-[0.02em] text-right"
+          className="mt-16 md:mt-24 font-serif italic text-muted text-2xl md:text-3xl tracking-[0.02em] text-right"
         />
       </div>
     </section>

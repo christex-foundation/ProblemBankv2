@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const gigTheme = {
   '--accent': '#156144',
   '--gig-signal': '#8E2F22',
-  '--gig-amber': '#B46916',
+  '--gig-amber': '#8A4B08',
 } as CSSProperties;
 
 // Section 01 closing verdict prose (Executive Summary pp. 3–5, §1.1 p. 9, §6 p. 40)
@@ -70,20 +70,21 @@ const AFRICAN_SECTOR_MODES = [
 
 export default function GigEconomyFeasibilityPage() {
   return (
-    <main
+    <div
       className="relative min-h-screen flex flex-col bg-background text-foreground"
       style={gigTheme}
     >
       <SiteNav active="library" />
 
-      <article className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <article>
         {/* ═══════════════════════════════════════════════════════════
             SECTION 01 — HERO & THE NATIONAL TENSION
             PDF p. 1 (Cover), pp. 4–6 (Exec Summary), p. 10 (§1.1), p. 44 (§6)
             ═══════════════════════════════════════════════════════════ */}
         <Section pad="sm" className="!pt-[2vh] md:!pt-[3vh] !pb-4 md:!pb-6">
           <Container size="wide">
-            <Reveal className="mb-8 text-[11px] uppercase tracking-[0.22em] text-foreground/55">
+            <Reveal className="mb-8 text-[11px] uppercase tracking-[0.22em] text-muted">
               <Link
                 href="/library"
                 className="link-underline hover:text-foreground transition-soft"
@@ -125,7 +126,7 @@ export default function GigEconomyFeasibilityPage() {
               <HeadlineRadialDials items={report.headline} />
 
               <Reveal delay={340}>
-                <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                   700+ surveyed · 50+ key informants · 5 regions · {report.date} · SLDTP
                 </p>
               </Reveal>
@@ -208,7 +209,7 @@ export default function GigEconomyFeasibilityPage() {
             <div className="mt-10 md:mt-12 pt-2">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 <div className="lg:col-span-4">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/50">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                     Evidence Boundaries
                   </div>
                   <h3 className="mt-3 font-normal tracking-[-0.02em] leading-[1.12] text-2xl md:text-3xl">
@@ -225,7 +226,7 @@ export default function GigEconomyFeasibilityPage() {
                       key={item}
                       className="py-5 grid grid-cols-[44px_1fr] gap-4 items-baseline"
                     >
-                      <span className="font-mono text-xs font-semibold tabular-nums text-foreground/35">
+                      <span className="font-mono text-xs font-semibold tabular-nums text-muted">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <p className="font-serif text-[17px] md:text-[18px] leading-[1.55] text-foreground/80">
@@ -287,7 +288,7 @@ export default function GigEconomyFeasibilityPage() {
                       key={item.name}
                       className="py-4 grid grid-cols-[34px_1fr] gap-3 items-baseline"
                     >
-                      <span className="font-mono text-[11px] font-semibold tabular-nums text-foreground/35">
+                      <span className="font-mono text-[11px] font-semibold tabular-nums text-muted">
                         0{idx + 1}
                       </span>
                       <div>
@@ -324,7 +325,7 @@ export default function GigEconomyFeasibilityPage() {
                         key={sector}
                         className="py-4 grid grid-cols-[34px_1fr] gap-3 items-baseline"
                       >
-                        <span className="font-mono text-[11px] font-semibold tabular-nums text-foreground/35">
+                        <span className="font-mono text-[11px] font-semibold tabular-nums text-muted">
                           0{idx + 1}
                         </span>
                         <div>
@@ -337,8 +338,8 @@ export default function GigEconomyFeasibilityPage() {
                                 badge.tone === 'emerald'
                                   ? 'text-accent'
                                   : badge.tone === 'amber'
-                                    ? 'text-[#B46916]'
-                                    : 'text-foreground/55'
+                                    ? 'text-[#8A4B08]'
+                                    : 'text-muted'
                               }`}
                             >
                               {badge.label}
@@ -389,7 +390,7 @@ export default function GigEconomyFeasibilityPage() {
               <details className="group py-5">
                 <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
                   <span>NatCA Industry Records (2019–2023) · Raw Figures</span>
-                  <span className="text-foreground/40 group-open:rotate-45 transition-transform text-base leading-none">
+                  <span aria-hidden="true" className="text-muted group-open:rotate-45 transition-transform text-base leading-none">
                     +
                   </span>
                 </summary>
@@ -556,7 +557,7 @@ export default function GigEconomyFeasibilityPage() {
             {/* Calm Pure-Text Blueprint: 4 Universal Programme Pillars */}
             <div className="mt-10 md:mt-12">
               <div className="max-w-3xl">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/50">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
                   Inclusive Programme Design
                 </div>
                 <p className="mt-2 font-serif text-base text-foreground/65 leading-relaxed">
@@ -645,7 +646,7 @@ export default function GigEconomyFeasibilityPage() {
             {/* Closing Decision-Rule Banner (mirrors Community Survey 2026 closing callout) */}
             <Reveal>
               <div className="bg-accent text-background rounded-lg p-7 md:p-11">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-background/65">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-background/90">
                   Conclusion
                 </p>
                 <p className="mt-4 font-serif text-xl md:text-2xl leading-[1.52] max-w-[64ch]">
@@ -663,7 +664,7 @@ export default function GigEconomyFeasibilityPage() {
               <details className="group py-5">
                 <summary className="list-none cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
                   <span>Acronyms &amp; Abbreviations ({report.acronyms.length} terms)</span>
-                  <span className="text-foreground/40 group-open:rotate-45 transition-transform text-base leading-none">
+                  <span aria-hidden="true" className="text-muted group-open:rotate-45 transition-transform text-base leading-none">
                     +
                   </span>
                 </summary>
@@ -680,7 +681,7 @@ export default function GigEconomyFeasibilityPage() {
               <details className="group py-5">
                 <summary className="list-none cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
                   <span>References &amp; Bibliography ({report.references.length} sources)</span>
-                  <span className="text-foreground/40 group-open:rotate-45 transition-transform text-base leading-none">
+                  <span aria-hidden="true" className="text-muted group-open:rotate-45 transition-transform text-base leading-none">
                     +
                   </span>
                 </summary>
@@ -690,7 +691,7 @@ export default function GigEconomyFeasibilityPage() {
                       key={ref}
                       className="grid grid-cols-[30px_1fr] gap-2 items-baseline"
                     >
-                      <span className="font-mono text-[10px] tabular-nums text-foreground/40">
+                      <span className="font-mono text-[10px] tabular-nums text-muted">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span className="font-serif text-[14px] leading-[1.52] text-foreground/75">
@@ -724,18 +725,18 @@ export default function GigEconomyFeasibilityPage() {
 
                 <div className="md:text-right flex flex-col md:items-end justify-between">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                       National Feasibility Study · April 2025
                     </p>
                     <div className="mt-4 font-serif leading-[1.25]">
-                      <p className="text-lg md:text-xl italic text-foreground/55">
+                      <p className="text-lg md:text-xl italic text-muted">
                         Ministry of Communication, Technology &amp; Innovation
                       </p>
                       <p className="text-lg md:text-xl font-bold text-accent">
                         Gig Economy Feasibility Report
                       </p>
                     </div>
-                    <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                    <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                       SLDTP · Government of Sierra Leone · Problem Bank Edition
                     </p>
                   </div>
@@ -743,7 +744,7 @@ export default function GigEconomyFeasibilityPage() {
                   <div className="mt-8">
                     <Link
                       href="/library"
-                      className="link-underline font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/65 hover:text-accent transition-soft"
+                      className="link-underline font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/70 hover:text-accent transition-soft"
                     >
                       ← Back to the Library
                     </Link>
@@ -754,8 +755,9 @@ export default function GigEconomyFeasibilityPage() {
           </Container>
         </Section>
       </article>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -267,7 +267,7 @@ export function SierraLeoneStudySection({
           </div>
           <div className="mt-2 font-black tracking-[-0.03em] text-2xl md:text-[26px] leading-tight">
             700+ surveys{' '}
-            <span className="font-normal text-foreground/45 text-lg">+ Rural FGDs</span>
+            <span className="font-normal text-muted text-lg">+ Rural FGDs</span>
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/70">
             Enumerators ran online forms and printed questionnaires across offline districts in all five regions. Rural focus groups brought youth, women, and persons with disabilities into the sample.
@@ -280,7 +280,7 @@ export function SierraLeoneStudySection({
           </div>
           <div className="mt-2 font-black tracking-[-0.03em] text-2xl md:text-[26px] leading-tight">
             50+ interviews{' '}
-            <span className="font-normal text-foreground/45 text-lg">(KIIs)</span>
+            <span className="font-normal text-muted text-lg">(KIIs)</span>
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/70">
             Researchers interviewed leaders across four stakeholder groups: public ministries and agencies, private employers, digital training hubs, and civil society advocates.
@@ -293,7 +293,7 @@ export function SierraLeoneStudySection({
           </div>
           <div className="mt-2 font-black tracking-[-0.03em] text-2xl md:text-[26px] leading-tight">
             9 peer nations{' '}
-            <span className="font-normal text-foreground/45 text-lg">+ 10 sources</span>
+            <span className="font-normal text-muted text-lg">+ 10 sources</span>
           </div>
           <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-foreground/70">
             Analysts benchmarked Sierra Leone against 5 African gig leaders (GH, NG, UG, KE, ZA) and 6 ECOWAS neighbors (including Ghana and Nigeria), alongside 10 global research institutions.
@@ -323,7 +323,7 @@ export function SierraLeoneStudySection({
                 >
                   Region {String(activeIdx + 1).padStart(2, '0')} of 05 · Fieldwork Tour
                 </span>
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/45">
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
                   Ages {activeRegion.range} · Median {activeRegion.medianApprox}
                 </span>
               </div>
@@ -338,7 +338,7 @@ export function SierraLeoneStudySection({
                 </p>
 
                 <div className="mt-4">
-                  <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-foreground/42">
+                  <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
                     Regional Hub Anchors
                   </div>
                   <div className="mt-1 font-mono text-[11px] leading-relaxed text-foreground/72">
@@ -587,7 +587,7 @@ export function SierraLeoneStudySection({
                   })}
                 </svg>
 
-                <div className="mt-2 flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.16em] text-foreground/40">
+                <div className="mt-2 flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted">
                   <span>Sierra Leone · GADM v4.1 (14 Districts · 5 Regions)</span>
                   <span>Mercator Projection</span>
                 </div>
@@ -620,7 +620,7 @@ export function SierraLeoneStudySection({
               Out of every 10 people interviewed…
             </h3>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/45">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
             Online &amp; offline districts · All 5 regions
           </span>
         </div>
@@ -664,7 +664,9 @@ export function SierraLeoneStudySection({
                                 ? `linear-gradient(90deg, ${col} 50%, transparent 50%)`
                                 : 'transparent',
                           transform: ratiosInView ? 'scale(1)' : 'scale(0.65)',
-                          transition: `transform 360ms ${EASE} ${delay}ms, background 240ms ease ${delay}ms`,
+                          transition: reduced
+                            ? 'none'
+                            : `transform 360ms ${EASE} ${delay}ms, background 240ms ease ${delay}ms`,
                         }}
                       />
                     );

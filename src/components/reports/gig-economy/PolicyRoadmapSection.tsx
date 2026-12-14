@@ -85,7 +85,7 @@ export function PolicyRoadmapSection({
           className="absolute left-[22px] md:left-1/2 md:-ml-px top-10 bottom-10 w-[2px] origin-top"
           style={{
             background:
-              'linear-gradient(to bottom, #156144 0%, #156144 48%, #B46916 76%, #16130E 100%)',
+              'linear-gradient(to bottom, #156144 0%, #156144 48%, #8A4B08 76%, #16130E 100%)',
             transform: `scaleY(${reduced ? 1 : progress})`,
             transition: reduced ? 'none' : `transform 120ms linear`,
           }}
@@ -105,8 +105,8 @@ export function PolicyRoadmapSection({
             const lit = reduced || progress >= threshold * 0.85;
             const nodeTone = isCapital
               ? lit
-                ? 'border-[#B46916] bg-[#B46916] text-background'
-                : 'border-[#B46916]/50 bg-background text-[#B46916]'
+                ? 'border-[#8A4B08] bg-[#8A4B08] text-background'
+                : 'border-[#8A4B08]/50 bg-background text-[#8A4B08]'
               : isOngoing
                 ? lit
                   ? 'border-foreground bg-foreground text-background'
@@ -123,7 +123,7 @@ export function PolicyRoadmapSection({
                 {/* Center / Left Spine Node */}
                 <div
                   className={`absolute left-[11px] md:left-1/2 md:-ml-3 top-1 h-6 w-6 rounded-full border-2 flex items-center justify-center font-mono text-[9.5px] font-bold tabular-nums ${nodeTone}`}
-                  style={{ transition: `all 320ms ${EASE}` }}
+                  style={{ transition: reduced ? 'none' : `all 320ms ${EASE}` }}
                 >
                   {phase.step}
                 </div>
@@ -139,7 +139,7 @@ export function PolicyRoadmapSection({
                   <div
                     className={`font-mono text-[10px] font-bold uppercase tracking-[0.2em] ${
                       isCapital
-                        ? 'text-[#B46916]'
+                        ? 'text-[#8A4B08]'
                         : isOngoing
                           ? 'text-foreground/70'
                           : 'text-accent'

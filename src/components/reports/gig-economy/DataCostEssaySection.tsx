@@ -48,17 +48,17 @@ export function DataCostEssaySection({
         <details className="group py-5">
           <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
             <span>West Africa Mobile Data Affordability (16 Countries · Raw Figures)</span>
-            <span className="text-foreground/40 group-open:rotate-45 transition-transform text-base leading-none">
+            <span aria-hidden="true" className="text-muted group-open:rotate-45 transition-transform text-base leading-none">
               +
             </span>
           </summary>
 
           <div className="mt-4 pt-2">
             <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-              <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/55">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
                 Published Affordability Ranks #1–#16
               </div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/40">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
                 Source: World Bank &amp; Cable.co.uk (MoCTI Report)
               </div>
             </div>
@@ -68,7 +68,7 @@ export function DataCostEssaySection({
               {[leftHalf, rightHalf].map((group, gIdx) => (
                 <div key={gIdx} className="overflow-x-auto">
                   <div className="min-w-[360px]">
-                  <div className="grid grid-cols-[36px_1fr_64px_74px_76px] gap-2 py-2.5 border-b border-foreground/15 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-foreground/45">
+                  <div className="grid grid-cols-[36px_1fr_64px_74px_76px] gap-2 py-2.5 border-b border-foreground/15 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-muted">
                     <span>Rank</span>
                     <span>Country</span>
                     <span className="text-right">1 GB</span>
@@ -87,7 +87,7 @@ export function DataCostEssaySection({
                         >
                           <span
                             className={`font-mono text-[10.5px] ${
-                              isSl ? 'text-[#8E2F22] font-bold' : 'text-foreground/40'
+                              isSl ? 'text-[#8E2F22] font-bold' : 'text-muted'
                             }`}
                           >
                             #{String(c.rank).padStart(2, '0')}
@@ -98,7 +98,7 @@ export function DataCostEssaySection({
                           <span className="font-mono text-[11.5px] text-right">
                             ${c.costUsd.toFixed(2)}
                           </span>
-                          <span className="font-mono text-[11.5px] text-right text-foreground/60">
+                          <span className={`font-mono text-[11.5px] text-right ${isSl ? 'text-[#8E2F22]' : 'text-muted'}`}>
                             ${c.gniUsd.toLocaleString('en-US')}
                           </span>
                           <span
@@ -121,7 +121,7 @@ export function DataCostEssaySection({
               ))}
             </div>
 
-            <p className="mt-3 font-mono text-[10px] leading-relaxed text-foreground/45">
+            <p className="mt-3 font-mono text-[10px] leading-relaxed text-muted">
               Note: This table keeps ranks #1–#16 verbatim from the published MoCTI table without re-sorting. The published order places Burkina Faso at #11 (0.92%) below The Gambia at #10 (1.78%), and Niger at #16 (1.66%) below Sierra Leone at #15 (1.67%).
             </p>
           </div>

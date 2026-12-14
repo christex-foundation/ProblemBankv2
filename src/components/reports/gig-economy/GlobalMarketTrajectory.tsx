@@ -189,25 +189,25 @@ export function GlobalMarketTrajectory({
 
         <div className="md:col-span-7 grid grid-cols-3 gap-4 border-t md:border-t-0 pt-4 md:pt-0 border-foreground/10">
           <div>
-            <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
+            <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">
               Growth vs. 2024
             </div>
             <div className="mt-1 font-black text-xl sm:text-2xl tabular-nums text-accent">
               {multiple.toFixed(2)}×
             </div>
-            <div className="font-mono text-[10px] text-foreground/50 tabular-nums">
+            <div className="font-mono text-[10px] text-muted tabular-nums">
               {addedSince2024 > 0 ? `+${fmtBillions(addedSince2024)} added` : 'Starting year'}
             </div>
           </div>
 
           <div>
-            <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
+            <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">
               Annual Pace
             </div>
             <div className="mt-1 font-black text-xl sm:text-2xl tabular-nums text-foreground">
               {cagr.toFixed(2)}%
             </div>
-            <div className="font-mono text-[10px] text-foreground/50">
+            <div className="font-mono text-[10px] text-muted">
               Compound (CAGR)
             </div>
           </div>
@@ -219,7 +219,7 @@ export function GlobalMarketTrajectory({
             <div className="mt-1 font-black text-xl sm:text-2xl tabular-nums text-[#8E2F22]">
               ${mea2024.toFixed(2)}B
             </div>
-            <div className="font-mono text-[10px] text-foreground/55 tabular-nums">
+            <div className="font-mono text-[10px] text-muted tabular-nums">
               Only {meaSharePct.toFixed(1)}% of global
             </div>
           </div>
@@ -480,10 +480,10 @@ export function GlobalMarketTrajectory({
                   role="tab"
                   aria-selected={isSel}
                   onClick={() => setActiveIdx(idx)}
-                  className={`px-2 py-1 font-mono text-[10px] tracking-[0.14em] tabular-nums transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1.5 min-h-[28px] font-mono text-[10px] tracking-[0.14em] tabular-nums transition-colors cursor-pointer ${
                     isSel
                       ? 'bg-accent text-background font-semibold'
-                      : 'text-foreground/55 hover:text-foreground'
+                      : 'text-muted hover:text-foreground'
                   }`}
                 >
                   {item.year}
@@ -491,7 +491,7 @@ export function GlobalMarketTrajectory({
               );
             })}
           </div>
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">
             Hover or scrub across years · Source: Business Research Insights (cited by MoCTI)
           </span>
         </div>

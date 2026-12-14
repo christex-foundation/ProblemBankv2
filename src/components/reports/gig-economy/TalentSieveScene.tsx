@@ -573,7 +573,7 @@ export function TalentSieveScene({
               {current.body}
             </p>
 
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/45">
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
               {current.source}
             </p>
 
@@ -603,8 +603,8 @@ export function TalentSieveScene({
                           }
                         : {
                             backgroundColor: 'transparent',
-                            borderColor: 'rgba(14,14,13,0.18)',
-                            color: 'rgba(14,14,13,0.58)',
+                            borderColor: 'rgba(14,14,13,0.22)',
+                            color: 'rgba(22,19,14,0.74)',
                           }
                     }
                   >
@@ -615,7 +615,7 @@ export function TalentSieveScene({
             </div>
 
             {!reduced && (
-              <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-foreground/40">
+              <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-muted">
                 <span className="hidden lg:inline">Scroll or tap any gate to inspect the drop-off</span>
                 <span className="lg:hidden">Tap any gate to inspect the drop-off</span>
               </p>
@@ -630,7 +630,7 @@ export function TalentSieveScene({
               aria-hidden="true"
               className="w-full h-[300px] sm:h-[440px] md:h-[520px] block cursor-pointer"
             />
-            <div className="mt-3 w-full max-w-[88%] flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
+            <div className="mt-3 w-full max-w-[88%] flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">
               <span>Live Talent Sieve · 100% Population Span</span>
               <span style={{ color: SIGNAL }}>Only 9.0% pass all three gates</span>
             </div>
