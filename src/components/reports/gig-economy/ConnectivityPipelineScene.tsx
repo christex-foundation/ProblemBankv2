@@ -56,7 +56,7 @@ type InspectId =
 
 const EMERALD = '#156144';
 const SIGNAL = '#8E2F22';
-const AMBER = '#B46916';
+const AMBER = '#8A4B08';
 const SLATE = '#6E6A62';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
@@ -338,10 +338,10 @@ export function ConnectivityPipelineScene({
                       selectYear(idx);
                       setFocused(null);
                     }}
-                    className={`px-2.5 sm:px-3 py-1 font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-colors cursor-pointer ${
+                    className={`px-2.5 sm:px-3 py-1.5 min-h-[28px] font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-colors cursor-pointer ${
                       sel
                         ? 'bg-accent text-background font-semibold'
-                        : 'text-foreground/55 hover:text-foreground'
+                        : 'text-muted hover:text-foreground'
                     }`}
                   >
                     {item.year}
@@ -355,13 +355,13 @@ export function ConnectivityPipelineScene({
                 <strong className="text-accent font-bold">{fmtK(activeNet.total)}</strong> mobile internet
                 {netGrowthPct > 0 ? ` (+${netGrowthPct}%)` : ''}
               </span>
-              <span className="text-foreground/30">·</span>
+              <span aria-hidden="true" className="text-foreground/30">·</span>
               <span>
                 Voice SIMs: <strong className="text-foreground">{fmtK(activeVoice.total)}</strong>
               </span>
               {activePen && (
                 <>
-                  <span className="text-foreground/30">·</span>
+                  <span aria-hidden="true" className="text-foreground/30">·</span>
                   <span>{activePen.market}% penetration</span>
                 </>
               )}
@@ -596,7 +596,7 @@ export function ConnectivityPipelineScene({
               >
                 {caption.eyebrow}
               </span>
-              <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-foreground/40">
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
                 {focused ? (
                   <button
                     type="button"

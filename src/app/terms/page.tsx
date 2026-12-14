@@ -213,10 +213,11 @@ const SECTIONS: Part[] = [
 
 export default function TermsPage() {
   return (
-    <main className="relative bg-background text-foreground min-h-screen flex flex-col">
+    <div className="relative bg-background text-foreground min-h-screen flex flex-col">
       <SiteNav />
 
-      <article className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <article>
         {/* Hero */}
         <Section pad="sm">
           <Container size="narrow">
@@ -259,7 +260,7 @@ export default function TermsPage() {
                   <Link
                     key={part.id}
                     href={`#${part.id}`}
-                    className="text-[11px] uppercase tracking-[0.22em] font-semibold text-foreground/55 hover:text-accent transition-soft link-underline"
+                    className="text-[11px] uppercase tracking-[0.22em] font-semibold text-muted hover:text-accent transition-soft link-underline"
                   >
                     {part.title}
                   </Link>
@@ -307,8 +308,9 @@ export default function TermsPage() {
           </Container>
         </Section>
       </article>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }

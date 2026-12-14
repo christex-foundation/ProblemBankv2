@@ -39,8 +39,8 @@ export function Eyebrow({
   const toneClass = {
     accent: "text-accent",
     foreground: "text-foreground",
-    muted: "text-foreground/55",
-    faint: "text-foreground/45",
+    muted: "text-muted",
+    faint: "text-muted",
     brass: "text-brass",
   }[tone];
   return createElement(
@@ -75,7 +75,7 @@ export function Lede({
   align?: Align;
   className?: string;
 }) {
-  const toneClass = tone === "muted" ? "text-foreground/55" : "text-foreground/90";
+  const toneClass = tone === "muted" ? "text-muted" : "text-foreground/90";
   return (
     <p
       className={cx(
@@ -112,8 +112,8 @@ export function Body({
   }[size];
   const toneClass = {
     body: "text-foreground/90",
-    muted: "text-foreground/55",
-    faint: "text-foreground/45",
+    muted: "text-muted",
+    faint: "text-muted",
   }[tone];
   return (
     <p
@@ -149,7 +149,7 @@ export function Tagline({
   className?: string;
 }) {
   const toneClass =
-    tone === "onDark" ? "text-background/55" : "text-foreground/55";
+    tone === "onDark" ? "text-background/75" : "text-muted";
   return (
     <p
       className={cx(
@@ -213,7 +213,7 @@ export function Stat({
       >
         {value}
       </span>
-      <span className="text-[10px] uppercase tracking-[0.24em] text-foreground/55">
+      <span className="text-[10px] uppercase tracking-[0.24em] text-muted">
         {label}
       </span>
     </div>

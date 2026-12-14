@@ -158,10 +158,10 @@ function CommunityCard({ name, n, highlight, college }: Row) {
       <span className={highlight ? 'text-accent' : college ? 'text-foreground/60' : 'text-foreground/80'}>
         {name}
         {college && (
-          <span className="ml-1 text-[8px] uppercase tracking-wider text-foreground/35">coll.</span>
+          <span className="ml-1 text-[8px] uppercase tracking-wider text-muted">coll.</span>
         )}
       </span>
-      <span className={`ml-auto tabular-nums ${highlight ? 'text-accent' : 'text-foreground/50'}`}>
+      <span className={`ml-auto tabular-nums ${highlight ? 'text-accent' : 'text-muted'}`}>
         {n}
       </span>
       <Corners accent={highlight} />
@@ -177,7 +177,7 @@ function CardBox({ label, value, accent }: Node) {
         accent ? 'border-accent/30' : 'border-foreground/15'
       }`}
     >
-      <div className="text-[9px] uppercase tracking-[0.22em] text-foreground/45">{label}</div>
+      <div className="text-[9px] uppercase tracking-[0.22em] text-muted">{label}</div>
       <div className={`mt-1 text-sm font-medium ${accent ? 'text-accent' : 'text-foreground'}`}>
         {value}
       </div>
@@ -364,9 +364,9 @@ export function SurveyDiagram({
             willChange: 'transform, opacity',
           }}
         >
-          <h3 className="whitespace-nowrap font-black leading-[0.95] tracking-[-0.03em] text-[3.25rem]">
+          <h2 className="whitespace-nowrap font-black leading-[0.95] tracking-[-0.03em] text-[3.25rem]">
             About this survey.
-          </h3>
+          </h2>
           {description && (
             <p className="mx-auto mt-4 w-full font-serif text-lg leading-relaxed text-foreground/70">
               {description}
@@ -378,7 +378,7 @@ export function SurveyDiagram({
         {/* What we asked — centred, fading in/out with the grid */}
         {asked.length > 0 && (
           <div className="mt-10 text-center" style={{ opacity: askedReveal }}>
-            <div className="mb-4 text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+            <div className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">
               What we asked
             </div>
             <div className="flex flex-wrap justify-center gap-2">
@@ -397,9 +397,9 @@ export function SurveyDiagram({
 
       {/* ── Mobile + tablet: stacked fallback (below lg) ─────────── */}
       <div className="lg:hidden">
-        <h3 className="text-center font-black leading-[0.95] tracking-[-0.03em] text-3xl">
+        <h2 className="text-center font-black leading-[0.95] tracking-[-0.03em] text-3xl">
           About this survey.
-        </h3>
+        </h2>
         {description && (
           <p className="mx-auto mt-4 max-w-[44ch] text-center font-serif text-base leading-relaxed text-foreground/70">
             {description}
@@ -424,7 +424,7 @@ export function SurveyDiagram({
         </div>
         {asked.length > 0 && (
           <div className="mt-8 text-center">
-            <div className="mb-4 text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+            <div className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">
               What we asked
             </div>
             <div className="flex flex-wrap justify-center gap-2">

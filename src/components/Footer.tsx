@@ -54,7 +54,7 @@ export function Footer() {
             <span className="text-[11px] uppercase tracking-[0.22em] font-semibold leading-none">
               Problem Bank
             </span>
-            <span className="text-[8.5px] uppercase tracking-[0.18em] leading-none text-on-dark/55">
+            <span className="text-[8.5px] uppercase tracking-[0.18em] leading-none text-on-dark/70">
               Christex Foundation
             </span>
           </span>
@@ -71,7 +71,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={name}
-              className="inline-flex items-center justify-center p-2.5 text-on-dark/55 hover:text-on-dark transition-soft"
+              className="inline-flex items-center justify-center p-2.5 text-on-dark/70 hover:text-on-dark transition-soft"
             >
               <Icon size={18} aria-hidden />
             </a>
@@ -85,7 +85,7 @@ export function Footer() {
           >
             Terms &amp; Privacy
           </Link>
-          <p className="text-[9.5px] uppercase tracking-[0.14em] text-on-dark/45 num">
+          <p className="text-[9.5px] uppercase tracking-[0.14em] text-on-dark/65 num">
             © 2026 Problem Bank
           </p>
         </div>

@@ -26,9 +26,10 @@ const PROBLEM_LABELS = [
 
 export default async function LandingPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <SiteNav variant="overlay" />
 
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       {/* Physics hero: a centered overlay over a field of drifting words.
           The floating words are the site's problem labels. */}
       <SynapserHero words={PROBLEM_LABELS}>
@@ -59,9 +60,10 @@ export default async function LandingPage() {
       <TwoPathsOneLibrary />
 
       <GetInformedBuildShip />
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }
 
@@ -73,10 +75,10 @@ function GetInformedBuildShip() {
           <span className="text-on-dark">Get informed!</span>
           <br />
           <span className="text-brass">Build.</span>{" "}
-          <span className="text-on-dark/35">Ship.</span>
+          <span className="text-on-dark/55">Ship.</span>
         </Reveal>
 
-        <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-on-dark/55 leading-[1.6]">
+        <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-on-dark/75 leading-[1.6]">
           The library is open. Start from the research that&rsquo;s live today,
           not a blank page. More problems, and the kits that come with them,
           are landing entry by entry.
@@ -126,7 +128,7 @@ function TwoPathsOneLibrary() {
           <LegoBuild />
         </Reveal>
 
-        <Reveal as="p" className="mt-16 md:mt-24 font-serif italic text-foreground/55 text-2xl md:text-3xl tracking-[0.02em] text-right">
+        <Reveal as="p" className="mt-16 md:mt-24 font-serif italic text-muted text-2xl md:text-3xl tracking-[0.02em] text-right">
           Both sources go through the same process.{" "}
           <span className="text-accent font-bold not-italic">The same standard.</span>
         </Reveal>
@@ -152,13 +154,13 @@ function TheWorkBeforeTheWork() {
 
 function TheWorkBeforeTheWorkHeadline() {
   return (
-    <div
-      className="@container w-full max-w-[980px] ml-auto"
-      role="img"
-      aria-label="What it takes to enter the library."
-    >
+    <h2 className="@container w-full max-w-[980px] ml-auto">
+      <span className="sr-only">What it takes to enter the library.</span>
       <ScrollSlideReveal from="left" distance="30%" className="block w-full">
-        <div className="whitespace-nowrap text-right font-black leading-[0.84] tracking-[-0.04em] text-[14cqw] text-accent">
+        <div
+          aria-hidden="true"
+          className="whitespace-nowrap text-right font-black leading-[0.84] tracking-[-0.04em] text-[14cqw] text-accent"
+        >
           What it takes
         </div>
       </ScrollSlideReveal>
@@ -168,11 +170,14 @@ function TheWorkBeforeTheWorkHeadline() {
         distance="30%"
         className="block w-full -mt-[1%]"
       >
-        <div className="whitespace-nowrap text-right font-black leading-[0.86] tracking-[-0.04em] text-[8.4cqw] text-foreground">
+        <div
+          aria-hidden="true"
+          className="whitespace-nowrap text-right font-black leading-[0.86] tracking-[-0.04em] text-[8.4cqw] text-foreground"
+        >
           to enter the library
         </div>
       </ScrollSlideReveal>
-    </div>
+    </h2>
   );
 }
 
@@ -184,11 +189,8 @@ function BuildWhatMattersHeadline() {
   // overlay reveal; duration matches its 900ms fade. WHAT MATTERS starts
   // 100ms after BUILD so the two lines arrive in sequence.
   return (
-    <div
-      className="w-full max-w-[min(760px,68vh)] block"
-      role="img"
-      aria-label="Build what matters."
-    >
+    <h1 className="w-full max-w-[min(760px,68vh)] block">
+      <span className="sr-only">Build what matters.</span>
       <MountSlideReveal
         from="left"
         distance="30%"
@@ -200,7 +202,7 @@ function BuildWhatMattersHeadline() {
           viewBox="0 0 1200 320"
           className="block w-full"
           preserveAspectRatio="xMidYMid meet"
-          aria-hidden
+          aria-hidden="true"
         >
           <text
             x={1200}
@@ -231,7 +233,7 @@ function BuildWhatMattersHeadline() {
           viewBox="0 0 1200 170"
           className="block w-full"
           preserveAspectRatio="xMidYMid meet"
-          aria-hidden
+          aria-hidden="true"
         >
           <text
             x={1200}
@@ -250,19 +252,19 @@ function BuildWhatMattersHeadline() {
           </text>
         </svg>
       </MountSlideReveal>
-    </div>
+    </h1>
   );
 }
 
 function TwoPathsOneLibraryHeadline() {
   return (
-    <div
-      className="@container w-full max-w-[980px] mr-auto"
-      role="img"
-      aria-label="Where entries come from."
-    >
+    <h2 className="@container w-full max-w-[980px] mr-auto">
+      <span className="sr-only">Where entries come from.</span>
       <ScrollSlideReveal from="left" distance="30%" className="block w-full">
-        <div className="whitespace-nowrap font-black leading-[0.84] tracking-[-0.04em] text-[13cqw] text-accent">
+        <div
+          aria-hidden="true"
+          className="whitespace-nowrap font-black leading-[0.84] tracking-[-0.04em] text-[13cqw] text-accent"
+        >
           Where entries
         </div>
       </ScrollSlideReveal>
@@ -272,10 +274,13 @@ function TwoPathsOneLibraryHeadline() {
         distance="30%"
         className="block w-full -mt-[1%]"
       >
-        <div className="whitespace-nowrap font-black leading-[0.86] tracking-[-0.04em] text-[13cqw] text-foreground">
+        <div
+          aria-hidden="true"
+          className="whitespace-nowrap font-black leading-[0.86] tracking-[-0.04em] text-[13cqw] text-foreground"
+        >
           come from
         </div>
       </ScrollSlideReveal>
-    </div>
+    </h2>
   );
 }

@@ -296,7 +296,7 @@ function Chain({
               transition: `opacity 360ms ${EASE}`,
             }}
           >
-            <div className={`text-[10px] uppercase tracking-[0.2em] ${node.cost ? 'text-accent' : 'text-foreground/40'}`}>
+            <div className={`text-[10px] uppercase tracking-[0.2em] ${node.cost ? 'text-accent' : 'text-muted'}`}>
               {node.cost ? 'Cost' : 'Cause'}
             </div>
             <div className="mt-0.5 font-semibold text-foreground text-sm leading-snug">{node.label}</div>
@@ -354,18 +354,19 @@ function WaterChainTimeline({ causes, effects }: { causes: string[]; effects: st
                 reached ? (s.cost ? 'bg-accent' : 'bg-foreground/55') : 'bg-foreground/20'
               }`}
             />
-            <div
-              className="min-w-0 transition-opacity duration-300"
-              style={{ opacity: reached ? 1 : 0.4 }}
-            >
+            <div className="min-w-0">
               <div
-                className={`text-[10px] uppercase tracking-[0.2em] ${
-                  s.cost ? 'text-accent' : 'text-foreground/40'
+                className={`text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                  s.cost ? 'text-accent' : 'text-muted'
                 }`}
               >
                 {s.cost ? 'Cost' : 'Cause'}
               </div>
-              <div className="mt-0.5 text-[15px] font-semibold leading-snug text-foreground">
+              <div
+                className={`mt-0.5 text-[15px] font-semibold leading-snug transition-colors duration-300 ${
+                  reached ? 'text-foreground' : 'text-muted'
+                }`}
+              >
                 {s.label}
               </div>
             </div>

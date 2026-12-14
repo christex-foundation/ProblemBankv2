@@ -92,9 +92,8 @@ export function Modal({
       aria-labelledby={labelledBy}
       className={containerClassName}
     >
-      <button
-        type="button"
-        aria-label={closeAriaLabel}
+      <div
+        aria-hidden="true"
         onClick={onClose}
         className={overlayClassName}
       />

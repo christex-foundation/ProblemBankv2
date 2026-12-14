@@ -232,6 +232,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [reduced, setReduced] = useState(false);
   const entity = props.entity ?? DEFAULT_ENTITY;
   const metric: Metric = props.primaryMetric ?? "count";
   const bare = props.bare ?? false;
@@ -248,9 +249,18 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
 
   // Two-stage layout matching /matrix: render at center, then on the next
   // frame swap in packed positions so CSS transitions animate them out.
+  // Under prefers-reduced-motion, jump straight to packed coordinates.
   useEffect(() => {
-    setBubbles(initial.map((b) => ({ ...b, x: VIEW_W / 2, y: VIEW_H / 2 })));
     const packed = packBubbles(initial.map((b) => ({ ...b })));
+    const isReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setReduced(isReduced);
+    if (isReduced) {
+      setBubbles(packed);
+      return;
+    }
+    setBubbles(initial.map((b) => ({ ...b, x: VIEW_W / 2, y: VIEW_H / 2 })));
     let cancelled = false;
     let rafA = 0;
     let rafB = 0;
@@ -297,7 +307,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
       {/* Header — breadcrumb / back control, mirrors MatrixDetail's. */}
       {!bare && (
       <div className="flex items-baseline justify-between gap-4 px-6 pt-5 md:px-8">
-        <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+        <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-foreground/70">
           {isDetail ? (
             <>
               <button
@@ -323,7 +333,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                 </svg>
                 Problems
               </button>
-              <span className="text-foreground/30">›</span>
+              <span aria-hidden="true" className="text-foreground/30">›</span>
               <span className="text-foreground">{problemLabel}</span>
             </>
           ) : (
@@ -370,12 +380,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                     type="button"
                     disabled={!interactive}
                     onClick={drill}
-                    aria-label={
-                      interactive
-                        ? `${it.label}: ${it.count} (${it.pct}%). View by ${entity.singular}.`
-                        : `${it.label}: ${it.count} (${it.pct}%)`
-                    }
-                    className={`flex h-full w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left transition-colors disabled:cursor-default focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    className={`flex h-full w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left transition-colors disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       interactive
                         ? "border-foreground/15 hover:border-accent/60 hover:bg-accent/[0.04] active:bg-accent/[0.08]"
                         : "border-foreground/10"
@@ -387,6 +392,9 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                     <span className="flex shrink-0 items-center gap-1">
                       <span className="text-base font-light leading-none tabular-nums text-foreground">
                         {big}
+                      </span>
+                      <span className="sr-only">
+                        {" "}({it.pct}%){interactive ? `. View by ${entity.singular}.` : ""}
                       </span>
                       {interactive && (
                         <svg
@@ -416,7 +424,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           preserveAspectRatio="xMidYMid meet"
           className="w-full h-full block select-none text-foreground"
-          role="img"
+          role={!bare && !isDetail ? "group" : "img"}
           aria-label={
             isDetail
               ? `${entity.plural} affected by ${problemLabel}`
@@ -431,16 +439,18 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                 key={b.id}
                 style={{
                   transform: `translate(${b.x}px, ${b.y}px)`,
-                  transition:
-                    "transform 900ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transition: reduced
+                    ? "none"
+                    : "transform 900ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
               >
                 <g
                   style={{
                     transform: isHovered ? "scale(1.07)" : "scale(1)",
                     transformOrigin: "0 0",
-                    transition:
-                      "transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease",
+                    transition: reduced
+                      ? "none"
+                      : "transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease",
                     opacity: isOtherHovered ? 0.3 : 1,
                   }}
                 >
@@ -626,7 +636,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
       {/* Footer total — mirrors the matrix grand-total line. */}
       {!bare && (
       <div className="flex items-baseline justify-between gap-4 px-6 pb-5 md:px-8">
-        <div className="text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+        <div className="text-[10px] uppercase tracking-[0.22em] text-foreground/70">
           {isDetail
             ? `${problemLabel} · ${bubbles.length} ${entity.plural}`
             : `${bubbles.length} problems`}

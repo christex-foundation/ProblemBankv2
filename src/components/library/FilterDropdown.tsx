@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 export interface FilterOption {
   /** Empty string represents the "any/all" default. */
@@ -23,12 +23,14 @@ interface Props {
  * parent so this component stays presentational (only owns open/close state).
  */
 export function FilterDropdown({ label, active, options }: Props) {
+  const menuId = useId();
   const [open, setOpen] = useState(false);
   // When the trigger sits near the right edge (e.g. a right-hand filter column
   // on a phone), a left-anchored panel would overflow the viewport and force
   // horizontal scroll. Flip it to right-anchored in that case.
   const [alignRight, setAlignRight] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open || !ref.current) return;
@@ -46,7 +48,10 @@ export function FilterDropdown({ label, active, options }: Props) {
       }
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     }
     document.addEventListener('mousedown', onClick);
     document.addEventListener('keydown', onKey);
@@ -63,19 +68,20 @@ export function FilterDropdown({ label, active, options }: Props) {
   return (
     <div ref={ref} className="relative inline-block">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-baseline gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold py-3 transition-soft hover:text-accent focus-visible:outline-none focus-visible:text-accent focus-visible:underline underline-offset-4"
+        aria-controls={menuId}
+        className="flex items-baseline gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold py-3 transition-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent focus-visible:text-accent"
       >
-        <span className="text-foreground/45">{label}</span>
+        <span className="text-muted">{label}</span>
         <span className={isFiltered ? 'text-accent' : 'text-foreground'}>
           {activeOption.label}
         </span>
         <span
           aria-hidden
-          className={`inline-block text-[8px] text-foreground/40 transition-transform duration-200 ${
+          className={`inline-block text-[8px] text-muted transition-transform duration-200 ${
             open ? 'rotate-180' : ''
           }`}
         >
@@ -85,21 +91,18 @@ export function FilterDropdown({ label, active, options }: Props) {
 
       {open && (
         <ul
-          role="listbox"
+          id={menuId}
           aria-label={label}
           className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full mt-2 min-w-[220px] max-w-[calc(100vw-1.5rem)] max-h-[60vh] overflow-y-auto bg-paper border border-foreground/20 shadow-sm z-20`}
         >
           {options.map((opt) => {
             const isActive = opt.value === active;
             return (
-              <li
-                key={opt.value || '__default__'}
-                role="option"
-                aria-selected={isActive}
-              >
+              <li key={opt.value || '__default__'}>
                 <Link
                   href={opt.href}
                   scroll={false}
+                  aria-current={isActive ? 'true' : undefined}
                   onClick={() => setOpen(false)}
                   className={`block px-4 py-3 text-[11px] uppercase tracking-[0.22em] font-semibold transition-soft border-b border-foreground/10 last:border-b-0 ${
                     isActive

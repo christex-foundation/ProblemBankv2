@@ -195,7 +195,7 @@ export function HeadlineRadialDials({
             >
               {item.key}
             </div>
-            <p className="mt-1.5 max-w-[20ch] text-[12px] text-foreground/60 leading-snug">
+            <p className="mt-1.5 max-w-[20ch] text-[12px] text-muted leading-snug">
               {item.note}
             </p>
           </div>

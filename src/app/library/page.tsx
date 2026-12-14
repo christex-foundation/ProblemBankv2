@@ -95,10 +95,10 @@ export default async function LibraryIndexPage({
   const totalSectors = new Set(publishedEntries.map((e) => e.sector)).size;
 
   return (
-    <main className="relative bg-background text-foreground min-h-screen flex flex-col">
+    <div className="relative bg-background text-foreground min-h-screen flex flex-col">
       <SiteNav active="library" />
 
-      <div className="flex-1 flex flex-col">
+      <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
 
       {/* ─── Hero ──────────────────────────────────────────────────── */}
       <Section pad="sm">
@@ -112,7 +112,7 @@ export default async function LibraryIndexPage({
                 <Eyebrow tone="muted" size="sm" className="mt-2">
                   Index of problems
                 </Eyebrow>
-                <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-foreground/45 num">
+                <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-muted num">
                   Vol. 01 &middot; 2026
                 </p>
               </Reveal>
@@ -273,15 +273,15 @@ export default async function LibraryIndexPage({
                   <article className="grid items-center gap-6 p-7 text-foreground/65 sm:grid-cols-[minmax(0,1fr)_220px] sm:gap-8 md:px-10 md:py-8">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <h3 className="text-2xl font-black leading-[1.1] tracking-[-0.025em] text-foreground/80 md:text-[28px]">
+                        <h2 className="text-2xl font-black leading-[1.1] tracking-[-0.025em] text-foreground/80 md:text-[28px]">
                           {report.title}
-                        </h3>
+                        </h2>
                         <span className="border border-foreground/25 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.14em]">
                           Upcoming
                         </span>
                       </div>
                       <div className="mt-5">
-                        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/45">
+                        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
                           Summary:
                         </p>
                         <p className="max-w-[65ch] font-serif text-base leading-[1.5]">
@@ -293,7 +293,7 @@ export default async function LibraryIndexPage({
                           {report.sector}
                         </span>
                         <span aria-hidden className="text-foreground/20">·</span>
-                        <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-foreground/55'}>
+                        <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-muted'}>
                           {URGENCY_LABELS[report.urgency]}
                         </span>
                         <span aria-hidden className="text-foreground/20">·</span>
@@ -312,10 +312,10 @@ export default async function LibraryIndexPage({
         </Container>
       </Section>
 
-      </div>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }
 
@@ -378,7 +378,7 @@ function Pagination({
         </span>
       )}
 
-      <span className="num text-[11px] uppercase tracking-[0.22em] font-semibold text-foreground/55">
+      <span className="num text-[11px] uppercase tracking-[0.22em] font-semibold text-muted">
         {pad(from)} – {pad(to)} of {pad(total)}
       </span>
 
@@ -405,10 +405,10 @@ function Pagination({
  */
 function LibraryHeadline() {
   return (
-    <div role="img" aria-label="Library" className="@container w-full">
-      <div className="font-black leading-[0.84] tracking-[-0.045em] text-[clamp(4.5rem,20cqw,13rem)] text-foreground">
+    <div className="@container w-full">
+      <h1 className="font-black leading-[0.84] tracking-[-0.045em] text-[clamp(4.5rem,20cqw,13rem)] text-foreground">
         LIBRARY
-      </div>
+      </h1>
     </div>
   );
 }
@@ -431,7 +431,7 @@ function StatCell({
       >
         {value}
       </span>
-      <span className="text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+      <span className="text-[10px] uppercase tracking-[0.22em] text-muted">
         {label}
       </span>
     </div>
@@ -469,17 +469,17 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         href={`/library/${entry.slug}`}
         className="flex flex-1 flex-col p-7 md:p-10 transition-soft hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
-        <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-foreground/35 mb-5">
+        <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-muted mb-5">
           №&nbsp;{String(index).padStart(2, '0')}
         </span>
 
-        <h3 className="font-black tracking-[-0.025em] text-3xl md:text-4xl leading-[1.05] group-hover:text-accent transition-soft">
+        <h2 className="font-black tracking-[-0.025em] text-3xl md:text-4xl leading-[1.05] group-hover:text-accent transition-soft">
           {entry.title}
-        </h3>
+        </h2>
 
         {/* Summary, under the title, same width as the title. */}
         <div className="mt-6">
-          <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-foreground/45 mb-3">
+          <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-muted mb-3">
             Summary:
           </p>
           <p className="font-serif text-base md:text-[17px] leading-[1.55] text-foreground/75 line-clamp-2">
@@ -500,14 +500,14 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           </span>
           <span
             className={
-              urgency.tone === 'accent' ? 'text-accent' : 'text-foreground/55'
+              urgency.tone === 'accent' ? 'text-accent' : 'text-muted'
             }
           >
             {URGENCY_LABELS[entry.urgency]}
           </span>
           <span
             className={`ml-auto ${
-              entry.origin === 'community' ? 'text-accent' : 'text-foreground/45'
+              entry.origin === 'community' ? 'text-accent' : 'text-muted'
             }`}
           >
             {originLabel}
@@ -592,7 +592,7 @@ function GigShelfPreview() {
           );
         })}
       </div>
-      <div className="mt-5 pt-3.5 border-t border-foreground/12 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-foreground/50 tabular-nums">
+      <div className="mt-5 pt-3.5 border-t border-foreground/12 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted tabular-nums">
         <span>Data cost: #15 / 16 West Africa</span>
         <span className="text-[#156144] font-semibold">$1.70T global by 2031</span>
       </div>
@@ -610,7 +610,7 @@ function EmptyState({ hasFilters }: { hasFilters: boolean }) {
         <h2 className="font-semibold tracking-[-0.015em] text-3xl md:text-5xl leading-[1.05]">
           {hasFilters ? 'No entries match these filters.' : 'No entries yet.'}
         </h2>
-        <p className="max-w-[40ch] text-base text-foreground/55 leading-[1.6]">
+        <p className="max-w-[40ch] text-base text-muted leading-[1.6]">
           {hasFilters
             ? 'Try a different sector, urgency, or source, or clear the filters.'
             : 'The first Library entry will appear here once Christex publishes it.'}

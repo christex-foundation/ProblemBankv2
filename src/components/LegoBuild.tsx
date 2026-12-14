@@ -59,9 +59,16 @@ const ALL_THRESHOLDS = [0.12, 0.24, 0.36, 0.46, 0.6];
 export default function LegoBuild() {
   const ref = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
+  const [reduced, setReduced] = useState(false);
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      setReduced(true);
+      setStage(ALL_THRESHOLDS.length);
+      return;
+    }
     const update = () => {
       rafRef.current = null;
       const el = ref.current;
@@ -93,7 +100,7 @@ export default function LegoBuild() {
   }, []);
 
   const crossedMax = stage > 0 ? ALL_THRESHOLDS[stage - 1] : -1;
-  const passed = (t: number) => t <= crossedMax;
+  const passed = (t: number) => reduced || t <= crossedMax;
 
   return (
     <div
@@ -106,6 +113,7 @@ export default function LegoBuild() {
           subtitle="Raised in the field"
           bricks={COMMUNITY_BRICKS}
           passed={passed}
+          reduced={reduced}
           align="end"
         />
         <InputColumn
@@ -113,15 +121,16 @@ export default function LegoBuild() {
           subtitle="Researched in-house"
           bricks={CHRISTEX_BRICKS}
           passed={passed}
+          reduced={reduced}
           align="start"
         />
       </div>
 
-      <ConvergeChutes visible={passed(CHUTES_THRESHOLD)} />
+      <ConvergeChutes visible={passed(CHUTES_THRESHOLD)} reduced={reduced} />
 
       <div className="flex flex-col items-center -mt-1">
-        <BrickStack bricks={MERGED_BRICKS} passed={passed} />
-        <div className="mt-6 text-[11px] uppercase tracking-[0.22em] text-foreground/55 font-semibold">
+        <BrickStack bricks={MERGED_BRICKS} passed={passed} reduced={reduced} />
+        <div className="mt-6 text-[11px] uppercase tracking-[0.22em] text-muted font-semibold">
           One library entry
         </div>
       </div>
@@ -134,12 +143,14 @@ function InputColumn({
   subtitle,
   bricks,
   passed,
+  reduced,
   align,
 }: {
   title: string;
   subtitle: string;
   bricks: Brick[];
   passed: (t: number) => boolean;
+  reduced: boolean;
   align: "start" | "end";
 }) {
   const itemsAlign =
@@ -152,12 +163,12 @@ function InputColumn({
         <div className="text-[10px] uppercase tracking-[0.22em] text-accent font-semibold">
           {title}
         </div>
-        <div className="mt-1 text-[12px] font-serif italic text-foreground/55">
+        <div className="mt-1 text-[12px] font-serif italic text-muted">
           {subtitle}
         </div>
       </div>
       <div className="flex-1 min-h-4" />
-      <BrickStack bricks={bricks} passed={passed} />
+      <BrickStack bricks={bricks} passed={passed} reduced={reduced} />
     </div>
   );
 }
@@ -165,9 +176,11 @@ function InputColumn({
 function BrickStack({
   bricks,
   passed,
+  reduced,
 }: {
   bricks: Brick[];
   passed: (t: number) => boolean;
+  reduced: boolean;
 }) {
   // bricks[0] is the visual top of the stack. The topmost CURRENTLY VISIBLE
   // brick gets studs (the ones below are covered).
@@ -180,6 +193,7 @@ function BrickStack({
           brick={brick}
           showStuds={i === topmostVisibleIdx}
           visible={passed(brick.threshold)}
+          reduced={reduced}
         />
       ))}
     </div>
@@ -190,10 +204,12 @@ function BrickEl({
   brick,
   showStuds,
   visible,
+  reduced,
 }: {
   brick: Brick;
   showStuds: boolean;
   visible: boolean;
+  reduced: boolean;
 }) {
   const accent = brick.variant === "accent";
   const studCount = brick.studs;
@@ -209,8 +225,9 @@ function BrickEl({
         maxWidth: brick.width,
         transform: visible ? "translateY(0)" : "translateY(-44px)",
         opacity: visible ? 1 : 0,
-        transition:
-          "transform 460ms cubic-bezier(.2,.85,.25,1.05), opacity 260ms",
+        transition: reduced
+          ? "none"
+          : "transform 460ms cubic-bezier(.2,.85,.25,1.05), opacity 260ms",
       }}
     >
       {showStuds && (
@@ -256,7 +273,7 @@ function BrickEl({
   );
 }
 
-function ConvergeChutes({ visible }: { visible: boolean }) {
+function ConvergeChutes({ visible, reduced }: { visible: boolean; reduced: boolean }) {
   return (
     <>
       <svg
@@ -288,7 +305,7 @@ function ConvergeChutes({ visible }: { visible: boolean }) {
           markerEnd="url(#lego-arrow)"
           style={{
             opacity: visible ? 0.55 : 0,
-            transition: "opacity 500ms",
+            transition: reduced ? "none" : "opacity 500ms",
           }}
         />
         <path
@@ -300,7 +317,7 @@ function ConvergeChutes({ visible }: { visible: boolean }) {
           markerEnd="url(#lego-arrow)"
           style={{
             opacity: visible ? 0.55 : 0,
-            transition: "opacity 500ms 80ms",
+            transition: reduced ? "none" : "opacity 500ms 80ms",
           }}
         />
       </svg>
@@ -308,7 +325,7 @@ function ConvergeChutes({ visible }: { visible: boolean }) {
         className="md:hidden flex justify-center my-6"
         style={{
           opacity: visible ? 0.55 : 0,
-          transition: "opacity 500ms",
+          transition: reduced ? "none" : "opacity 500ms",
         }}
         aria-hidden
       >

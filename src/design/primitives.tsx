@@ -192,7 +192,7 @@ export function ButtonLink({
 type FieldSize = "sm" | "md";
 
 const FIELD_BASE =
-  "w-full bg-transparent border text-foreground placeholder:text-foreground/30 hover:border-foreground/30 focus:border-foreground focus:border-2 focus:outline-none transition-soft";
+  "w-full bg-transparent border text-foreground placeholder:text-muted hover:border-foreground/30 focus:border-foreground focus:border-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 transition-soft";
 
 const FIELD_SIZE: Record<FieldSize, string> = {
   sm: "px-3 py-2 text-sm",
@@ -375,8 +375,8 @@ const BADGE_BASE =
 const BADGE_TONE_TEXT: Record<BadgeTone, string> = {
   default: "text-foreground",
   accent: "text-accent",
-  muted: "text-foreground/55",
-  faint: "text-foreground/30",
+  muted: "text-muted",
+  faint: "text-muted",
   infrastructure: "text-[var(--cat-infrastructure)]",
   social: "text-[var(--cat-social)]",
   safety: "text-[var(--cat-safety)]",
