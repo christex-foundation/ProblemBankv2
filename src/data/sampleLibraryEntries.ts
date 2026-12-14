@@ -1,4 +1,4 @@
-import type { UrgencyKey } from '@/lib/enums';
+import type { Sector, UrgencyKey } from '@/lib/enums';
 
 export type Origin = 'research' | 'community';
 
@@ -8,7 +8,7 @@ export interface SampleLibraryEntry {
   title: string;
   /** Curated HTML. Rendered with dangerouslySetInnerHTML. */
   problemStatement: string;
-  sector: string;
+  sector: Sector;
   urgency: UrgencyKey;
   origin: Origin;
   publishedAt: string;

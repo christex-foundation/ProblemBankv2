@@ -51,13 +51,13 @@ export default async function LibraryIndexPage({
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
-  const allEntries = await getLibraryEntries({
-    sector: sp.sector,
-    urgency: sp.urgency,
+  const publishedEntries = await getLibraryEntries();
+  const entries = publishedEntries.filter((e) => {
+    if (sp.sector && e.sector !== sp.sector) return false;
+    if (sp.urgency && e.urgency !== sp.urgency) return false;
+    if (sp.origin && e.origin !== sp.origin) return false;
+    return true;
   });
-  const entries = sp.origin
-    ? allEntries.filter((e) => e.origin === sp.origin)
-    : allEntries;
   const upcomingReports = UPCOMING_REPORTS.filter(
     (report) =>
       (!sp.sector || report.sector === sp.sector) &&
@@ -91,8 +91,8 @@ export default async function LibraryIndexPage({
     perPage: sp.perPage,
   };
 
-  const totalEntries = allEntries.length;
-  const totalSectors = new Set(allEntries.map((e) => e.sector)).size;
+  const totalEntries = publishedEntries.length;
+  const totalSectors = new Set(publishedEntries.map((e) => e.sector)).size;
 
   return (
     <main className="relative bg-background text-foreground min-h-screen flex flex-col">
