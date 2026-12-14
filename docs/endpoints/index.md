@@ -1,7 +1,12 @@
 # Endpoints
 
-The current application is a public, locally sourced research library. Its only
-application API is `GET /api/health`; see [health.md](./health.md).
+The application is a public, locally sourced research library with private topic suggestions.
+
+- `GET /api/health`: application liveness; see [health.md](./health.md).
+- `POST /api/suggestions`: private text-only research suggestions stored in Airtable.
+  Returns `{ ok: true }` only after Airtable confirms a saved record ID.
+  Delivery failures return 503; unconfirmed delivery returns 504 without automatic retries.
+  See [Airtable setup](../../LAUNCH_RUNBOOK.md#connect-airtable).
 
 The authentication, submissions, votes, comments, builder profiles, build registry,
 GitHub activity, and registry badge endpoints have been removed. Old paths return
