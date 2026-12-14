@@ -1,4 +1,4 @@
-export const PRODUCTION_ORIGIN = 'https://build.christex.foundation';
+export const PRODUCTION_ORIGIN = 'https://problem-bankv2.vercel.app';
 
 function isLocalHostname(hostname: string): boolean {
   const lower = hostname.toLowerCase();

@@ -179,7 +179,7 @@ function renderSiteCard() {
 
         <div style="display:flex;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--ink);">
           <span class="micro num" style="color:var(--muted);">Research &middot; Fieldwork &middot; Open Evidence</span>
-          <span class="micro" style="color:var(--ink);">build.christex.foundation</span>
+          <span class="micro" style="color:var(--ink);">problem-bankv2.vercel.app</span>
         </div>
       </div>
 
@@ -283,7 +283,7 @@ function renderLibraryCard() {
 
       ${footerBar({
         leftText: 'Filter by Sector, Urgency, or Origin',
-        rightText: 'build.christex.foundation/library',
+        rightText: 'problem-bankv2.vercel.app/library',
       })}
     </div>
   `);
@@ -353,7 +353,7 @@ function renderGigEconomyCard() {
 
       ${footerBar({
         leftText: '700+ Surveys &middot; 50+ Interviews &middot; NatCA 2019&ndash;2023',
-        rightText: 'build.christex.foundation/library/gig-economy-feasibility',
+        rightText: 'problem-bankv2.vercel.app/library/gig-economy-feasibility',
       })}
     </div>
   `);
@@ -440,7 +440,7 @@ function renderCommunitySurveyCard() {
 
       ${footerBar({
         leftText: 'Preliminary Report &middot; English &amp; Krio Fieldwork',
-        rightText: 'build.christex.foundation/library/community-needs-assessment',
+        rightText: 'problem-bankv2.vercel.app/library/community-needs-assessment',
       })}
     </div>
   `);
@@ -495,7 +495,7 @@ function renderSuggestCard() {
 
       ${footerBar({
         leftText: 'Only the Topic is Required &middot; Private to Christex',
-        rightText: 'build.christex.foundation/suggest',
+        rightText: 'problem-bankv2.vercel.app/suggest',
       })}
     </div>
   `);
