@@ -3,7 +3,7 @@
 /**
  * Section 01 Signature Visual — Live Particle Sieve (National Talent Filtration).
  *
- * A pinned scroll scene directly on Problem Bank's warm #F8F0E7 paper (zero card box).
+ * A pinned scroll scene directly on Problem Bank's warm #F4EDE0 paper (zero card box).
  * Particles enter across a 74.5%-wide demographic inflow and stream downward through
  * three physical barrier gates whose centered apertures match exact published figures:
  *   - Inflow: 74.5% Youth < 35 (IOM 2023)
@@ -28,7 +28,7 @@ import type { CapacityStep } from '@/data/reports/gig-economy-feasibility';
 import { useAnchoredScrollIndex } from './useAnchoredScrollIndex';
 
 const EMERALD = '#156144';
-const SIGNAL = '#C8442A';
+const SIGNAL = '#8E2F22';
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
@@ -591,7 +591,7 @@ export function TalentSieveScene({
                         ? {
                             backgroundColor: toneColor,
                             borderColor: toneColor,
-                            color: '#F8F0E7',
+                            color: '#F4EDE0',
                           }
                         : {
                             backgroundColor: 'transparent',

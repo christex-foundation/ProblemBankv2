@@ -55,9 +55,9 @@ type InspectId =
   | 'ftth';
 
 const EMERALD = '#156144';
-const SIGNAL = '#C8442A';
+const SIGNAL = '#8E2F22';
 const AMBER = '#B46916';
-const SLATE = '#57544E';
+const SLATE = '#6E6A62';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 const YEAR_CAPTIONS: Record<number, { headline: string; body: string }> = {
@@ -384,7 +384,7 @@ export function ConnectivityPipelineScene({
             textAnchor="start"
             fontSize="9.5"
             fontWeight="700"
-            fill="#0E0E0D"
+            fill="#16130E"
             fillOpacity={0.48}
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
           >
@@ -407,7 +407,7 @@ export function ConnectivityPipelineScene({
             textAnchor="start"
             fontSize="9.5"
             fontWeight="700"
-            fill="#0E0E0D"
+            fill="#16130E"
             fillOpacity={0.48}
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
           >
@@ -502,7 +502,7 @@ export function ConnectivityPipelineScene({
               onClick={() => setFocused((prev) => (prev === d.id ? null : d.id))}
             >
               <rect x={xL} y={d.y} width={wBar} height={d.h} fill={d.color} />
-              <text x={xL - 12} y={d.y + d.h / 2 - 2} textAnchor="end" fontSize="12" fontWeight="800" fill="#0E0E0D">
+              <text x={xL - 12} y={d.y + d.h / 2 - 2} textAnchor="end" fontSize="12" fontWeight="800" fill="#16130E">
                 {d.label}
               </text>
               <text
@@ -510,7 +510,7 @@ export function ConnectivityPipelineScene({
                 y={d.y + d.h / 2 + 12}
                 textAnchor="end"
                 fontSize="10"
-                fill="#0E0E0D"
+                fill="#16130E"
                 fillOpacity={0.55}
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
               >
@@ -539,7 +539,7 @@ export function ConnectivityPipelineScene({
                   textAnchor="start"
                   fontSize="10.5"
                   fontWeight="700"
-                  fill="#0E0E0D"
+                  fill="#16130E"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
                   {d.label} {fmtK(d.val)}
@@ -565,7 +565,7 @@ export function ConnectivityPipelineScene({
                 y={d.y + d.h / 2 - 1}
                 fontSize="12"
                 fontWeight="800"
-                fill={d.id === 'ftth' ? SIGNAL : '#0E0E0D'}
+                fill={d.id === 'ftth' ? SIGNAL : '#16130E'}
               >
                 {d.label}
               </text>
@@ -573,7 +573,7 @@ export function ConnectivityPipelineScene({
                 x={xR + wBar + 12}
                 y={d.y + d.h / 2 + 13}
                 fontSize="10"
-                fill={d.id === 'ftth' ? SIGNAL : '#0E0E0D'}
+                fill={d.id === 'ftth' ? SIGNAL : '#16130E'}
                 fillOpacity={d.id === 'ftth' ? 0.85 : 0.58}
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
               >

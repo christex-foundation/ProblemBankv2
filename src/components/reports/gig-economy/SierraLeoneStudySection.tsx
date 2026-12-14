@@ -26,7 +26,7 @@ import {
 } from '@/data/reports/sierra-leone-map';
 
 const EMERALD = '#156144';
-const SIGNAL = '#C8442A';
+const SIGNAL = '#8E2F22';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 interface CameraBox {
@@ -421,7 +421,7 @@ export function SierraLeoneStudySection({
                         d={dist.d}
                         fill={fill}
                         fillOpacity={fillOpacity}
-                        stroke={isSelected ? '#0E0E0D' : 'rgba(14,14,13,0.3)'}
+                        stroke={isSelected ? '#16130E' : 'rgba(14,14,13,0.3)'}
                         strokeWidth={isSelected ? 1.05 : 0.65}
                         strokeLinejoin="round"
                         className="cursor-pointer transition-[fill-opacity,stroke] duration-500"
@@ -467,7 +467,7 @@ export function SierraLeoneStudySection({
                           fontSize={isAct ? 9.5 : 8}
                           fontWeight={isAct ? 800 : 600}
                           letterSpacing="0.09em"
-                          fill={isAct ? '#FAF8F3' : 'rgba(14,14,13,0.5)'}
+                          fill={isAct ? '#FAF6EE' : 'rgba(14,14,13,0.5)'}
                         >
                           {pl.label}
                         </text>
@@ -555,7 +555,7 @@ export function SierraLeoneStudySection({
                               cy={city.y}
                               r={7.5}
                               fill="none"
-                              stroke="#FAF8F3"
+                              stroke="#FAF6EE"
                               strokeOpacity={0.92}
                               strokeWidth={1.4}
                             />
@@ -565,8 +565,8 @@ export function SierraLeoneStudySection({
                           cx={city.x}
                           cy={city.y}
                           r={isAct ? 3.8 : 2.6}
-                          fill={isAct ? '#FAF8F3' : '#0E0E0D'}
-                          stroke={isAct ? '#0E0E0D' : '#FAF8F3'}
+                          fill={isAct ? '#FAF6EE' : '#16130E'}
+                          stroke={isAct ? '#16130E' : '#FAF6EE'}
                           strokeWidth={1.2}
                         />
                         {!isFreetown && (
@@ -577,7 +577,7 @@ export function SierraLeoneStudySection({
                             className="pointer-events-none font-mono"
                             fontSize={isAct ? 8.2 : 7.2}
                             fontWeight={isAct ? 700 : 500}
-                            fill={isAct ? '#FAF8F3' : 'rgba(14,14,13,0.58)'}
+                            fill={isAct ? '#FAF6EE' : 'rgba(14,14,13,0.58)'}
                           >
                             {city.name}
                           </text>

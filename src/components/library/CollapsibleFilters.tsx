@@ -25,7 +25,7 @@ export function CollapsibleFilters({
     <div className="grid grid-cols-12 gap-6 md:gap-10 pt-5 md:pt-6">
       <div className="col-span-12 min-[1025px]:col-span-2 flex items-baseline justify-between gap-4">
         <Eyebrow tone="muted" size="sm">
-          Filter the shelf
+          Filter the library
         </Eyebrow>
         <button
           type="button"

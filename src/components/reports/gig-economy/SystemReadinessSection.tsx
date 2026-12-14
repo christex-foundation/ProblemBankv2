@@ -1,7 +1,7 @@
 /**
  * System Readiness & Existing Local Ecosystem
  * 3-Stat Legal Shock Strip + Side-by-Side Gap → Fix Audit + Existing Local Ecosystem Strip.
- * Zero-click, zero client JS, chromeless hairlines on warm paper (#F8F0E7).
+ * Zero-click, zero client JS, chromeless hairlines on warm paper (#F4EDE0).
  */
 
 interface ReadinessRow {
@@ -41,10 +41,10 @@ export function SystemReadinessSection({
       {/* 1. 3-Stat Legal Shock Strip */}
       <div className="border-y border-foreground/20 py-7 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-8">
         <div>
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8442A]">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E2F22]">
             Labour Rights Index
           </div>
-          <div className="mt-2 font-black tracking-[-0.04em] leading-none text-4xl tabular-nums text-[#C8442A]">
+          <div className="mt-2 font-black tracking-[-0.04em] leading-none text-4xl tabular-nums text-[#8E2F22]">
             {labourLawScore.toFixed(1)}
             <span className="text-lg font-semibold text-foreground/40"> / 100</span>
           </div>
@@ -68,10 +68,10 @@ export function SystemReadinessSection({
         </div>
 
         <div className="border-t md:border-t-0 md:border-l border-foreground/12 pt-5 md:pt-0 md:pl-7">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8442A]">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E2F22]">
             Data Protection Law
           </div>
-          <div className="mt-2 font-black tracking-[-0.04em] leading-none text-4xl text-[#C8442A]">
+          <div className="mt-2 font-black tracking-[-0.04em] leading-none text-4xl text-[#8E2F22]">
             None
           </div>
           <p className="mt-2.5 font-serif text-[14.5px] leading-[1.52] text-foreground/70">
@@ -84,7 +84,7 @@ export function SystemReadinessSection({
       <div className="divide-y divide-foreground/20">
         {pillars.map((pillar, pIdx) => {
           const verdictColor =
-            pillar.tone === 'terracotta' ? 'text-[#C8442A]' : 'text-[#B46916]';
+            pillar.tone === 'terracotta' ? 'text-[#8E2F22]' : 'text-[#B46916]';
           return (
             <div key={pillar.pillar} className="py-7 md:py-8">
               <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
@@ -167,7 +167,7 @@ export function SystemReadinessSection({
                 {group.actors}
               </div>
               <p className="mt-2.5 font-serif text-[14.5px] leading-[1.55] text-foreground/70">
-                <strong className="font-semibold text-[#C8442A]">Gap:</strong> {group.gap}
+                <strong className="font-semibold text-[#8E2F22]">Gap:</strong> {group.gap}
               </p>
             </div>
           ))}

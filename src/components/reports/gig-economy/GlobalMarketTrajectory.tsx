@@ -5,7 +5,7 @@
  * with True-Scale MEA Share Contrast (PDF §1.1–1.2, §3.1, pp. 10–12 & 23–25).
  *
  * Visual design:
- * - Chromeless editorial SVG on warm paper (#F8F0E7), zero white boxed cards.
+ * - Chromeless editorial SVG on warm paper (#F4EDE0), zero white boxed cards.
  * - Scrubbable via pointer move, click, touch, keyboard arrows, or year pills.
  * - Shows MEA's 2024 $11.22B share (2.0% of $561.25B) at true scale right on
  *   the 2024 column in Terracotta, contrasting Africa's current sliver against
@@ -20,7 +20,7 @@ interface YearPoint {
 }
 
 const EMERALD = '#156144';
-const SIGNAL = '#C8442A';
+const SIGNAL = '#8E2F22';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 // SVG coordinate frame
@@ -213,10 +213,10 @@ export function GlobalMarketTrajectory({
           </div>
 
           <div>
-            <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#C8442A]">
+            <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E2F22]">
               MEA Share (2024)
             </div>
-            <div className="mt-1 font-black text-xl sm:text-2xl tabular-nums text-[#C8442A]">
+            <div className="mt-1 font-black text-xl sm:text-2xl tabular-nums text-[#8E2F22]">
               ${mea2024.toFixed(2)}B
             </div>
             <div className="font-mono text-[10px] text-foreground/55 tabular-nums">
@@ -282,7 +282,7 @@ export function GlobalMarketTrajectory({
                   y1={y}
                   x2={W - PAD_R}
                   y2={y}
-                  stroke="#0E0E0D"
+                  stroke="#16130E"
                   strokeOpacity={tick === 0 ? 0.28 : 0.08}
                   strokeWidth={tick === 0 ? 1.1 : 1}
                   strokeDasharray={tick === 0 ? undefined : '3 4'}
@@ -291,7 +291,7 @@ export function GlobalMarketTrajectory({
                   x={PAD_L - 10}
                   y={y + 3.5}
                   textAnchor="end"
-                  fill="#0E0E0D"
+                  fill="#16130E"
                   fillOpacity={0.45}
                   fontSize="10"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -377,7 +377,7 @@ export function GlobalMarketTrajectory({
             <text
               x={pts[0].x + 64}
               y={baseY - 11}
-              fill="#0E0E0D"
+              fill="#16130E"
               fillOpacity={0.55}
               fontSize="9.5"
               fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -416,7 +416,7 @@ export function GlobalMarketTrajectory({
                   cx={p.x}
                   cy={p.y}
                   r={isSel ? 5.2 : 3.2}
-                  fill={isSel ? EMERALD : '#F8F0E7'}
+                  fill={isSel ? EMERALD : '#F4EDE0'}
                   stroke={EMERALD}
                   strokeWidth={isSel ? 2 : 1.75}
                 />
@@ -425,7 +425,7 @@ export function GlobalMarketTrajectory({
                   x={p.x}
                   y={baseY + 22}
                   textAnchor="middle"
-                  fill={isSel ? EMERALD : '#0E0E0D'}
+                  fill={isSel ? EMERALD : '#16130E'}
                   fillOpacity={isSel ? 1 : 0.52}
                   fontSize="10.5"
                   fontWeight={isSel ? '700' : '500'}
@@ -458,7 +458,7 @@ export function GlobalMarketTrajectory({
               x={pts[pts.length - 1].x}
               y={pts[pts.length - 1].y - 12}
               textAnchor="end"
-              fill="#0E0E0D"
+              fill="#16130E"
               fillOpacity={0.45}
               fontSize="10"
               fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"

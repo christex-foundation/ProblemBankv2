@@ -16,7 +16,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-const ACCENT = '#c8442a';
+const ACCENT = '#8E2F22';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 // The thread finishes drawing at this scroll position (< 1), so the final
 // tile and label have headroom to fully reveal before progress caps at 1.

@@ -5,7 +5,7 @@ import { AcuteArc } from '@/components/AcuteArc';
 import type { HeadlineDial } from '@/data/reports/gig-economy-feasibility';
 
 const EMERALD = '#156144';
-const SIGNAL = '#C8442A';
+const SIGNAL = '#8E2F22';
 
 function tickCoords(pct: number, rInner: number, rOuter: number) {
   const rad = ((-90 + (pct / 100) * 360) * Math.PI) / 180;
@@ -19,7 +19,7 @@ function tickCoords(pct: number, rInner: number, rOuter: number) {
 
 /**
  * Chromeless radial dials built natively on Problem Bank's <AcuteArc /> geometry.
- * Sits directly on warm #F8F0E7 paper with staggered clockwise sweep on reveal.
+ * Sits directly on warm #F4EDE0 paper with staggered clockwise sweep on reveal.
  */
 export function HeadlineRadialDials({
   items,
