@@ -79,7 +79,7 @@ export default async function LibraryEntryPage({
                 href="/library"
                 className="link-underline hover:text-foreground transition-soft"
               >
-                ← Back to the Library
+                ← Back to the library
               </Link>
             </Reveal>
 
@@ -126,11 +126,11 @@ export default async function LibraryEntryPage({
                   ) : (
                     <div className="border border-dashed border-foreground/20 bg-paper/50 p-10 md:p-14">
                       <Eyebrow tone="faint" size="sm">
-                        Embed slot
+                        Chart or dataset
                       </Eyebrow>
                       <p className="mt-3 font-serif text-xl md:text-2xl text-foreground/55 max-w-[44ch] leading-[1.5]">
-                        Each entry carries a chart or dataset.{' '}
-                        <span className="italic">Slot reserved.</span>
+                        This entry will include a chart or dataset. The slot is
+                        reserved for it.
                       </p>
                     </div>
                   )}
@@ -170,7 +170,7 @@ export default async function LibraryEntryPage({
         <NumberedSection
           number="01"
           eyebrow="The problem"
-          headline="What we found in the field."
+          headline="What the research found."
           sectionClassName="!pt-[3vh] md:!pt-[5vh] !pb-[10vh] md:!pb-[14vh]"
         >
           <div
@@ -179,9 +179,7 @@ export default async function LibraryEntryPage({
           />
         </NumberedSection>
 
-        {/* ─── Proof of Concept — tagline-style transition under the problem
-            section. Italic-serif lead + accent display, the same pattern as
-            the closing "Different doors. Same standard." beat. */}
+        {/* Proof of concept transition under the problem section. */}
         {(entry.kitUrl || entry.demoUrl) && (
           <Section pad="sm" className="!pt-0 md:!pt-0">
             <Container size="wide">
@@ -194,18 +192,13 @@ export default async function LibraryEntryPage({
                     </Eyebrow>
                   </Reveal>
                   <Reveal delay={90}>
-                    <p className="mt-5 font-serif italic text-foreground/55 text-2xl md:text-3xl leading-[1.3] tracking-[0.02em]">
-                      Skip the blank page.
-                    </p>
-                  </Reveal>
-                  <Reveal delay={180}>
-                    <p className="mt-2 font-black text-accent text-3xl md:text-4xl tracking-[-0.02em] leading-[1.1] max-w-[20ch] ml-auto">
-                      A starter kit and a live demo come with this entry.
+                    <p className="mt-5 font-black text-accent text-3xl md:text-4xl tracking-[-0.02em] leading-[1.1] max-w-[22ch] ml-auto">
+                      This entry includes a starter kit and a live demo.
                     </p>
                   </Reveal>
                   <Reveal delay={270}>
                     <p className="mt-6 text-base md:text-lg text-foreground/55 leading-[1.6] max-w-[55ch] ml-auto">
-                      Clone, run, read the code, then make it yours.
+                      You can run the code and adapt it for your own build.
                     </p>
                   </Reveal>
                   <Reveal delay={360} className="mt-8 flex flex-wrap gap-3 justify-end">
@@ -247,12 +240,7 @@ export default async function LibraryEntryPage({
                   </Eyebrow>
                 </Reveal>
                 <Reveal delay={90}>
-                  <p className="mt-5 font-serif italic text-foreground/55 text-2xl md:text-3xl leading-[1.3] tracking-[0.02em]">
-                    Pull a chair up.
-                  </p>
-                </Reveal>
-                <Reveal delay={180}>
-                  <p className="mt-2 font-black text-accent text-3xl md:text-4xl tracking-[-0.02em] leading-[1.1] max-w-[20ch]">
+                  <p className="mt-5 font-black text-accent text-3xl md:text-4xl tracking-[-0.02em] leading-[1.1] max-w-[22ch]">
                     Christex builds the first proof. You take it further.
                   </p>
                 </Reveal>
@@ -268,23 +256,23 @@ export default async function LibraryEntryPage({
             <div className="grid grid-cols-12 gap-6 md:gap-10 items-end">
               <div className="col-span-12 md:col-span-7">
                 <Reveal>
-                  <Eyebrow tone="accent" size="sm">
+                  <Eyebrow tone="brass" size="sm">
                     Get in touch
                   </Eyebrow>
                   <h2 className="mt-4 font-semibold tracking-[-0.015em] text-3xl md:text-5xl leading-[1.05] max-w-[20ch] text-background">
-                    Investors, partners, builders.
+                    Work with Christex.
                   </h2>
                 </Reveal>
                 <Reveal delay={120}>
                   <p className="mt-8 max-w-[55ch] text-base md:text-lg text-background/70 leading-[1.6]">
-                    Write to{' '}
+                    Email{' '}
                     <a
                       href="mailto:eng@christex.foundation"
-                      className="link-underline text-accent"
+                      className="link-underline text-brass"
                     >
                       eng@christex.foundation
-                    </a>
-                    , or reach a builder directly from their profile.
+                    </a>{' '}
+                    to discuss the research or a build.
                   </p>
                 </Reveal>
               </div>
@@ -294,8 +282,8 @@ export default async function LibraryEntryPage({
             </div>
             <Reveal delay={360}>
               <Tagline tone="onDark" align="right" className="mt-20 md:mt-28">
-                Different doors. Same{' '}
-                <span className="text-accent font-bold not-italic">standard.</span>
+                Every entry is researched to the{' '}
+                <span className="text-brass font-semibold not-italic">same standard.</span>
               </Tagline>
             </Reveal>
           </Container>
@@ -418,7 +406,7 @@ function RelatedNav({
         size="sm"
         className={`mb-4 ${onDark ? '!text-background/55' : ''}`}
       >
-        Next on the shelf
+        More entries
       </Eyebrow>
       <ul className={`border-t ${ruleCls}`}>
         {others.map((e) => (

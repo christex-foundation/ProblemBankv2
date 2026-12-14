@@ -26,7 +26,7 @@ export function Eyebrow({
   className,
 }: {
   children: ReactNode;
-  tone?: "accent" | "foreground" | "muted" | "faint";
+  tone?: "accent" | "foreground" | "muted" | "faint" | "brass";
   size?: "sm" | "md";
   as?: ElementType;
   align?: Align;
@@ -41,6 +41,7 @@ export function Eyebrow({
     foreground: "text-foreground",
     muted: "text-foreground/55",
     faint: "text-foreground/45",
+    brass: "text-brass",
   }[tone];
   return createElement(
     As,
@@ -130,7 +131,7 @@ export function Body({
 }
 
 /**
- * Italic-serif closing line. The recurring "Researched.", "decision-ready.",
+ * Italic closing line. Used for the short statement after a section.
  * etc. lines at section ends. Accent term is rendered inline via the
  * `accent` prop being a string.
  */

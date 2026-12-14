@@ -20,14 +20,14 @@ type Brick = {
 const COMMUNITY_BRICKS: Brick[] = [
   {
     id: "c1",
-    label: "Heard through community fieldwork",
+    label: "Raised in community fieldwork",
     width: 280,
     studs: 5,
     threshold: 0.12,
   },
   {
     id: "c2",
-    label: "Priorities identified",
+    label: "Priority confirmed",
     width: 280,
     studs: 5,
     threshold: 0.24,
@@ -37,7 +37,7 @@ const COMMUNITY_BRICKS: Brick[] = [
 // Christex-originated entries skip the fieldwork stages and enter the
 // shared pipeline directly, so this column has a single input brick.
 const CHRISTEX_BRICKS: Brick[] = [
-  { id: "x1", label: "Identifies", width: 280, studs: 5, threshold: 0.24 },
+  { id: "x1", label: "Names a problem", width: 280, studs: 5, threshold: 0.24 },
 ];
 
 const CHUTES_THRESHOLD = 0.36;
@@ -46,7 +46,7 @@ const MERGED_BRICKS: Brick[] = [
   { id: "m1", label: "Research", width: 360, studs: 6, threshold: 0.46 },
   {
     id: "m2",
-    label: "Vetted & Documented",
+    label: "Checked & documented",
     width: 360,
     studs: 6,
     variant: "accent",
@@ -103,14 +103,14 @@ export default function LegoBuild() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-16">
         <InputColumn
           title="Community Research"
-          subtitle="heard in the field"
+          subtitle="Raised in the field"
           bricks={COMMUNITY_BRICKS}
           passed={passed}
           align="end"
         />
         <InputColumn
           title="Christex Foundation"
-          subtitle="originated in-house"
+          subtitle="Researched in-house"
           bricks={CHRISTEX_BRICKS}
           passed={passed}
           align="start"
@@ -122,7 +122,7 @@ export default function LegoBuild() {
       <div className="flex flex-col items-center -mt-1">
         <BrickStack bricks={MERGED_BRICKS} passed={passed} />
         <div className="mt-6 text-[11px] uppercase tracking-[0.22em] text-foreground/55 font-semibold">
-          One Library entry
+          One library entry
         </div>
       </div>
     </div>

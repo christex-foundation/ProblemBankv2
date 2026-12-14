@@ -11,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Problem Bank — Universe of Problems",
+  title: "Problem Bank — Researched problems in Sierra Leone",
   description:
-    "Christex Foundation: a universe of community-named problems in Sierra Leone, drawn from a simulated field survey of 250 respondents across 14 communities.",
+    "Christex Foundation's library of researched problems in Sierra Leone. Each entry includes the evidence and the documents a team needs to start building.",
 };
 
 export default function RootLayout({

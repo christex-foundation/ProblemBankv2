@@ -5,24 +5,17 @@ import { type ReactNode } from "react";
 import { ScrollWordReveal, type ScrollWordSegment } from "@/design";
 
 const BODY_SEGMENTS: ScrollWordSegment[] = [
-  "Every entry in the Library is a problem that has been ",
-  { text: "used", strong: true },
-  ", ",
-  { text: "repeated", strong: true },
-  ", and ",
-  { text: "validated", strong: true },
-  " against ",
-  { text: "evidence", strong: true },
-  ". Each one is ",
-  { text: "documented", strong: true },
-  " to the standard an investor, funder, or developer can build from. By the time a problem reaches the Library, it has already survived the field. The work of naming it, testing it, and writing it up ",
-  { text: "is already done", strong: true },
-  ". What you see is the residue of the work before the work.",
+  "Every entry in the library is a problem that has been raised in the field or researched by Christex Foundation. We ",
+  { text: "check", strong: true },
+  " each one against the evidence, write down what is known and what is missing, and ",
+  { text: "document", strong: true },
+  " it to a standard a funder or developer can build from. The research is finished before the entry is published.",
 ];
 
 const TAGLINE_SEGMENTS: ScrollWordSegment[] = [
-  "Not a hypothesis. Not a hunch. ",
-  { text: "Researched.", accent: true },
+  "Every entry is ",
+  { text: "researched", accent: true },
+  " before it is published.",
 ];
 
 /**
