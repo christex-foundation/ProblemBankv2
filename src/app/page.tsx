@@ -249,9 +249,15 @@ function EachEntryArrives() {
 }
 
 function BuildWhatMattersHeadline() {
+  // Hero headline. Both lines stretch to the SVG viewBox width (1200) and
+  // right-align inside the centered overlay. Uses MountSlideReveal because
+  // the hero is in view on initial load — scroll-driven would complete
+  // before the user can see anything. Delay matches SynapserHero's 450ms
+  // overlay reveal; duration matches its 900ms fade. WHAT MATTERS starts
+  // 100ms after BUILD so the two lines arrive in sequence.
   return (
     <div
-      className="@container w-full max-w-[min(760px,68vh)]"
+      className="w-full max-w-[min(760px,68vh)] block"
       role="img"
       aria-label="Build what matters."
     >
@@ -262,9 +268,28 @@ function BuildWhatMattersHeadline() {
         duration={900}
         className="block w-full"
       >
-        <div className="whitespace-nowrap text-right font-black leading-[0.82] tracking-[-0.045em] text-[26cqw] text-accent">
-          BUILD
-        </div>
+        <svg
+          viewBox="0 0 1200 320"
+          className="block w-full"
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden
+        >
+          <text
+            x={1200}
+            y={312}
+            textAnchor="end"
+            textLength={1200}
+            lengthAdjust="spacingAndGlyphs"
+            style={{
+              fontFamily: "inherit",
+              fontSize: 400,
+              fontWeight: 900,
+              fill: "var(--accent)",
+            }}
+          >
+            BUILD
+          </text>
+        </svg>
       </MountSlideReveal>
 
       <MountSlideReveal
@@ -274,9 +299,28 @@ function BuildWhatMattersHeadline() {
         duration={900}
         className="block w-full -mt-[1%]"
       >
-        <div className="whitespace-nowrap text-right font-black leading-[0.86] tracking-[-0.04em] text-[12.5cqw] text-foreground">
-          WHAT MATTERS
-        </div>
+        <svg
+          viewBox="0 0 1200 170"
+          className="block w-full"
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden
+        >
+          <text
+            x={1200}
+            y={156}
+            textAnchor="end"
+            textLength={1200}
+            lengthAdjust="spacingAndGlyphs"
+            style={{
+              fontFamily: "inherit",
+              fontSize: 190,
+              fontWeight: 900,
+              fill: "var(--foreground)",
+            }}
+          >
+            WHAT MATTERS
+          </text>
+        </svg>
       </MountSlideReveal>
     </div>
   );
