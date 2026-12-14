@@ -15,9 +15,17 @@ export const color = {
   muted: "var(--muted)",
   rule: "var(--rule)",
   accent: "var(--accent)",
+  /** Accent substitute on ink/navy grounds (oxblood is 2.1:1 there). */
+  accentOnDark: "var(--accent-on-dark)",
+  /** Support colours: hairlines, graphic rules/numerals, verified status. */
+  line: "var(--line)",
+  brass: "var(--brass)",
+  sage: "var(--sage)",
+  /** Inverse panels, covers and spines only. Never behind body copy. */
+  navy: "var(--navy)",
   /** Warm off-white for text/icons on dark surfaces (mirrors --background). */
   onDark: "var(--on-dark)",
-  /** Dark canvas surfaces used by the Matrix views. */
+  /** Dark canvas surfaces used by the Matrix views. Ink family, not navy. */
   surface: {
     dark: "var(--surface-dark)",
     darkRaised: "var(--surface-dark-raised)",
@@ -38,17 +46,30 @@ export const color = {
  * keep it in sync with --cat-* in globals.css.
  */
 export const categoryHex = {
-  economy: "#c8442a",
+  economy: "#8E2F22",
   infrastructure: "#2f5e3e",
   social: "#3b5b9a",
   safety: "#8a6d3b",
 } as const;
 
-/** Accent terracotta as a build-time literal (mirrors --accent). */
-export const accentHex = "#c8442a";
+/** Accent oxblood as a build-time literal (mirrors --accent). */
+export const accentHex = "#8E2F22";
 
 /** Foreground ink as a build-time literal (mirrors --foreground). */
-export const foregroundHex = "#0e0e0d";
+export const foregroundHex = "#16130E";
+
+/** Support literals for SVG fills and canvas that cannot read CSS vars. */
+export const paletteHex = {
+  paper: "#F4EDE0",
+  raised: "#FAF6EE",
+  ink: "#16130E",
+  oxblood: "#8E2F22",
+  brass: "#B08A4F",
+  sage: "#77806B",
+  navy: "#0A1F2B",
+  line: "#D9CEBE",
+  muted: "#6E6A62",
+} as const;
 
 /**
  * Text emphasis ramp. Use as `text-foreground/55` style or via the
@@ -208,12 +229,12 @@ export const shadow = {
  */
 export const effect = {
   /** Page background hex (mirrors --background in globals.css). */
-  background: "#F8F0E7",
+  background: "#F4EDE0",
 
   /** Text selection treatment. Mirrors ::selection in globals.css. */
   selection: {
-    background: "rgba(200, 68, 42, 0.45)",
+    background: "rgba(142, 47, 34, 0.45)",
     description:
-      "Translucent accent tint so highlighted text stays readable on light and dark surfaces.",
+      "Translucent oxblood tint so highlighted text stays readable on light and dark surfaces.",
   },
 } as const;
