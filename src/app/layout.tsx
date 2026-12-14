@@ -13,7 +13,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Problem Bank — Researched problems in Sierra Leone",
   description:
-    "Christex Foundation's library of researched problems in Sierra Leone. Each entry includes the evidence and the documents a team needs to start building.",
+    "Christex Foundation's library of researched problems in Sierra Leone. Each entry sets out the problem and the evidence behind it.",
 };
 
 export default function RootLayout({

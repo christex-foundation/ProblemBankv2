@@ -40,8 +40,8 @@ export default async function LandingPage() {
 
         <p className="mt-6 w-full max-w-[560px] font-serif text-lg md:text-xl text-foreground/90 leading-[1.5] text-center">
           A research library of problems in Sierra Leone, built by Christex
-          Foundation. Each entry explains the problem, gives the evidence behind
-          it, and lists what a team needs to start building.
+          Foundation. Each entry explains the problem and the evidence behind
+          it.
         </p>
 
         {/* CTA pair. pointer-events-auto re-enables clicks inside the
@@ -55,8 +55,6 @@ export default async function LandingPage() {
       </SynapserHero>
 
       <TheWorkBeforeTheWork />
-
-      <EachEntryArrives />
 
       <TwoPathsOneLibrary />
 
@@ -81,9 +79,8 @@ function GetInformedBuildShip() {
         </Reveal>
 
         <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-on-dark/55 leading-[1.6]">
-          The library is free to read. Each entry includes the research behind
-          the problem and the documents Christex used to assess it. New entries
-          are added as research is completed.
+          The library is free to read. Each entry sets out the problem and the
+          research behind it. New entries are added as research is completed.
         </Reveal>
 
         <Reveal delay={135} as="p" className="mt-8 max-w-[560px] text-lg md:text-xl text-on-dark leading-[1.5]">
@@ -174,77 +171,6 @@ function TheWorkBeforeTheWorkHeadline() {
         </div>
       </ScrollSlideReveal>
     </div>
-  );
-}
-
-// Six PDFs displayed in a uniform 2x3 grid per the sketch.
-const KIT_DOCS = [
-  {
-    label: "Concept Note",
-    body: "The problem in plain language: who it affects, where, and why it matters now.",
-  },
-  {
-    label: "PRD",
-    body: "What version one includes and what comes later.",
-  },
-  {
-    label: "Technical Design",
-    body: "Architecture, data model and integrations, reviewed by engineers.",
-  },
-  {
-    label: "Wireframes",
-    body: "User flows and screen layouts, ready for a designer.",
-  },
-  {
-    label: "Roadmap",
-    body: "Milestones for the first week, month and quarter.",
-  },
-  {
-    label: "Pitch Deck",
-    body: "A short deck for funders and the founding team.",
-  },
-] as const;
-
-function EachEntryArrives() {
-  return (
-    <section className="relative px-6 md:px-10 pt-[6vh] md:pt-[10vh] pb-[14vh] md:pb-[18vh]">
-      <div className="max-w-[1200px] mx-auto">
-        {/* Layered headline: three lines, each with its own scroll-driven
-            entrance. Sized in container units so nothing stretches. */}
-        <EachEntryArrivesHeadline />
-
-        <Reveal delay={90} className="mt-16 md:mt-20 max-w-[760px]">
-          <p className="font-serif text-2xl md:text-3xl text-foreground/90 leading-[1.5]">
-            Every entry carries the evidence needed to decide whether to
-            build, plus the documents a team needs to start. Some entries
-            include all six documents; others include two or three. The minimum
-            is the same: enough evidence to act.
-          </p>
-        </Reveal>
-
-        <Reveal delay={180} className="mt-12 md:mt-16 text-[11px] uppercase tracking-[0.22em] text-foreground/45 font-semibold">
-          Documents in an entry
-        </Reveal>
-
-        {/* Six papers — 2-row × 3-column grid per the new sketch.
-            Vertical and horizontal divider rules form the cross-hatch frame. */}
-        <div className="mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 [&>*]:py-5 [&>*]:px-4 md:[&>*]:py-6 md:[&>*]:px-5 [&>*]:border-r [&>*]:border-b [&>*]:border-foreground/15 sm:[&>*:nth-child(2n)]:border-r-0 md:[&>*:nth-child(2n)]:border-r md:[&>*:nth-child(3n)]:border-r-0 [&>*:nth-last-child(-n+1)]:border-b-0 sm:[&>*:nth-last-child(-n+2)]:border-b-0 md:[&>*:nth-last-child(-n+3)]:border-b-0">
-          {KIT_DOCS.map((d, i) => (
-            <Reveal key={d.label} delay={i * 60}>
-              <PaperIcon label={d.label} body={d.body} index={i} />
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Tagline — bottom-right, matches the sketch caption */}
-        <Reveal as="p" className="mt-20 md:mt-28 font-serif italic text-foreground/55 text-2xl md:text-3xl tracking-[0.02em] text-right max-w-[640px] ml-auto leading-[1.4]">
-          <span className="block">Where a proof of concept exists,</span>
-          <span className="block text-accent font-black not-italic">
-            it is included with the entry.
-          </span>
-        </Reveal>
-      </div>
-    </section>
   );
 }
 
@@ -348,68 +274,6 @@ function TwoPathsOneLibraryHeadline() {
           come from
         </div>
       </ScrollSlideReveal>
-    </div>
-  );
-}
-
-function EachEntryArrivesHeadline() {
-  return (
-    <div
-      className="@container w-full"
-      role="img"
-      aria-label="What every entry includes. Two to six documents."
-    >
-      <ScrollSlideReveal
-        from="left"
-        distance="40%"
-        scrollSpan={2.5}
-        className="block w-full"
-      >
-        <div className="whitespace-nowrap font-black leading-[0.84] tracking-[-0.04em] text-[8cqw] text-foreground">
-          What every
-        </div>
-      </ScrollSlideReveal>
-
-      <div className="block w-full -mt-[0.5%] md:-mt-[1%]">
-        <div className="whitespace-nowrap font-black leading-[0.84] tracking-[-0.045em] text-[12.5cqw] text-accent">
-          entry includes
-        </div>
-      </div>
-
-      <ScrollSlideReveal
-        from="right"
-        distance="35%"
-        scrollSpan={2.5}
-        className="block w-full -mt-[0.5%]"
-      >
-        <div className="whitespace-nowrap text-right font-bold italic leading-[0.95] tracking-[-0.02em] text-[5.2cqw] text-foreground">
-          Two to six documents.
-        </div>
-      </ScrollSlideReveal>
-    </div>
-  );
-}
-
-function PaperIcon({
-  label,
-  body,
-  index,
-}: {
-  label: string;
-  body: string;
-  index: number;
-}) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-2 h-full min-h-[120px] md:min-h-[140px] text-center">
-      <span className="text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-accent font-semibold num">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <span className="text-base md:text-lg uppercase tracking-[0.22em] font-semibold text-foreground leading-tight">
-        {label}
-      </span>
-      <p className="mt-1 font-serif text-sm md:text-[15px] text-foreground/65 leading-[1.45] max-w-[28ch]">
-        {body}
-      </p>
     </div>
   );
 }

@@ -26,7 +26,7 @@ import { gigEconomyReport } from '@/data/reports/gig-economy-feasibility';
 export const metadata: Metadata = {
   title: 'Library · Problem Bank',
   description:
-    'A library of researched problems in Sierra Leone. Each entry includes the evidence and the documents a team needs to start building.',
+    'A library of researched problems in Sierra Leone. Each entry sets out the problem and the evidence behind it.',
 };
 
 interface SearchParams {
@@ -116,8 +116,7 @@ export default async function LibraryIndexPage({
               <Reveal delay={180}>
                 <Lede tone="muted" className="mt-10 md:mt-12 max-w-[60ch]">
                   A library of Sierra Leone&rsquo;s unsolved problems.
-                  Each entry has been researched, written up and published with
-                  the documents a team needs to start building. The library
+                  Each entry has been researched and written up. The library
                   brings together Christex Foundation research and priorities
                   raised in community fieldwork.
                 </Lede>
