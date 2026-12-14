@@ -12,9 +12,11 @@
 
 ## Connect Airtable
 
-The server saves suggestions directly to Airtable; the browser never receives the token.
+The server saves private topic suggestions and report notification signups directly to Airtable; the browser never receives the token.
 
-1. Create a private Airtable base and a table named **Suggestions**. Use these exact field names and types:
+1. Create a private Airtable base with **two separate tables** using these exact field names and types:
+
+   **Table 1 — Suggestions** (`POST /api/suggestions`)
 
    | Field | Type | Configuration |
    |---|---|---|
@@ -26,39 +28,45 @@ The server saves suggestions directly to Airtable; the browser never receives th
    | Submitted at | Date | Enable **Include time**; use an editable Date field, not Created time or a formula |
    | Status | Single select | Add the option **New**, with no quotation marks or extra spaces |
 
-2. At [Airtable's token page](https://airtable.com/create/tokens), create a token with only **`data.records:write`**. Under **Access**, explicitly add the Suggestions base. The token owner needs editor access. Do not grant all-base access or schema permissions; remove any temporary diagnostic read scope.
-3. Copy the base ID (starts with `app`) and table ID (starts with `tbl`) from the table's URL, typically `airtable.com/app…/tbl…/viw…`. Use the IDs, not the base or table names, and not the view ID.
+   **Table 2 — Subscriptions** (`POST /api/report-subscriptions`)
+
+   | Field | Type | Configuration |
+   |---|---|---|
+   | Email | Single line text or Email | Primary field; validated as an email by the server |
+   | Report | Single line text | Stores the upcoming report title |
+   | Subscribed at | Date | Enable **Include time**; use an editable Date field, not Created time or a formula |
+
+2. At [Airtable's token page](https://airtable.com/create/tokens), create a token with only **`data.records:write`**. Under **Access**, explicitly add this base (covering both tables). The token owner needs editor access. Do not grant all-base access or schema permissions; remove any temporary diagnostic read scope.
+3. Copy the base ID (starts with `app`) and each table's ID (starts with `tbl`) from the table URLs, typically `airtable.com/app…/tbl…/viw…`. Use the IDs, not the base or table names, and not the view IDs. Do not reuse `AIRTABLE_TABLE_ID` for `AIRTABLE_SUBSCRIPTIONS_TABLE_ID`.
 4. In `.env.local` or the hosting environment settings, add the following, replacing the placeholders privately. Never paste the token into chat or use a `NEXT_PUBLIC_` prefix.
 
    ```dotenv copy Copy Airtable Configuration
    AIRTABLE_TOKEN=replace_with_your_personal_access_token
    AIRTABLE_BASE_ID=appReplaceWithYourBaseId
-   AIRTABLE_TABLE_ID=tblReplaceWithYourTableId
+   AIRTABLE_TABLE_ID=tblReplaceWithSuggestionsTableId
+   AIRTABLE_SUBSCRIPTIONS_TABLE_ID=tblReplaceWithSubscriptionsTableId
    ```
 
-5. Restart the local server or use the next approved deployment to apply the settings. Without valid Airtable configuration, suggestions report unavailable; the website does not fall back to Google Sheets.
-6. Submit a labelled test through `/suggest` and confirm that exactly one record appears with **Status = New**. Test a topic starting with `=` and phone numbers with a leading `+` and `0`; these should remain literal text. Submit once with just a topic and confirm optional fields can stay empty. The website must report success only after Airtable returns a saved record ID.
+5. Restart the local server or use the next approved deployment to apply the settings. Without valid Airtable configuration, suggestions and report signups report unavailable; the website does not fall back to Google Sheets.
+6. Smoke-test both forms against the configured tables:
+   - **Suggestions (`/suggest`)**: submit a labelled test and confirm exactly one record appears in **Suggestions** with **Status = New**. Test a topic starting with `=` and phone numbers with a leading `+` and `0`; these should remain literal text. Submit once with just a topic (leaving Email, Name, Phone, and Explanation blank) and confirm optional fields stay empty.
+   - **Subscriptions (`/library`)**: open **Notify me when published** on an upcoming report, submit a labelled test email, and confirm exactly one record appears in **Subscriptions** with the email, report title, and timestamp. Repeated signups create separate rows; the application stores the request only and does not send publication emails automatically (the team handles notifications when a report publishes).
+   - Both endpoints report success only after Airtable returns a saved `rec…` record ID.
 
-Keep the base private, restrict access to reviewers, and delete personal details when no longer needed. Use a separate base and token for previews.
+Keep the base private, restrict access to reviewers, and delete personal details when no longer needed (including honoring signup removal requests). Use a separate base and token for previews.
 
-Check Airtable's [API limits](https://support.airtable.com/docs/managing-api-call-limits-in-airtable) and configure shared hosting/firewall rate limiting for `POST /api/suggestions` before launch. The spam trap and origin check do not replace rate limiting.
+Check Airtable's [API limits](https://support.airtable.com/docs/managing-api-call-limits-in-airtable) and configure shared hosting/firewall rate limiting for both `POST /api/suggestions` and `POST /api/report-subscriptions` before launch. The spam trap and origin check do not replace rate limiting.
 
-An unconfirmed submission may already be saved. Check the table before trying again; the server never retries automatically.
+An unconfirmed submission or signup may already be saved. Check the table before trying again; the server never retries automatically.
 
 API references: [Create records](https://airtable.com/developers/web/api/create-records) and [Authentication](https://airtable.com/developers/web/api/authentication).
-
-### Report notification signups
-
-Use a separate private Airtable table with **Email** (Email), **Report** (Single line text), and **Subscribed at** (Date with time enabled). Set `AIRTABLE_SUBSCRIPTIONS_TABLE_ID` to that table's `tbl…` ID in the same base, using the existing server-only token. Apply hosting-level rate limiting to `POST /api/report-subscriptions` as well.
-
-Each upcoming report's “Notify me when published” button collects signups for that report. The application stores the request; it does not send publication emails automatically. The team must handle those notifications when the report is published.
 
 ## Deployment and smoke checks
 
 Deploy through the project's normal reviewed deployment process. This document
 does not authorize a production deployment or infrastructure changes.
 
-- Confirm `/`, `/library`, both research reports, and `/terms` load. Upcoming reports appear as gray entries in the library with notification signup buttons; `/library/upcoming` returns 404.
+- Confirm `/`, `/library`, `/suggest`, both research reports, and `/terms` load. Upcoming reports appear as gray entries in the library with notification signup buttons; `/library/upcoming` returns 404.
 - Confirm `/api/health` returns 200 with `ok: true`. This is application liveness,
   not a database readiness check.
 - Confirm `/sitemap.xml` contains the public library and report URLs, not `/feed`.

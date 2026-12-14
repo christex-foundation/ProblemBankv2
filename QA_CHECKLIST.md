@@ -14,7 +14,9 @@
 - [ ] AI Readiness Diagnostic and Digital Identity appear below published reports as gray entries labelled Upcoming; titles are not links, and each notification button opens a signup for the correct report.
 - [ ] Library shows entry and sector counts, not retired builder-registration counts.
 - [ ] Both research reports render their charts, figures, and scroll reveals.
-- [ ] Terms & Privacy describes private topic submissions and optional contact details, without promising accounts.
+- [ ] Upcoming report notification signups save privately to Airtable (`AIRTABLE_SUBSCRIPTIONS_TABLE_ID`).
+- [ ] Private topic suggestions (`/suggest`) save to Airtable (`AIRTABLE_TABLE_ID`), including anonymous topic-only submissions.
+- [ ] Terms & Privacy describes private topic submissions, optional contact details, and report notification signups/removal without promising accounts.
 - [ ] Unknown slugs and retired auth, feed, and profile URLs show the custom 404.
 - [ ] Retired API paths reject GET and write requests with 404, rather than accepting anonymous writes.
 
@@ -32,4 +34,4 @@
 - [ ] `/robots.txt` serves the correct sitemap URL.
 - [ ] Existing database data and migrations are untouched.
 - [ ] Draft legal copy has been reviewed before public launch.
-- [ ] Complete [Airtable setup and submission verification](LAUNCH_RUNBOOK.md#connect-airtable), including private access and hosting-level rate limiting.
+- [ ] Complete [Airtable setup and verification](LAUNCH_RUNBOOK.md#connect-airtable) for both **Suggestions** (`AIRTABLE_TABLE_ID`) and **Subscriptions** (`AIRTABLE_SUBSCRIPTIONS_TABLE_ID`), including private access and hosting-level rate limiting on both POST routes.
