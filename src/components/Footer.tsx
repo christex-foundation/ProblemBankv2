@@ -40,15 +40,29 @@ const SOCIAL_LINKS: SocialItem[] = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-navy text-on-dark px-6 md:px-10 py-6">
-      <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-y-3 gap-x-8">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-on-dark/55 num order-1">
-          © 2026 Problem Bank. All rights reserved.
-        </p>
+    <footer className="relative bg-navy text-on-dark px-6 md:px-10 py-8">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-10">
+        <Link href="/" className="flex items-center gap-3">
+          <img
+            src="/brand/mark-inverse.svg"
+            alt=""
+            width={26}
+            height={26}
+            className="h-[26px] w-[26px]"
+          />
+          <span className="flex flex-col gap-1.5">
+            <span className="text-[11px] uppercase tracking-[0.22em] font-semibold leading-none">
+              Problem Bank
+            </span>
+            <span className="text-[8.5px] uppercase tracking-[0.18em] leading-none text-on-dark/55">
+              Christex Foundation
+            </span>
+          </span>
+        </Link>
 
         <nav
           aria-label="Social"
-          className="flex items-center gap-1 -mx-2.5 order-3 sm:order-2"
+          className="flex items-center gap-1 -mx-2.5 md:mx-0"
         >
           {SOCIAL_LINKS.map(({ name, href, Icon }) => (
             <a
@@ -64,12 +78,17 @@ export function Footer() {
           ))}
         </nav>
 
-        <Link
-          href="/terms"
-          className="text-[11px] uppercase tracking-[0.22em] font-semibold text-brass hover:text-on-dark transition-soft order-2 sm:order-3 link-underline"
-        >
-          Terms &amp; Privacy
-        </Link>
+        <div className="flex flex-col gap-2 md:items-end">
+          <Link
+            href="/terms"
+            className="text-[9.5px] uppercase tracking-[0.18em] text-brass hover:text-on-dark transition-soft link-underline w-fit"
+          >
+            Terms &amp; Privacy
+          </Link>
+          <p className="text-[9.5px] uppercase tracking-[0.14em] text-on-dark/45 num">
+            © 2026 Problem Bank
+          </p>
+        </div>
       </div>
     </footer>
   );
