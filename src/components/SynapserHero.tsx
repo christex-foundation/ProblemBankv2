@@ -138,6 +138,95 @@ export default function SynapserHero({
       updateTitle();
     };
 
+    // Words keep a clear gap around each other; the title keeps its own
+    // larger inset. Every frame runs the same pairwise pass, so two words
+    // never share pixels even while drifting, repelling or being dragged.
+    const WORD_GAP_X = 14;
+    const WORD_GAP_Y = 10;
+
+    const resolveTitle = (b: Body) => {
+      if (title.hw <= 0 || title.hh <= 0) return;
+      const wx = b.x + b.w / 2;
+      const wy = b.y + b.h / 2;
+      const overlapX = title.hw + b.w / 2 - Math.abs(wx - title.cx);
+      const overlapY = title.hh + b.h / 2 - Math.abs(wy - title.cy);
+      if (overlapX <= 0 || overlapY <= 0) return;
+      if (overlapX < overlapY) {
+        if (wx >= title.cx) {
+          b.x += overlapX;
+          b.vx = Math.abs(b.vx);
+        } else {
+          b.x -= overlapX;
+          b.vx = -Math.abs(b.vx);
+        }
+      } else if (wy >= title.cy) {
+        b.y += overlapY;
+        b.vy = Math.abs(b.vy);
+      } else {
+        b.y -= overlapY;
+        b.vy = -Math.abs(b.vy);
+      }
+    };
+
+    const clampToEdges = (b: Body) => {
+      if (b.x <= 0) {
+        b.x = 0;
+        b.vx = Math.abs(b.vx);
+      } else if (b.x + b.w >= width) {
+        b.x = width - b.w;
+        b.vx = -Math.abs(b.vx);
+      }
+      if (b.y <= topInset) {
+        b.y = topInset;
+        b.vy = Math.abs(b.vy);
+      } else if (b.y + b.h >= height) {
+        b.y = height - b.h;
+        b.vy = -Math.abs(b.vy);
+      }
+    };
+
+    const separateWords = (passes: number) => {
+      for (let pass = 0; pass < passes; pass++) {
+        let moved = false;
+        for (let i = 0; i < bodies.length; i++) {
+          const a = bodies[i];
+          for (let j = i + 1; j < bodies.length; j++) {
+            const b = bodies[j];
+            const dx = b.x + b.w / 2 - (a.x + a.w / 2);
+            const dy = b.y + b.h / 2 - (a.y + a.h / 2);
+            const overlapX =
+              (a.w + b.w) / 2 + WORD_GAP_X - Math.abs(dx);
+            const overlapY =
+              (a.h + b.h) / 2 + WORD_GAP_Y - Math.abs(dy);
+            if (overlapX <= 0 || overlapY <= 0) continue;
+            if (a.grabbed && b.grabbed) continue;
+            moved = true;
+            // A grabbed word stays under the pointer; the free word yields.
+            const aShare = a.grabbed ? 0 : b.grabbed ? 1 : 0.5;
+            const bShare = 1 - aShare;
+            if (overlapX < overlapY) {
+              const dir = dx >= 0 ? 1 : -1;
+              a.x -= dir * overlapX * aShare;
+              b.x += dir * overlapX * bShare;
+              a.vx = -dir * Math.abs(a.vx);
+              b.vx = dir * Math.abs(b.vx);
+            } else {
+              const dir = dy >= 0 ? 1 : -1;
+              a.y -= dir * overlapY * aShare;
+              b.y += dir * overlapY * bShare;
+              a.vy = -dir * Math.abs(a.vy);
+              b.vy = dir * Math.abs(b.vy);
+            }
+          }
+        }
+        for (const b of bodies) {
+          resolveTitle(b);
+          clampToEdges(b);
+        }
+        if (!moved) break;
+      }
+    };
+
     const seed = () => {
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i];
@@ -187,6 +276,9 @@ export default function SynapserHero({
       el.style.opacity = "0";
     }
     seed();
+    // Settle the initial field before the first paint so words never start
+    // stacked on top of each other.
+    separateWords(80);
     // Random staggered delays so lines extend in non-sequential order.
     for (const b of bodies) b.delay = Math.random() * STAGGER_AMOUNT;
 
@@ -273,13 +365,7 @@ export default function SynapserHero({
 
     const onResize = () => {
       measure();
-      for (const b of bodies) {
-        b.x = Math.min(Math.max(b.x, 0), Math.max(0, width - b.w));
-        b.y = Math.min(
-          Math.max(b.y, topInset),
-          Math.max(topInset, height - b.h),
-        );
-      }
+      separateWords(24);
       applyScrollFade();
       syncAnimation();
     };
@@ -375,47 +461,13 @@ export default function SynapserHero({
         // Title-box collision: words can never enter the headline rectangle.
         // Resolve overlap along the shorter axis and reverse that velocity
         // component so they bounce off the wordmark.
-        if (title.hw > 0 && title.hh > 0) {
-          const wx = b.x + b.w / 2;
-          const wy = b.y + b.h / 2;
-          const overlapX = title.hw + b.w / 2 - Math.abs(wx - title.cx);
-          const overlapY = title.hh + b.h / 2 - Math.abs(wy - title.cy);
-          if (overlapX > 0 && overlapY > 0) {
-            if (overlapX < overlapY) {
-              if (wx >= title.cx) {
-                b.x += overlapX;
-                b.vx = Math.abs(b.vx);
-              } else {
-                b.x -= overlapX;
-                b.vx = -Math.abs(b.vx);
-              }
-            } else {
-              if (wy >= title.cy) {
-                b.y += overlapY;
-                b.vy = Math.abs(b.vy);
-              } else {
-                b.y -= overlapY;
-                b.vy = -Math.abs(b.vy);
-              }
-            }
-          }
-        }
-
-        if (b.x <= 0) {
-          b.x = 0;
-          b.vx = Math.abs(b.vx);
-        } else if (b.x + b.w >= width) {
-          b.x = width - b.w;
-          b.vx = -Math.abs(b.vx);
-        }
-        if (b.y <= topInset) {
-          b.y = topInset;
-          b.vy = Math.abs(b.vy);
-        } else if (b.y + b.h >= height) {
-          b.y = height - b.h;
-          b.vy = -Math.abs(b.vy);
-        }
+        resolveTitle(b);
+        clampToEdges(b);
       }
+
+      // Keep the field itself collision-free. Runs after integration so the
+      // rendered positions never overlap, including under the pointer.
+      separateWords(4);
 
       // Determine the cursor-focused word (nearest body within HOVER_RADIUS).
       let focused: Body | null = null;
@@ -620,6 +672,7 @@ export default function SynapserHero({
           ref={(el) => {
             wordRefs.current[i] = el;
           }}
+          data-hero-word
           className="absolute top-0 left-0 font-serif italic text-base sm:text-lg md:text-xl text-foreground/80 z-10 cursor-grab active:cursor-grabbing whitespace-nowrap"
           style={{ touchAction: "none", willChange: "transform" }}
         >
