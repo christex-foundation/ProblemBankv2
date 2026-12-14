@@ -112,6 +112,7 @@ const SECTIONS: Part[] = [
         heading: 'Information we collect',
         paras: [
           'The public library does not offer user accounts or sign-in. If you suggest a research topic, we receive the topic and any explanation, name, email address, or phone number you choose to provide. Only the topic is required.',
+          'If you request a report notification, we store your email address, report choice, and signup date in Airtable so we can notify you when that report is published.',
           'If you contact Christex Foundation by email, we receive the contact details and information you choose to send.',
           'Hosting providers may process technical information such as IP addresses, requested pages, and browser details to deliver the site and maintain security.',
         ],

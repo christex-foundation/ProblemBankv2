@@ -1,0 +1,12 @@
+.trace {
+  animation: trace-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes trace-in {
+  from { stroke-dashoffset: 12; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace { animation: none; }
+}

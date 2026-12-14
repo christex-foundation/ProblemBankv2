@@ -18,10 +18,13 @@ import { SiteNav } from '@/components/SiteNav';
 import { Footer } from '@/components/Footer';
 import { FilterDropdown } from '@/components/library/FilterDropdown';
 import { CollapsibleFilters } from '@/components/library/CollapsibleFilters';
+import { ReportSignup } from '@/components/library/ReportSignup';
+import { UpcomingPreview } from '@/components/library/UpcomingPreview';
 import { Reveal } from '@/design/motion';
 import { CommunityProblemMatrix } from '@/components/reports/CommunityProblemMatrix';
 import { report as communityNeedsReport } from '@/data/reports/community-needs-assessment';
 import { gigEconomyReport } from '@/data/reports/gig-economy-feasibility';
+import { UPCOMING_REPORTS } from '@/data/upcomingReports';
 
 export const metadata: Metadata = {
   title: 'Library · Problem Bank',
@@ -55,6 +58,12 @@ export default async function LibraryIndexPage({
   const entries = sp.origin
     ? allEntries.filter((e) => e.origin === sp.origin)
     : allEntries;
+  const upcomingReports = UPCOMING_REPORTS.filter(
+    (report) =>
+      (!sp.sector || report.sector === sp.sector) &&
+      (!sp.urgency || report.urgency === sp.urgency) &&
+      (!sp.origin || sp.origin === 'research'),
+  );
 
   const hasFilters = Boolean(sp.sector || sp.urgency || sp.origin);
 
@@ -116,9 +125,9 @@ export default async function LibraryIndexPage({
               <Reveal delay={180}>
                 <Lede tone="muted" className="mt-10 md:mt-12 max-w-[60ch]">
                   A library of Sierra Leone&rsquo;s unsolved problems.
-                  Each entry has been researched and written up. The library
-                  brings together Christex Foundation research and priorities
-                  raised in community fieldwork.
+                  The library brings together Christex Foundation research and
+                  priorities raised in community fieldwork. Upcoming reports
+                  are marked below and are not yet available to read.
                 </Lede>
               </Reveal>
 
@@ -233,20 +242,53 @@ export default async function LibraryIndexPage({
                 />
               )}
             </>
-          ) : (
+          ) : upcomingReports.length === 0 ? (
             <div className="mt-8 md:mt-10">
               <EmptyState hasFilters={hasFilters} />
             </div>
+          ) : null}
+          {upcomingReports.length > 0 && (
+            <ul aria-label="Upcoming reports" className="mt-8 border-t border-foreground/15">
+              {upcomingReports.map((report) => (
+                <li key={report.id} className="border-b border-foreground/15 bg-background">
+                  <article className="grid items-center gap-6 p-6 text-foreground/65 sm:grid-cols-[minmax(0,1fr)_220px] sm:gap-8 md:px-8">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <h3 className="text-2xl font-black leading-[1.1] tracking-[-0.025em] text-foreground/80 md:text-[28px]">
+                          {report.title}
+                        </h3>
+                        <span className="border border-foreground/25 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.14em]">
+                          Upcoming
+                        </span>
+                      </div>
+                      <div className="mt-5">
+                        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/45">
+                          Summary:
+                        </p>
+                        <p className="max-w-[65ch] font-serif text-base leading-[1.5]">
+                          {report.summary}
+                        </p>
+                      </div>
+                      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                        <span className="border border-foreground/25 px-2 py-1">
+                          {report.sector}
+                        </span>
+                        <span aria-hidden className="text-foreground/20">·</span>
+                        <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-foreground/55'}>
+                          {URGENCY_LABELS[report.urgency]}
+                        </span>
+                        <span>Christex research</span>
+                      </div>
+                      <ReportSignup reportId={report.id} title={report.title} />
+                    </div>
+                    <div className="justify-self-center sm:justify-self-end">
+                      <UpcomingPreview reportId={report.id} />
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
           )}
-          <Link
-            href="/library/upcoming"
-            className="mt-10 inline-flex min-h-11 items-center gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:mt-14"
-          >
-            View upcoming reports
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <path d="M4 12h16m-6-6 6 6-6 6" />
-            </svg>
-          </Link>
         </Container>
       </Section>
 
