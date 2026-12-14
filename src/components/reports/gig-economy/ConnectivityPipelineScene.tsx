@@ -320,7 +320,7 @@ export function ConnectivityPipelineScene({
           className={
             reduced
               ? 'relative py-2'
-              : 'sticky top-4 py-1'
+              : 'sticky top-[68px] max-[360px]:top-[92px] py-1'
           }
         >
           {/* Single quiet top bar: Year pills left, concise live stat right */}

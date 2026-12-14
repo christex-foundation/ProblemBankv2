@@ -310,7 +310,7 @@ export function SierraLeoneStudySection({
           className={
             reduced
               ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-end'
-              : 'sticky top-6 py-4'
+              : 'sticky top-[68px] max-[360px]:top-[92px] py-3'
           }
         >
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
@@ -354,7 +354,7 @@ export function SierraLeoneStudySection({
                 <svg
                   ref={svgRef}
                   viewBox={`${initCam.x} ${initCam.y} ${initCam.w} ${initCam.h}`}
-                  className="w-full h-auto max-h-[68vh] overflow-hidden select-none"
+                  className="w-full h-auto max-h-[42vh] lg:max-h-[64vh] overflow-hidden select-none"
                   role="img"
                   aria-label="Cartographically accurate administrative map of Sierra Leone panning across all five regions"
                 >

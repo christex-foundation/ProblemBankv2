@@ -27,8 +27,8 @@ export async function SiteNav({
     <nav
       className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm`}
     >
-      <div className="px-6 md:px-10 py-4 flex flex-wrap gap-x-6 gap-y-3 items-center justify-between max-w-[1300px] mx-auto w-full">
-        <Link href="/" className="flex items-center gap-3">
+      <div className="px-4 sm:px-6 md:px-10 py-3.5 sm:py-4 flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2.5 items-center justify-between max-w-[1300px] mx-auto w-full">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <img
             src="/brand/mark.svg"
             alt=""
@@ -36,11 +36,11 @@ export async function SiteNav({
             height={24}
             className="h-6 w-6"
           />
-          <span className="text-[11px] uppercase tracking-[0.22em] font-semibold">
+          <span className="text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.22em] font-semibold whitespace-nowrap">
             Problem Bank
           </span>
         </Link>
-        <div className="flex items-center gap-6 text-[10px] uppercase tracking-[0.22em]">
+        <div className="flex items-center gap-4 sm:gap-6 text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] whitespace-nowrap">
           <Link
             href="/library"
             className={`${linkBase} ${active === 'library' ? activeCls : inactive}`}

@@ -148,7 +148,7 @@ export default async function LibraryIndexPage({
           {/* Filter — sticky on scroll so it stays reachable while browsing
              the shelf below; pinned just under the slim top nav. At 1024px
              and below the dropdowns collapse behind a "Filters" toggle. */}
-          <div className="sticky top-[56px] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
+          <div className="sticky top-[56px] max-[360px]:top-[80px] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
           <CollapsibleFilters
             activeCount={
               [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
