@@ -51,13 +51,13 @@ export default async function LibraryIndexPage({
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
-  const allEntries = await getLibraryEntries({
-    sector: sp.sector,
-    urgency: sp.urgency,
+  const publishedEntries = await getLibraryEntries();
+  const entries = publishedEntries.filter((e) => {
+    if (sp.sector && e.sector !== sp.sector) return false;
+    if (sp.urgency && e.urgency !== sp.urgency) return false;
+    if (sp.origin && e.origin !== sp.origin) return false;
+    return true;
   });
-  const entries = sp.origin
-    ? allEntries.filter((e) => e.origin === sp.origin)
-    : allEntries;
   const upcomingReports = UPCOMING_REPORTS.filter(
     (report) =>
       (!sp.sector || report.sector === sp.sector) &&
@@ -91,8 +91,8 @@ export default async function LibraryIndexPage({
     perPage: sp.perPage,
   };
 
-  const totalEntries = allEntries.length;
-  const totalSectors = new Set(allEntries.map((e) => e.sector)).size;
+  const totalEntries = publishedEntries.length;
+  const totalSectors = new Set(publishedEntries.map((e) => e.sector)).size;
 
   return (
     <main className="relative bg-background text-foreground min-h-screen flex flex-col">
@@ -148,7 +148,7 @@ export default async function LibraryIndexPage({
           {/* Filter — sticky on scroll so it stays reachable while browsing
              the shelf below; pinned just under the slim top nav. At 1024px
              and below the dropdowns collapse behind a "Filters" toggle. */}
-          <div className="sticky top-[56px] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
+          <div className="sticky top-[56px] max-[360px]:top-[80px] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
           <CollapsibleFilters
             activeCount={
               [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
@@ -246,12 +246,31 @@ export default async function LibraryIndexPage({
             <div className="mt-8 md:mt-10">
               <EmptyState hasFilters={hasFilters} />
             </div>
+          ) : hasFilters ? (
+            <div className="mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-foreground/15 px-7 pb-6 text-sm text-foreground/65 md:px-10">
+              <p>No published entries match these filters. Upcoming reports matching your selection appear below.</p>
+              <Link
+                href="/library"
+                className="link-underline text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground"
+              >
+                Clear filters
+              </Link>
+            </div>
           ) : null}
-          {upcomingReports.length > 0 && (
-            <ul aria-label="Upcoming reports" className="mt-8 border-t border-foreground/15">
+          {upcomingReports.length > 0 && (entries.length === 0 || page === pageCount) && (
+            <ul
+              aria-label="Upcoming reports"
+              className={
+                entries.length === 0 && !hasFilters
+                  ? 'mt-8 md:mt-10'
+                  : pageCount > 1
+                    ? 'mt-8 border-t border-foreground/15'
+                    : ''
+              }
+            >
               {upcomingReports.map((report) => (
                 <li key={report.id} className="border-b border-foreground/15 bg-background">
-                  <article className="grid items-center gap-6 p-6 text-foreground/65 sm:grid-cols-[minmax(0,1fr)_220px] sm:gap-8 md:px-8">
+                  <article className="grid items-center gap-6 p-7 text-foreground/65 sm:grid-cols-[minmax(0,1fr)_220px] sm:gap-8 md:px-10 md:py-8">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                         <h3 className="text-2xl font-black leading-[1.1] tracking-[-0.025em] text-foreground/80 md:text-[28px]">
@@ -277,6 +296,7 @@ export default async function LibraryIndexPage({
                         <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-foreground/55'}>
                           {URGENCY_LABELS[report.urgency]}
                         </span>
+                        <span aria-hidden className="text-foreground/20">·</span>
                         <span>Christex research</span>
                       </div>
                       <ReportSignup reportId={report.id} title={report.title} />

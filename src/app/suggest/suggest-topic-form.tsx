@@ -13,8 +13,6 @@ export function SuggestTopicForm() {
   return (
     <form
       className="bg-paper border border-foreground/15 p-6 md:p-8"
-      action="/api/suggestions"
-      method="post"
       aria-label="Suggest a research topic"
       aria-busy={sending}
       onChange={() => setFeedback('')}
@@ -29,14 +27,36 @@ export function SuggestTopicForm() {
           const response = await fetch('/api/suggestions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(25000),
             body: JSON.stringify(Object.fromEntries(values)),
           });
-          const result = await response.json();
-          if (response.ok && result.ok === true) {
+          let result: { ok?: unknown; error?: unknown } | null = null;
+          try {
+            result = await response.json();
+          } catch {
+            result = null;
+          }
+          if (response.ok && result?.ok === true) {
             form.reset();
             setFeedback('Thank you. Your suggestion has been received by Christex for review.');
+          } else if (response.status === 429) {
+            setFeedback(
+              typeof result?.error === 'string'
+                ? result.error
+                : 'Too many requests right now. Please wait a moment and try again.',
+            );
+          } else if (response.status === 504) {
+            setFeedback(
+              typeof result?.error === 'string'
+                ? result.error
+                : 'We couldn’t confirm delivery. Please wait before trying again to avoid sending it twice.',
+            );
           } else {
-            setFeedback(typeof result.error === 'string' ? result.error : 'We couldn’t send your suggestion. Please try again later.');
+            setFeedback(
+              typeof result?.error === 'string'
+                ? result.error
+                : 'We couldn’t send your suggestion. Please try again later.',
+            );
           }
         } catch {
           setFeedback('We couldn’t confirm delivery. Please wait before trying again to avoid sending it twice.');

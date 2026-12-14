@@ -66,7 +66,8 @@ export function DataCostEssaySection({
             {/* Compact 2-column 8+8 editorial ledger on desktop so all 16 countries scan cleanly */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10">
               {[leftHalf, rightHalf].map((group, gIdx) => (
-                <div key={gIdx}>
+                <div key={gIdx} className="overflow-x-auto">
+                  <div className="min-w-[360px]">
                   <div className="grid grid-cols-[36px_1fr_64px_74px_76px] gap-2 py-2.5 border-b border-foreground/15 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-foreground/45">
                     <span>Rank</span>
                     <span>Country</span>
@@ -115,6 +116,7 @@ export function DataCostEssaySection({
                       );
                     })}
                   </ol>
+                  </div>
                 </div>
               ))}
             </div>

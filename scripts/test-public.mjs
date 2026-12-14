@@ -15,7 +15,7 @@ assert.equal(body.ok, true);
 assert.deepEqual(body.checks, {});
 assert.ok(Number.isFinite(Date.parse(body.timestamp)));
 
-for (const path of ['/signin', '/signup', '/reset', '/reset/confirm', '/feed', '/feed/submit', '/feed/retired', '/builders/retired', '/library/missing-report']) {
+for (const path of ['/signin', '/signup', '/reset', '/reset/confirm', '/feed', '/feed/submit', '/feed/retired', '/builders/retired', '/library/missing-report', '/library/upcoming']) {
   assert.equal((await fetch(new URL(path, base))).status, 404, path);
 }
 for (const path of [
@@ -53,6 +53,29 @@ try {
     await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' });
     assert.ok(await page.locator('main').innerText(), `Public content renders: ${path}`);
     assert.equal(await page.locator('a[href="/signin"], a[href="/feed"]').count(), 0, path);
+  }
+  await page.goto(new URL('/library', base).href, { waitUntil: 'networkidle' });
+  const shelf = page.locator('ul').filter({ has: page.locator('a[href="/library/gig-economy-feasibility"]') });
+  const upcomingList = page.locator('ul[aria-label="Upcoming reports"]');
+  assert.ok(await upcomingList.evaluate((upcoming, published) =>
+    Boolean(published.compareDocumentPosition(upcoming) & Node.DOCUMENT_POSITION_FOLLOWING),
+    await shelf.elementHandle()), 'Upcoming reports follow published reports');
+  for (const title of ['AI Readiness Diagnostic', 'Digital Identity']) {
+    const heading = upcomingList.getByRole('heading', { name: title });
+    assert.ok(await heading.isVisible(), `Upcoming report visible: ${title}`);
+    assert.equal(await heading.evaluate((el) => Boolean(el.closest('a'))), false, `Upcoming title is not a link: ${title}`);
+  }
+  const notifyButtons = upcomingList.getByRole('button', { name: 'Notify me when published' });
+  assert.equal(await notifyButtons.count(), 2, 'Two upcoming notification buttons render');
+  for (const [index, title] of ['AI Readiness Diagnostic', 'Digital Identity'].entries()) {
+    await notifyButtons.nth(index).click();
+    const dialog = page.getByRole('dialog');
+    assert.ok((await dialog.innerText()).includes(title), `Signup modal targets ${title}`);
+    await dialog.getByRole('button', { name: 'Close notification signup' }).click();
+  }
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Library fits ${width}px`);
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(new URL('/library/community-needs-assessment', base).href, { waitUntil: 'networkidle' });

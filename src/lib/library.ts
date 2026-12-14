@@ -52,6 +52,8 @@ export async function getLibraryEntry(
  */
 export function sectorBadgeTone(sector: string): BadgeTone {
   switch (sector) {
+    case 'Economy':
+      return 'accent';
     case 'Health':
     case 'Education':
       return 'social';

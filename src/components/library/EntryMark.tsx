@@ -7,6 +7,7 @@
  */
 
 const SECTOR_COLOR: Record<string, string> = {
+  Economy: 'var(--cat-economy)',
   Health: 'var(--accent)',
   Education: 'var(--cat-social)',
   Agriculture: 'var(--cat-infrastructure)',

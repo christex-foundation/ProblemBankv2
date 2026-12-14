@@ -3,6 +3,7 @@
 // label, validate, and compute against the same source of truth.
 
 export const SECTORS = [
+  'Economy',
   'Health',
   'Education',
   'Agriculture',

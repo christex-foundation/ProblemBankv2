@@ -949,7 +949,7 @@ export default function CommunityNeedsAssessmentPage() {
               roseGapClassName="mt-6 md:mt-10 xl:-mt-12"
               roseMaxClassName="max-w-[min(1300px,62vh)] xl:max-w-[min(1300px,92vh)]"
               captionGapClassName="-mt-20 md:-mt-20 xl:-mt-[23vh]"
-              stickyTopClassName="top-12"
+              stickyTopClassName="top-16"
               lede={
                 <div>
                   <Eyebrow tone="accent" size="sm" align="right">Barriers & trust</Eyebrow>
@@ -1011,7 +1011,7 @@ export default function CommunityNeedsAssessmentPage() {
               roseGapClassName="mt-6 md:mt-0 lg:mt-10 xl:-mt-12"
               roseMaxClassName="max-w-[min(1300px,62vh)] xl:max-w-[min(1300px,92vh)]"
               captionGapClassName="-mt-20 md:-mt-20 xl:-mt-[23vh]"
-              stickyTopClassName="top-12"
+              stickyTopClassName="top-16"
               lede={
                 <div>
                   <Eyebrow tone="accent" size="sm">Reach</Eyebrow>
@@ -1036,7 +1036,7 @@ export default function CommunityNeedsAssessmentPage() {
 
         {/* ─── 08 What comes next ────────────────────────────────── */}
         {/* pulled up to tighten the gap left by the pinned scene above */}
-        <Section pad="md" className="md:-mt-[45vh] lg:-mt-[64vh] xl:-mt-[20vh]">
+        <Section pad="md" className="md:-mt-[32vh] lg:-mt-[32vh] xl:-mt-[20vh]">
           <Container size="wide">
             <Reveal once={false} {...CENTER_TRIGGER}>
               <Eyebrow tone="accent" size="sm">What comes next</Eyebrow>

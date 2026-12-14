@@ -177,10 +177,11 @@ export function TalentSieveScene({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [reduced, setReduced] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
   const [activeIdx, selectIndex] = useAnchoredScrollIndex({
     trackRef,
     count: steps.length,
-    reduced,
+    reduced: reduced || !isDesktop,
   });
 
   const stateRef = useRef({
@@ -197,10 +198,17 @@ export function TalentSieveScene({
   useEffect(() => {
     if (typeof matchMedia === 'undefined') return;
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
+    const desktopMq = matchMedia('(min-width: 1024px)');
     setReduced(mq.matches);
+    setIsDesktop(desktopMq.matches);
     const onChange = () => setReduced(mq.matches);
+    const onDesktopChange = () => setIsDesktop(desktopMq.matches);
     mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    desktopMq.addEventListener('change', onDesktopChange);
+    return () => {
+      mq.removeEventListener('change', onChange);
+      desktopMq.removeEventListener('change', onDesktopChange);
+    };
   }, []);
 
   // 60fps Canvas Live Particle Sieve loop (pauses when offscreen or tab hidden)
@@ -531,13 +539,13 @@ export function TalentSieveScene({
   return (
     <div
       ref={trackRef}
-      className={reduced ? 'relative py-8' : 'relative h-[230vh]'}
+      className={reduced ? 'relative py-8' : 'relative py-8 lg:py-0 lg:h-[230vh]'}
     >
       <div
         className={
           reduced
             ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center'
-            : 'sticky top-0 lg:min-h-[88vh] flex items-center py-6 md:py-8'
+            : 'lg:sticky lg:top-[64px] lg:min-h-[calc(100vh-64px)] flex items-center lg:py-6'
         }
       >
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -608,7 +616,8 @@ export function TalentSieveScene({
 
             {!reduced && (
               <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-foreground/40">
-                Scroll or tap any gate to inspect the drop-off
+                <span className="hidden lg:inline">Scroll or tap any gate to inspect the drop-off</span>
+                <span className="lg:hidden">Tap any gate to inspect the drop-off</span>
               </p>
             )}
           </div>
@@ -619,7 +628,7 @@ export function TalentSieveScene({
               ref={canvasRef}
               onClick={handleCanvasClick}
               aria-hidden="true"
-              className="w-full h-[420px] sm:h-[490px] md:h-[540px] block cursor-pointer"
+              className="w-full h-[300px] sm:h-[440px] md:h-[520px] block cursor-pointer"
             />
             <div className="mt-3 w-full max-w-[88%] flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
               <span>Live Talent Sieve · 100% Population Span</span>
