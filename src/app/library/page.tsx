@@ -239,6 +239,15 @@ export default async function LibraryIndexPage({
               <EmptyState hasFilters={hasFilters} />
             </div>
           )}
+          <Link
+            href="/library/upcoming"
+            className="mt-10 inline-flex min-h-11 items-center gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:mt-14"
+          >
+            View upcoming reports
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M4 12h16m-6-6 6 6-6 6" />
+            </svg>
+          </Link>
         </Container>
       </Section>
 

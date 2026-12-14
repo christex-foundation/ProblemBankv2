@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 // Hardcoded so the legal document carries a fixed effective date rather than
 // being stamped with whatever date it happens to be rendered on.
-const LAST_UPDATED = '10 December 2026';
+const LAST_UPDATED = '11 December 2026';
 
 const CONTACT_EMAIL = 'hello@christex.foundation';
 
@@ -139,6 +139,7 @@ const SECTIONS: Part[] = [
         heading: 'Data retention',
         paras: [
           'We keep correspondence and operational information only as needed to respond to enquiries, operate the service, meet legal obligations, resolve disputes, and enforce our agreements.',
+          'We keep report notification details until the publication notification has been handled or you ask us to remove your signup. Contact hello@christex.foundation to withdraw your request.',
         ],
       },
       {
