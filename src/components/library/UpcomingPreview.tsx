@@ -1,15 +1,13 @@
 import styles from './UpcomingPreview.module.css';
 
 export function UpcomingPreview({ reportId }: { reportId: string }) {
-  const isAI = reportId === 'ai-readiness-diagnostic';
-
-  return (
-    <figure className="flex w-[220px] max-w-full flex-col text-foreground/70">
-      <h4 className="text-xs font-semibold tracking-[-0.01em]">
-        {isAI ? 'The foundations of AI readiness' : 'Your details stay yours.'}
-      </h4>
-      {isAI ? (
-        <svg className="mt-2 w-full" viewBox="0 0 220 130" role="img" aria-label="Concept diagram: connectivity, skills, data, infrastructure and policy converge on AI readiness. This is not a scored assessment.">
+  if (reportId === 'ai-readiness-diagnostic') {
+    return (
+      <figure className="flex w-[220px] max-w-full flex-col text-foreground/70">
+        <figcaption className="text-xs font-semibold tracking-[-0.01em]">
+          The foundations of AI readiness
+        </figcaption>
+        <svg className="mt-2 w-full" viewBox="0 0 220 134" role="img" aria-label="Concept diagram: connectivity, skills, data, infrastructure and policy converge on AI readiness. This is not a scored assessment.">
           <g fill="none" stroke="currentColor" strokeOpacity="0.16">
             <path d="m123 88 42-24 42 24-42 24Zm0 9 42 24 42-24M123 106l42 24 42-24" />
           </g>
@@ -37,7 +35,16 @@ export function UpcomingPreview({ reportId }: { reportId: string }) {
             <circle cx="214" cy="49" r="1" />
           </g>
         </svg>
-      ) : (
+      </figure>
+    );
+  }
+
+  if (reportId === 'digital-identity') {
+    return (
+      <figure className="flex w-[220px] max-w-full flex-col text-foreground/70">
+        <figcaption className="text-xs font-semibold tracking-[-0.01em]">
+          Your details stay yours.
+        </figcaption>
         <svg className="mt-2 w-full" viewBox="0 0 220 130" role="img" aria-label="Illustrative selective disclosure: private identity details remain in a credential while only a confirmation is shared.">
           <g fill="none" stroke="currentColor" strokeWidth="1" strokeOpacity="0.25">
             <path d="M22 18h94v84M28 12h94v84" />
@@ -53,14 +60,16 @@ export function UpcomingPreview({ reportId }: { reportId: string }) {
           <g stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeOpacity="0.3">
             <path d="M78 60h20m-20 18h20m-20 18h20" />
           </g>
-          <path className={styles.trace} d="M110 70h44" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" />
+          <path className={styles.dash} d="M110 70h44" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" />
           <path d="m148 66 6 4-6 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <rect x="158" y="43" width="56" height="61" rx="3" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.45" />
           <circle cx="186" cy="66" r="12" fill="var(--background)" stroke="currentColor" strokeOpacity="0.35" />
           <path className={styles.trace} d="m180 66 4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
           <text x="186" y="92" textAnchor="middle" fill="currentColor" fontFamily="var(--font-inter), sans-serif" fontSize="8" fontWeight="700" letterSpacing="1">PROOF</text>
         </svg>
-      )}
-    </figure>
-  );
+      </figure>
+    );
+  }
+
+  return null;
 }
