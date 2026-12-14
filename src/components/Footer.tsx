@@ -17,7 +17,7 @@ type SocialItem = {
 };
 
 const SOCIAL_LINKS: SocialItem[] = [
-  { name: "Discord", href: "https://discord.gg/9h6NQX6q8", Icon: SiDiscord },
+  { name: "Discord", href: "https://discord.gg/NbfwJRMcz", Icon: SiDiscord },
   {
     name: "WhatsApp",
     href: "https://chat.whatsapp.com/D2rH0mP8hHV085CWH4rsFC",
