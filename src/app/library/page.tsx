@@ -26,7 +26,7 @@ import { gigEconomyReport } from '@/data/reports/gig-economy-feasibility';
 export const metadata: Metadata = {
   title: 'Library · Problem Bank',
   description:
-    'A research-backed index of Sierra Leone’s unsolved problems. Each entry arrives decision-ready, with a full documentation set.',
+    'A library of researched problems in Sierra Leone. Each entry sets out the problem and the evidence behind it.',
 };
 
 interface SearchParams {
@@ -115,11 +115,10 @@ export default async function LibraryIndexPage({
               </Reveal>
               <Reveal delay={180}>
                 <Lede tone="muted" className="mt-10 md:mt-12 max-w-[60ch]">
-                  A working index of Sierra Leone&rsquo;s unsolved problems.
-                  Each entry has been studied, written up, and packaged with
-                  the documents a team needs to start building. These shelves
-                  bring together Christex Foundation research and priorities
-                  heard through community fieldwork.
+                  A library of Sierra Leone&rsquo;s unsolved problems.
+                  Each entry has been researched and written up. The library
+                  brings together Christex Foundation research and priorities
+                  raised in community fieldwork.
                 </Lede>
               </Reveal>
 
@@ -127,7 +126,7 @@ export default async function LibraryIndexPage({
               <Reveal delay={270} className="mt-10 md:mt-12 grid grid-cols-2 border-t border-foreground/15">
                 <StatCell
                   value={String(totalEntries).padStart(2, '0')}
-                  label="Entries on the shelf"
+                  label="Entries published"
                 />
                 <StatCell
                   value={String(totalSectors).padStart(2, '0')}
@@ -344,29 +343,10 @@ function Pagination({
  */
 function LibraryHeadline() {
   return (
-    <div role="img" aria-label="Library" className="w-full">
-      <svg
-        viewBox="0 35 1000 195"
-        className="block w-full"
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden
-      >
-        <text
-          x={0}
-          y={218}
-          textLength={1000}
-          lengthAdjust="spacingAndGlyphs"
-          style={{
-            fontFamily: 'inherit',
-            fontSize: 260,
-            fontWeight: 900,
-            fill: 'var(--foreground)',
-            letterSpacing: '-0.04em',
-          }}
-        >
-          LIBRARY
-        </text>
-      </svg>
+    <div role="img" aria-label="Library" className="@container w-full">
+      <div className="font-black leading-[0.84] tracking-[-0.045em] text-[clamp(4.5rem,20cqw,13rem)] text-foreground">
+        LIBRARY
+      </div>
     </div>
   );
 }
@@ -536,13 +516,13 @@ function GigShelfPreview() {
                   className="h-full"
                   style={{
                     width: `${s.pct}%`,
-                    backgroundColor: isTerracotta ? '#C8442A' : '#156144',
+                    backgroundColor: isTerracotta ? 'var(--accent)' : '#156144',
                   }}
                 />
               </div>
               <span
                 className="font-mono text-[11px] font-bold tabular-nums text-right"
-                style={{ color: isTerracotta ? '#C8442A' : '#156144' }}
+                style={{ color: isTerracotta ? 'var(--accent)' : '#156144' }}
               >
                 {s.display}
               </span>
@@ -563,10 +543,10 @@ function EmptyState({ hasFilters }: { hasFilters: boolean }) {
     <div className="py-[14vh] text-center">
       <Stack gap={6} align="center">
         <Eyebrow tone="muted" size="sm" align="center">
-          {hasFilters ? 'No matches on this shelf' : 'Coming soon'}
+          {hasFilters ? 'No entries match these filters' : 'No entries yet'}
         </Eyebrow>
         <h2 className="font-semibold tracking-[-0.015em] text-3xl md:text-5xl leading-[1.05]">
-          {hasFilters ? 'Nothing here yet.' : 'Entries land soon.'}
+          {hasFilters ? 'No entries match these filters.' : 'No entries yet.'}
         </h2>
         <p className="max-w-[40ch] text-base text-foreground/55 leading-[1.6]">
           {hasFilters

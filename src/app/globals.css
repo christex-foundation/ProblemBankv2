@@ -10,27 +10,41 @@
 
 /* Design tokens.
  * Mirror of src/design/tokens.ts. When a value is settled in design review,
- * update BOTH places so Tailwind utilities and JS code stay in sync. */
+ * update BOTH places so Tailwind utilities and JS code stay in sync.
+ *
+ * Palette is the Ledger system: paper, ink and oxblood carry the work;
+ * brass, sage and navy are support colours with fixed jobs (brass on ink
+ * and for rules/numerals, sage for verified status, navy for inverse
+ * panels only — never behind body copy). */
 :root {
-  --background: #F8F0E7;
-  --paper: #faf8f3;
-  --shelf: #F1E7DB;
-  --foreground: #0e0e0d;
-  --muted: #6e6a62;
-  --rule: #1a1a1a;
-  --accent: #c8442a;
+  --background: #F4EDE0;
+  --paper: #FAF6EE;
+  --shelf: #EAE0CF;
+  --foreground: #16130E;
+  --muted: #6E6A62;
+  --rule: #16130E;
+  --accent: #8E2F22;
 
-  --cat-economy: #c8442a;
+  /* Support colours. */
+  --line: #D9CEBE;
+  --brass: #B08A4F;
+  --sage: #77806B;
+  --navy: #0A1F2B;
+  /* Accent substitute on ink/navy grounds. Oxblood measures 2.1:1 there. */
+  --accent-on-dark: #B08A4F;
+
+  --cat-economy: #8E2F22;
   --cat-infrastructure: #2f5e3e;
   --cat-social: #3b5b9a;
   --cat-safety: #8a6d3b;
 
-  /* Dark canvas surfaces (Matrix views). */
-  --surface-dark: #0a0a0a;
-  --surface-dark-raised: #1a1a1a;
-  --surface-dark-sunken: #111111;
+  /* Dark canvas surfaces. Ink family, not navy: navy is reserved for
+     inverse panels and never sits behind body copy. */
+  --surface-dark: #16130E;
+  --surface-dark-raised: #23201A;
+  --surface-dark-sunken: #100E0B;
   /* Warm off-white for text/icons on dark surfaces (mirrors --background). */
-  --on-dark: #f8f0e7;
+  --on-dark: #F4EDE0;
 
   /* Motion (mirrors motion in src/design/tokens.ts). */
   --motion-duration-fast: 180ms;
@@ -51,6 +65,11 @@
   --color-shelf: var(--shelf);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-on-dark: var(--accent-on-dark);
+  --color-line: var(--line);
+  --color-brass: var(--brass);
+  --color-sage: var(--sage);
+  --color-navy: var(--navy);
   --color-rule: var(--rule);
   --color-on-dark: var(--on-dark);
   --color-surface-dark: var(--surface-dark);
@@ -109,7 +128,7 @@ body {
 }
 
 ::selection {
-  background: rgba(200, 68, 42, 0.45);
+  background: rgba(142, 47, 34, 0.45);
 }
 
 .section-num {

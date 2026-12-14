@@ -300,7 +300,7 @@ export function TriangularContractExplorer({
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0E0E0D" fillOpacity="0.65" />
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16130E" fillOpacity="0.65" />
               </marker>
             </defs>
 
@@ -309,7 +309,7 @@ export function TriangularContractExplorer({
               points="320,84 150,318 490,318"
               fill={accentColor}
               fillOpacity={0.045}
-              stroke="#0E0E0D"
+              stroke="#16130E"
               strokeOpacity={0.09}
               strokeWidth={1}
               strokeDasharray="2 4"
@@ -338,7 +338,7 @@ export function TriangularContractExplorer({
               x={182}
               y={186}
               textAnchor="end"
-              fill="#0E0E0D"
+              fill="#16130E"
               fillOpacity={0.75}
               fontSize="11"
               fontFamily="Georgia, serif"
@@ -369,7 +369,7 @@ export function TriangularContractExplorer({
               x={458}
               y={186}
               textAnchor="start"
-              fill="#0E0E0D"
+              fill="#16130E"
               fillOpacity={0.75}
               fontSize="11"
               fontFamily="Georgia, serif"
@@ -381,7 +381,7 @@ export function TriangularContractExplorer({
             <path
               d="M 418 334 Q 320 366 222 334"
               fill="none"
-              stroke="#0E0E0D"
+              stroke="#16130E"
               strokeOpacity={0.55}
               strokeWidth={1.6}
               strokeDasharray="5 4"
@@ -391,7 +391,7 @@ export function TriangularContractExplorer({
               x={320}
               y={371}
               textAnchor="middle"
-              fill="#0E0E0D"
+              fill="#16130E"
               fillOpacity={0.55}
               fontSize="9.5"
               fontWeight="700"
@@ -403,7 +403,7 @@ export function TriangularContractExplorer({
               x={320}
               y={388}
               textAnchor="middle"
-              fill="#0E0E0D"
+              fill="#16130E"
               fillOpacity={0.78}
               fontSize="11.5"
               fontFamily="Georgia, serif"
@@ -415,7 +415,7 @@ export function TriangularContractExplorer({
             <g transform="translate(320, 226)">
               <circle
                 r={54}
-                fill="#F8F0E7"
+                fill="#F4EDE0"
                 stroke={accentColor}
                 strokeWidth={1.2}
                 strokeOpacity={0.35}
@@ -434,7 +434,7 @@ export function TriangularContractExplorer({
               <text
                 y={6}
                 textAnchor="middle"
-                fill="#0E0E0D"
+                fill="#16130E"
                 fontSize="11.5"
                 fontWeight="800"
                 fontFamily="system-ui, -apple-system, sans-serif"
@@ -444,7 +444,7 @@ export function TriangularContractExplorer({
               <text
                 y={22}
                 textAnchor="middle"
-                fill="#0E0E0D"
+                fill="#16130E"
                 fillOpacity={0.55}
                 fontSize="8.5"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -466,14 +466,14 @@ export function TriangularContractExplorer({
                 y={-34}
                 width={272}
                 height={66}
-                fill={focusedRole === 'platform' ? accentColor : '#F8F0E7'}
+                fill={focusedRole === 'platform' ? accentColor : '#F4EDE0'}
                 stroke={accentColor}
                 strokeWidth={focusedRole === 'platform' ? 2 : 1.5}
               />
               <text
                 y={-13}
                 textAnchor="middle"
-                fill={focusedRole === 'platform' ? '#F8F0E7' : accentColor}
+                fill={focusedRole === 'platform' ? '#F4EDE0' : accentColor}
                 fontSize="9"
                 fontWeight="700"
                 letterSpacing="1.4"
@@ -484,7 +484,7 @@ export function TriangularContractExplorer({
               <text
                 y={6}
                 textAnchor="middle"
-                fill={focusedRole === 'platform' ? '#F8F0E7' : '#0E0E0D'}
+                fill={focusedRole === 'platform' ? '#F4EDE0' : '#16130E'}
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="system-ui, -apple-system, sans-serif"
@@ -494,7 +494,7 @@ export function TriangularContractExplorer({
               <text
                 y={22}
                 textAnchor="middle"
-                fill={focusedRole === 'platform' ? '#F8F0E7' : '#0E0E0D'}
+                fill={focusedRole === 'platform' ? '#F4EDE0' : '#16130E'}
                 fillOpacity={focusedRole === 'platform' ? 0.85 : 0.55}
                 fontSize="9"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -516,15 +516,15 @@ export function TriangularContractExplorer({
                 y={-28}
                 width={176}
                 height={56}
-                fill={focusedRole === 'client' ? '#0E0E0D' : '#F8F0E7'}
-                stroke="#0E0E0D"
+                fill={focusedRole === 'client' ? '#16130E' : '#F4EDE0'}
+                stroke="#16130E"
                 strokeOpacity={focusedRole === 'client' ? 1 : 0.35}
                 strokeWidth={focusedRole === 'client' ? 2 : 1.3}
               />
               <text
                 y={-7}
                 textAnchor="middle"
-                fill={focusedRole === 'client' ? '#F8F0E7' : '#0E0E0D'}
+                fill={focusedRole === 'client' ? '#F4EDE0' : '#16130E'}
                 fillOpacity={focusedRole === 'client' ? 0.72 : 0.5}
                 fontSize="8.5"
                 fontWeight="700"
@@ -536,7 +536,7 @@ export function TriangularContractExplorer({
               <text
                 y={10}
                 textAnchor="middle"
-                fill={focusedRole === 'client' ? '#F8F0E7' : '#0E0E0D'}
+                fill={focusedRole === 'client' ? '#F4EDE0' : '#16130E'}
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="system-ui, -apple-system, sans-serif"
@@ -558,15 +558,15 @@ export function TriangularContractExplorer({
                 y={-28}
                 width={176}
                 height={56}
-                fill={focusedRole === 'worker' ? '#0E0E0D' : '#F8F0E7'}
-                stroke="#0E0E0D"
+                fill={focusedRole === 'worker' ? '#16130E' : '#F4EDE0'}
+                stroke="#16130E"
                 strokeOpacity={focusedRole === 'worker' ? 1 : 0.35}
                 strokeWidth={focusedRole === 'worker' ? 2 : 1.3}
               />
               <text
                 y={-7}
                 textAnchor="middle"
-                fill={focusedRole === 'worker' ? '#F8F0E7' : '#0E0E0D'}
+                fill={focusedRole === 'worker' ? '#F4EDE0' : '#16130E'}
                 fillOpacity={focusedRole === 'worker' ? 0.72 : 0.5}
                 fontSize="8.5"
                 fontWeight="700"
@@ -578,7 +578,7 @@ export function TriangularContractExplorer({
               <text
                 y={10}
                 textAnchor="middle"
-                fill={focusedRole === 'worker' ? '#F8F0E7' : '#0E0E0D'}
+                fill={focusedRole === 'worker' ? '#F4EDE0' : '#16130E'}
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="system-ui, -apple-system, sans-serif"

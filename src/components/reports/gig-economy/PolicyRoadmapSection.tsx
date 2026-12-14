@@ -85,7 +85,7 @@ export function PolicyRoadmapSection({
           className="absolute left-[22px] md:left-1/2 md:-ml-px top-10 bottom-10 w-[2px] origin-top"
           style={{
             background:
-              'linear-gradient(to bottom, #156144 0%, #156144 48%, #B46916 76%, #0E0E0D 100%)',
+              'linear-gradient(to bottom, #156144 0%, #156144 48%, #B46916 76%, #16130E 100%)',
             transform: `scaleY(${reduced ? 1 : progress})`,
             transition: reduced ? 'none' : `transform 120ms linear`,
           }}

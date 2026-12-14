@@ -29,9 +29,8 @@ export default async function LandingPage() {
     <main className="min-h-screen bg-background text-foreground">
       <SiteNav variant="overlay" />
 
-      {/* Synapser-style physics hero, keeping the BUILD / WHAT MATTERS layout
-          as the centered overlay over the animated word field. The floating
-          words are the actual Problem Bank problem labels. */}
+      {/* Physics hero: a centered overlay over a field of drifting words.
+          The floating words are the site's problem labels. */}
       <SynapserHero words={PROBLEM_LABELS}>
         <div className="text-[11px] uppercase tracking-[0.22em] text-accent mb-2 font-semibold">
           Christex Foundation &middot; Problem Bank
@@ -40,9 +39,9 @@ export default async function LandingPage() {
         <BuildWhatMattersHeadline />
 
         <p className="mt-6 w-full max-w-[560px] font-serif text-lg md:text-xl text-foreground/90 leading-[1.5] text-center">
-          A research-backed library of Sierra Leone&rsquo;s most important
-          unsolved problems, sourced by Christex Foundation. Studied,
-          documented, and currently building on.
+          A research library of problems in Sierra Leone, built by Christex
+          Foundation. Each entry explains the problem and the evidence behind
+          it.
         </p>
 
         {/* CTA pair. pointer-events-auto re-enables clicks inside the
@@ -57,8 +56,6 @@ export default async function LandingPage() {
 
       <TheWorkBeforeTheWork />
 
-      <EachEntryArrives />
-
       <TwoPathsOneLibrary />
 
       <GetInformedBuildShip />
@@ -70,27 +67,25 @@ export default async function LandingPage() {
 
 function GetInformedBuildShip() {
   return (
-    <section className="relative bg-foreground text-background px-6 md:px-10 pt-[12vh] md:pt-[18vh] pb-[14vh] md:pb-[20vh]">
-      <div className="max-w-[1200px] mx-auto">
-        <Reveal as="h2" className="font-black tracking-[-0.03em] leading-[0.95] text-[clamp(3.5rem,11vw,9rem)]">
-          <span className="text-background">Get informed!</span>
-          <br />
-          <span className="text-accent">Build.</span>{" "}
-          <span className="text-background/35">Ship.</span>
-        </Reveal>
-
-        <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-background/55 leading-[1.6]">
-          The library is open. Start from the research that&rsquo;s live today,
-          not a blank page. More problems, and the kits that come with them,
-          are landing entry by entry.
-        </Reveal>
-
-        <Reveal delay={135} as="p" className="mt-8 max-w-[560px] text-lg md:text-xl text-background leading-[1.5]">
-          Christex Foundation researches each problem and builds the first
-          proof.{" "}
-          <span className="text-accent font-semibold">
-            You take it further.
+    <section className="relative bg-navy text-on-dark px-6 md:px-10 pt-[12vh] md:pt-[18vh] pb-[14vh] md:pb-[20vh]">
+      <div className="@container max-w-[1200px] mx-auto">
+        <Reveal as="h2" className="font-black tracking-[-0.04em] leading-[0.9] text-[13cqw]">
+          <span className="block whitespace-nowrap text-on-dark">
+            Start with
           </span>
+          <span className="block whitespace-nowrap text-brass">
+            the library
+          </span>
+        </Reveal>
+
+        <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-on-dark/55 leading-[1.6]">
+          The library is free to read. Each entry sets out the problem and the
+          research behind it. New entries are added as research is completed.
+        </Reveal>
+
+        <Reveal delay={135} as="p" className="mt-8 max-w-[560px] text-lg md:text-xl text-on-dark leading-[1.5]">
+          Christex Foundation researches and publishes each entry. Funders,
+          builders and researchers use them to decide what to work on.
         </Reveal>
 
         <Reveal delay={180} className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-4">
@@ -104,11 +99,9 @@ function GetInformedBuildShip() {
 }
 
 const ENTRIES_ARRIVE_SEGMENTS: ScrollWordSegment[] = [
-  "The Library is built to fill from ",
-  { text: "two doors", strong: true },
-  ": priorities heard through community fieldwork, and problems Christex Foundation researches directly. Every entry comes from ",
-  { text: "Christex research", strong: true },
-  ". Both sources go through the same process: research, evidence, and documentation before they land on the shelf.",
+  "The library fills from ",
+  { text: "two sources", strong: true },
+  ": priorities raised in community fieldwork, and problems Christex Foundation researches directly. Both sources go through the same process: research, evidence, and documentation before the entry is published.",
 ];
 
 function TwoPathsOneLibrary() {
@@ -132,8 +125,8 @@ function TwoPathsOneLibrary() {
         </Reveal>
 
         <Reveal as="p" className="mt-16 md:mt-24 font-serif italic text-foreground/55 text-2xl md:text-3xl tracking-[0.02em] text-right">
-          Different doors. Same{" "}
-          <span className="text-accent font-bold not-italic">standard.</span>
+          Both sources go through the same process.{" "}
+          <span className="text-accent font-bold not-italic">The same standard.</span>
         </Reveal>
       </div>
     </section>
@@ -156,145 +149,28 @@ function TheWorkBeforeTheWork() {
 }
 
 function TheWorkBeforeTheWorkHeadline() {
-  // Two-line layered headline, right-aligned to mirror the original
-  // EqualWidthHeadline placement. THE WORK slides in from the left
-  // (its accent emphasis); BEFORE THE WORK slides in from the right.
   return (
     <div
-      className="w-full max-w-[880px] block ml-auto"
+      className="@container w-full max-w-[980px] ml-auto"
       role="img"
-      aria-label="The work before the work."
+      aria-label="What it takes to enter the library."
     >
-      <ScrollSlideReveal
-        from="left"
-        distance="30%"
-        className="block w-[91%] ml-auto"
-      >
-        <svg
-          viewBox="0 0 800 240"
-          className="block w-full"
-          preserveAspectRatio="xMaxYMin meet"
-          aria-hidden
-        >
-          <text
-            x={800}
-            y={218}
-            textAnchor="end"
-            textLength={800}
-            lengthAdjust="spacingAndGlyphs"
-            style={{
-              fontFamily: "inherit",
-              fontSize: 280,
-              fontWeight: 900,
-              fill: "var(--accent)",
-            }}
-          >
-            THE WORK
-          </text>
-        </svg>
+      <ScrollSlideReveal from="left" distance="30%" className="block w-full">
+        <div className="whitespace-nowrap text-right font-black leading-[0.84] tracking-[-0.04em] text-[14cqw] text-accent">
+          What it takes
+        </div>
       </ScrollSlideReveal>
 
       <ScrollSlideReveal
         from="right"
         distance="30%"
-        className="block w-[87.5%] ml-auto -mt-[1.5%]"
+        className="block w-full -mt-[1%]"
       >
-        <svg
-          viewBox="0 0 770 150"
-          className="block w-full"
-          preserveAspectRatio="xMaxYMin meet"
-          aria-hidden
-        >
-          <text
-            x={770}
-            y={133}
-            textAnchor="end"
-            textLength={770}
-            lengthAdjust="spacingAndGlyphs"
-            style={{
-              fontFamily: "inherit",
-              fontSize: 170,
-              fontWeight: 900,
-              fill: "var(--foreground)",
-            }}
-          >
-            BEFORE THE WORK
-          </text>
-        </svg>
+        <div className="whitespace-nowrap text-right font-black leading-[0.86] tracking-[-0.04em] text-[8.4cqw] text-foreground">
+          to enter the library
+        </div>
       </ScrollSlideReveal>
     </div>
-  );
-}
-
-// Six PDFs displayed in a uniform 2x3 grid per the sketch.
-const KIT_DOCS = [
-  {
-    label: "Concept Note",
-    body: "The problem in plain language. Who, where, why now.",
-  },
-  {
-    label: "PRD",
-    body: "Product requirements, scoped. What v1 ships, what comes after.",
-  },
-  {
-    label: "Technical Design",
-    body: "Architecture, data model, integrations. Reviewed by engineers.",
-  },
-  {
-    label: "Wireframes",
-    body: "User flows, screen by screen. Ready to hand to a designer.",
-  },
-  {
-    label: "Roadmap",
-    body: "Week one, month one, quarter one. Concrete milestones.",
-  },
-  {
-    label: "Pitch Deck",
-    body: "The story, on slides. For funders and founding team.",
-  },
-] as const;
-
-function EachEntryArrives() {
-  return (
-    <section className="relative px-6 md:px-10 pt-[6vh] md:pt-[10vh] pb-[14vh] md:pb-[18vh]">
-      <div className="max-w-[1200px] mx-auto">
-        {/* Layered headline — same Inter-black system as BUILD / WHAT MATTERS,
-            arranged per the sketch: EACH top-left, ENTRY ARRIVES on one big
-            line, "decision-ready." italic bottom-right. Each line owns its
-            own scroll-driven entrance. */}
-        <EachEntryArrivesHeadline />
-
-        <Reveal delay={90} className="mt-16 md:mt-20 max-w-[760px]">
-          <p className="font-serif text-2xl md:text-3xl text-foreground/90 leading-[1.5]">
-            Every entry carries the data to decide and build. The kit is
-            sized to the research: some entries ship all six documents, others
-            two or three. The floor is the same: enough evidence to act.
-          </p>
-        </Reveal>
-
-        <Reveal delay={180} className="mt-12 md:mt-16 text-[11px] uppercase tracking-[0.22em] text-foreground/45 font-semibold">
-          What a kit can include.
-        </Reveal>
-
-        {/* Six papers — 2-row × 3-column grid per the new sketch.
-            Vertical and horizontal divider rules form the cross-hatch frame. */}
-        <div className="mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 [&>*]:py-5 [&>*]:px-4 md:[&>*]:py-6 md:[&>*]:px-5 [&>*]:border-r [&>*]:border-b [&>*]:border-foreground/15 sm:[&>*:nth-child(2n)]:border-r-0 md:[&>*:nth-child(2n)]:border-r md:[&>*:nth-child(3n)]:border-r-0 [&>*:nth-last-child(-n+1)]:border-b-0 sm:[&>*:nth-last-child(-n+2)]:border-b-0 md:[&>*:nth-last-child(-n+3)]:border-b-0">
-          {KIT_DOCS.map((d, i) => (
-            <Reveal key={d.label} delay={i * 60}>
-              <PaperIcon label={d.label} body={d.body} index={i} />
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Tagline — bottom-right, matches the sketch caption */}
-        <Reveal as="p" className="mt-20 md:mt-28 font-serif italic text-foreground/55 text-2xl md:text-3xl tracking-[0.02em] text-right max-w-[640px] ml-auto leading-[1.4]">
-          <span className="block">And, where possible,</span>
-          <span className="block text-accent font-black not-italic">
-            an optional proof of concept.
-          </span>
-        </Reveal>
-      </div>
-    </section>
   );
 }
 
@@ -377,194 +253,27 @@ function BuildWhatMattersHeadline() {
 }
 
 function TwoPathsOneLibraryHeadline() {
-  // Two-line layered headline. Both lines share the same textLength (760 of
-  // a 1200 viewBox) and are left-aligned. TWO PATHS slides in from the left
-  // (matching its accent emphasis); ONE LIBRARY slides in from the right so
-  // the two lines visually converge as the section enters the viewport.
   return (
     <div
-      className="w-full max-w-[860px] block mr-auto"
+      className="@container w-full max-w-[980px] mr-auto"
       role="img"
-      aria-label="Two paths, one library."
+      aria-label="Where entries come from."
     >
-      <ScrollSlideReveal
-        from="left"
-        distance="30%"
-        className="block w-[88%]"
-      >
-        <svg
-          viewBox="0 0 760 240"
-          className="block w-full"
-          preserveAspectRatio="xMinYMin meet"
-          aria-hidden
-        >
-          <text
-            x={0}
-            y={218}
-            textLength={760}
-            lengthAdjust="spacingAndGlyphs"
-            style={{
-              fontFamily: "inherit",
-              fontSize: 280,
-              fontWeight: 900,
-              fill: "var(--accent)",
-            }}
-          >
-            TWO PATHS
-          </text>
-        </svg>
+      <ScrollSlideReveal from="left" distance="30%" className="block w-full">
+        <div className="whitespace-nowrap font-black leading-[0.84] tracking-[-0.04em] text-[13cqw] text-accent">
+          Where entries
+        </div>
       </ScrollSlideReveal>
 
       <ScrollSlideReveal
         from="right"
         distance="30%"
-        className="block w-[88%] -mt-[1.5%]"
+        className="block w-full -mt-[1%]"
       >
-        <svg
-          viewBox="0 0 760 170"
-          className="block w-full"
-          preserveAspectRatio="xMinYMin meet"
-          aria-hidden
-        >
-          <text
-            x={0}
-            y={156}
-            textLength={760}
-            lengthAdjust="spacingAndGlyphs"
-            style={{
-              fontFamily: "inherit",
-              fontSize: 200,
-              fontWeight: 900,
-              fill: "var(--foreground)",
-            }}
-          >
-            ONE LIBRARY
-          </text>
-        </svg>
+        <div className="whitespace-nowrap font-black leading-[0.86] tracking-[-0.04em] text-[13cqw] text-foreground">
+          come from
+        </div>
       </ScrollSlideReveal>
-    </div>
-  );
-}
-
-function EachEntryArrivesHeadline() {
-  // Three independently-animated lines that recompose the original layered
-  // headline. EACH slides in from the left, ENTRY ARRIVES wipes left-to-right,
-  // decision-ready. slides in from the right. Negative margins recreate the
-  // vertical overlap the single-SVG version had so the visual hierarchy is
-  // preserved.
-  return (
-    <div
-      className="w-full"
-      role="img"
-      aria-label="Each entry arrives decision-ready."
-    >
-      <ScrollSlideReveal
-        from="left"
-        distance="40%"
-        scrollSpan={2.5}
-        className="block w-[18%]"
-      >
-        <svg
-          viewBox="0 0 200 100"
-          className="block w-full"
-          preserveAspectRatio="xMinYMin meet"
-          aria-hidden
-        >
-          <text
-            x={0}
-            y={82}
-            textLength={200}
-            lengthAdjust="spacingAndGlyphs"
-            style={{
-              fontFamily: "inherit",
-              fontSize: 100,
-              fontWeight: 900,
-              fill: "var(--foreground)",
-            }}
-          >
-            EACH
-          </text>
-        </svg>
-      </ScrollSlideReveal>
-
-      <div className="block w-full -mt-[1.5%]">
-        <svg
-          viewBox="0 0 1200 260"
-          className="block w-full"
-          preserveAspectRatio="xMidYMid meet"
-          aria-hidden
-        >
-          <text
-            x={0}
-            y={228}
-            textLength={1200}
-            lengthAdjust="spacingAndGlyphs"
-            style={{
-              fontFamily: "inherit",
-              fontSize: 260,
-              fontWeight: 900,
-              fill: "var(--accent)",
-            }}
-          >
-            ENTRY ARRIVES
-          </text>
-        </svg>
-      </div>
-
-      <ScrollSlideReveal
-        from="right"
-        distance="35%"
-        scrollSpan={2.5}
-        className="block w-[42%] ml-auto -mt-[2%]"
-      >
-        <svg
-          viewBox="0 0 500 100"
-          className="block w-full"
-          preserveAspectRatio="xMaxYMin meet"
-          aria-hidden
-        >
-          <text
-            x={500}
-            y={82}
-            textAnchor="end"
-            textLength={500}
-            lengthAdjust="spacingAndGlyphs"
-            style={{
-              fontFamily: "inherit",
-              fontSize: 90,
-              fontWeight: 700,
-              fontStyle: "italic",
-              fill: "var(--foreground)",
-            }}
-          >
-            decision-ready.
-          </text>
-        </svg>
-      </ScrollSlideReveal>
-    </div>
-  );
-}
-
-function PaperIcon({
-  label,
-  body,
-  index,
-}: {
-  label: string;
-  body: string;
-  index: number;
-}) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-2 h-full min-h-[120px] md:min-h-[140px] text-center">
-      <span className="text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-accent font-semibold num">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <span className="text-base md:text-lg uppercase tracking-[0.22em] font-semibold text-foreground leading-tight">
-        {label}
-      </span>
-      <p className="mt-1 font-serif text-sm md:text-[15px] text-foreground/65 leading-[1.45] max-w-[28ch]">
-        {body}
-      </p>
     </div>
   );
 }

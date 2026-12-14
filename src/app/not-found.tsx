@@ -23,9 +23,8 @@ export default function NotFound() {
 
         <MountSlideReveal from="left" distance="10%" delay={750} duration={800}>
           <p className="max-w-[520px] font-serif text-xl md:text-2xl text-foreground/90 leading-[1.5]">
-            This page isn&rsquo;t an entry we&rsquo;ve shelved. It may have
-            moved, or it was never named. Everything we&rsquo;ve researched
-            lives in the library.
+            This page does not exist. It may have moved, or the link was
+            wrong. Every entry we have researched is in the library.
           </p>
         </MountSlideReveal>
 
@@ -66,7 +65,7 @@ function Billboard() {
         className="board-swing relative bg-paper border border-foreground/15 shadow-card px-8 py-7 md:px-16 md:py-12"
         style={{ transformOrigin: `calc(100% - ${boltCentreInset}) ${boltCentreInset}` }}
         role="img"
-        aria-label="404. Off the shelf."
+        aria-label="404. Page not found."
       >
         {/* Top-right bolt: the pivot. Stays put because it sits on the
             transform-origin and rotates with the board. */}
@@ -76,7 +75,7 @@ function Billboard() {
           404
         </div>
         <div className="mt-1 md:mt-2 font-black uppercase text-foreground leading-none tracking-[-0.01em] text-[clamp(1.35rem,4.8vw,3rem)]">
-          Off the shelf
+          Page not found
         </div>
       </div>
 

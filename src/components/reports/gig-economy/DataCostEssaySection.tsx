@@ -29,7 +29,7 @@ export function DataCostEssaySection({
 
         <p className="ml-auto max-w-[42rem] text-right">
           Once local earnings are compared across those same 16 nations, Sierra Leone drops to{' '}
-          <strong className="font-semibold text-[#C8442A]">15th out of 16</strong> for data affordability.{' '}
+          <strong className="font-semibold text-[#8E2F22]">15th out of 16</strong> for data affordability.{' '}
           <strong className="font-semibold text-foreground">
             $0.71 per GB looks cheap until you earn $42.50 a month.
           </strong>{' '}
@@ -39,7 +39,7 @@ export function DataCostEssaySection({
         <p className="max-w-[42rem]">
           For an active remote worker spending 20 GB a month on calls, uploads, and online courses, prepaid bundles cost{' '}
           <strong className="font-semibold text-foreground">$14.20</strong> before landing a paid contract. That single monthly bill consumes{' '}
-          <strong className="font-semibold text-[#C8442A]">33.4% of average monthly income</strong> in Sierra Leone, compared with 3.8% in Ghana. Bringing beginners into remote work takes shared subsidized Wi-Fi, bring-your-own-device (BYOD) Gig Campuses, and lightweight digital products that do not burn through cellular bundles.
+          <strong className="font-semibold text-[#8E2F22]">33.4% of average monthly income</strong> in Sierra Leone, compared with 3.8% in Ghana. Bringing beginners into remote work takes shared subsidized Wi-Fi, bring-your-own-device (BYOD) Gig Campuses, and lightweight digital products that do not burn through cellular bundles.
         </p>
       </div>
 
@@ -81,12 +81,12 @@ export function DataCostEssaySection({
                         <li
                           key={c.country}
                           className={`grid grid-cols-[36px_1fr_64px_74px_76px] gap-2 py-2.5 px-1 items-baseline tabular-nums ${
-                            isSl ? 'bg-[#C8442A]/[0.09] text-[#C8442A] font-bold' : 'text-foreground/80'
+                            isSl ? 'bg-[#8E2F22]/[0.09] text-[#8E2F22] font-bold' : 'text-foreground/80'
                           }`}
                         >
                           <span
                             className={`font-mono text-[10.5px] ${
-                              isSl ? 'text-[#C8442A] font-bold' : 'text-foreground/40'
+                              isSl ? 'text-[#8E2F22] font-bold' : 'text-foreground/40'
                             }`}
                           >
                             #{String(c.rank).padStart(2, '0')}
@@ -103,7 +103,7 @@ export function DataCostEssaySection({
                           <span
                             className={`font-mono text-[11.5px] text-right font-semibold ${
                               isSl
-                                ? 'text-[#C8442A]'
+                                ? 'text-[#8E2F22]'
                                 : c.pctMonthlyGni <= 0.43
                                   ? 'text-accent'
                                   : 'text-foreground/75'

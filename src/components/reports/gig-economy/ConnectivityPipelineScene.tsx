@@ -10,6 +10,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { useAnchoredScrollIndex } from './useAnchoredScrollIndex';
 
 interface TelecomYear {
   readonly year: number;
@@ -54,9 +55,9 @@ type InspectId =
   | 'ftth';
 
 const EMERALD = '#156144';
-const SIGNAL = '#C8442A';
+const SIGNAL = '#8E2F22';
 const AMBER = '#B46916';
-const SLATE = '#57544E';
+const SLATE = '#6E6A62';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 const YEAR_CAPTIONS: Record<number, { headline: string; body: string }> = {
@@ -81,10 +82,6 @@ const YEAR_CAPTIONS: Record<number, { headline: string; body: string }> = {
     body: 'Divide Sierra Leone’s 69.13 Gbps of international bandwidth by 2.27 million active mobile internet users and you get about 30 kbps per person at peak. Because 1,619 premises have fiber nationwide (1,404 mobile users for every fiber line), remote workers pay per gigabyte on mobile networks with no flat-rate home Wi-Fi.',
   },
 };
-
-function clamp(v: number, lo = 0, hi = 1) {
-  return Math.min(hi, Math.max(lo, v));
-}
 
 function fmtK(k: number): string {
   return k >= 1000 ? `${(k / 1000).toFixed(2)}M` : `${k}K`;
@@ -117,11 +114,15 @@ export function ConnectivityPipelineScene({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [yearIdx, setYearIdx] = useState(mobileInternetK.length - 1);
   const [focused, setFocused] = useState<InspectId | null>(null);
   const [inView, setInView] = useState(false);
-  const [manualLock, setManualLock] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [yearIdx, selectYear] = useAnchoredScrollIndex({
+    trackRef,
+    count: mobileInternetK.length,
+    reduced,
+    initialIndex: mobileInternetK.length - 1,
+  });
 
   useEffect(() => {
     if (typeof matchMedia === 'undefined') return;
@@ -131,38 +132,6 @@ export function ConnectivityPipelineScene({
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
-
-  // Scroll advances active year (2019 → 2023) smoothly across the pinned pipeline runway
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || reduced) return;
-
-    const onScroll = () => {
-      if (manualLock) return;
-      const rect = track.getBoundingClientRect();
-      const span = Math.max(1, rect.height - window.innerHeight);
-      const progress = clamp(-rect.top / span, 0, 1);
-      const nextIdx = Math.min(mobileInternetK.length - 1, Math.floor(progress * mobileInternetK.length));
-      setYearIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [mobileInternetK.length, manualLock, reduced]);
-
-  // Release manual click lock once the reader scrolls past it
-  useEffect(() => {
-    if (!manualLock) return;
-    const startY = window.scrollY;
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - startY) > 70) {
-        setManualLock(false);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [manualLock]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -366,8 +335,7 @@ export function ConnectivityPipelineScene({
                     role="tab"
                     aria-selected={sel}
                     onClick={() => {
-                      setManualLock(true);
-                      setYearIdx(idx);
+                      selectYear(idx);
                       setFocused(null);
                     }}
                     className={`px-2.5 sm:px-3 py-1 font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-colors cursor-pointer ${
@@ -416,7 +384,7 @@ export function ConnectivityPipelineScene({
             textAnchor="start"
             fontSize="9.5"
             fontWeight="700"
-            fill="#0E0E0D"
+            fill="#16130E"
             fillOpacity={0.48}
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
           >
@@ -439,7 +407,7 @@ export function ConnectivityPipelineScene({
             textAnchor="start"
             fontSize="9.5"
             fontWeight="700"
-            fill="#0E0E0D"
+            fill="#16130E"
             fillOpacity={0.48}
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
           >
@@ -534,7 +502,7 @@ export function ConnectivityPipelineScene({
               onClick={() => setFocused((prev) => (prev === d.id ? null : d.id))}
             >
               <rect x={xL} y={d.y} width={wBar} height={d.h} fill={d.color} />
-              <text x={xL - 12} y={d.y + d.h / 2 - 2} textAnchor="end" fontSize="12" fontWeight="800" fill="#0E0E0D">
+              <text x={xL - 12} y={d.y + d.h / 2 - 2} textAnchor="end" fontSize="12" fontWeight="800" fill="#16130E">
                 {d.label}
               </text>
               <text
@@ -542,7 +510,7 @@ export function ConnectivityPipelineScene({
                 y={d.y + d.h / 2 + 12}
                 textAnchor="end"
                 fontSize="10"
-                fill="#0E0E0D"
+                fill="#16130E"
                 fillOpacity={0.55}
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
               >
@@ -571,7 +539,7 @@ export function ConnectivityPipelineScene({
                   textAnchor="start"
                   fontSize="10.5"
                   fontWeight="700"
-                  fill="#0E0E0D"
+                  fill="#16130E"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
                   {d.label} {fmtK(d.val)}
@@ -597,7 +565,7 @@ export function ConnectivityPipelineScene({
                 y={d.y + d.h / 2 - 1}
                 fontSize="12"
                 fontWeight="800"
-                fill={d.id === 'ftth' ? SIGNAL : '#0E0E0D'}
+                fill={d.id === 'ftth' ? SIGNAL : '#16130E'}
               >
                 {d.label}
               </text>
@@ -605,7 +573,7 @@ export function ConnectivityPipelineScene({
                 x={xR + wBar + 12}
                 y={d.y + d.h / 2 + 13}
                 fontSize="10"
-                fill={d.id === 'ftth' ? SIGNAL : '#0E0E0D'}
+                fill={d.id === 'ftth' ? SIGNAL : '#16130E'}
                 fillOpacity={d.id === 'ftth' ? 0.85 : 0.58}
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
               >

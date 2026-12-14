@@ -78,7 +78,7 @@ export function AiAndMoatSection({
           ═══════════════════════════════════════════════════════════ */}
       <div>
         <div className="max-w-3xl">
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8442A]">
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8E2F22]">
             Automation Risk
           </div>
           <h2 className="mt-3 font-black tracking-[-0.035em] leading-[1.02] text-3xl sm:text-4xl md:text-5xl text-foreground">
@@ -102,7 +102,7 @@ export function AiAndMoatSection({
         {/* Zero-Click Visual Proof: 6-Row AI vs. Human Balance Staircase */}
         <div ref={stairRef} className="mt-7 pt-2">
           <div className="flex items-center justify-between gap-4 py-2.5 border-b border-foreground/12 font-mono text-[9.5px] font-bold uppercase tracking-[0.18em]">
-            <span className="text-[#C8442A]">← What AI Automates</span>
+            <span className="text-[#8E2F22]">← What AI Automates</span>
             <span className="text-accent">What Humans Still Own →</span>
           </div>
 
@@ -111,7 +111,7 @@ export function AiAndMoatSection({
               const meta = STAIRCASE_META[idx] ?? { aiPct: 50, aiLabel: '', humanLabel: '' };
               const expColor =
                 item.exposure === 'High'
-                  ? 'text-[#C8442A]'
+                  ? 'text-[#8E2F22]'
                   : item.exposure === 'Moderate'
                     ? 'text-[#B46916]'
                     : 'text-accent';
@@ -138,13 +138,13 @@ export function AiAndMoatSection({
 
                   <div className="flex w-full h-7 overflow-hidden">
                     <div
-                      className="bg-[#C8442A]/16 border-r-2 border-foreground flex items-center px-2.5 overflow-hidden"
+                      className="bg-[#8E2F22]/16 border-r-2 border-foreground flex items-center px-2.5 overflow-hidden"
                       style={{
                         width: stairInView ? `${meta.aiPct}%` : '0%',
                         transition: `width 750ms ${EASE} ${idx * 75}ms`,
                       }}
                     >
-                      <span className="font-mono text-[10px] font-semibold text-[#C8442A] truncate">
+                      <span className="font-mono text-[10px] font-semibold text-[#8E2F22] truncate">
                         {meta.aiLabel}
                       </span>
                     </div>

@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 
 /**
  * Editorial Gig Emerald (#156144) anchored on Problem Bank's warm beige paper
- * (#F8F0E7), paired with Problem Bank Terracotta (#C8442A) strictly for
+ * (#F4EDE0), paired with Problem Bank Terracotta (#8E2F22) strictly for
  * readiness deficits and acute barriers.
  */
 const gigTheme = {
   '--accent': '#156144',
-  '--gig-signal': '#C8442A',
+  '--gig-signal': '#8E2F22',
   '--gig-amber': '#B46916',
 } as CSSProperties;
 
@@ -423,12 +423,12 @@ export default function GigEconomyFeasibilityPage() {
                     </dd>
                   </div>
                   <div className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-                    <dt className="md:col-span-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C8442A]">
+                    <dt className="md:col-span-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8E2F22]">
                       Fixed / WLL &amp; Fiber FTTH (2023)
                     </dt>
                     <dd className="md:col-span-8 font-serif text-[15.5px] leading-[1.55] text-foreground/75 tabular-nums">
                       Fixed &amp; WLL: <strong className="font-semibold text-foreground">22,606 lines</strong> (Orange 20,628 incl. 20,367 WLL · Africell 1,978). Fiber-to-the-Home (FTTH):{' '}
-                      <strong className="font-semibold text-[#C8442A]">1,619 lines nationwide</strong> (Africell 1,100 · SigCon 375 · Orange 110 · Diakem 34).
+                      <strong className="font-semibold text-[#8E2F22]">1,619 lines nationwide</strong> (Africell 1,100 · SigCon 375 · Orange 110 · Diakem 34).
                     </dd>
                   </div>
                 </dl>

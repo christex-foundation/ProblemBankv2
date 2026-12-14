@@ -3,7 +3,7 @@
 /**
  * Section 01 Signature Visual — Live Particle Sieve (National Talent Filtration).
  *
- * A pinned scroll scene directly on Problem Bank's warm #F8F0E7 paper (zero card box).
+ * A pinned scroll scene directly on Problem Bank's warm #F4EDE0 paper (zero card box).
  * Particles enter across a 74.5%-wide demographic inflow and stream downward through
  * three physical barrier gates whose centered apertures match exact published figures:
  *   - Inflow: 74.5% Youth < 35 (IOM 2023)
@@ -25,9 +25,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { CapacityStep } from '@/data/reports/gig-economy-feasibility';
+import { useAnchoredScrollIndex } from './useAnchoredScrollIndex';
 
 const EMERALD = '#156144';
-const SIGNAL = '#C8442A';
+const SIGNAL = '#8E2F22';
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
@@ -175,9 +176,12 @@ export function TalentSieveScene({
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [manualLock, setManualLock] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [activeIdx, selectIndex] = useAnchoredScrollIndex({
+    trackRef,
+    count: steps.length,
+    reduced,
+  });
 
   const stateRef = useRef({
     activeIdx: 0,
@@ -198,38 +202,6 @@ export function TalentSieveScene({
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
-
-  // Scroll drives active stage (0..3) cleanly across the pinned runway
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || reduced) return;
-
-    const onScroll = () => {
-      if (manualLock) return;
-      const rect = track.getBoundingClientRect();
-      const scrollSpan = Math.max(1, rect.height - window.innerHeight);
-      const progress = clamp(-rect.top / scrollSpan, 0, 1);
-      const nextIdx = Math.min(steps.length - 1, Math.floor(progress * steps.length));
-      setActiveIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [steps.length, manualLock, reduced]);
-
-  // Unlock scroll syncing if user scrolls meaningfully after clicking a step button
-  useEffect(() => {
-    if (!manualLock) return;
-    const startY = window.scrollY;
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - startY) > 70) {
-        setManualLock(false);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [manualLock]);
 
   // 60fps Canvas Live Particle Sieve loop (pauses when offscreen or tab hidden)
   useEffect(() => {
@@ -541,8 +513,7 @@ export function TalentSieveScene({
   }, [reduced]);
 
   const handleSelectStep = (idx: number) => {
-    setManualLock(true);
-    setActiveIdx(idx);
+    selectIndex(idx);
   };
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -620,7 +591,7 @@ export function TalentSieveScene({
                         ? {
                             backgroundColor: toneColor,
                             borderColor: toneColor,
-                            color: '#F8F0E7',
+                            color: '#F4EDE0',
                           }
                         : {
                             backgroundColor: 'transparent',

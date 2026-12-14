@@ -142,7 +142,7 @@ const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   // On-dark / over-imagery variants. `inverse` is the filled light button used
   // on dark sections; `outlineInverse` its hairline counterpart.
   inverse:
-    "bg-background text-foreground hover:bg-accent hover:text-background",
+    "bg-background text-foreground hover:bg-brass hover:text-foreground",
   outlineInverse:
     "border border-background text-background hover:bg-background hover:text-foreground",
 };

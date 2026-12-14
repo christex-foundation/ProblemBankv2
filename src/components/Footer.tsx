@@ -40,9 +40,9 @@ const SOCIAL_LINKS: SocialItem[] = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-foreground text-background px-6 md:px-10 py-6">
+    <footer className="relative bg-navy text-on-dark px-6 md:px-10 py-6">
       <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-y-3 gap-x-8">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-background/55 num order-1">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-on-dark/55 num order-1">
           © 2026 Problem Bank. All rights reserved.
         </p>
 
@@ -57,7 +57,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={name}
-              className="inline-flex items-center justify-center p-2.5 text-background/55 hover:text-background transition-soft"
+              className="inline-flex items-center justify-center p-2.5 text-on-dark/55 hover:text-on-dark transition-soft"
             >
               <Icon size={18} aria-hidden />
             </a>
@@ -66,7 +66,7 @@ export function Footer() {
 
         <Link
           href="/terms"
-          className="text-[11px] uppercase tracking-[0.22em] font-semibold text-accent hover:text-background transition-soft order-2 sm:order-3 link-underline"
+          className="text-[11px] uppercase tracking-[0.22em] font-semibold text-brass hover:text-on-dark transition-soft order-2 sm:order-3 link-underline"
         >
           Terms &amp; Privacy
         </Link>
