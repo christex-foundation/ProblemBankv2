@@ -13,7 +13,7 @@
 - [ ] Library index lists both research reports; filters and clear-filter links work.
 - [ ] Library shows entry and sector counts, not retired builder-registration counts.
 - [ ] Both research reports render their charts, figures, and scroll reveals.
-- [ ] Terms & Privacy no longer promises accounts or user submissions.
+- [ ] Terms & Privacy describes private topic submissions and optional contact details, without promising accounts.
 - [ ] Unknown slugs and retired auth, feed, and profile URLs show the custom 404.
 - [ ] Retired API paths reject GET and write requests with 404, rather than accepting anonymous writes.
 
@@ -31,3 +31,4 @@
 - [ ] `/robots.txt` serves the correct sitemap URL.
 - [ ] Existing database data and migrations are untouched.
 - [ ] Draft legal copy has been reviewed before public launch.
+- [ ] Complete [Airtable setup and submission verification](LAUNCH_RUNBOOK.md#connect-airtable), including private access and hosting-level rate limiting.
