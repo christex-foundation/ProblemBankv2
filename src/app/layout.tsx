@@ -3,6 +3,13 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import { PageTransition } from "@/design";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_OG_IMAGE,
+  SITE_TITLE,
+} from "@/lib/metadata";
+import { getMetadataBase } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -11,9 +18,26 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Problem Bank — Researched problems in Sierra Leone",
-  description:
-    "Christex Foundation's library of researched problems in Sierra Leone. Each entry sets out the problem and the evidence behind it.",
+  metadataBase: getMetadataBase(),
+  title: {
+    default: SITE_TITLE,
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_GB",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SITE_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SITE_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({

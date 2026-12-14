@@ -9,7 +9,7 @@ and the build registry have been retired. Their pages and API endpoints return 4
 
 Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-No database is required. `NEXT_PUBLIC_BASE_URL` sets sitemap and robots URLs.
+No database is required. `NEXT_PUBLIC_BASE_URL` sets the public origin for metadata, Open Graph cards, sitemap, and robots URLs (defaults to `https://build.christex.foundation`).
 Suggestions and upcoming report notification signups use separate private Airtable tables; see [setup instructions](LAUNCH_RUNBOOK.md#connect-airtable).
 
 ## Content

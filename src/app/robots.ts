@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { getSiteOrigin } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://build.christex.foundation';
+  const baseUrl = getSiteOrigin();
 
   return {
     rules: [

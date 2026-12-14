@@ -3,9 +3,58 @@ import { chromium } from 'playwright';
 
 const base = process.env.TEST_URL || 'http://localhost:3000';
 const reports = ['community-needs-assessment', 'gig-economy-feasibility'];
-for (const path of ['/', '/library', '/terms', ...reports.map((s) => `/library/${s}`)]) {
+const publicRoutes = ['/', '/library', '/suggest', '/terms', ...reports.map((s) => `/library/${s}`)];
+const checkedOgImages = new Set();
+
+function extractMetaContents(html, attr, key) {
+  const matches = [];
+  for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const raw = tag[0];
+    const keyMatch = raw.match(new RegExp(`\\b${attr}=["']([^"']+)["']`, 'i'));
+    if (!keyMatch || keyMatch[1].toLowerCase() !== key.toLowerCase()) continue;
+    const contentMatch = raw.match(/\bcontent=["']([^"']*)["']/i);
+    if (contentMatch) matches.push(contentMatch[1]);
+  }
+  return matches;
+}
+
+for (const path of publicRoutes) {
   const response = await fetch(new URL(path, base));
   assert.equal(response.status, 200, path);
+  const html = await response.text();
+  const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+  assert.ok(headMatch, `${path}: expected <head>`);
+  const head = headMatch[1];
+  const titles = [...head.matchAll(/<title[^>]*>([^<]+)<\/title>/gi)];
+  assert.equal(titles.length, 1, `${path}: expected exactly one <title> in <head>`);
+  for (const [attr, key] of [
+    ['name', 'description'],
+    ['property', 'og:title'],
+    ['property', 'og:description'],
+    ['property', 'og:image'],
+    ['name', 'twitter:card'],
+    ['name', 'twitter:title'],
+    ['name', 'twitter:description'],
+    ['name', 'twitter:image'],
+  ]) {
+    const values = extractMetaContents(head, attr, key);
+    assert.equal(values.length, 1, `${path}: expected exactly one ${attr}="${key}", got ${values.length}`);
+    assert.ok(values[0].trim().length > 0, `${path}: ${key} must be non-empty`);
+  }
+  const ogImageUrl = new URL(extractMetaContents(head, 'property', 'og:image')[0]);
+  const twitterImageUrl = new URL(extractMetaContents(head, 'name', 'twitter:image')[0]);
+  assert.equal(ogImageUrl.protocol, 'https:', `${path}: og:image must resolve to https origin`);
+  assert.doesNotMatch(ogImageUrl.hostname, /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i, `${path}: og:image must not resolve to localhost`);
+  assert.equal(twitterImageUrl.href, ogImageUrl.href, `${path}: twitter:image should match og:image`);
+  checkedOgImages.add(ogImageUrl.pathname);
+}
+
+for (const ogPath of checkedOgImages) {
+  const imgRes = await fetch(new URL(ogPath, base));
+  assert.equal(imgRes.status, 200, `OG image reachable: ${ogPath}`);
+  assert.match(imgRes.headers.get('content-type') || '', /^image\/png\b/i, `OG image is PNG: ${ogPath}`);
+  const bytes = (await imgRes.arrayBuffer()).byteLength;
+  assert.ok(bytes > 0 && bytes <= 300 * 1024, `OG image under 300 KB (${bytes} bytes): ${ogPath}`);
 }
 
 const health = await fetch(new URL('/api/health', base));
