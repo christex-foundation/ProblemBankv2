@@ -18,7 +18,10 @@ export function ReportSignup({ reportId, title }: { reportId: string; title: str
       <button
         type="button"
         aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          if (!subscribed) setFeedback('');
+          setOpen(true);
+        }}
         className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-accent transition-soft hover:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Notify me when published
@@ -56,12 +59,33 @@ export function ReportSignup({ reportId, title }: { reportId: string; title: str
                   signal: AbortSignal.timeout(25000),
                   body: JSON.stringify({ email: values.get('email'), reportId, website: values.get('website') }),
                 });
-                const result = await response.json();
+                let result: { ok?: unknown; error?: unknown } | null = null;
+                try {
+                  result = await response.json();
+                } catch {
+                  result = null;
+                }
                 if (response.ok && result?.ok === true) {
                   setSubscribed(true);
                   setFeedback(`You’re on the list for “${title}”. We’ll email you when it’s published.`);
+                } else if (response.status === 429) {
+                  setFeedback(
+                    typeof result?.error === 'string'
+                      ? result.error
+                      : 'Too many requests right now. Please wait a moment and try again.',
+                  );
+                } else if (response.status === 504) {
+                  setFeedback(
+                    typeof result?.error === 'string'
+                      ? result.error
+                      : 'We couldn’t confirm your signup. Please wait before trying again to avoid sending it twice.',
+                  );
                 } else {
-                  setFeedback(typeof result?.error === 'string' ? result.error : 'We couldn’t save your signup. Please try again later.');
+                  setFeedback(
+                    typeof result?.error === 'string'
+                      ? result.error
+                      : 'We couldn’t save your signup. Please try again later.',
+                  );
                 }
               } catch {
                 setFeedback('We couldn’t confirm your signup. Please wait before trying again to avoid sending it twice.');

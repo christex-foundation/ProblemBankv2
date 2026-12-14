@@ -1,4 +1,5 @@
 import { UPCOMING_REPORTS } from '@/data/upcomingReports';
+import { getExpectedOrigin, readAirtableErrorType } from '@/lib/requestOrigin';
 
 const unavailable = 'We couldn’t save your signup right now. Please try again later.';
 const unconfirmed = 'We couldn’t confirm your signup. Please wait before trying again to avoid sending it twice.';
@@ -8,10 +9,11 @@ function error(message: string, status: number) {
 }
 
 export async function POST(request: Request) {
-  if (request.headers.get('origin') !== new URL(request.url).origin) {
+  if (request.headers.get('origin') !== getExpectedOrigin(request)) {
     return error('Please sign up through this website.', 403);
   }
-  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
+  const contentType = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (contentType !== 'application/json') {
     return error('Please use the report notification form.', 415);
   }
 
@@ -59,6 +61,11 @@ export async function POST(request: Request) {
   const baseId = process.env.AIRTABLE_BASE_ID?.trim() ?? '';
   const tableId = process.env.AIRTABLE_SUBSCRIPTIONS_TABLE_ID?.trim() ?? '';
   if (!token || !/^app[a-zA-Z0-9]+$/.test(baseId) || !/^tbl[a-zA-Z0-9]+$/.test(tableId)) {
+    console.error('[report-subscriptions] Airtable configuration missing or invalid', {
+      hasToken: Boolean(token),
+      validBaseId: /^app[a-zA-Z0-9]+$/.test(baseId),
+      validTableId: /^tbl[a-zA-Z0-9]+$/.test(tableId),
+    });
     return error(unavailable, 503);
   }
 
@@ -76,13 +83,24 @@ export async function POST(request: Request) {
         },
       }),
     });
-    if (!response.ok) return error(unavailable, 503);
+    if (!response.ok) {
+      const errorType = await readAirtableErrorType(response);
+      console.error('[report-subscriptions] Airtable write failed', {
+        status: response.status,
+        errorType,
+      });
+      return error(unavailable, 503);
+    }
     const receipt: unknown = await response.json();
     if (!receipt || typeof receipt !== 'object' || !('id' in receipt) || typeof receipt.id !== 'string' || !/^rec[a-zA-Z0-9]+$/.test(receipt.id)) {
+      console.error('[report-subscriptions] Airtable response missing valid record ID');
       return error(unconfirmed, 504);
     }
     return Response.json({ ok: true });
-  } catch {
+  } catch (err) {
+    console.error('[report-subscriptions] Airtable request error', {
+      name: err instanceof Error ? err.name : 'UnknownError',
+    });
     // A timeout can happen after Airtable saved the record. Never retry automatically.
     return error(unconfirmed, 504);
   }
