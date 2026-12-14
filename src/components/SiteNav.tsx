@@ -28,11 +28,17 @@ export async function SiteNav({
       className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm`}
     >
       <div className="px-6 md:px-10 py-4 flex items-center justify-between max-w-[1300px] mx-auto w-full">
-        <Link
-          href="/"
-          className="text-[11px] uppercase tracking-[0.22em] font-semibold"
-        >
-          Problem Bank
+        <Link href="/" className="flex items-center gap-3">
+          <img
+            src="/brand/mark.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6"
+          />
+          <span className="text-[11px] uppercase tracking-[0.22em] font-semibold">
+            Problem Bank
+          </span>
         </Link>
         <div className="flex items-center gap-6 text-[10px] uppercase tracking-[0.22em]">
           <Link
