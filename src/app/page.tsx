@@ -68,24 +68,26 @@ export default async function LandingPage() {
 function GetInformedBuildShip() {
   return (
     <section className="relative bg-navy text-on-dark px-6 md:px-10 pt-[12vh] md:pt-[18vh] pb-[14vh] md:pb-[20vh]">
-      <div className="@container max-w-[1200px] mx-auto">
-        <Reveal as="h2" className="font-black tracking-[-0.04em] leading-[0.9] text-[13cqw]">
-          <span className="block whitespace-nowrap text-on-dark">
-            Start with
-          </span>
-          <span className="block whitespace-nowrap text-brass">
-            the library
-          </span>
+      <div className="max-w-[1200px] mx-auto">
+        <Reveal as="h2" className="font-black tracking-[-0.03em] leading-[0.95] text-[clamp(3.5rem,11vw,9rem)]">
+          <span className="text-on-dark">Get informed!</span>
+          <br />
+          <span className="text-brass">Build.</span>{" "}
+          <span className="text-on-dark/35">Ship.</span>
         </Reveal>
 
         <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-on-dark/55 leading-[1.6]">
-          The library is free to read. Each entry sets out the problem and the
-          research behind it. New entries are added as research is completed.
+          The library is open. Start from the research that&rsquo;s live today,
+          not a blank page. More problems, and the kits that come with them,
+          are landing entry by entry.
         </Reveal>
 
         <Reveal delay={135} as="p" className="mt-8 max-w-[560px] text-lg md:text-xl text-on-dark leading-[1.5]">
-          Christex Foundation researches and publishes each entry. Funders,
-          builders and researchers use them to decide what to work on.
+          Christex Foundation researches each problem and builds the first
+          proof.{" "}
+          <span className="text-brass font-semibold">
+            You take it further.
+          </span>
         </Reveal>
 
         <Reveal delay={180} className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-4">
