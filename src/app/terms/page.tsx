@@ -228,7 +228,11 @@ export default function TermsPage() {
               </Eyebrow>
             </Reveal>
             <Reveal delay={90}>
-              <Heading level={1} size="h1">
+              <Heading
+                level={1}
+                size="h1"
+                className="!text-[clamp(1.75rem,8vw,4.5rem)] leading-[1.02]"
+              >
                 Terms &amp; Privacy
               </Heading>
             </Reveal>
