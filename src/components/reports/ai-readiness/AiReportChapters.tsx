@@ -1,4 +1,5 @@
 import { AffordabilityChart, StatisticalTrend, AiUseChart, ComputeChart, ResearchChart } from './AiEvidenceCharts';
+import { AiPilotScene } from './AiPilotScene';
 import { AiRoadmap } from './AiRoadmap';
 import styles from './AiReadiness.module.css';
 
@@ -182,32 +183,7 @@ export function AiReportChapters() {
           <p>Choose a specific problem. Compare with simpler options, test with the people doing the work, and plan for support after the pilot.</p>
         </header>
 
-        <div className={styles.pilotSweep}>
-          <article className={styles.pilot}>
-            <span className={styles.calloutLabel}>Health · Nigeria</span>
-            <h3 id="kano-title">A second opinion for health workers</h3>
-            <p>At EHA Clinics in 2024, community health workers used GPT-4 on anonymized notes for diagnosis and lab suggestions.</p>
-            <ol className={styles.pilotFlow}>
-              <li><strong>First pass</strong><p>Plausible advice, but too many lab tests.</p></li>
-              <li><strong>Local fix</strong><p>Restricted suggestions to tests the clinic could run.</p></li>
-              <li><strong>Still open</strong><p>Inappropriate suggestions remained; no patient-outcome result.</p></li>
-            </ol>
-            <p className={styles.figureNotes}>McPeak et al. (2024), cited by the World Bank. Human supervision and local validation stay essential.</p>
-          </article>
-          <div className={styles.pilotNotes}>
-            <div><span className={styles.calloutLabel}>Education · Sierra Leone</span><h3>EasySTEM quizzes</h3><p>More than 20 schools trialed tailored feedback; local-language translation was a sticking point. Higher-education tools in the diagnostic are proposals, not the same pilot.</p></div>
-            <div><span className={styles.calloutLabel}>Cross-sector examples</span><h3>Where to look next</h3><p>Rwanda’s RBC-Mbaza (health guidance), ChileCompra (procurement monitoring), and PlantVillage Nuru (crop diagnosis) all need local validation before use here.</p></div>
-          </div>
-        </div>
-
-        <div className={styles.costStrip}>
-          <span className={styles.costStripTitle}>Budget the whole tool, not just the model</span>
-          <ul role="list">
-            <li>Devices</li><li>Connectivity</li><li>Compute</li><li>Data prep</li>
-            <li>Licensing</li><li>Staff time</li><li>Maintenance</li><li>Security</li><li>Exit plan</li>
-          </ul>
-          <p>Predictive AI finds patterns in structured data; generative AI creates content and can be confidently wrong. Both need local evaluation and a clear owner. Ask whether the same money would improve services more if spent elsewhere.</p>
-        </div>
+        <AiPilotScene />
       </section>
 
       <AiRoadmap />
