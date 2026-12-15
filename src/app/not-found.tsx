@@ -5,36 +5,36 @@ import { Footer } from "@/components/Footer";
 
 export default function NotFound() {
   return (
-    <div className="flex-1 flex flex-col bg-background text-foreground">
+    <div className="min-h-dvh flex-1 flex flex-col overflow-x-clip bg-background text-foreground">
       <SiteNav variant="sticky" />
 
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative flex-1 flex flex-col items-center justify-center px-6 md:px-10 py-[10vh] md:py-[12vh] text-center focus:outline-none"
+        className="relative flex-1 flex flex-col items-center justify-center overflow-hidden px-6 md:px-10 py-6 md:py-8 text-center focus:outline-none"
       >
         <h1 className="sr-only">404 — Page not found</h1>
         <MountSlideReveal from="left" distance="14%" delay={300} duration={700}>
-          <Eyebrow tone="accent" align="center" className="mb-8 md:mb-12">
+          <Eyebrow tone="accent" align="center" className="mb-5 md:mb-7">
             Page not found
           </Eyebrow>
         </MountSlideReveal>
 
         {/* The hanging sign. z-10 so the board sweeps in front of the copy
             during its full swing rather than being clipped behind it. */}
-        <div className="relative z-10 mb-28 md:mb-36">
+        <div className="relative z-10 mb-12 md:mb-16">
           <Billboard />
         </div>
 
         <MountSlideReveal from="left" distance="10%" delay={750} duration={800}>
-          <p className="max-w-[520px] font-serif text-xl md:text-2xl text-foreground/90 leading-[1.5]">
+          <p className="max-w-[520px] font-serif text-lg md:text-xl text-foreground/90 leading-[1.5]">
             This page does not exist. It may have moved, or the link was
             wrong. Every entry we have researched is in the library.
           </p>
         </MountSlideReveal>
 
         <MountSlideReveal from="left" distance="8%" delay={850} duration={800}>
-          <div className="mt-10 md:mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink href="/library" variant="accent">
               Browse the library
             </ButtonLink>
@@ -67,7 +67,7 @@ function Billboard() {
     // screen space instead of being dragged sideways by the board's swing.
     <div className="relative inline-block">
       <div
-        className="board-swing relative bg-paper border border-foreground/15 shadow-card px-8 py-7 md:px-16 md:py-12"
+        className="board-swing relative bg-paper border border-foreground/15 shadow-card px-7 py-5 md:px-12 md:py-8"
         style={{ transformOrigin: `calc(100% - ${boltCentreInset}) ${boltCentreInset}` }}
         role="img"
         aria-label="404. Page not found."
@@ -76,10 +76,10 @@ function Billboard() {
             transform-origin and rotates with the board. */}
         <Bolt className="right-[14px] top-[14px]" />
 
-        <div className="font-black text-accent leading-[0.85] tracking-[-0.04em] text-[clamp(4.5rem,15vw,10rem)]">
+        <div className="font-black text-accent leading-[0.85] tracking-[-0.04em] text-[clamp(3.75rem,11vw,7.5rem)]">
           404
         </div>
-        <div className="mt-1 md:mt-2 font-black uppercase text-foreground leading-none tracking-[-0.01em] text-[clamp(1.35rem,4.8vw,3rem)]">
+        <div className="mt-1 md:mt-2 font-black uppercase text-foreground leading-none tracking-[-0.01em] text-[clamp(1.2rem,3.8vw,2.25rem)]">
           Page not found
         </div>
       </div>
