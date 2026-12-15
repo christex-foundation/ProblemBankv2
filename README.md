@@ -71,4 +71,4 @@ Agents and tools with web access can also read Problem Bank directly without ins
 - **Terms & Privacy:** [problem-bankv2.vercel.app/terms](https://problem-bankv2.vercel.app/terms)
 - **Community:** [Discord](https://discord.gg/NbfwJRMcz) · [WhatsApp](https://chat.whatsapp.com/D2rH0mP8hHV085CWH4rsFC) · [X](https://x.com/ChristexFndn) · [LinkedIn](https://www.linkedin.com/company/christex-foundation/)
 
-For contributors and maintainers looking for technical setup, API documentation, or deployment instructions, see [`docs/endpoints/index.md`](docs/endpoints/index.md) and [`LAUNCH_RUNBOOK.md`](LAUNCH_RUNBOOK.md).
+For contributors and maintainers looking for technical setup, API documentation, or deployment instructions, see [`docs/deployment.md`](docs/deployment.md) and [`docs/endpoints/index.md`](docs/endpoints/index.md).

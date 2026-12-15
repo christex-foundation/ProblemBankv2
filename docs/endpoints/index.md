@@ -19,11 +19,11 @@ Both write endpoints accept same-origin browser requests and non-browser JSON cl
 - `POST /api/suggestions`: private text-only research suggestions stored in Airtable (`AIRTABLE_TABLE_ID`).
   Rate limit: 5 requests / 10 minutes per IP. Returns `{ ok: true }` only after Airtable confirms a saved record ID.
   Delivery failures return 503; unconfirmed delivery returns 504 without automatic retries.
-  See [Airtable setup](../../LAUNCH_RUNBOOK.md#connect-airtable).
+  See [Airtable setup](../deployment.md#airtable-setup).
 - `POST /api/report-subscriptions`: upcoming report publication notification signups stored in a separate Airtable table (`AIRTABLE_SUBSCRIPTIONS_TABLE_ID`).
   Rate limit: 10 requests / 10 minutes per IP. Returns `{ ok: true }` only after Airtable confirms a saved record ID.
   Delivery failures return 503; unconfirmed delivery returns 504 without automatic retries.
-  See [Airtable setup](../../LAUNCH_RUNBOOK.md#connect-airtable).
+  See [Airtable setup](../deployment.md#airtable-setup).
 
 The authentication, submissions, votes, comments, builder profiles, build registry,
 GitHub activity, and registry badge endpoints have been removed. Old paths return
