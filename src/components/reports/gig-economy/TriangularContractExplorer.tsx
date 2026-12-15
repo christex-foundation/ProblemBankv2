@@ -225,7 +225,7 @@ export function TriangularContractExplorer({
                   setFocusedRole(null);
                   setIsPaused(true);
                 }}
-                className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-left transition-colors cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-left transition-soft active:scale-[0.97] cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
                   isSel
                     ? 'bg-accent text-background'
                     : 'text-foreground/65 hover:text-foreground hover:bg-foreground/[0.04]'
@@ -252,7 +252,7 @@ export function TriangularContractExplorer({
             onClick={() => setIsPaused((p) => !p)}
             aria-pressed={isPaused}
             aria-label={isPaused ? 'Resume automatic model cycling' : 'Pause automatic model cycling'}
-            className="ml-auto px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/60 hover:text-foreground border border-foreground/15 hover:border-foreground/35 transition-colors cursor-pointer flex items-center gap-2"
+            className="ml-auto px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/60 hover:text-foreground border border-foreground/15 hover:border-foreground/35 transition-soft active:scale-[0.97] cursor-pointer flex items-center gap-2"
           >
             <span
               aria-hidden="true"

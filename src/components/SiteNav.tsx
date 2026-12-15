@@ -19,13 +19,13 @@ export async function SiteNav({
   active = null,
   variant = 'sticky',
 }: { active?: ActiveKey; variant?: Variant } = {}) {
-  const linkBase = 'transition-soft';
+  const linkBase = 'inline-flex items-center py-2.5 -my-2.5 transition-soft';
   const inactive = 'text-foreground/70 hover:text-foreground';
   const activeCls = 'text-foreground font-semibold';
 
   return (
     <header
-      className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm`}
+      className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm pt-[env(safe-area-inset-top)]`}
     >
       <nav
         aria-label="Primary"

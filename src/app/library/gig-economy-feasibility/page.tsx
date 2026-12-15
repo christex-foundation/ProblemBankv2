@@ -78,7 +78,7 @@ const AFRICAN_SECTOR_MODES = [
 export default function GigEconomyFeasibilityPage() {
   return (
     <div
-      className="relative min-h-screen flex flex-col bg-background text-foreground"
+      className="relative min-h-dvh flex flex-col bg-background text-foreground"
       style={gigTheme}
     >
       <SiteNav active="library" />
@@ -669,7 +669,7 @@ export default function GigEconomyFeasibilityPage() {
             {/* Collapsible Reference Appendix — native <details>, zero clutter until opened */}
             <div className="mt-10 md:mt-12 border-y border-foreground/15 divide-y divide-foreground/12">
               <details className="group py-5">
-                <summary className="list-none cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
+                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-soft">
                   <span>Acronyms &amp; Abbreviations ({report.acronyms.length} terms)</span>
                   <span aria-hidden="true" className="text-muted group-open:rotate-45 transition-transform text-base leading-none">
                     +
@@ -686,7 +686,7 @@ export default function GigEconomyFeasibilityPage() {
               </details>
 
               <details className="group py-5">
-                <summary className="list-none cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-colors">
+                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/75 hover:text-accent transition-soft">
                   <span>References &amp; Bibliography ({report.references.length} sources)</span>
                   <span aria-hidden="true" className="text-muted group-open:rotate-45 transition-transform text-base leading-none">
                     +

@@ -73,7 +73,7 @@ export function FilterDropdown({ label, active, options }: Props) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={menuId}
-        className="flex items-baseline gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold py-3 transition-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent focus-visible:text-accent"
+        className="flex items-baseline gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold py-3 cursor-pointer transition-soft hover:text-accent active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent focus-visible:text-accent"
       >
         <span className="text-muted">{label}</span>
         <span className={isFiltered ? 'text-accent' : 'text-foreground'}>
@@ -93,7 +93,7 @@ export function FilterDropdown({ label, active, options }: Props) {
         <ul
           id={menuId}
           aria-label={label}
-          className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full mt-2 min-w-[220px] max-w-[calc(100vw-1.5rem)] max-h-[60vh] overflow-y-auto bg-paper border border-foreground/20 shadow-sm z-20`}
+          className={`popover-enter absolute ${alignRight ? 'right-0 origin-top-right' : 'left-0 origin-top-left'} top-full mt-2 min-w-[220px] max-w-[calc(100vw-1.5rem)] max-h-[60vh] overflow-y-auto overscroll-contain bg-paper border border-foreground/20 shadow-sm z-20`}
         >
           {options.map((opt) => {
             const isActive = opt.value === active;
@@ -106,7 +106,7 @@ export function FilterDropdown({ label, active, options }: Props) {
                   onClick={() => setOpen(false)}
                   className={`block px-4 py-3 text-[11px] uppercase tracking-[0.22em] font-semibold transition-soft border-b border-foreground/10 last:border-b-0 ${
                     isActive
-                      ? 'text-accent'
+                      ? 'text-accent bg-accent/[0.06]'
                       : 'text-foreground/75 hover:text-foreground hover:bg-foreground/[0.04]'
                   }`}
                 >

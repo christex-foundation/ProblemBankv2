@@ -40,7 +40,7 @@ const SOCIAL_LINKS: SocialItem[] = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-navy text-on-dark px-6 md:px-10 py-8">
+    <footer className="relative bg-navy text-on-dark px-6 md:px-10 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
       <div className="max-w-[1200px] mx-auto flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-10">
         <Link href="/" className="flex items-center gap-3">
           <img
@@ -62,7 +62,7 @@ export function Footer() {
 
         <nav
           aria-label="Social"
-          className="flex items-center gap-1 -mx-2.5 md:mx-0"
+          className="flex flex-wrap items-center gap-0.5 -mx-2.5 md:mx-0"
         >
           {SOCIAL_LINKS.map(({ name, href, Icon }) => (
             <a
@@ -71,7 +71,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={name}
-              className="inline-flex items-center justify-center p-2.5 text-on-dark/70 hover:text-on-dark transition-soft"
+              className="inline-flex items-center justify-center min-w-11 min-h-11 text-on-dark/70 hover:text-on-dark hover:bg-on-dark/[0.08] active:scale-[0.95] transition-soft"
             >
               <Icon size={18} aria-hidden />
             </a>

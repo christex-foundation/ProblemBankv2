@@ -274,7 +274,7 @@ function WaveLine({ className = '' }: { className?: string }) {
 
 export default function CommunityNeedsAssessmentPage() {
   return (
-    <div className="relative bg-background text-foreground min-h-screen flex flex-col">
+    <div className="relative bg-background text-foreground min-h-dvh flex flex-col">
       <SiteNav active="library" />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">

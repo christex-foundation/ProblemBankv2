@@ -101,9 +101,38 @@ body {
 
 /* Always reserve room for the vertical scrollbar so navigating between a
  * scrollable page and a non-scrollable one doesn't shift horizontal layout
- * by ~15px ("the shake"). */
+ * by ~15px ("the shake"). Kill browser tap flash and landscape font inflation
+ * on mobile so custom :active press states carry touch feedback cleanly. */
 html {
   overflow-y: scroll;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Remove 300ms double-tap delay on interactive elements and prevent long-press
+ * text selection on controls while keeping body copy and links selectable. */
+button,
+a,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+summary,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent iOS Safari auto-zoom when focusing coarse-pointer form fields. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 body {
@@ -330,24 +359,64 @@ body {
   to   { transform: translateX(0); opacity: 1; }
 }
 
-/* Soft transition utility for interactive surfaces (buttons, links, cards). */
+/* Soft transition utility for interactive surfaces (buttons, links, cards).
+ * Kept under 200ms so hovers, presses, and focus states feel responsive. */
 .transition-soft {
   transition-property: background-color, color, border-color, opacity, transform, letter-spacing;
-  transition-duration: var(--motion-duration-slow);
+  transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--motion-ease-standard);
 }
 
-/* Underline slide: pair with hover state on anchor-style links. */
+/* Underline slide: pair with hover state on anchor-style links.
+ * Hover is gated to hover-capable fine pointers so touch taps don't stick. */
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0% 1px;
-  transition: background-size var(--motion-duration-slow) var(--motion-ease-standard);
+  transition: background-size var(--motion-duration-fast) var(--motion-ease-standard);
 }
-.link-underline:hover,
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
 .link-underline:focus-visible {
   background-size: 100% 1px;
+}
+
+/* Origin-aware popover and centered modal entrances via @starting-style. */
+.popover-enter {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 160ms var(--motion-ease-standard),
+    transform 160ms var(--motion-ease-standard);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.modal-backdrop-enter {
+  opacity: 1;
+  transition: opacity 200ms var(--motion-ease-standard);
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.modal-enter {
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center;
+  transition:
+    opacity 220ms var(--motion-ease-standard),
+    transform 220ms var(--motion-ease-standard);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 /* Wave drift: ambient horizontal ripple. Pair on two stacked tiles (each
@@ -518,6 +587,9 @@ body {
   .motion-page-enter { animation: none; }
   .transition-soft { transition: none; }
   .link-underline { transition: none; background-size: 0% 1px; }
+  .popover-enter,
+  .modal-backdrop-enter,
+  .modal-enter { transition: none; transform: none; }
   [data-scroll-word] { opacity: 1; transition: none; }
   [data-scroll-word][data-strong],
   [data-scroll-word][data-accent] { background-size: 100% 0.62em; transition: none; }

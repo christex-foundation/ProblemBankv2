@@ -99,7 +99,7 @@ export default async function LibraryIndexPage({
   const totalSectors = new Set(publishedEntries.map((e) => e.sector)).size;
 
   return (
-    <div className="relative bg-background text-foreground min-h-screen flex flex-col">
+    <div className="relative bg-background text-foreground min-h-dvh flex flex-col">
       <SiteNav active="library" />
 
       <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
@@ -152,7 +152,7 @@ export default async function LibraryIndexPage({
           {/* Filter — sticky on scroll so it stays reachable while browsing
              the shelf below; pinned just under the slim top nav. At 1024px
              and below the dropdowns collapse behind a "Filters" toggle. */}
-          <div className="sticky top-[56px] max-[360px]:top-[80px] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
+          <div className="sticky top-[calc(56px+env(safe-area-inset-top,0px))] max-[360px]:top-[calc(80px+env(safe-area-inset-top,0px))] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
           <CollapsibleFilters
             activeCount={
               [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
@@ -465,13 +465,13 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
   const isGigReport = entry.slug === 'gig-economy-feasibility';
 
   return (
-    <article className="group h-full flex flex-col">
+    <article className="group h-full flex flex-col transition-soft hover:bg-foreground/[0.03]">
       {/* Text + stats row; the read-more link sits below it. */}
       <div className="flex flex-1 flex-col md:flex-row">
       {/* Left column — the link. Title, summary beneath it, then footer meta. */}
       <Link
         href={`/library/${entry.slug}`}
-        className="flex flex-1 flex-col p-7 md:p-10 transition-soft hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="flex flex-1 flex-col p-7 md:p-10 transition-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
         <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-muted mb-5">
           №&nbsp;{String(index).padStart(2, '0')}
@@ -541,7 +541,7 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
       {/* Read more — its own link, below the text and the stats. */}
       <Link
         href={`/library/${entry.slug}`}
-        className="inline-flex items-center gap-1.5 px-7 md:px-10 pb-7 md:pb-10 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent transition-soft group-hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="inline-flex items-center gap-1.5 px-7 md:px-10 pb-7 md:pb-10 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent transition-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
         Read more
         <svg
@@ -553,6 +553,7 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
+          className="transition-soft group-hover:translate-x-1"
           aria-hidden
         >
           <path d="M5 12h14M13 6l6 6-6 6" />

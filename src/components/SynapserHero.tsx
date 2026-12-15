@@ -665,7 +665,7 @@ export default function SynapserHero({
     <div className="relative" style={{ height: "200vh" }}>
       <section
         ref={containerRef}
-        className="sticky top-0 w-full h-screen overflow-hidden bg-background text-foreground select-none"
+        className="sticky top-0 w-full h-svh overflow-hidden bg-background text-foreground select-none"
       >
       <canvas
         ref={canvasRef}
