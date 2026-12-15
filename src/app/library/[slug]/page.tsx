@@ -209,7 +209,7 @@ export default async function LibraryEntryPage({
                         href={entry.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center px-8 py-4 text-[11px] uppercase tracking-[0.22em] font-semibold border border-foreground text-foreground transition-soft hover:bg-foreground hover:text-background"
+                        className="inline-flex items-center justify-center px-8 py-4 text-[11px] uppercase tracking-[0.22em] font-semibold border border-foreground text-foreground transition-soft hover:bg-foreground hover:text-background active:scale-[0.97]"
                       >
                         Live demo
                       </a>
@@ -219,7 +219,7 @@ export default async function LibraryEntryPage({
                         href={entry.kitUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center px-8 py-4 text-[11px] uppercase tracking-[0.22em] font-semibold bg-foreground text-background transition-soft hover:bg-accent hover:text-background"
+                        className="inline-flex items-center justify-center px-8 py-4 text-[11px] uppercase tracking-[0.22em] font-semibold bg-foreground text-background transition-soft hover:bg-accent hover:text-background active:scale-[0.97]"
                       >
                         Starter kit on GitHub
                       </a>
@@ -397,11 +397,11 @@ function RelatedNav({
   const onDark = tone === 'onDark';
   const ruleCls = onDark ? 'border-background/15' : 'border-foreground/15';
   const titleCls = onDark
-    ? 'font-medium leading-[1.3] text-background group-hover:text-accent transition-soft'
-    : 'font-medium leading-[1.3]';
+    ? 'font-medium leading-[1.3] text-background group-hover:text-brass transition-soft'
+    : 'font-medium leading-[1.3] group-hover:text-accent transition-soft';
   const arrowCls = onDark
-    ? 'text-background/30 group-hover:text-accent transition-soft'
-    : 'text-foreground/30 group-hover:text-accent transition-soft';
+    ? 'text-background/45 group-hover:text-brass group-hover:translate-x-1 transition-soft'
+    : 'text-foreground/45 group-hover:text-accent group-hover:translate-x-1 transition-soft';
   return (
     <div>
       <Eyebrow

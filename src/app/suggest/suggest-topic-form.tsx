@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { FiArrowUpRight } from 'react-icons/fi';
 
-const fieldClass = 'mt-2 w-full min-w-0 border border-foreground/25 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted focus:outline-2 focus:outline-accent focus:outline-offset-2 transition-soft';
+const fieldClass = 'mt-2 w-full min-w-0 border border-foreground/25 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted hover:border-foreground/45 focus:outline-2 focus:outline-accent focus:outline-offset-2 transition-soft';
 
 export function SuggestTopicForm() {
   const [sending, setSending] = useState(false);
@@ -97,11 +97,11 @@ export function SuggestTopicForm() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="email" className="text-sm font-medium">Email <span className="font-normal text-muted">(optional)</span></label>
-              <input id="email" name="email" type="email" autoComplete="email" maxLength={254} className={fieldClass} />
+              <input id="email" name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" maxLength={254} className={fieldClass} />
             </div>
             <div>
               <label htmlFor="phone" className="text-sm font-medium">Phone <span className="font-normal text-muted">(optional)</span></label>
-              <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={50} className={fieldClass} />
+              <input id="phone" name="phone" type="tel" autoComplete="tel" enterKeyHint="send" maxLength={50} className={fieldClass} />
             </div>
           </div>
         </fieldset>
@@ -110,8 +110,8 @@ export function SuggestTopicForm() {
           <p className="mb-4 text-xs leading-relaxed text-muted">
             Your suggestion and any contact details are shared privately with Christex through our service providers. Read our <Link href="/terms#privacy" className="underline underline-offset-4 hover:text-foreground">privacy policy</Link>.
           </p>
-          <button type="submit" disabled={sending} className="w-full sm:w-auto inline-flex items-center justify-center gap-6 bg-accent text-paper hover:bg-foreground focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 transition-soft disabled:opacity-60 disabled:cursor-wait px-6 py-3 text-sm font-medium">
-            {sending ? 'Sending…' : 'Send suggestion'} <FiArrowUpRight size={18} aria-hidden />
+          <button type="submit" disabled={sending} className="group w-full sm:w-auto inline-flex items-center justify-center gap-6 bg-accent text-paper hover:bg-foreground active:scale-[0.97] disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 transition-soft cursor-pointer disabled:opacity-60 disabled:cursor-wait px-6 py-3 text-sm font-medium">
+            {sending ? 'Sending…' : 'Send suggestion'} <FiArrowUpRight size={18} aria-hidden className="transition-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
           <p className="mt-3 text-xs leading-relaxed text-muted">Suggesting a topic does not guarantee a report.</p>
         </div>

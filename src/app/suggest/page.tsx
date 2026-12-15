@@ -23,8 +23,8 @@ export default function SuggestTopicPage() {
       <SiteNav active="suggest" />
       <main id="main-content" tabIndex={-1} className="flex-1 px-6 md:px-10 py-10 md:py-16 focus:outline-none">
         <Container>
-          <Link href="/library" className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-soft">
-            <FiArrowLeft aria-hidden /> Back to the library
+          <Link href="/library" className="group inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-soft link-underline">
+            <FiArrowLeft aria-hidden className="transition-soft group-hover:-translate-x-1" /> Back to the library
           </Link>
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
