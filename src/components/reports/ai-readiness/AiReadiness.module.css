@@ -393,6 +393,27 @@
   .sceneStep, .readout { break-inside: avoid; }
 }
 
+.nearbyCases, .budgetEpilogue { border-top: 1px solid var(--report-line); padding-top: 28px; }
+.report :is(.nearbyCases, .budgetEpilogue) h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 900; }
+.caseGrid, .budgetPhases { display: grid; gap: 24px; margin-top: 24px; }
+.caseGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.caseCard, .budgetPhase { border-top: 1px solid var(--report-line); padding-top: 14px; }
+.caseCard h4, .budgetPhase dt { font-size: 16px; font-weight: 750; line-height: 1.35; }
+.caseCard p:not(.caseFigure), .budgetPhase dd { color: var(--secondary); font-size: 15px; line-height: 1.55; margin-top: 6px; }
+.caseFigure { margin-bottom: 10px; color: var(--accent); font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 900; line-height: 1.12; letter-spacing: -.025em; }
+.budgetEpilogue { margin-top: clamp(40px, 6vw, 80px); }
+.budgetPhases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.budgetQuestion { max-width: 58ch; margin-top: 24px; font: clamp(1.25rem, 2.1vw, 1.65rem) / 1.4 ui-serif, Georgia, serif; }
+
+@media (width < 900px) {
+  .caseGrid, .budgetPhases { grid-template-columns: minmax(0, 1fr); }
+  .caseCard p:not(.caseFigure) { max-width: 66ch; }
+}
+
+@media print {
+  .caseCard, .budgetPhase { break-inside: avoid; }
+}
+
 .pilotSweep { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px; margin-bottom: 40px; }
 .pilotSweep .pilot { margin-bottom: 0; }
 .pilotSweep .pilot h3 { margin-top: 10px; }

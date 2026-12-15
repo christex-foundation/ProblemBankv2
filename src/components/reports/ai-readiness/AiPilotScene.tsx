@@ -14,6 +14,26 @@ const PILOT_STEPS: PilotStep[] = [
   { index: '05', title: 'Fit improved; the limit remained', detail: 'Output became more relevant and practical, but the changes did not fully eliminate inappropriate suggestions and did not establish better patient outcomes.', note: 'Box 8.1 reports no patient-outcome result.' },
 ];
 
+type SatelliteCase = { figure: string; place: string; title: string; detail: string };
+
+const SATELLITE_CASES: SatelliteCase[] = [
+  // E1–E3: full-text.txt:4582–4587.
+  { figure: 'MORE THAN 20 SCHOOLS', title: 'EasySTEM', place: 'Education', detail: 'Gamified quizzes and feedback tuned to weak areas. An AI companion for local languages faced translation difficulties.' },
+  // R1–R3: full-text.txt:1653–1677. The optional voice and text percentages are omitted.
+  { figure: '3,000 QUESTIONS', title: 'RBC-Mbaza', place: 'Health · Rwanda', detail: "Community health workers' questions in an external evaluation. Text queries were preferred; voice errors were mainly transcription. Evidence for patient outcomes remains limited and mixed." },
+  // L1: full-text.txt:1625–1650.
+  { figure: '100% OF PROCESSES', title: 'ChileCompra', place: 'Procurement', detail: 'Automated monitoring covers all published procurement processes using 15 business rules. The LLM layer came later; the reported results predate it.' },
+  // P1: full-text.txt:1594–1614. The optional comparison with agents and farmers is omitted.
+  { figure: '65% FIELD DIAGNOSIS', title: 'PlantVillage Nuru', place: 'Crops', detail: 'Offline crop diagnosis in an East African study. Local image data and labels remain the key investment for adaptation.' },
+];
+
+// C1–C3: full-text.txt:4480–4488.
+const BUDGET_PHASES = [
+  ['Upfront development', 'Model training or fine-tuning; system design.'],
+  ['Deployment and rollout', 'Getting the tool into use.'],
+  ['Ongoing maintenance and scaling', 'Keeping it usable as demand changes.'],
+] as const;
+
 const REVEAL_AT = [0.08, 0.20, 0.32, 0.48, 0.66] as const;
 const DRAW_END = 0.86;
 const READOUT_AT = 0.90;
@@ -109,37 +129,66 @@ export function AiPilotScene(): ReactElement {
   const activeStep = Math.max(0, REVEAL_AT.findLastIndex((threshold) => progress >= threshold));
 
   return (
-    <section aria-labelledby="pilot-title">
-      <div ref={trackRef} className={styles.sceneTrack} data-scene-track data-motion={!staticMode} data-static={staticMode}>
-        <div className={styles.sceneStage} data-scene-stage data-active-step={activeStep}>
-          <div className={styles.sceneRail}>
-            <span className={styles.calloutLabel}>CASE · HEALTH · NIGERIA</span>
-            <h3 id="pilot-title">A second opinion had to fit the clinic</h3>
-            <p className={styles.sceneLede}>A pilot shows whether a tool fits the work. The Kano case shows how much that takes.</p>
-            <p className={styles.sceneStatus} aria-hidden="true">STEP {PILOT_STEPS[activeStep].index} / 05</p>
-          </div>
-          <div className={styles.sceneCanvas}>
-            <div className={styles.sceneDiagram}>
-              <PilotThread progress={progress} activeStep={activeStep} />
-              <ol className={styles.sceneSteps} role="list" aria-label="EHA Clinics pilot sequence">
-                {PILOT_STEPS.map(({ index, title, detail, note }, i) => (
-                  <li key={index} className={styles.sceneStep} data-scene-step data-node={i + 1} data-index={index} data-revealed={progress >= REVEAL_AT[i]}>
-                    <b>{title}</b>
-                    <p>{detail}</p>
-                    {note && <p className={styles.sceneLimit}>{note}</p>}
-                  </li>
-                ))}
-              </ol>
+    <>
+      <section aria-labelledby="pilot-title">
+        <div ref={trackRef} className={styles.sceneTrack} data-scene-track data-motion={!staticMode} data-static={staticMode}>
+          <div className={styles.sceneStage} data-scene-stage data-active-step={activeStep}>
+            <div className={styles.sceneRail}>
+              <span className={styles.calloutLabel}>CASE · HEALTH · NIGERIA</span>
+              <h3 id="pilot-title">A second opinion had to fit the clinic</h3>
+              <p className={styles.sceneLede}>A pilot shows whether a tool fits the work. The Kano case shows how much that takes.</p>
+              <p className={styles.sceneStatus} aria-hidden="true">STEP {PILOT_STEPS[activeStep].index} / 05</p>
             </div>
-            <p className={styles.illustrationNote}>Illustration shows the sequence, not a count of tests or patients.</p>
-          </div>
-          <p className={`${styles.figureNotes} ${styles.sceneSource}`}>Source: <cite>AI Readiness Diagnostic Sierra Leone</cite>, Box 8.1, pp. 66–67; McPeak et al. (2024), as cited there.</p>
-          <div className={styles.readout} data-scene-readout data-revealed={progress >= READOUT_AT}>
-            <p className={styles.calloutLabel}>WHAT LOCAL FIT REQUIRED</p>
-            <p>Human supervision<br />Contextual calibration<br />Local validation</p>
+            <div className={styles.sceneCanvas}>
+              <div className={styles.sceneDiagram}>
+                <PilotThread progress={progress} activeStep={activeStep} />
+                <ol className={styles.sceneSteps} role="list" aria-label="EHA Clinics pilot sequence">
+                  {PILOT_STEPS.map(({ index, title, detail, note }, i) => (
+                    <li key={index} className={styles.sceneStep} data-scene-step data-node={i + 1} data-index={index} data-revealed={progress >= REVEAL_AT[i]}>
+                      <b>{title}</b>
+                      <p>{detail}</p>
+                      {note && <p className={styles.sceneLimit}>{note}</p>}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <p className={styles.illustrationNote}>Illustration shows the sequence, not a count of tests or patients.</p>
+            </div>
+            <p className={`${styles.figureNotes} ${styles.sceneSource}`}>Source: <cite>AI Readiness Diagnostic Sierra Leone</cite>, Box 8.1, pp. 66–67; McPeak et al. (2024), as cited there.</p>
+            <div className={styles.readout} data-scene-readout data-revealed={progress >= READOUT_AT}>
+              <p className={styles.calloutLabel}>WHAT LOCAL FIT REQUIRED</p>
+              <p>Human supervision<br />Contextual calibration<br />Local validation</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className={styles.nearbyCases} aria-labelledby="nearby-title">
+        <h3 id="nearby-title">Other cases, same question</h3>
+        <div className={styles.caseGrid}>
+          {SATELLITE_CASES.map(({ figure, title, place, detail }) => (
+            <div className={styles.caseCard} key={title}>
+              <p className={styles.caseFigure} data-case-figure>{figure}</p>
+              <h4>{title} · {place}</h4>
+              <p>{detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className={styles.figureNotes}>Sources: <cite>AI Readiness Diagnostic Sierra Leone</cite>, Box 8.2 and Chapter 2 use-case notes. Figures are from the cited studies, not Sierra Leone pilot results.</p>
+      </section>
+
+      <section className={styles.budgetEpilogue} aria-labelledby="budget-title">
+        <h3 id="budget-title">Budget the whole tool</h3>
+        <dl className={styles.budgetPhases}>
+          {BUDGET_PHASES.map(([phase, detail]) => (
+            <div key={phase} className={styles.budgetPhase} data-budget-phase>
+              <dt>{phase}</dt>
+              <dd>{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={styles.budgetQuestion}>Before piloting: do we need AI, and would the same money improve services more elsewhere?</p>
+      </section>
+    </>
   );
 }
