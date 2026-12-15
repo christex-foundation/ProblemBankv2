@@ -1,5 +1,5 @@
 import { checkRateLimit, rateLimitHeaders } from '@/lib/rateLimit';
-import { getExpectedOrigin, readAirtableErrorType } from '@/lib/requestOrigin';
+import { isAllowedWriteOrigin, readAirtableErrorType } from '@/lib/requestOrigin';
 
 const limits = { topic: 200, elaboration: 2000, name: 150, email: 254, phone: 50, website: 200 };
 const RATE_LIMIT = { scope: 'suggestions', limit: 5, windowMs: 10 * 60 * 1000 } as const;
@@ -12,7 +12,7 @@ function error(message: string, status: number, headers?: HeadersInit) {
 }
 
 export async function POST(request: Request) {
-  if (request.headers.get('origin') !== getExpectedOrigin(request)) {
+  if (!isAllowedWriteOrigin(request)) {
     return error('Please submit your suggestion through this website.', 403);
   }
   const contentType = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();

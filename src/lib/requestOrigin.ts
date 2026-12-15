@@ -24,6 +24,26 @@ export function getExpectedOrigin(request: Request): string {
 }
 
 /**
+ * Allow same-origin browser requests and non-browser JSON clients (absent
+ * Origin header), while blocking cross-site browser requests. Combined with
+ * strict `Content-Type: application/json` enforcement and no CORS allow-origin
+ * on write routes, cross-site browser CSRF stays blocked.
+ */
+export function isAllowedWriteOrigin(request: Request): boolean {
+  const secFetchSite = request.headers.get('sec-fetch-site')?.trim().toLowerCase();
+  if (secFetchSite === 'cross-site') {
+    return false;
+  }
+
+  const origin = request.headers.get('origin');
+  if (origin === null) {
+    return true;
+  }
+
+  return origin === getExpectedOrigin(request);
+}
+
+/**
  * Extract Airtable's non-PII error type code from a failed API response for
  * safe server-side diagnostics (never logs user input or credentials).
  */
