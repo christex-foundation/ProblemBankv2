@@ -220,7 +220,7 @@ export default function TermsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       <article>
         {/* Hero */}
-        <Section pad="sm">
+        <Section pad="sm" className="!pb-8 md:!pb-10">
           <Container size="narrow">
             <Reveal>
               <Eyebrow tone="accent" className="mb-5">
@@ -266,7 +266,7 @@ export default function TermsPage() {
         </Section>
 
         {/* Body */}
-        <Section pad="md" className="pt-0">
+        <Section pad="md" className="!pt-0">
           <Container size="narrow">
             {SECTIONS.map((part, partIndex) => (
               <section key={part.id} id={part.id} className="scroll-mt-28">
