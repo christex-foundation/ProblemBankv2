@@ -126,12 +126,14 @@ export function TriangularContractExplorer({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [focusedRole, setFocusedRole] = useState<RoleId | null>(null);
+  const [pinnedRole, setPinnedRole] = useState<RoleId | null>(null);
+  const [hoveredRole, setHoveredRole] = useState<RoleId | null>(null);
   const [inView, setInView] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
+  const focusedRole = pinnedRole ?? hoveredRole;
 
   useEffect(() => {
     if (typeof matchMedia === 'undefined') return;
@@ -188,6 +190,14 @@ export function TriangularContractExplorer({
   const activeModel = platformTypes[activeIdx] ?? platformTypes[0];
   const meta = MODEL_META[activeIdx] ?? MODEL_META[0];
   const accentColor = meta.tone === 'emerald' ? EMERALD : AMBER;
+  const nodeRectStyle = {
+    transition: reduced
+      ? 'none'
+      : 'fill 160ms cubic-bezier(0.23, 1, 0.32, 1), stroke 160ms ease, stroke-opacity 160ms ease, stroke-width 160ms ease',
+  };
+  const nodeTextStyle = {
+    transition: reduced ? 'none' : 'fill 160ms ease, fill-opacity 160ms ease',
+  };
 
   return (
     <div ref={wrapRef} className="pt-2">
@@ -222,7 +232,8 @@ export function TriangularContractExplorer({
                 aria-selected={isSel}
                 onClick={() => {
                   setActiveIdx(idx);
-                  setFocusedRole(null);
+                  setPinnedRole(null);
+                  setHoveredRole(null);
                   setIsPaused(true);
                 }}
                 className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-left transition-soft active:scale-[0.97] cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
@@ -457,9 +468,15 @@ export function TriangularContractExplorer({
             <g
               transform="translate(320, 56)"
               className="cursor-pointer"
-              onClick={() => setFocusedRole((r) => (r === 'platform' ? null : 'platform'))}
-              onMouseEnter={() => setFocusedRole('platform')}
-              onMouseLeave={() => setFocusedRole(null)}
+              onClick={() => setPinnedRole((r) => (r === 'platform' ? null : 'platform'))}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') setHoveredRole('platform');
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setHoveredRole((cur) => (cur === 'platform' ? null : cur));
+                }
+              }}
             >
               <rect
                 x={-136}
@@ -469,6 +486,7 @@ export function TriangularContractExplorer({
                 fill={focusedRole === 'platform' ? accentColor : '#F4EDE0'}
                 stroke={accentColor}
                 strokeWidth={focusedRole === 'platform' ? 2 : 1.5}
+                style={nodeRectStyle}
               />
               <text
                 y={-13}
@@ -478,6 +496,7 @@ export function TriangularContractExplorer({
                 fontWeight="700"
                 letterSpacing="1.4"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                style={nodeTextStyle}
               >
                 DIGITAL PLATFORM
               </text>
@@ -488,6 +507,7 @@ export function TriangularContractExplorer({
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="system-ui, -apple-system, sans-serif"
+                style={nodeTextStyle}
               >
                 {activeModel.name}
               </text>
@@ -498,6 +518,7 @@ export function TriangularContractExplorer({
                 fillOpacity={focusedRole === 'platform' ? 0.85 : 0.55}
                 fontSize="9"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                style={nodeTextStyle}
               >
                 {activeModel.examples}
               </text>
@@ -507,9 +528,15 @@ export function TriangularContractExplorer({
             <g
               transform="translate(146, 318)"
               className="cursor-pointer"
-              onClick={() => setFocusedRole((r) => (r === 'client' ? null : 'client'))}
-              onMouseEnter={() => setFocusedRole('client')}
-              onMouseLeave={() => setFocusedRole(null)}
+              onClick={() => setPinnedRole((r) => (r === 'client' ? null : 'client'))}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') setHoveredRole('client');
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setHoveredRole((cur) => (cur === 'client' ? null : cur));
+                }
+              }}
             >
               <rect
                 x={-88}
@@ -520,6 +547,7 @@ export function TriangularContractExplorer({
                 stroke="#16130E"
                 strokeOpacity={focusedRole === 'client' ? 1 : 0.35}
                 strokeWidth={focusedRole === 'client' ? 2 : 1.3}
+                style={nodeRectStyle}
               />
               <text
                 y={-7}
@@ -530,6 +558,7 @@ export function TriangularContractExplorer({
                 fontWeight="700"
                 letterSpacing="1.4"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                style={nodeTextStyle}
               >
                 PARTY A · BUYER
               </text>
@@ -540,6 +569,7 @@ export function TriangularContractExplorer({
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="system-ui, -apple-system, sans-serif"
+                style={nodeTextStyle}
               >
                 Client / Requester
               </text>
@@ -549,9 +579,15 @@ export function TriangularContractExplorer({
             <g
               transform="translate(494, 318)"
               className="cursor-pointer"
-              onClick={() => setFocusedRole((r) => (r === 'worker' ? null : 'worker'))}
-              onMouseEnter={() => setFocusedRole('worker')}
-              onMouseLeave={() => setFocusedRole(null)}
+              onClick={() => setPinnedRole((r) => (r === 'worker' ? null : 'worker'))}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') setHoveredRole('worker');
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setHoveredRole((cur) => (cur === 'worker' ? null : cur));
+                }
+              }}
             >
               <rect
                 x={-88}
@@ -562,6 +598,7 @@ export function TriangularContractExplorer({
                 stroke="#16130E"
                 strokeOpacity={focusedRole === 'worker' ? 1 : 0.35}
                 strokeWidth={focusedRole === 'worker' ? 2 : 1.3}
+                style={nodeRectStyle}
               />
               <text
                 y={-7}
@@ -572,6 +609,7 @@ export function TriangularContractExplorer({
                 fontWeight="700"
                 letterSpacing="1.4"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                style={nodeTextStyle}
               >
                 PARTY B · SUPPLIER
               </text>
@@ -582,6 +620,7 @@ export function TriangularContractExplorer({
                 fontSize="12.5"
                 fontWeight="800"
                 fontFamily="system-ui, -apple-system, sans-serif"
+                style={nodeTextStyle}
               >
                 Gig Worker
               </text>
@@ -614,7 +653,10 @@ export function TriangularContractExplorer({
               </p>
               <button
                 type="button"
-                onClick={() => setFocusedRole(null)}
+                onClick={() => {
+                  setPinnedRole(null);
+                  setHoveredRole(null);
+                }}
                 className="mt-3 lg:mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent underline underline-offset-4 cursor-pointer"
               >
                 ← Back to {activeModel.name}
