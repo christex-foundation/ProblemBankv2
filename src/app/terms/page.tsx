@@ -3,7 +3,6 @@
  * ────────────────────────────────────────────────────────────────────────── */
 
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import { Section, Container, RuleLine } from '@/design/primitives';
 import { Eyebrow, Heading, Body, Lede } from '@/design/typography';
@@ -20,10 +19,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/terms',
   image: SITE_OG_IMAGE,
 });
-
-// Hardcoded so the legal document carries a fixed effective date rather than
-// being stamped with whatever date it happens to be rendered on.
-const LAST_UPDATED = '14 December 2026';
 
 const CONTACT_EMAIL = 'hello@christex.foundation';
 
@@ -219,62 +214,14 @@ export default function TermsPage() {
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       <article>
-        {/* Hero */}
-        <Section pad="sm" className="!pb-8 md:!pb-10">
-          <Container size="narrow">
-            <Reveal>
-              <Eyebrow tone="accent" className="mb-5">
-                Legal
-              </Eyebrow>
-            </Reveal>
-            <Reveal delay={90}>
-              <Heading
-                level={1}
-                size="h1"
-                className="!text-[clamp(1.75rem,8vw,4.5rem)] leading-[1.02]"
-              >
-                Terms &amp; Privacy
-              </Heading>
-            </Reveal>
-            <Reveal delay={160}>
-              <Body tone="muted" size="sm" className="mt-6 uppercase tracking-[0.22em]">
-                Last updated: {LAST_UPDATED}
-              </Body>
-            </Reveal>
-            <Reveal delay={220}>
-              <Lede tone="muted" className="mt-8">
-                These terms and this privacy policy explain how Problem Bank works, what
-                you agree to when you use it, and how Christex Foundation handles
-                information you choose to share.
-              </Lede>
-            </Reveal>
-
-            {/* In-page anchor nav */}
-            <Reveal delay={260}>
-              <nav
-                aria-label="On this page"
-                className="mt-10 flex flex-wrap gap-x-8 gap-y-2"
-              >
-                {SECTIONS.map((part) => (
-                  <Link
-                    key={part.id}
-                    href={`#${part.id}`}
-                    className="text-[11px] uppercase tracking-[0.22em] font-semibold text-muted hover:text-accent transition-soft link-underline"
-                  >
-                    {part.title}
-                  </Link>
-                ))}
-              </nav>
-            </Reveal>
-          </Container>
-        </Section>
+        <h1 className="sr-only">Terms &amp; Privacy</h1>
 
         {/* Body */}
-        <Section pad="md" className="!pt-0">
+        <Section pad="sm">
           <Container size="narrow">
             {SECTIONS.map((part, partIndex) => (
               <section key={part.id} id={part.id} className="scroll-mt-28">
-                {partIndex > 0 && <RuleLine className="mb-[10vh]" />}
+                {partIndex > 0 && <RuleLine className="mt-[8vh] mb-[10vh]" />}
 
                 <Reveal>
                   <Eyebrow tone="accent" className="mb-4">
