@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/design";
 
-const INSTALL_COMMAND = "npx skills add christex-foundation/problem-bank";
+const INSTALL_COMMAND = "npx skills add christex-foundation/problembank";
 const SKILL_GITHUB_URL =
-  "https://github.com/christex-foundation/problem-bank/tree/main/skills/problem-bank";
+  "https://github.com/christex-foundation/problembank/tree/main/skills/problem-bank";
 
 export function AgentSkillSection() {
   const [copied, setCopied] = useState(false);
