@@ -3,10 +3,8 @@
  * ────────────────────────────────────────────────────────────────────────── */
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
-import { Section, Container, RuleLine } from '@/design/primitives';
-import { Eyebrow, Heading, Body, Lede } from '@/design/typography';
-import { Reveal } from '@/design/motion';
 import { SiteNav } from '@/components/SiteNav';
 import { Footer } from '@/components/Footer';
 import { buildPageMetadata, SITE_OG_IMAGE } from '@/lib/metadata';
@@ -20,7 +18,26 @@ export const metadata: Metadata = buildPageMetadata({
   image: SITE_OG_IMAGE,
 });
 
+const LAST_UPDATED = '15 December 2026';
 const CONTACT_EMAIL = 'hello@christex.foundation';
+
+function renderParagraphWithEmail(text: string) {
+  if (!text.includes(CONTACT_EMAIL)) return text;
+  const parts = text.split(CONTACT_EMAIL);
+  return parts.map((chunk, idx) => (
+    <span key={idx}>
+      {chunk}
+      {idx < parts.length - 1 && (
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="underline underline-offset-4 text-foreground hover:text-accent transition-soft"
+        >
+          {CONTACT_EMAIL}
+        </a>
+      )}
+    </span>
+  ));
+}
 
 type Block = { heading: string; paras: string[] };
 type Part = { id: string; eyebrow: string; title: string; intro: string; blocks: Block[] };
@@ -213,47 +230,79 @@ export default function TermsPage() {
       <SiteNav />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-      <article>
-        <h1 className="sr-only">Terms &amp; Privacy</h1>
+        <article className="max-w-[740px] mx-auto px-6 md:px-10 py-10 md:py-16">
+          {/* Single document header (standard legal page layout) */}
+          <div className="border-b border-foreground/15 pb-7">
+            <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-accent">
+              Legal
+            </p>
+            <h1 className="mt-3 text-3xl md:text-4xl font-bold tracking-[-0.025em] leading-tight text-foreground">
+              Terms &amp; Privacy
+            </h1>
+            <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-muted">
+              Last updated: {LAST_UPDATED}
+            </p>
 
-        {/* Body */}
-        <Section pad="sm">
-          <Container size="narrow">
+            <nav
+              aria-label="Legal sections"
+              className="mt-6 flex flex-wrap gap-x-6 gap-y-2"
+            >
+              {SECTIONS.map((part, idx) => (
+                <Link
+                  key={part.id}
+                  href={`#${part.id}`}
+                  className="text-xs uppercase tracking-[0.18em] font-semibold text-foreground/75 hover:text-accent transition-soft link-underline"
+                >
+                  {idx + 1}. {part.title}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Document body — numbered legal sections */}
+          <div className="mt-10 md:mt-12 space-y-14">
             {SECTIONS.map((part, partIndex) => (
-              <section key={part.id} id={part.id} className="scroll-mt-28">
-                {partIndex > 0 && <RuleLine className="mt-[8vh] mb-[10vh]" />}
+              <section
+                key={part.id}
+                id={part.id}
+                className={`scroll-mt-24 ${partIndex > 0 ? 'pt-12 border-t border-foreground/15' : ''}`}
+              >
+                <h2 className="text-xl md:text-2xl font-bold tracking-[-0.02em] text-foreground">
+                  <span className="font-mono text-sm font-semibold text-accent mr-2.5">
+                    {partIndex + 1}.
+                  </span>
+                  {part.title}
+                </h2>
+                <p className="mt-2.5 text-sm md:text-[15px] leading-relaxed text-muted">
+                  {part.intro}
+                </p>
 
-                <Reveal>
-                  <Eyebrow tone="accent" className="mb-4">
-                    {part.eyebrow}
-                  </Eyebrow>
-                  <Heading level={2} size="h2">
-                    {part.title}
-                  </Heading>
-                  <Lede tone="muted" className="mt-6">
-                    {part.intro}
-                  </Lede>
-                </Reveal>
-
-                <div className="mt-12 flex flex-col gap-10">
-                  {part.blocks.map((block) => (
-                    <Reveal key={block.heading}>
-                      <Heading level={3} size="h3" className="mb-4">
+                <ol className="mt-8 space-y-8">
+                  {part.blocks.map((block, blockIndex) => (
+                    <li key={block.heading}>
+                      <h3 className="text-base md:text-[17px] font-semibold tracking-[-0.01em] text-foreground">
+                        <span className="font-mono text-xs font-medium text-muted mr-2 tabular-nums">
+                          {partIndex + 1}.{blockIndex + 1}
+                        </span>
                         {block.heading}
-                      </Heading>
-                      <div className="flex flex-col gap-4">
+                      </h3>
+                      <div className="mt-2.5 space-y-3">
                         {block.paras.map((para, i) => (
-                          <Body key={i}>{para}</Body>
+                          <p
+                            key={i}
+                            className="text-[15px] leading-[1.7] text-foreground/85"
+                          >
+                            {renderParagraphWithEmail(para)}
+                          </p>
                         ))}
                       </div>
-                    </Reveal>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </section>
             ))}
-          </Container>
-        </Section>
-      </article>
+          </div>
+        </article>
       </main>
 
       <Footer />
