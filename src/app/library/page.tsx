@@ -97,6 +97,8 @@ export default async function LibraryIndexPage({
 
   const totalEntries = publishedEntries.length;
   const totalSectors = new Set(publishedEntries.map((e) => e.sector)).size;
+  const showUpcoming =
+    upcomingReports.length > 0 && (entries.length === 0 || page === pageCount);
 
   return (
     <div className="relative bg-background text-foreground min-h-dvh flex flex-col">
@@ -223,7 +225,9 @@ export default async function LibraryIndexPage({
                 {pageEntries.map((entry, idx) => (
                   <li
                     key={entry.id}
-                    className="bg-background border-b border-foreground/15"
+                    className={`bg-background border-b border-foreground/15 ${
+                      !showUpcoming && pageCount === 1 ? 'last:border-b-0' : ''
+                    }`}
                   >
                     <Reveal delay={Math.min(idx * 60, 360)}>
                       <ShelfCard entry={entry} index={start + idx + 1} />
@@ -261,7 +265,7 @@ export default async function LibraryIndexPage({
               </Link>
             </div>
           ) : null}
-          {upcomingReports.length > 0 && (entries.length === 0 || page === pageCount) && (
+          {showUpcoming && (
             <ul
               aria-label="Upcoming reports"
               className={
@@ -273,7 +277,7 @@ export default async function LibraryIndexPage({
               }
             >
               {upcomingReports.map((report) => (
-                <li key={report.id} className="border-b border-foreground/15 bg-background">
+                <li key={report.id} className="border-b border-foreground/15 last:border-b-0 bg-background">
                   <article className="h-full flex flex-col text-foreground/75">
                     <div className="flex flex-1 flex-col md:flex-row">
                       <div className="flex flex-1 flex-col p-7 md:p-10">
