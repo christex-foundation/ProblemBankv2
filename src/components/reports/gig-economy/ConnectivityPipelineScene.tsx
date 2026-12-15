@@ -114,9 +114,32 @@ export function ConnectivityPipelineScene({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [focused, setFocused] = useState<InspectId | null>(null);
+  const [pinned, setPinned] = useState<InspectId | null>(null);
+  const [hovered, setHovered] = useState<InspectId | null>(null);
   const [inView, setInView] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const focused = pinned ?? hovered;
+  const clearFocus = () => {
+    setPinned(null);
+    setHovered(null);
+  };
+  const interactProps = (id: InspectId) => ({
+    onPointerEnter: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse') setHovered(id);
+    },
+    onPointerLeave: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse') {
+        setHovered((cur) => (cur === id ? null : cur));
+      }
+    },
+    onClick: () => setPinned((prev) => (prev === id ? null : id)),
+  });
+  const ribbonStyle = {
+    transition: reduced ? 'none' : `fill-opacity 240ms ${EASE}`,
+  };
+  const barStyle = {
+    transition: reduced ? 'none' : `opacity 200ms ${EASE}`,
+  };
   const [yearIdx, selectYear] = useAnchoredScrollIndex({
     trackRef,
     count: mobileInternetK.length,
@@ -336,7 +359,7 @@ export function ConnectivityPipelineScene({
                     aria-selected={sel}
                     onClick={() => {
                       selectYear(idx);
-                      setFocused(null);
+                      clearFocus();
                     }}
                     className={`px-2.5 sm:px-3 py-1.5 min-h-[28px] font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-soft active:scale-[0.97] cursor-pointer ${
                       sel
@@ -425,10 +448,8 @@ export function ConnectivityPipelineScene({
                 fill={ln.color}
                 fillOpacity={inView ? (activeFlow ? 0.24 : 0.05) : 0}
                 className="cursor-pointer"
-                style={{ transition: `fill-opacity 260ms ${EASE}` }}
-                onMouseEnter={() => setFocused(ln.id)}
-                onMouseLeave={() => setFocused(null)}
-                onClick={() => setFocused((prev) => (prev === ln.id ? null : ln.id))}
+                style={ribbonStyle}
+                {...interactProps(ln.id)}
               />
             );
           })}
@@ -441,10 +462,8 @@ export function ConnectivityPipelineScene({
               inView ? (focused === null || focused === 'isps' || focused === 'fixed' ? 0.16 : 0.04) : 0
             }
             className="cursor-pointer"
-            style={{ transition: `fill-opacity 260ms ${EASE}` }}
-            onMouseEnter={() => setFocused('fixed')}
-            onMouseLeave={() => setFocused(null)}
-            onClick={() => setFocused((prev) => (prev === 'fixed' ? null : 'fixed'))}
+            style={ribbonStyle}
+            {...interactProps('fixed')}
           />
           <path
             d={ribbonPath(
@@ -460,10 +479,8 @@ export function ConnectivityPipelineScene({
               inView ? (focused === null || focused === 'isps' || focused === 'ftth' ? 0.3 : 0.06) : 0
             }
             className="cursor-pointer"
-            style={{ transition: `fill-opacity 260ms ${EASE}` }}
-            onMouseEnter={() => setFocused('ftth')}
-            onMouseLeave={() => setFocused(null)}
-            onClick={() => setFocused((prev) => (prev === 'ftth' ? null : 'ftth'))}
+            style={ribbonStyle}
+            {...interactProps('ftth')}
           />
 
           {/* Flow Ribbons: Middle → Mobile Access */}
@@ -481,10 +498,8 @@ export function ConnectivityPipelineScene({
                   fill={mn.color}
                   fillOpacity={inView ? (activeFlow ? 0.24 : 0.05) : 0}
                   className="cursor-pointer"
-                  style={{ transition: `fill-opacity 260ms ${EASE}` }}
-                  onMouseEnter={() => setFocused(mn.id)}
-                  onMouseLeave={() => setFocused(null)}
-                  onClick={() => setFocused((prev) => (prev === mn.id ? null : mn.id))}
+                  style={ribbonStyle}
+                  {...interactProps(mn.id)}
                 />
               );
             });
@@ -496,10 +511,8 @@ export function ConnectivityPipelineScene({
               key={`left-${d.id}`}
               className="cursor-pointer"
               opacity={isDimmed(d.id) ? 0.3 : 1}
-              style={{ transition: `opacity 240ms ${EASE}` }}
-              onMouseEnter={() => setFocused(d.id)}
-              onMouseLeave={() => setFocused(null)}
-              onClick={() => setFocused((prev) => (prev === d.id ? null : d.id))}
+              style={barStyle}
+              {...interactProps(d.id)}
             >
               <rect x={xL} y={d.y} width={wBar} height={d.h} fill={d.color} />
               <text x={xL - 12} y={d.y + d.h / 2 - 2} textAnchor="end" fontSize="12" fontWeight="800" fill="#16130E">
@@ -527,10 +540,8 @@ export function ConnectivityPipelineScene({
                 key={`mid-${d.id}`}
                 className="cursor-pointer"
                 opacity={dim ? 0.3 : 1}
-                style={{ transition: `opacity 240ms ${EASE}` }}
-                onMouseEnter={() => setFocused(d.id)}
-                onMouseLeave={() => setFocused(null)}
-                onClick={() => setFocused((prev) => (prev === d.id ? null : d.id))}
+                style={barStyle}
+                {...interactProps(d.id)}
               >
                 <rect x={xM} y={d.y} width={wBar} height={d.h} fill={d.color} />
                 <text
@@ -554,10 +565,8 @@ export function ConnectivityPipelineScene({
               key={`right-${d.id}`}
               className="cursor-pointer"
               opacity={isDimmed(d.id) ? 0.3 : 1}
-              style={{ transition: `opacity 240ms ${EASE}` }}
-              onMouseEnter={() => setFocused(d.id)}
-              onMouseLeave={() => setFocused(null)}
-              onClick={() => setFocused((prev) => (prev === d.id ? null : d.id))}
+              style={barStyle}
+              {...interactProps(d.id)}
             >
               <rect x={xR} y={d.y} width={wBar} height={d.h} fill={d.color} />
               <text
@@ -600,7 +609,7 @@ export function ConnectivityPipelineScene({
                 {focused ? (
                   <button
                     type="button"
-                    onClick={() => setFocused(null)}
+                    onClick={clearFocus}
                     className="text-accent underline underline-offset-4 cursor-pointer"
                   >
                     Reset view

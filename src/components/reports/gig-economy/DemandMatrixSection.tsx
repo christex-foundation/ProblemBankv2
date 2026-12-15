@@ -122,7 +122,7 @@ export function DemandMatrixSection({
                             aria-hidden="true"
                             className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
                             style={{
-                              transform: inView ? 'scale(1)' : 'scale(0.2)',
+                              transform: inView ? 'scale(1)' : 'scale(0.75)',
                               opacity: inView ? 1 : 0,
                               transition: reduced
                                 ? 'none'

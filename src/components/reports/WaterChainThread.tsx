@@ -17,7 +17,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 const ACCENT = '#8E2F22';
-const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 // The thread finishes drawing at this scroll position (< 1), so the final
 // tile and label have headroom to fully reveal before progress caps at 1.
 const DRAW_END = 0.82;
@@ -293,7 +292,6 @@ function Chain({
               top: `${(top / H) * 100}%`,
               opacity: fall,
               transform: `${horizontal ? 'translateX(-50%)' : ''} translateY(${(1 - fall) * 6}px)`,
-              transition: `opacity 360ms ${EASE}`,
             }}
           >
             <div className={`text-[10px] uppercase tracking-[0.2em] ${node.cost ? 'text-accent' : 'text-muted'}`}>
@@ -341,7 +339,7 @@ function WaterChainTimeline({ causes, effects }: { causes: string[]; effects: st
                 />
                 <span
                   aria-hidden
-                  className="absolute left-[5px] top-3 bottom-0 w-px origin-top bg-accent transition-transform duration-100 ease-linear"
+                  className="absolute left-[5px] top-3 bottom-0 w-px origin-top bg-accent transition-transform duration-100 ease-linear motion-reduce:transition-none"
                   style={{ transform: `scaleY(${fill})` }}
                 />
               </>
@@ -350,20 +348,20 @@ function WaterChainTimeline({ causes, effects }: { causes: string[]; effects: st
                 as the thread reaches it, muted until then */}
             <span
               aria-hidden
-              className={`relative z-10 mt-[5px] h-[11px] w-[11px] shrink-0 rounded-full transition-colors duration-200 ${
+              className={`relative z-10 mt-[5px] h-[11px] w-[11px] shrink-0 rounded-full transition-colors duration-200 motion-reduce:transition-none ${
                 reached ? (s.cost ? 'bg-accent' : 'bg-foreground/55') : 'bg-foreground/20'
               }`}
             />
             <div className="min-w-0">
               <div
-                className={`text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                className={`text-[10px] uppercase tracking-[0.2em] transition-colors duration-200 motion-reduce:transition-none ${
                   s.cost ? 'text-accent' : 'text-muted'
                 }`}
               >
                 {s.cost ? 'Cost' : 'Cause'}
               </div>
               <div
-                className={`mt-0.5 text-[15px] font-semibold leading-snug transition-colors duration-300 ${
+                className={`mt-0.5 text-[15px] font-semibold leading-snug transition-colors duration-200 motion-reduce:transition-none ${
                   reached ? 'text-foreground' : 'text-muted'
                 }`}
               >

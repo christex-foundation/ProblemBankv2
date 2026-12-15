@@ -282,8 +282,8 @@ export function CountUp({
 }
 
 /**
- * Springy scale + fade reveal, the card "pops" in on scroll. Use a stagger
- * (delay = index * ~90ms) across a row of cards for the cascade.
+ * Subtle scale + fade reveal on scroll. Use a short stagger across a row of
+ * cards for a crisp cascade without rubber-band overshoot.
  */
 export function PopIn({
   children,
@@ -301,13 +301,12 @@ export function PopIn({
       className={className}
       style={{
         opacity: inView ? 1 : 0,
-        transform: inView ? 'none' : 'translateY(16px) scale(0.92)',
+        transform: inView ? 'none' : 'translateY(10px) scale(0.95)',
         transition: reduced
           ? 'none'
-          : `opacity 480ms ${EASE} ${delay}ms, ` +
-            // overshoot easing gives the pop
-            `transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms`,
-        willChange: reduced ? undefined : 'transform, opacity',
+          : `opacity 360ms cubic-bezier(0.23, 1, 0.32, 1) ${delay}ms, ` +
+            `transform 360ms cubic-bezier(0.23, 1, 0.32, 1) ${delay}ms`,
+        willChange: reduced || inView ? undefined : 'transform, opacity',
       }}
     >
       {children}

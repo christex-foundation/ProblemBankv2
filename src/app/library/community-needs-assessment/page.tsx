@@ -583,15 +583,17 @@ export default function CommunityNeedsAssessmentPage() {
                 <Reveal
                   key={c.name}
                   delay={(i % 2) * 90}
-                  className="border-b border-r border-foreground/12 p-6 md:p-8 transition-colors duration-300 hover:bg-foreground/[0.03]"
+                  className="border-b border-r border-foreground/12"
                 >
-                  <h3 className="flex items-center gap-3 text-lg md:text-xl font-semibold tracking-[-0.01em]">
-                    <span className={`shrink-0 inline-block w-3 h-3 ${c.color}`} aria-hidden />
-                    {c.headline}
-                  </h3>
-                  <p className="mt-3 font-serif text-foreground/65 leading-[1.55] max-w-[46ch]">
-                    {c.body}
-                  </p>
+                  <div className="h-full p-6 md:p-8 transition-soft hover:bg-foreground/[0.03]">
+                    <h3 className="flex items-center gap-3 text-lg md:text-xl font-semibold tracking-[-0.01em]">
+                      <span className={`shrink-0 inline-block w-3 h-3 ${c.color}`} aria-hidden />
+                      {c.headline}
+                    </h3>
+                    <p className="mt-3 font-serif text-foreground/65 leading-[1.55] max-w-[46ch]">
+                      {c.body}
+                    </p>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -636,7 +638,7 @@ export default function CommunityNeedsAssessmentPage() {
                     <div className="relative md:pr-10">
                       <span
                         aria-hidden
-                        className="block font-black tabular-nums leading-none text-5xl md:text-6xl text-accent/15 transition-colors duration-300 group-hover:text-accent/30"
+                        className="block font-black tabular-nums leading-none text-5xl md:text-6xl text-accent/15 transition-soft group-hover:text-accent/30"
                       >
                         {String(i + 1).padStart(2, '0')}
                       </span>
@@ -646,9 +648,9 @@ export default function CommunityNeedsAssessmentPage() {
                     </div>
                     <span
                       aria-hidden
-                      className="hidden md:block absolute left-[15rem] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-background transition-transform duration-300 group-hover:scale-125"
+                      className="hidden md:block absolute left-[15rem] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-background transition-soft group-hover:scale-125"
                     />
-                    <p className="font-serif text-lg md:text-[1.35rem] text-foreground/80 leading-[1.55] max-w-[56ch] transition-transform duration-300 md:group-hover:translate-x-1">
+                    <p className="font-serif text-lg md:text-[1.35rem] text-foreground/80 leading-[1.55] max-w-[56ch] transition-soft md:group-hover:translate-x-1">
                       <MarkedText segments={e.body} />
                     </p>
                   </Reveal>
@@ -703,13 +705,13 @@ export default function CommunityNeedsAssessmentPage() {
                 return (
                   <div
                     key={item.label}
-                    className="group relative grid grid-cols-[1fr_auto] items-baseline gap-x-5 md:gap-x-10 border-t border-foreground/12 last:border-b py-7 md:py-9 transition-colors duration-300 hover:bg-foreground/[0.03]"
+                    className="group relative grid grid-cols-[1fr_auto] items-baseline gap-x-5 md:gap-x-10 border-t border-foreground/12 last:border-b py-7 md:py-9 transition-soft hover:bg-foreground/[0.03]"
                   >
                     <div className="flex items-baseline gap-3 md:gap-5 min-w-0">
                       <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted leading-none">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span className="min-w-0 transition-transform duration-300 md:group-hover:translate-x-1">
+                      <span className="min-w-0 transition-soft md:group-hover:translate-x-1">
                         <ScrollWipeReveal
                           as="span"
                           className={`inline-block font-black tracking-[-0.025em] leading-[1.15] ${
@@ -729,7 +731,7 @@ export default function CommunityNeedsAssessmentPage() {
                           lead ? 'text-accent' : 'text-foreground'
                         }`}
                       />
-                      <span className="font-mono text-[11px] tabular-nums text-muted transition-colors duration-300 group-hover:text-foreground">
+                      <span className="font-mono text-[11px] tabular-nums text-muted transition-soft group-hover:text-foreground">
                         ({item.count})
                       </span>
                     </div>
@@ -816,15 +818,15 @@ export default function CommunityNeedsAssessmentPage() {
                     className="group relative grid md:grid-cols-[15rem_1fr] md:items-center gap-y-3 md:gap-x-16 border-b border-foreground/12 py-9 md:py-12"
                   >
                     <div className="relative md:pr-10">
-                      <h3 className="font-black leading-[1.05] tracking-[-0.02em] text-2xl md:text-[1.75rem] text-foreground/85 transition-colors duration-300 group-hover:text-accent">
+                      <h3 className="font-black leading-[1.05] tracking-[-0.02em] text-2xl md:text-[1.75rem] text-foreground/85 transition-soft group-hover:text-accent">
                         {e.heading}
                       </h3>
                     </div>
                     <span
                       aria-hidden
-                      className="hidden md:block absolute left-[15rem] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-background transition-transform duration-300 group-hover:scale-125"
+                      className="hidden md:block absolute left-[15rem] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-background transition-soft group-hover:scale-125"
                     />
-                    <p className="font-serif text-base md:text-lg text-foreground/70 leading-[1.6] max-w-[60ch] transition-transform duration-300 md:group-hover:translate-x-1">
+                    <p className="font-serif text-base md:text-lg text-foreground/70 leading-[1.6] max-w-[60ch] transition-soft md:group-hover:translate-x-1">
                       <MarkedText segments={e.body} />
                     </p>
                   </Reveal>
@@ -911,15 +913,17 @@ export default function CommunityNeedsAssessmentPage() {
                 <Reveal
                   key={c.headline}
                   delay={(i % 2) * 90}
-                  className="border-b border-r border-foreground/12 p-6 md:p-8 transition-colors duration-300 hover:bg-foreground/[0.03]"
+                  className="border-b border-r border-foreground/12"
                 >
-                  <h3 className="flex items-center gap-3 text-lg md:text-xl font-semibold tracking-[-0.01em]">
-                    <span className={`shrink-0 inline-block w-3 h-3 ${c.color}`} aria-hidden />
-                    {c.headline}
-                  </h3>
-                  <p className="mt-3 font-serif text-foreground/65 leading-[1.55] max-w-[46ch]">
-                    {c.body}
-                  </p>
+                  <div className="h-full p-6 md:p-8 transition-soft hover:bg-foreground/[0.03]">
+                    <h3 className="flex items-center gap-3 text-lg md:text-xl font-semibold tracking-[-0.01em]">
+                      <span className={`shrink-0 inline-block w-3 h-3 ${c.color}`} aria-hidden />
+                      {c.headline}
+                    </h3>
+                    <p className="mt-3 font-serif text-foreground/65 leading-[1.55] max-w-[46ch]">
+                      {c.body}
+                    </p>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -1116,7 +1120,7 @@ export default function CommunityNeedsAssessmentPage() {
                     <div className="relative md:pr-10">
                       <span
                         aria-hidden
-                        className={`block font-black tabular-nums leading-none text-5xl md:text-6xl transition-colors duration-300 ${
+                        className={`block font-black tabular-nums leading-none text-5xl md:text-6xl transition-soft ${
                           r.accent
                             ? 'text-background/30 group-hover:text-background/50'
                             : 'text-accent/15 group-hover:text-accent/30'
@@ -1128,10 +1132,10 @@ export default function CommunityNeedsAssessmentPage() {
                     {!r.accent && (
                       <span
                         aria-hidden
-                        className="hidden md:block absolute left-[15rem] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-background transition-transform duration-300 group-hover:scale-125"
+                        className="hidden md:block absolute left-[15rem] top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-background transition-soft group-hover:scale-125"
                       />
                     )}
-                    <div className="transition-transform duration-300 md:group-hover:translate-x-1">
+                    <div className="transition-soft md:group-hover:translate-x-1">
                       <h3 className="font-black leading-[1.1] tracking-[-0.02em] text-xl md:text-2xl">
                         {r.headline}
                       </h3>
