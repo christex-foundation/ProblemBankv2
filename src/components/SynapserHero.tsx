@@ -285,6 +285,8 @@ export default function SynapserHero({
     const mouse = { x: -9999, y: -9999, active: false };
     const drag = {
       body: null as Body | null,
+      pointerId: null as number | null,
+      target: null as HTMLElement | null,
       offX: 0,
       offY: 0,
       lastX: 0,
@@ -302,10 +304,12 @@ export default function SynapserHero({
     const onPointerMove = (e: PointerEvent) => {
       if (motionQuery.matches) return;
       const p = localPoint(e.clientX, e.clientY);
-      mouse.x = p.x;
-      mouse.y = p.y;
-      mouse.active = true;
-      if (drag.body) {
+      if (e.pointerType === "mouse") {
+        mouse.x = p.x;
+        mouse.y = p.y;
+        mouse.active = true;
+      }
+      if (drag.body && e.pointerId === drag.pointerId) {
         const now = performance.now();
         const dt = Math.max(1, now - drag.lastT);
         const nx = p.x - drag.offX;
@@ -327,7 +331,7 @@ export default function SynapserHero({
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (motionQuery.matches) return;
+      if (motionQuery.matches || drag.body) return;
       const target = e.target as HTMLElement | null;
       const idx = target ? wordRefs.current.indexOf(target as HTMLDivElement) : -1;
       if (idx < 0) return;
@@ -335,6 +339,8 @@ export default function SynapserHero({
       if (!body) return;
       const p = localPoint(e.clientX, e.clientY);
       drag.body = body;
+      drag.pointerId = e.pointerId;
+      drag.target = target;
       drag.offX = p.x - body.x;
       drag.offY = p.y - body.y;
       drag.lastX = body.x;
@@ -348,20 +354,26 @@ export default function SynapserHero({
       target?.setPointerCapture?.(e.pointerId);
     };
 
-    const onPointerUp = (e: PointerEvent) => {
-      if (!drag.body) return;
+    const onPointerEnd = (e: PointerEvent) => {
+      if (!drag.body || e.pointerId !== drag.pointerId) return;
       drag.body.grabbed = false;
-      drag.body.vx = drag.vx;
-      drag.body.vy = drag.vy;
-      const target = e.target as HTMLElement | null;
-      target?.releasePointerCapture?.(e.pointerId);
+      if (e.type === "pointerup") {
+        drag.body.vx = drag.vx;
+        drag.body.vy = drag.vy;
+      }
+      if (drag.target?.hasPointerCapture?.(e.pointerId)) {
+        drag.target.releasePointerCapture(e.pointerId);
+      }
       drag.body = null;
+      drag.pointerId = null;
+      drag.target = null;
     };
 
     container.addEventListener("pointermove", onPointerMove);
     container.addEventListener("pointerleave", onPointerLeave);
     container.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointerup", onPointerEnd);
+    window.addEventListener("pointercancel", onPointerEnd);
 
     const onResize = () => {
       measure();
@@ -654,7 +666,8 @@ export default function SynapserHero({
       motionQuery.removeEventListener("change", syncAnimation);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointerup", onPointerEnd);
+      window.removeEventListener("pointercancel", onPointerEnd);
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerleave", onPointerLeave);
       container.removeEventListener("pointerdown", onPointerDown);
@@ -689,7 +702,7 @@ export default function SynapserHero({
       <div
         ref={overlayRef}
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-full max-w-[1100px] px-6 md:px-10 pointer-events-none flex flex-col items-center motion-reduce:transition-none!"
-        style={{ opacity: 0, transition: "opacity 900ms ease-out" }}
+        style={{ opacity: 0, transition: "opacity 900ms var(--motion-ease-standard)" }}
       >
         {children}
       </div>
@@ -697,7 +710,7 @@ export default function SynapserHero({
       <div
         ref={captionRef}
         className="absolute bottom-8 left-0 right-0 z-20 text-center text-[10px] sm:text-xs uppercase tracking-[0.22em] text-muted pointer-events-none motion-reduce:transition-none!"
-        style={{ opacity: 0, transition: "opacity 900ms ease-out" }}
+        style={{ opacity: 0, transition: "opacity 900ms var(--motion-ease-standard)" }}
       >
         {caption}
       </div>
