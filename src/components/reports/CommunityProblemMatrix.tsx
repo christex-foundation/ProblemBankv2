@@ -316,7 +316,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                   setHoverId(null);
                   setSelected(null);
                 }}
-                className="flex items-center gap-1 text-accent hover:text-foreground transition-colors"
+                className="group inline-flex min-h-11 -my-2.5 items-center gap-1 cursor-pointer text-accent hover:text-foreground transition-soft active:scale-[0.97]"
               >
                 <svg
                   width="11"
@@ -327,6 +327,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  className="transition-soft group-hover:-translate-x-0.5"
                   aria-hidden
                 >
                   <path d="M15 18l-6-6 6-6" />
@@ -380,9 +381,9 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                     type="button"
                     disabled={!interactive}
                     onClick={drill}
-                    className={`flex h-full w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left transition-colors disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    className={`flex h-full w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left transition-soft disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       interactive
-                        ? "border-foreground/15 hover:border-accent/60 hover:bg-accent/[0.04] active:bg-accent/[0.08]"
+                        ? "cursor-pointer border-foreground/15 hover:border-accent/60 hover:bg-accent/[0.04] active:bg-accent/[0.08] active:scale-[0.98]"
                         : "border-foreground/10"
                     }`}
                   >
