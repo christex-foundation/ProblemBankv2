@@ -78,7 +78,7 @@ export default async function LandingPage() {
       <GetInformedBuildShip />
       </main>
 
-      <Footer />
+      <Footer tone="navy" />
     </div>
   );
 }

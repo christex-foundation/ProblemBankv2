@@ -3,7 +3,7 @@ import styles from './UpcomingPreview.module.css';
 export function UpcomingPreview({ reportId }: { reportId: string }) {
   if (reportId === 'ai-readiness-diagnostic') {
     return (
-      <figure className="flex w-[220px] max-w-full flex-col text-foreground/70">
+      <figure className="flex w-full max-w-[300px] flex-col text-foreground/70">
         <figcaption className="text-xs font-semibold tracking-[-0.01em]">
           The foundations of AI readiness
         </figcaption>
@@ -41,7 +41,7 @@ export function UpcomingPreview({ reportId }: { reportId: string }) {
 
   if (reportId === 'digital-identity') {
     return (
-      <figure className="flex w-[220px] max-w-full flex-col text-foreground/70">
+      <figure className="flex w-full max-w-[300px] flex-col text-foreground/70">
         <figcaption className="text-xs font-semibold tracking-[-0.01em]">
           Your details stay yours.
         </figcaption>

@@ -22,7 +22,7 @@ export function ReportSignup({ reportId, title }: { reportId: string; title: str
           if (!subscribed) setFeedback('');
           setOpen(true);
         }}
-        className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-accent cursor-pointer transition-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="group inline-flex min-h-11 -my-2.5 items-center gap-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.18em] text-accent cursor-pointer transition-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Notify me when published
         <svg
