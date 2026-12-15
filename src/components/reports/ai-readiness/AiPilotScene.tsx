@@ -15,7 +15,52 @@ const PILOT_STEPS: PilotStep[] = [
 ];
 
 const REVEAL_AT = [0.08, 0.20, 0.32, 0.48, 0.66] as const;
+const DRAW_END = 0.86;
 const READOUT_AT = 0.90;
+const NODE_COORDS = [[90, 360], [320, 250], [545, 180], [700, 430], [915, 280]] as const;
+const THREAD_PATH = 'M90 360 C210 360 230 250 320 250 S450 180 545 180 S650 430 700 430 S820 280 915 280';
+// Cumulative fractions of THREAD_PATH, rounded up so the thread leads each reveal.
+const NODE_DISTANCE = [0, .243, .464, .751, 1] as const;
+
+function threadProgress(progress: number, step: number) {
+  if (step === REVEAL_AT.length - 1) return 1;
+  const fraction = Math.max(0, (progress - REVEAL_AT[step]) / (REVEAL_AT[step + 1] - REVEAL_AT[step]));
+  return NODE_DISTANCE[step] + fraction * (NODE_DISTANCE[step + 1] - NODE_DISTANCE[step]);
+}
+
+function PilotThread({ progress, activeStep }: { progress: number; activeStep: number }) {
+  const gate = .25 + .75 * Math.min(1, Math.max(0, (progress - REVEAL_AT[3]) / .10));
+  const limit = Math.min(1, Math.max(0, (progress - .80) / (DRAW_END - .80)));
+  return (
+    <svg className={styles.sceneSvg} data-scene-thread aria-hidden="true" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet">
+      <path d={THREAD_PATH} className={styles.threadBase} />
+      <path d={THREAD_PATH} className={styles.threadProgress} data-thread-progress pathLength="1" strokeDasharray="1" strokeDashoffset={1 - threadProgress(progress, activeStep)} />
+      {NODE_COORDS.map(([x, y]) => <circle key={x} className={styles.threadAnchor} cx={x} cy={y} r="4" />)}
+      <g className={styles.threadArt} transform="translate(90 360)" opacity={progress >= REVEAL_AT[0] ? 1 : 0}>
+        <rect x="-32" y="-85" width="62" height="59" rx="2" />
+        <rect x="-39" y="-77" width="62" height="59" rx="2" />
+        <rect x="-46" y="-69" width="62" height="59" rx="2" />
+        <path d="M-34 -54h37m-37 11h37m-37 11h23" />
+      </g>
+      <g className={styles.threadArt} transform="translate(320 250)" opacity={progress >= REVEAL_AT[1] ? 1 : 0}>
+        <rect x="-29" y="20" width="58" height="58" rx="2" />
+        <path d="M-17 49h9l5-11 7 22 5-11h8M0 4v16" />
+      </g>
+      <g className={styles.threadArt} transform="translate(545 180)" opacity={progress >= REVEAL_AT[2] ? 1 : 0}>
+        <path d="M-12 20l-48 18m53-13l-42 38m49-35L-24 83M7 28L0 87m15-60l13 53" />
+        <path d="M-64 54h96" strokeDasharray="2 7" />
+      </g>
+      <g className={styles.threadArt} transform={`translate(700 430) scale(${gate} 1)`} opacity={progress >= REVEAL_AT[3] ? 1 : 0}>
+        <path d="M-20-42h-19v58h19m40-58h19v58H20M-16-29h32m-32 10H7" />
+      </g>
+      <g className={styles.threadEvidence} transform="translate(915 280)" opacity={limit}>
+        <path d="M17 0h43" strokeDasharray="4 6" />
+        <circle cx="68" r="8" />
+        <circle cx="68" cy="24" r="8" strokeDasharray="2 4" />
+      </g>
+    </svg>
+  );
+}
 
 function useStaticScene(): boolean {
   const [staticMode, setStaticMode] = useState(true);
@@ -36,14 +81,14 @@ function usePilotProgress(trackRef: RefObject<HTMLDivElement | null>, staticMode
     if (staticMode || !track) return;
 
     let frame = 0;
-    function schedule() {
+    const schedule = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const rect = track!.getBoundingClientRect();
+        const rect = track.getBoundingClientRect();
         setProgress(Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight))));
       });
-    }
+    };
 
     schedule();
     window.addEventListener('scroll', schedule, { passive: true });
@@ -75,6 +120,7 @@ export function AiPilotScene(): ReactElement {
           </div>
           <div className={styles.sceneCanvas}>
             <div className={styles.sceneDiagram}>
+              <PilotThread progress={progress} activeStep={activeStep} />
               <ol className={styles.sceneSteps} role="list" aria-label="EHA Clinics pilot sequence">
                 {PILOT_STEPS.map(({ index, title, detail, note }, i) => (
                   <li key={index} className={styles.sceneStep} data-scene-step data-node={i + 1} data-index={index} data-revealed={progress >= REVEAL_AT[i]}>
@@ -85,12 +131,13 @@ export function AiPilotScene(): ReactElement {
                 ))}
               </ol>
             </div>
-            <div className={styles.readout} data-scene-readout data-revealed={progress >= READOUT_AT}>
-              <p className={styles.calloutLabel}>WHAT LOCAL FIT REQUIRED</p>
-              <p>Human supervision<br />Contextual calibration<br />Local validation</p>
-            </div>
+            <p className={styles.illustrationNote}>Illustration shows the sequence, not a count of tests or patients.</p>
           </div>
           <p className={`${styles.figureNotes} ${styles.sceneSource}`}>Source: <cite>AI Readiness Diagnostic Sierra Leone</cite>, Box 8.1, pp. 66–67; McPeak et al. (2024), as cited there.</p>
+          <div className={styles.readout} data-scene-readout data-revealed={progress >= READOUT_AT}>
+            <p className={styles.calloutLabel}>WHAT LOCAL FIT REQUIRED</p>
+            <p>Human supervision<br />Contextual calibration<br />Local validation</p>
+          </div>
         </div>
       </div>
     </section>
