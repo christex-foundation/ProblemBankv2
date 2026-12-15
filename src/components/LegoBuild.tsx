@@ -64,8 +64,14 @@ export default function LegoBuild() {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) {
-      setReduced(true);
+    const syncReduced = () => setReduced(mq.matches);
+    syncReduced();
+    mq.addEventListener("change", syncReduced);
+    return () => mq.removeEventListener("change", syncReduced);
+  }, []);
+
+  useEffect(() => {
+    if (reduced) {
       setStage(ALL_THRESHOLDS.length);
       return;
     }
@@ -97,7 +103,7 @@ export default function LegoBuild() {
       window.removeEventListener("resize", schedule);
       if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [reduced]);
 
   const crossedMax = stage > 0 ? ALL_THRESHOLDS[stage - 1] : -1;
   const passed = (t: number) => reduced || t <= crossedMax;
@@ -186,7 +192,7 @@ function BrickStack({
   // brick gets studs (the ones below are covered).
   const topmostVisibleIdx = bricks.findIndex((b) => passed(b.threshold));
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col pt-3">
       {bricks.map((brick, i) => (
         <BrickEl
           key={brick.id}
@@ -227,29 +233,36 @@ function BrickEl({
         opacity: visible ? 1 : 0,
         transition: reduced
           ? "none"
-          : "transform 460ms cubic-bezier(.2,.85,.25,1.05), opacity 260ms",
+          : "transform 460ms cubic-bezier(.2,.85,.25,1.05), opacity 260ms cubic-bezier(0.23, 1, 0.32, 1)",
       }}
     >
-      {showStuds && (
-        <div
-          className="flex justify-around"
-          style={{ paddingLeft: 18, paddingRight: 18, marginBottom: -3 }}
-        >
-          {Array.from({ length: studCount }).map((_, i) => (
-            <div
-              key={i}
-              style={{
-                width: 14,
-                height: 14,
-                borderRadius: 999,
-                background: studBg,
-                boxShadow:
-                  "inset 0 -2px 0 rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.18)",
-              }}
-            />
-          ))}
-        </div>
-      )}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-0 right-0 bottom-full flex justify-around"
+        style={{
+          paddingLeft: 18,
+          paddingRight: 18,
+          marginBottom: -3,
+          opacity: showStuds ? 1 : 0,
+          transition: reduced
+            ? "none"
+            : "opacity 180ms cubic-bezier(0.23, 1, 0.32, 1)",
+        }}
+      >
+        {Array.from({ length: studCount }).map((_, i) => (
+          <div
+            key={i}
+            style={{
+              width: 14,
+              height: 14,
+              borderRadius: 999,
+              background: studBg,
+              boxShadow:
+                "inset 0 -2px 0 rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.18)",
+            }}
+          />
+        ))}
+      </div>
       <div
         className="font-semibold uppercase text-center relative"
         style={{
@@ -305,7 +318,7 @@ function ConvergeChutes({ visible, reduced }: { visible: boolean; reduced: boole
           markerEnd="url(#lego-arrow)"
           style={{
             opacity: visible ? 0.55 : 0,
-            transition: reduced ? "none" : "opacity 500ms",
+            transition: reduced ? "none" : "opacity 360ms cubic-bezier(0.23, 1, 0.32, 1)",
           }}
         />
         <path
@@ -317,7 +330,7 @@ function ConvergeChutes({ visible, reduced }: { visible: boolean; reduced: boole
           markerEnd="url(#lego-arrow)"
           style={{
             opacity: visible ? 0.55 : 0,
-            transition: reduced ? "none" : "opacity 500ms 80ms",
+            transition: reduced ? "none" : "opacity 360ms cubic-bezier(0.23, 1, 0.32, 1) 80ms",
           }}
         />
       </svg>
@@ -325,7 +338,7 @@ function ConvergeChutes({ visible, reduced }: { visible: boolean; reduced: boole
         className="md:hidden flex justify-center my-6"
         style={{
           opacity: visible ? 0.55 : 0,
-          transition: reduced ? "none" : "opacity 500ms",
+          transition: reduced ? "none" : "opacity 360ms cubic-bezier(0.23, 1, 0.32, 1)",
         }}
         aria-hidden
       >
