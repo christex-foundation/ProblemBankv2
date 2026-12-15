@@ -122,7 +122,7 @@ export function HeadlineRadialDials({
           <div
             key={item.key}
             role="listitem"
-            className="group flex flex-col items-center text-center transition-transform duration-300 ease-out hover:-translate-y-0.5"
+            className="flex flex-col items-center text-center"
           >
             <div className="relative w-[132px] h-[132px] md:w-[144px] md:h-[144px]">
               <svg
@@ -141,7 +141,6 @@ export function HeadlineRadialDials({
                     strokeOpacity={0.11}
                     strokeWidth={2.5}
                     strokeDasharray={item.dashedTrack ? '3.6 5.8' : undefined}
-                    className="transition-opacity duration-300 group-hover:opacity-90"
                   />
 
                   {/* Subtle 12 o'clock origin tick */}
