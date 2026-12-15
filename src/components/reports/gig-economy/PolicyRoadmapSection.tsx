@@ -123,7 +123,11 @@ export function PolicyRoadmapSection({
                 {/* Center / Left Spine Node */}
                 <div
                   className={`absolute left-[11px] md:left-1/2 md:-ml-3 top-1 h-6 w-6 rounded-full border-2 flex items-center justify-center font-mono text-[9.5px] font-bold tabular-nums ${nodeTone}`}
-                  style={{ transition: reduced ? 'none' : `all 320ms ${EASE}` }}
+                  style={{
+                    transition: reduced
+                      ? 'none'
+                      : `background-color 260ms ${EASE}, border-color 260ms ${EASE}, color 260ms ${EASE}`,
+                  }}
                 >
                   {phase.step}
                 </div>

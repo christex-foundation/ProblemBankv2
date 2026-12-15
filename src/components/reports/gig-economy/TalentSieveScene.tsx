@@ -593,7 +593,7 @@ export function TalentSieveScene({
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleSelectStep(idx)}
-                    className="cursor-pointer px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] border transition-all duration-200"
+                    className="cursor-pointer px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97]"
                     style={
                       active
                         ? {

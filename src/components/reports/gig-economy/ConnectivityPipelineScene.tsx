@@ -338,10 +338,10 @@ export function ConnectivityPipelineScene({
                       selectYear(idx);
                       setFocused(null);
                     }}
-                    className={`px-2.5 sm:px-3 py-1.5 min-h-[28px] font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-colors cursor-pointer ${
+                    className={`px-2.5 sm:px-3 py-1.5 min-h-[28px] font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-soft active:scale-[0.97] cursor-pointer ${
                       sel
                         ? 'bg-accent text-background font-semibold'
-                        : 'text-muted hover:text-foreground'
+                        : 'text-muted hover:text-foreground hover:bg-foreground/[0.04]'
                     }`}
                   >
                     {item.year}
@@ -425,7 +425,7 @@ export function ConnectivityPipelineScene({
                 fill={ln.color}
                 fillOpacity={inView ? (activeFlow ? 0.24 : 0.05) : 0}
                 className="cursor-pointer"
-                style={{ transition: `all 420ms ${EASE}` }}
+                style={{ transition: `fill-opacity 260ms ${EASE}` }}
                 onMouseEnter={() => setFocused(ln.id)}
                 onMouseLeave={() => setFocused(null)}
                 onClick={() => setFocused((prev) => (prev === ln.id ? null : ln.id))}
@@ -441,7 +441,7 @@ export function ConnectivityPipelineScene({
               inView ? (focused === null || focused === 'isps' || focused === 'fixed' ? 0.16 : 0.04) : 0
             }
             className="cursor-pointer"
-            style={{ transition: `all 420ms ${EASE}` }}
+            style={{ transition: `fill-opacity 260ms ${EASE}` }}
             onMouseEnter={() => setFocused('fixed')}
             onMouseLeave={() => setFocused(null)}
             onClick={() => setFocused((prev) => (prev === 'fixed' ? null : 'fixed'))}
@@ -460,7 +460,7 @@ export function ConnectivityPipelineScene({
               inView ? (focused === null || focused === 'isps' || focused === 'ftth' ? 0.3 : 0.06) : 0
             }
             className="cursor-pointer"
-            style={{ transition: `all 420ms ${EASE}` }}
+            style={{ transition: `fill-opacity 260ms ${EASE}` }}
             onMouseEnter={() => setFocused('ftth')}
             onMouseLeave={() => setFocused(null)}
             onClick={() => setFocused((prev) => (prev === 'ftth' ? null : 'ftth'))}
@@ -481,7 +481,7 @@ export function ConnectivityPipelineScene({
                   fill={mn.color}
                   fillOpacity={inView ? (activeFlow ? 0.24 : 0.05) : 0}
                   className="cursor-pointer"
-                  style={{ transition: `all 420ms ${EASE}` }}
+                  style={{ transition: `fill-opacity 260ms ${EASE}` }}
                   onMouseEnter={() => setFocused(mn.id)}
                   onMouseLeave={() => setFocused(null)}
                   onClick={() => setFocused((prev) => (prev === mn.id ? null : mn.id))}

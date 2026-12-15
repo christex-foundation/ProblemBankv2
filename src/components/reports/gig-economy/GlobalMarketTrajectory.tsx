@@ -480,10 +480,10 @@ export function GlobalMarketTrajectory({
                   role="tab"
                   aria-selected={isSel}
                   onClick={() => setActiveIdx(idx)}
-                  className={`px-2.5 py-1.5 min-h-[28px] font-mono text-[10px] tracking-[0.14em] tabular-nums transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1.5 min-h-[28px] font-mono text-[10px] tracking-[0.14em] tabular-nums transition-soft active:scale-[0.97] cursor-pointer ${
                     isSel
                       ? 'bg-accent text-background font-semibold'
-                      : 'text-muted hover:text-foreground'
+                      : 'text-muted hover:text-foreground hover:bg-foreground/[0.04]'
                   }`}
                 >
                   {item.year}
