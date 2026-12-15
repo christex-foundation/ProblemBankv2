@@ -139,7 +139,12 @@ export function SierraLeoneStudySection({
 
     if (camRafRef.current) cancelAnimationFrame(camRafRef.current);
 
-    const step = () => {
+    let lastTime = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+      const alpha = 1 - Math.exp(-7 * dt);
+
       const c = camRef.current;
       const t = targetCamRef.current;
       const dx = t.x - c.x;
@@ -159,10 +164,10 @@ export function SierraLeoneStudySection({
         return;
       }
 
-      c.x += dx * 0.11;
-      c.y += dy * 0.11;
-      c.w += dw * 0.11;
-      c.h += dh * 0.11;
+      c.x += dx * alpha;
+      c.y += dy * alpha;
+      c.w += dw * alpha;
+      c.h += dh * alpha;
       svg.setAttribute(
         'viewBox',
         `${c.x.toFixed(1)} ${c.y.toFixed(1)} ${c.w.toFixed(1)} ${c.h.toFixed(1)}`,
@@ -424,7 +429,7 @@ export function SierraLeoneStudySection({
                         stroke={isSelected ? '#16130E' : 'rgba(14,14,13,0.3)'}
                         strokeWidth={isSelected ? 1.05 : 0.65}
                         strokeLinejoin="round"
-                        className="cursor-pointer transition-[fill-opacity,stroke] duration-500"
+                        className="cursor-pointer transition-[fill-opacity,stroke] duration-200 ease-out motion-reduce:transition-none"
                         onClick={() => handleSelectRegion(dist.region)}
                       >
                         <title>{`${dist.name} District (${dist.region})`}</title>
@@ -448,7 +453,7 @@ export function SierraLeoneStudySection({
                         strokeOpacity={reached ? 0.55 : 0.12}
                         strokeWidth={reached ? 1.35 : 0.9}
                         strokeDasharray="3 4"
-                        className="pointer-events-none transition-opacity duration-500"
+                        className="pointer-events-none transition-[stroke-opacity] duration-250 ease-out motion-reduce:transition-none"
                       />
                     );
                   })}
@@ -463,7 +468,7 @@ export function SierraLeoneStudySection({
                           x={pl.x}
                           y={pl.y}
                           textAnchor="middle"
-                          className="font-mono transition-colors duration-300"
+                          className="font-mono transition-colors duration-200 motion-reduce:transition-none"
                           fontSize={isAct ? 9.5 : 8}
                           fontWeight={isAct ? 800 : 600}
                           letterSpacing="0.09em"
@@ -663,10 +668,11 @@ export function SierraLeoneStudySection({
                               : isHalf
                                 ? `linear-gradient(90deg, ${col} 50%, transparent 50%)`
                                 : 'transparent',
-                          transform: ratiosInView ? 'scale(1)' : 'scale(0.65)',
+                          transform: ratiosInView ? 'scale(1)' : 'scale(0.85)',
+                          opacity: ratiosInView ? 1 : 0.45,
                           transition: reduced
                             ? 'none'
-                            : `transform 360ms ${EASE} ${delay}ms, background 240ms ease ${delay}ms`,
+                            : `transform 300ms ${EASE} ${delay}ms, opacity 240ms ease ${delay}ms`,
                         }}
                       />
                     );
