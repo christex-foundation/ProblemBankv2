@@ -29,13 +29,13 @@ It works across **Claude Code, Codex, OpenCode, Cursor, GitHub Copilot, Gemini C
 ### Install
 
 ```bash
-npx skills add christex-foundation/ProblemBankv2
+npx skills add christex-foundation/problembank
 ```
 
 To make it available across all of your projects:
 
 ```bash
-npx skills add christex-foundation/ProblemBankv2 -g
+npx skills add christex-foundation/problembank -g
 ```
 
 If your agent does not use the Skills CLI, copy the [`skills/problem-bank/`](skills/problem-bank/) folder into your agent's skills directory (for example `.agents/skills/problem-bank/` or `.claude/skills/problem-bank/`).

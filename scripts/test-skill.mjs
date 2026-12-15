@@ -289,7 +289,7 @@ assert.doesNotMatch(offlineOut.stderr, /ECONNREFUSED|node:internal/, 'Plain offl
 const homeRes = await fetch(new URL('/', base));
 assert.equal(homeRes.status, 200, 'GET / status');
 const homeHtml = await homeRes.text();
-assert.match(homeHtml, /npx skills add christex-foundation\/ProblemBankv2/, 'Homepage includes skill install command');
+assert.match(homeHtml, /npx skills add christex-foundation\/problembank/, 'Homepage includes skill install command');
 assert.match(homeHtml, /href="\/llms\.txt"/, 'Homepage links to /llms.txt');
 assert.match(homeHtml, /href="\/api\/library"/, 'Homepage links to /api/library');
 
