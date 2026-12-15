@@ -1,6 +1,6 @@
 import { UPCOMING_REPORTS } from '@/data/upcomingReports';
 import { checkRateLimit, rateLimitHeaders } from '@/lib/rateLimit';
-import { getExpectedOrigin, readAirtableErrorType } from '@/lib/requestOrigin';
+import { isAllowedWriteOrigin, readAirtableErrorType } from '@/lib/requestOrigin';
 
 const RATE_LIMIT = { scope: 'report-subscriptions', limit: 10, windowMs: 10 * 60 * 1000 } as const;
 const rateLimited = 'Too many requests right now. Please wait a few minutes and try again.';
@@ -12,7 +12,7 @@ function error(message: string, status: number, headers?: HeadersInit) {
 }
 
 export async function POST(request: Request) {
-  if (request.headers.get('origin') !== getExpectedOrigin(request)) {
+  if (!isAllowedWriteOrigin(request)) {
     return error('Please sign up through this website.', 403);
   }
   const contentType = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
