@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AgentSkillSection } from "@/components/AgentSkillSection";
 import { Footer } from "@/components/Footer";
 import LegoBuild from "@/components/LegoBuild";
 import SynapserHero from "@/components/SynapserHero";
@@ -112,6 +113,8 @@ function GetInformedBuildShip() {
             Browse the library
           </ButtonLink>
         </Reveal>
+
+        <AgentSkillSection />
       </div>
     </section>
   );

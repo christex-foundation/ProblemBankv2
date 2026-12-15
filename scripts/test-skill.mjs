@@ -285,4 +285,12 @@ assert.equal(offlineOut.code, 1, 'CLI offline exits 1');
 assert.match(offlineOut.stderr, /Could not reach Problem Bank/);
 assert.doesNotMatch(offlineOut.stderr, /ECONNREFUSED|node:internal/, 'Plain offline message without raw stack dump');
 
-console.log('Agent skill API, llms.txt, write guards, and CLI checks passed.');
+// 7. Homepage surfaces the agent skill install snippet and discovery links.
+const homeRes = await fetch(new URL('/', base));
+assert.equal(homeRes.status, 200, 'GET / status');
+const homeHtml = await homeRes.text();
+assert.match(homeHtml, /npx skills add christex-foundation\/ProblemBankv2/, 'Homepage includes skill install command');
+assert.match(homeHtml, /href="\/llms\.txt"/, 'Homepage links to /llms.txt');
+assert.match(homeHtml, /href="\/api\/library"/, 'Homepage links to /api/library');
+
+console.log('Agent skill API, llms.txt, write guards, homepage, and CLI checks passed.');
