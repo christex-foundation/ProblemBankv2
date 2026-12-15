@@ -1,8 +1,5 @@
 /* ──────────────────────────────────────────────────────────────────────────
  * Project-specific Terms of Use and Privacy Policy for Problem Bank.
- * This copy reflects the current product behavior but has not been reviewed
- * by qualified legal counsel. It should be reviewed before public launch.
- * This is not legal advice.
  * ────────────────────────────────────────────────────────────────────────── */
 
 import type { Metadata } from 'next';
@@ -223,7 +220,7 @@ export default function TermsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       <article>
         {/* Hero */}
-        <Section pad="sm">
+        <Section pad="sm" className="!pb-8 md:!pb-10">
           <Container size="narrow">
             <Reveal>
               <Eyebrow tone="accent" className="mb-5">
@@ -247,15 +244,9 @@ export default function TermsPage() {
                 information you choose to share.
               </Lede>
             </Reveal>
-            <Reveal delay={260}>
-              <Body tone="muted" size="sm" className="mt-4">
-                This page is provided for general information and should be reviewed by
-                qualified legal counsel before public launch.
-              </Body>
-            </Reveal>
 
             {/* In-page anchor nav */}
-            <Reveal delay={320}>
+            <Reveal delay={260}>
               <nav
                 aria-label="On this page"
                 className="mt-10 flex flex-wrap gap-x-8 gap-y-2"
@@ -275,7 +266,7 @@ export default function TermsPage() {
         </Section>
 
         {/* Body */}
-        <Section pad="md" className="pt-0">
+        <Section pad="md" className="!pt-0">
           <Container size="narrow">
             {SECTIONS.map((part, partIndex) => (
               <section key={part.id} id={part.id} className="scroll-mt-28">
