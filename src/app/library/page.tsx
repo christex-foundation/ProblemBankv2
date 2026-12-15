@@ -274,39 +274,47 @@ export default async function LibraryIndexPage({
             >
               {upcomingReports.map((report) => (
                 <li key={report.id} className="border-b border-foreground/15 bg-background">
-                  <article className="grid items-center gap-6 p-7 text-foreground/65 sm:grid-cols-[minmax(0,1fr)_220px] sm:gap-8 md:px-10 md:py-8">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <h2 className="text-2xl font-black leading-[1.1] tracking-[-0.025em] text-foreground/80 md:text-[28px]">
+                  <article className="h-full flex flex-col text-foreground/75">
+                    <div className="flex flex-1 flex-col md:flex-row">
+                      <div className="flex flex-1 flex-col p-7 md:p-10">
+                        <div className="mb-5 flex items-center gap-3">
+                          <span className="inline-flex items-center bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] leading-tight text-background">
+                            Upcoming
+                          </span>
+                        </div>
+                        <h2 className="font-black tracking-[-0.025em] text-3xl md:text-4xl leading-[1.05] text-foreground/85">
                           {report.title}
                         </h2>
-                        <span className="border border-foreground/25 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.14em]">
-                          Upcoming
-                        </span>
+                        <div className="mt-6">
+                          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
+                            Summary:
+                          </p>
+                          <p className="font-serif text-base md:text-[17px] leading-[1.55] text-foreground/70">
+                            {report.summary}
+                          </p>
+                        </div>
+                        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.22em]">
+                          <span
+                            title={report.sector}
+                            className="min-w-0 truncate border border-foreground/25 px-3 py-1 text-foreground/75"
+                          >
+                            {report.sector}
+                          </span>
+                          <span aria-hidden className="text-foreground/20">·</span>
+                          <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-muted'}>
+                            {URGENCY_LABELS[report.urgency]}
+                          </span>
+                          <span className="ml-auto text-muted">
+                            {report.source}
+                          </span>
+                        </div>
                       </div>
-                      <div className="mt-5">
-                        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
-                          Summary:
-                        </p>
-                        <p className="max-w-[65ch] font-serif text-base leading-[1.5]">
-                          {report.summary}
-                        </p>
+                      <div className="md:w-1/2 md:flex-shrink-0 p-7 md:p-10 md:border-l border-foreground/12 flex flex-col justify-center items-center">
+                        <UpcomingPreview reportId={report.id} />
                       </div>
-                      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
-                        <span className="border border-foreground/25 px-2 py-1">
-                          {report.sector}
-                        </span>
-                        <span aria-hidden className="text-foreground/20">·</span>
-                        <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-muted'}>
-                          {URGENCY_LABELS[report.urgency]}
-                        </span>
-                        <span aria-hidden className="text-foreground/20">·</span>
-                        <span>Christex research</span>
-                      </div>
-                      <ReportSignup reportId={report.id} title={report.title} />
                     </div>
-                    <div className="justify-self-center sm:justify-self-end">
-                      <UpcomingPreview reportId={report.id} />
+                    <div className="px-7 md:px-10 pb-7 md:pb-10">
+                      <ReportSignup reportId={report.id} title={report.title} />
                     </div>
                   </article>
                 </li>
@@ -522,7 +530,7 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
       {/* Right column — compact preview figure for reports that carry one, kept
          a sibling of the link so interactions stay independent of navigation. */}
       {bubbles && (
-        <div className="md:w-1/2 md:flex-shrink-0 p-5 md:p-6">
+        <div className="md:w-1/2 md:flex-shrink-0 p-5 md:p-6 md:border-l border-foreground/12 flex flex-col justify-center">
           <CommunityProblemMatrix
             bare
             sizeScale={1.4}

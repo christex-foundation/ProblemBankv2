@@ -6,6 +6,7 @@ interface UpcomingReport {
   summary: string;
   sector: Sector;
   urgency: UrgencyKey;
+  source: string;
 }
 
 export const UPCOMING_REPORTS: UpcomingReport[] = [
@@ -16,6 +17,7 @@ export const UPCOMING_REPORTS: UpcomingReport[] = [
       'Where Sierra Leone stands on AI adoption and what needs to change to put it to work.',
     sector: 'Infrastructure',
     urgency: 'critical',
+    source: 'World Bank',
   },
   {
     id: 'digital-identity',
@@ -24,5 +26,6 @@ export const UPCOMING_REPORTS: UpcomingReport[] = [
       'How people in Sierra Leone could prove who they are online and choose what personal information they share.',
     sector: 'Infrastructure',
     urgency: 'critical',
+    source: 'World Bank',
   },
 ];
