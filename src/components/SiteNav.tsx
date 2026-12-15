@@ -25,7 +25,7 @@ export async function SiteNav({
 
   return (
     <header
-      className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm`}
+      className={`${wrapperByVariant[variant]} z-30 border-b border-foreground/10 backdrop-blur-sm pt-[env(safe-area-inset-top)]`}
     >
       <nav
         aria-label="Primary"

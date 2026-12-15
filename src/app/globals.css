@@ -101,9 +101,38 @@ body {
 
 /* Always reserve room for the vertical scrollbar so navigating between a
  * scrollable page and a non-scrollable one doesn't shift horizontal layout
- * by ~15px ("the shake"). */
+ * by ~15px ("the shake"). Kill browser tap flash and landscape font inflation
+ * on mobile so custom :active press states carry touch feedback cleanly. */
 html {
   overflow-y: scroll;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Remove 300ms double-tap delay on interactive elements and prevent long-press
+ * text selection on controls while keeping body copy and links selectable. */
+button,
+a,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+summary,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent iOS Safari auto-zoom when focusing coarse-pointer form fields. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 body {

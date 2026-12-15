@@ -42,7 +42,7 @@ const PROBLEM_LABELS = [
 
 export default async function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-dvh flex flex-col bg-background text-foreground">
       <SiteNav variant="overlay" />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">

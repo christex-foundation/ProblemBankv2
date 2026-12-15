@@ -78,7 +78,7 @@ const AFRICAN_SECTOR_MODES = [
 export default function GigEconomyFeasibilityPage() {
   return (
     <div
-      className="relative min-h-screen flex flex-col bg-background text-foreground"
+      className="relative min-h-dvh flex flex-col bg-background text-foreground"
       style={gigTheme}
     >
       <SiteNav active="library" />

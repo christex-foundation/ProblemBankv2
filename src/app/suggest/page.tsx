@@ -19,7 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function SuggestTopicPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-dvh flex flex-col bg-background text-foreground">
       <SiteNav active="suggest" />
       <main id="main-content" tabIndex={-1} className="flex-1 px-6 md:px-10 py-10 md:py-16 focus:outline-none">
         <Container>

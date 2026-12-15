@@ -99,7 +99,7 @@ export default async function LibraryIndexPage({
   const totalSectors = new Set(publishedEntries.map((e) => e.sector)).size;
 
   return (
-    <div className="relative bg-background text-foreground min-h-screen flex flex-col">
+    <div className="relative bg-background text-foreground min-h-dvh flex flex-col">
       <SiteNav active="library" />
 
       <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
@@ -152,7 +152,7 @@ export default async function LibraryIndexPage({
           {/* Filter — sticky on scroll so it stays reachable while browsing
              the shelf below; pinned just under the slim top nav. At 1024px
              and below the dropdowns collapse behind a "Filters" toggle. */}
-          <div className="sticky top-[56px] max-[360px]:top-[80px] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
+          <div className="sticky top-[calc(56px+env(safe-area-inset-top,0px))] max-[360px]:top-[calc(80px+env(safe-area-inset-top,0px))] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
           <CollapsibleFilters
             activeCount={
               [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
