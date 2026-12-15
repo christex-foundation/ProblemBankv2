@@ -1,0 +1,17 @@
+{
+  "scope": "AI readiness report only",
+  "source": "../AiReadiness.module.css",
+  "colors": {
+    "canvas": "var(--background)",
+    "ink": "#173e35",
+    "secondary": "#52665e",
+    "line": "#d9e2d7",
+    "green": "#eaf0e3",
+    "lime": "#d5eb8b",
+    "blue": "#345fcd",
+    "blue-pale": "#edf1fc"
+  },
+  "focus": { "width": "3px", "color": "#345fcd", "offset": "5px" },
+  "motion": { "dataRoutes": "dataFlow 28s linear infinite", "reducedMotion": "none" },
+  "constraints": ["Preserve shared site navigation and background", "No PDF download links", "Desktop review scope"]
+}
