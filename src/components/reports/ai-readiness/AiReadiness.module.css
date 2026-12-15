@@ -207,13 +207,6 @@
 .comparisons > div { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: 12px 32px; padding-block: 20px; border-top: 1px solid var(--report-line); }
 .comparisons dt { font-size: 18px; font-weight: 750; }
 .comparisons dd { max-width: 75ch; color: var(--secondary); }
-.pilot { background: var(--shelf); padding: clamp(20px, 4vw, 48px); margin-bottom: 32px; }
-.report .pilot h3 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 900; margin-bottom: 16px; }
-.pilot > p { max-width: 75ch; }
-.pilotFlow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: decimal inside; margin-block: 28px 20px; }
-.pilotFlow li { border-top: 2px solid var(--accent); padding-top: 12px; }
-.pilotFlow li::marker { color: var(--accent); font-weight: 750; }
-.pilotFlow p { color: var(--secondary); font-size: 15px; margin-top: 6px; }
 .roadmapPlan { border-top: 1px solid var(--report-line); }
 .roadmapKey { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 3fr); gap: clamp(16px, 2.5vw, 32px); align-items: start; padding: 18px 0; border-bottom: 1px solid var(--report-line); }
 .roadmapKeyLabel { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--secondary); padding-top: 4px; }
@@ -296,8 +289,8 @@
 .threadArt { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .threadArt rect { fill: var(--canvas); }
 .threadEvidence { stroke: var(--secondary); stroke-width: 2; }
-.sceneSteps { list-style: none; padding: 0; margin: 28px 0 0; }
-.sceneStep { position: relative; padding: 0 0 24px 48px; border-inline-start: 1px solid var(--report-line); }
+.sceneSteps { list-style: none; padding: 0; margin: 28px 0 0 17px; }
+.sceneStep { position: relative; padding: 0 0 24px 33px; border-inline-start: 1px solid var(--report-line); }
 .sceneStep:last-child { padding-bottom: 0; border-color: transparent; }
 .sceneStep::before {
   content: attr(data-index) / '';
@@ -324,6 +317,11 @@
 @media (width < 1024px) or (height < 720px) {
   .sceneSteps { max-width: 68ch; }
   .sceneLede { font-size: 19px; }
+}
+
+@media (width < 768px) {
+  .section[id='practice'] { margin-inline: -16px; padding-block: 56px; }
+  .section[id='practice'] > .sectionIntro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
 }
 
 @media screen and (min-width: 1024px) and (min-height: 720px) {
@@ -373,7 +371,8 @@
   .readout { grid-column: 2; margin-top: 12px; text-align: right; }
 }
 
-@media screen and (min-width: 1024px) and (720px <= height < 820px) {
+@media screen and (1024px <= width < 1160px) and (min-height: 720px),
+       screen and (min-width: 1024px) and (720px <= height < 860px) {
   .sceneCanvas { grid-row: 1 / span 3; }
   .readout { grid-column: 1; margin-top: 16px; text-align: left; }
   .sceneStep { font-size: .8125rem; }
@@ -413,19 +412,6 @@
 @media print {
   .caseCard, .budgetPhase { break-inside: avoid; }
 }
-
-.pilotSweep { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px; margin-bottom: 40px; }
-.pilotSweep .pilot { margin-bottom: 0; }
-.pilotSweep .pilot h3 { margin-top: 10px; }
-.pilotNotes { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; }
-.pilotNotes > div { border-left: 2px solid var(--accent); padding-left: 24px; }
-.pilotNotes h3 { margin-top: 10px; font-size: 1.4rem; }
-.pilotNotes p { margin-top: 8px; color: var(--secondary); font-size: 15px; line-height: 1.55; }
-.costStrip { border-block: 1px solid var(--report-line); padding-block: 28px; }
-.costStripTitle { display: block; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 750; }
-.costStrip ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0; padding: 0; }
-.costStrip li { border: 1px solid var(--report-line); background: var(--paper); padding: 6px 12px; font-size: 13px; }
-.costStrip p { max-width: 85ch; color: var(--secondary); font-size: 15px; line-height: 1.6; }
 
 /* Context section: report-grounded visual treatment */
 .contextBody { display: grid; gap: 28px; min-width: 0; }
