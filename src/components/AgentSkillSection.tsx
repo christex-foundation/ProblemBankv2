@@ -111,7 +111,11 @@ export function AgentSkillSection() {
                     ? "Copied install command"
                     : "Copy agent skill install command"
                 }
-                className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 border border-on-dark/25 text-[11px] uppercase tracking-[0.2em] font-semibold text-on-dark hover:bg-brass hover:border-brass hover:text-foreground transition-soft cursor-pointer"
+                className={`shrink-0 inline-flex items-center justify-center min-h-[44px] min-w-[88px] px-4 py-2.5 border text-[11px] uppercase tracking-[0.2em] font-semibold transition-soft active:scale-[0.97] cursor-pointer ${
+                  copied
+                    ? "bg-brass border-brass text-foreground"
+                    : "border-on-dark/25 text-on-dark hover:bg-brass hover:border-brass hover:text-foreground"
+                }`}
               >
                 {copied ? "Copied" : "Copy"}
               </button>

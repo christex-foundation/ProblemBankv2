@@ -19,7 +19,7 @@ export async function SiteNav({
   active = null,
   variant = 'sticky',
 }: { active?: ActiveKey; variant?: Variant } = {}) {
-  const linkBase = 'transition-soft';
+  const linkBase = 'inline-flex items-center py-2.5 -my-2.5 transition-soft';
   const inactive = 'text-foreground/70 hover:text-foreground';
   const activeCls = 'text-foreground font-semibold';
 

@@ -62,7 +62,7 @@ export function Footer() {
 
         <nav
           aria-label="Social"
-          className="flex items-center gap-1 -mx-2.5 md:mx-0"
+          className="flex flex-wrap items-center gap-0.5 -mx-2.5 md:mx-0"
         >
           {SOCIAL_LINKS.map(({ name, href, Icon }) => (
             <a
@@ -71,7 +71,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={name}
-              className="inline-flex items-center justify-center p-2.5 text-on-dark/70 hover:text-on-dark transition-soft"
+              className="inline-flex items-center justify-center min-w-11 min-h-11 text-on-dark/70 hover:text-on-dark hover:bg-on-dark/[0.08] active:scale-[0.95] transition-soft"
             >
               <Icon size={18} aria-hidden />
             </a>

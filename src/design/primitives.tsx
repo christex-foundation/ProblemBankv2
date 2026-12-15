@@ -122,7 +122,7 @@ type ButtonVariant =
 type ButtonSize = "sm" | "md" | "lg";
 
 const BUTTON_BASE =
-  "inline-flex items-center justify-center uppercase tracking-[0.22em] font-semibold transition-soft";
+  "inline-flex items-center justify-center uppercase tracking-[0.22em] font-semibold cursor-pointer transition-soft active:scale-[0.97] disabled:active:scale-100";
 
 const BUTTON_SIZE: Record<ButtonSize, string> = {
   sm: "px-3 py-2 text-[11px]",
