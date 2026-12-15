@@ -226,22 +226,6 @@ export function TalentSieveScene({
     let raf = 0;
     let hidden = document.hidden;
 
-    const io =
-      typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver(
-            (entries) => {
-              stateRef.current.inView = entries.some((e) => e.isIntersecting);
-            },
-            { rootMargin: '140px' },
-          )
-        : null;
-    io?.observe(canvas);
-
-    const onVis = () => {
-      hidden = document.hidden;
-    };
-    document.addEventListener('visibilitychange', onVis);
-
     const drawFrame = (advancePhysics: boolean) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth;
@@ -497,24 +481,49 @@ export function TalentSieveScene({
       }
     };
 
-    if (reduced) {
-      drawFrame(false);
-      return () => {
-        io?.disconnect();
-        document.removeEventListener('visibilitychange', onVis);
-      };
-    }
-
     const loop = () => {
-      if (stateRef.current.inView && !hidden) {
-        drawFrame(true);
-      }
+      raf = 0;
+      if (!stateRef.current.inView || hidden) return;
+      drawFrame(true);
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+
+    const syncLoop = () => {
+      if (reduced) return;
+      if (stateRef.current.inView && !hidden) {
+        if (!raf) raf = requestAnimationFrame(loop);
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              stateRef.current.inView = entries.some((e) => e.isIntersecting);
+              syncLoop();
+            },
+            { rootMargin: '140px' },
+          )
+        : null;
+    io?.observe(canvas);
+
+    const onVis = () => {
+      hidden = document.hidden;
+      syncLoop();
+    };
+    document.addEventListener('visibilitychange', onVis);
+
+    if (reduced) {
+      drawFrame(false);
+    } else {
+      syncLoop();
+    }
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
       io?.disconnect();
       document.removeEventListener('visibilitychange', onVis);
     };
@@ -551,31 +560,33 @@ export function TalentSieveScene({
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Narrative spotlight */}
           <div className="lg:col-span-5">
-            <div
-              className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors duration-300"
-              style={{ color: isSignal ? SIGNAL : EMERALD }}
-            >
-              {current.eyebrow}
+            <div key={current.id} className="panel-swap">
+              <div
+                className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors duration-200"
+                style={{ color: isSignal ? SIGNAL : EMERALD }}
+              >
+                {current.eyebrow}
+              </div>
+
+              <div
+                className="mt-4 num font-black tracking-[-0.045em] leading-[0.88] text-[clamp(3.6rem,7.2vw,6.2rem)] transition-colors duration-200"
+                style={{ color: isSignal ? SIGNAL : EMERALD }}
+              >
+                {current.display}
+              </div>
+
+              <h2 className="mt-6 font-black tracking-[-0.03em] leading-[1.06] text-[clamp(1.65rem,3vw,2.45rem)] text-foreground">
+                {current.headline}
+              </h2>
+
+              <p className="mt-5 font-serif text-lg md:text-[20px] leading-[1.58] text-foreground/75 max-w-[44ch]">
+                {current.body}
+              </p>
+
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                {current.source}
+              </p>
             </div>
-
-            <div
-              className="mt-4 num font-black tracking-[-0.045em] leading-[0.88] text-[clamp(3.6rem,7.2vw,6.2rem)] transition-colors duration-300"
-              style={{ color: isSignal ? SIGNAL : EMERALD }}
-            >
-              {current.display}
-            </div>
-
-            <h2 className="mt-6 font-black tracking-[-0.03em] leading-[1.06] text-[clamp(1.65rem,3vw,2.45rem)] text-foreground">
-              {current.headline}
-            </h2>
-
-            <p className="mt-5 font-serif text-lg md:text-[20px] leading-[1.58] text-foreground/75 max-w-[44ch]">
-              {current.body}
-            </p>
-
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              {current.source}
-            </p>
 
             {/* Interactive step switcher */}
             <div

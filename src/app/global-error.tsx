@@ -15,7 +15,15 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body style={{ fontFamily: 'system-ui, sans-serif', padding: '4rem 1rem', textAlign: 'center' }}>
+      <body
+        style={{
+          background: '#F4EDE0',
+          color: '#16130E',
+          fontFamily: 'system-ui, sans-serif',
+          padding: '4rem 1rem',
+          textAlign: 'center',
+        }}
+      >
         <h1 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>
           Something went wrong
         </h1>
@@ -29,8 +37,8 @@ export default function GlobalError({
             background: '#16130E',
             color: '#F4EDE0',
             border: 0,
-            padding: '0.5rem 1rem',
-            borderRadius: '0.375rem',
+            padding: '0.625rem 1.25rem',
+            cursor: 'pointer',
           }}
         >
           Try again
