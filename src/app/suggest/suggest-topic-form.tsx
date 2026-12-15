@@ -71,10 +71,9 @@ export function SuggestTopicForm() {
           <label htmlFor="website">Leave this field empty</label>
           <input id="website" name="website" autoComplete="off" tabIndex={-1} />
         </div>
-        <div className="flex items-baseline justify-between gap-4 border-b border-foreground/15 pb-5">
-          <h2 className="text-xl font-medium tracking-tight">Suggest a topic</h2>
-          <p className="text-xs text-muted">Only the topic is required</p>
-        </div>
+        <p className="border-b border-foreground/15 pb-4 text-xs text-muted">
+          Only the topic is required.
+        </p>
 
         <div className="mt-6">
           <label htmlFor="topic" className="text-sm font-medium">Topic or question <span className="text-accent" aria-hidden>*</span></label>
