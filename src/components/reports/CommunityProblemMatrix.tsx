@@ -450,34 +450,38 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                     transformOrigin: "0 0",
                     transition: reduced
                       ? "none"
-                      : "transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease",
+                      : "transform 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease",
                     opacity: isOtherHovered ? 0.3 : 1,
                   }}
                 >
-                  {isHovered && (
-                    <>
-                      <circle
-                        cx={0}
-                        cy={0}
-                        r={b.r + 14}
-                        fill="none"
-                        stroke={HOVER_COLOR}
-                        strokeOpacity={0.16}
-                        strokeWidth={14}
-                        className="pointer-events-none"
-                      />
-                      <circle
-                        cx={0}
-                        cy={0}
-                        r={b.r + 5}
-                        fill="none"
-                        stroke={HOVER_COLOR}
-                        strokeOpacity={0.45}
-                        strokeWidth={4}
-                        className="pointer-events-none"
-                      />
-                    </>
-                  )}
+                  <g
+                    className="pointer-events-none"
+                    style={{
+                      opacity: isHovered ? 1 : 0,
+                      transition: reduced
+                        ? "none"
+                        : "opacity 180ms cubic-bezier(0.23, 1, 0.32, 1)",
+                    }}
+                  >
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={b.r + 14}
+                      fill="none"
+                      stroke={HOVER_COLOR}
+                      strokeOpacity={0.16}
+                      strokeWidth={14}
+                    />
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={b.r + 5}
+                      fill="none"
+                      stroke={HOVER_COLOR}
+                      strokeOpacity={0.45}
+                      strokeWidth={4}
+                    />
+                  </g>
                   {/* Concentric dotted rings */}
                   {[0.85, 0.7, 0.55, 0.4].map((scale, ringI) => (
                     <circle
@@ -490,7 +494,9 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                       strokeOpacity={isHovered ? 0.32 : 0.12}
                       strokeWidth={0.5}
                       strokeDasharray="2 4"
-                      style={{ transition: "stroke-opacity 240ms ease" }}
+                      style={{
+                        transition: reduced ? "none" : "stroke-opacity 180ms ease",
+                      }}
                     />
                   ))}
                   {/* Prevalence arc */}
@@ -510,10 +516,14 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                     stroke={isHovered ? HOVER_COLOR : "currentColor"}
                     strokeOpacity={isHovered ? 0.95 : 0.22}
                     strokeWidth={isHovered ? 1.8 : 0.8}
-                    onMouseEnter={() => setHoverId(b.id)}
-                    onMouseLeave={() =>
-                      setHoverId((cur) => (cur === b.id ? null : cur))
-                    }
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setHoverId(b.id);
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === "mouse") {
+                        setHoverId((cur) => (cur === b.id ? null : cur));
+                      }
+                    }}
                     onFocus={() => setHoverId(b.id)}
                     onBlur={() =>
                       setHoverId((cur) => (cur === b.id ? null : cur))
@@ -554,8 +564,9 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                     className="focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     style={{
                       cursor: bare || isDetail ? "default" : "pointer",
-                      transition:
-                        "stroke-opacity 240ms ease, fill 240ms ease, stroke-width 240ms ease",
+                      transition: reduced
+                        ? "none"
+                        : "stroke-opacity 180ms ease, fill 180ms ease, stroke-width 180ms ease",
                     }}
                   />
                   {/* Label */}
@@ -575,7 +586,7 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
                         className="uppercase pointer-events-none"
                         style={{
                           letterSpacing: "0.1em",
-                          transition: "fill-opacity 240ms ease",
+                          transition: reduced ? "none" : "fill-opacity 180ms ease",
                         }}
                       >
                         {lines.map((ln, li) => (
