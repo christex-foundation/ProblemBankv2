@@ -2,7 +2,7 @@
 
 **Problem Bank** is an open research library of real-world problems in Sierra Leone, built and maintained by **Christex Foundation**.
 
-Live site: **[problem-bankv2.vercel.app](https://problem-bankv2.vercel.app)**
+Live site: **[Problem Bank](https://research.christex.foundation/)**
 
 ---
 
@@ -14,9 +14,9 @@ Problem Bank gathers grounded, evidence-backed research in one public place so b
 
 ## What You Can Do on Problem Bank
 
-- **[Explore the Library](https://problem-bankv2.vercel.app/library)** — Read deep, visual research reports grounded in fieldwork and national studies, including *Community Survey 2026* (609 residents and students across Freetown) and the *Gig Economy Feasibility Report* (MoCTI / SLDTP). Every report lays out the findings, numbers, methodology, and caveats clearly.
+- **[Explore the Library](https://research.christex.foundation/library)** — Read deep, visual research reports grounded in fieldwork and national studies, including *Community Survey 2026* (609 residents and students across Freetown) and the *Gig Economy Feasibility Report* (MoCTI / SLDTP). Every report lays out the findings, numbers, methodology, and caveats clearly.
 - **Follow Upcoming Research** — See which reports are currently in preparation (including the *AI Readiness Diagnostic* and *Digital Identity*) and leave your email to be notified the moment a report goes live.
-- **[Suggest a Topic](https://problem-bankv2.vercel.app/suggest)** — Point our research team toward an under-documented problem or sector in Sierra Leone that deserves closer study.
+- **[Suggest a Topic](https://research.christex.foundation/suggest)** — Point our research team toward an under-documented problem or sector in Sierra Leone that deserves closer study.
 
 ---
 
@@ -67,8 +67,8 @@ Agents and tools with web access can also read Problem Bank directly without ins
 
 ## Community & Links
 
-- **Website:** [problem-bankv2.vercel.app](https://problem-bankv2.vercel.app)
-- **Terms & Privacy:** [problem-bankv2.vercel.app/terms](https://problem-bankv2.vercel.app/terms)
+- **Website:** [Problem Bank](https://research.christex.foundation/)
+- **Terms & Privacy:** [Problem Bank Terms](https://research.christex.foundation/terms)
 - **Community:** [Discord](https://discord.gg/NbfwJRMcz) · [WhatsApp](https://chat.whatsapp.com/D2rH0mP8hHV085CWH4rsFC) · [X](https://x.com/ChristexFndn) · [LinkedIn](https://www.linkedin.com/company/christex-foundation/)
 
 For contributors and maintainers looking for technical setup, API documentation, or deployment instructions, see [`docs/deployment.md`](docs/deployment.md) and [`docs/endpoints/index.md`](docs/endpoints/index.md).
