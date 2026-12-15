@@ -91,6 +91,7 @@ export function GlobalMarketTrajectory({
   const [reduced, setReduced] = useState(false);
   const [activeIdx, setActiveIdx] = useState(series.length - 1);
   const [scrubbing, setScrubbing] = useState(false);
+  const [instantMove, setInstantMove] = useState(false);
 
   useEffect(() => {
     if (typeof matchMedia === 'undefined') return;
@@ -163,14 +164,20 @@ export function GlobalMarketTrajectory({
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
       e.preventDefault();
+      setInstantMove(true);
       setActiveIdx((prev) => Math.min(series.length - 1, prev + 1));
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
       e.preventDefault();
+      setInstantMove(true);
       setActiveIdx((prev) => Math.max(0, prev - 1));
     }
   };
 
   const showAnim = inView || reduced;
+  const scrubTransition =
+    reduced || instantMove
+      ? 'none'
+      : 'transform 160ms cubic-bezier(0.23, 1, 0.32, 1)';
 
   return (
     <div ref={wrapRef}>
@@ -244,15 +251,28 @@ export function GlobalMarketTrajectory({
           className="w-full h-auto block cursor-ew-resize touch-pan-y"
           onPointerDown={(e) => {
             setScrubbing(true);
+            setInstantMove(true);
+            e.currentTarget.setPointerCapture?.(e.pointerId);
             updateFromClientX(e.clientX);
           }}
           onPointerMove={(e) => {
             if (scrubbing || e.pointerType === 'mouse') {
+              setInstantMove(true);
               updateFromClientX(e.clientX);
             }
           }}
-          onPointerUp={() => setScrubbing(false)}
-          onPointerLeave={() => setScrubbing(false)}
+          onPointerUp={(e) => {
+            setScrubbing(false);
+            if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+          }}
+          onPointerCancel={(e) => {
+            setScrubbing(false);
+            if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+          }}
         >
           <defs>
             <linearGradient id="gig-market-fill" x1="0" y1="0" x2="0" y2="1">
@@ -316,7 +336,8 @@ export function GlobalMarketTrajectory({
                 fill={EMERALD}
                 fillOpacity={isSel ? 0.14 : 0.035}
                 style={{
-                  transition: reduced ? 'none' : `fill-opacity 240ms ${EASE}`,
+                  transition:
+                    reduced || instantMove ? 'none' : `fill-opacity 180ms ${EASE}`,
                 }}
               />
             );
@@ -387,15 +408,35 @@ export function GlobalMarketTrajectory({
           </g>
 
           {/* Active vertical hairline scrubber */}
-          <line
-            x1={active.x}
-            y1={PAD_T - 8}
-            x2={active.x}
-            y2={baseY}
-            stroke={EMERALD}
-            strokeWidth={1.2}
-            strokeDasharray="3 3"
-            strokeOpacity={0.7}
+          <g
+            style={{
+              transform: `translateX(${active.x}px)`,
+              transition: scrubTransition,
+            }}
+          >
+            <line
+              x1={0}
+              y1={PAD_T - 8}
+              x2={0}
+              y2={baseY}
+              stroke={EMERALD}
+              strokeWidth={1.2}
+              strokeDasharray="3 3"
+              strokeOpacity={0.7}
+            />
+          </g>
+
+          {/* Active halo ring */}
+          <circle
+            cx={0}
+            cy={0}
+            r={11}
+            fill={EMERALD}
+            fillOpacity={0.14}
+            style={{
+              transform: `translate(${active.x}px, ${active.y}px)`,
+              transition: scrubTransition,
+            }}
           />
 
           {/* Data nodes */}
@@ -403,15 +444,6 @@ export function GlobalMarketTrajectory({
             const isSel = idx === activeIdx;
             return (
               <g key={`pt-${p.year}`}>
-                {isSel && (
-                  <circle
-                    cx={p.x}
-                    cy={p.y}
-                    r={11}
-                    fill={EMERALD}
-                    fillOpacity={0.14}
-                  />
-                )}
                 <circle
                   cx={p.x}
                   cy={p.y}
@@ -439,7 +471,10 @@ export function GlobalMarketTrajectory({
 
           {/* Direct value pill floating cleanly near active point */}
           <g
-            transform={`translate(${Math.min(W - PAD_R - 72, Math.max(PAD_L + 44, active.x))}, ${Math.max(18, active.y - 18)})`}
+            style={{
+              transform: `translate(${Math.min(W - PAD_R - 72, Math.max(PAD_L + 44, active.x))}px, ${Math.max(18, active.y - 18)}px)`,
+              transition: scrubTransition,
+            }}
           >
             <text
               textAnchor="middle"
@@ -479,7 +514,10 @@ export function GlobalMarketTrajectory({
                   type="button"
                   role="tab"
                   aria-selected={isSel}
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => {
+                    setInstantMove(false);
+                    setActiveIdx(idx);
+                  }}
                   className={`px-2.5 py-1.5 min-h-[28px] font-mono text-[10px] tracking-[0.14em] tabular-nums transition-soft active:scale-[0.97] cursor-pointer ${
                     isSel
                       ? 'bg-accent text-background font-semibold'
