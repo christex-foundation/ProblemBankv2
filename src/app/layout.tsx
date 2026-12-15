@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 import { PageTransition } from "@/design";
 import {
@@ -59,6 +60,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <PageTransition>{children}</PageTransition>
+        <Analytics />
       </body>
     </html>
   );
