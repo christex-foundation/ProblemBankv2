@@ -59,7 +59,7 @@ export function AiIntroduction() {
         </figure>
       </section>
 
-      <p className={styles.chapterBasis}>World Bank diagnostic with MoCTI, based on research and stakeholder consultations. Informs the national AI strategy; not a readiness score or costed implementation plan.</p>
+      <p className={styles.chapterBasis}><strong>Source and method.</strong> World Bank. 2026. <cite>Sierra Leone AI Readiness Diagnostic</cite>. © World Bank. The World Bank and the Ministry of Communications, Technology and Innovation used desk research and consultations with 40 institutions, followed by a validation mission with more than 120 participants from over 60 institutions. They collected no new quantitative data. The diagnostic informs the national AI strategy and does not assign a readiness score or estimate implementation costs.</p>
     </section>
   );
 }

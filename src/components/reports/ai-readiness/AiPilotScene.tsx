@@ -5,7 +5,7 @@ import styles from './AiReadiness.module.css';
 
 type PilotStep = { index: string; title: string; detail: string; note?: string };
 
-// full-text.txt:4501–4521, Box 8.1, printed pp. 66–67 (N1–N8).
+// World Bank diagnostic, Box 8.1, printed pp. 66–67 (full-text.txt:4501–4521).
 const PILOT_STEPS: PilotStep[] = [
   { index: '01', title: 'Anonymized notes', detail: 'Community health extension workers at EHA Clinics in Kano supplied anonymized patient notes.' },
   { index: '02', title: 'GPT-4 second opinion', detail: 'Text-based guidance on diagnosis and laboratory testing entered the clinical workflow.' },
@@ -17,21 +17,41 @@ const PILOT_STEPS: PilotStep[] = [
 type SatelliteCase = { figure: string; place: string; title: string; detail: string };
 
 const SATELLITE_CASES: SatelliteCase[] = [
-  // E1–E3: full-text.txt:4582–4587.
+  // Education pilot: full-text.txt:4582–4587.
   { figure: 'MORE THAN 20 SCHOOLS', title: 'EasySTEM', place: 'Education', detail: 'Gamified quizzes and feedback tuned to weak areas. An AI companion for local languages faced translation difficulties.' },
-  // R1–R3: full-text.txt:1653–1677. The optional voice and text percentages are omitted.
+  // Health pilot: full-text.txt:1653–1677. Voice and text percentages are omitted.
   { figure: '3,000 QUESTIONS', title: 'RBC-Mbaza', place: 'Health · Rwanda', detail: "Community health workers' questions in an external evaluation. Text queries were preferred; voice errors were mainly transcription. Evidence for patient outcomes remains limited and mixed." },
-  // L1: full-text.txt:1625–1650.
+  // Procurement pilot: full-text.txt:1625–1650.
   { figure: '100% OF PROCESSES', title: 'ChileCompra', place: 'Procurement', detail: 'Automated monitoring covers all published procurement processes using 15 business rules. The LLM layer came later; the reported results predate it.' },
-  // P1: full-text.txt:1594–1614. The optional comparison with agents and farmers is omitted.
-  { figure: '65% FIELD DIAGNOSIS', title: 'PlantVillage Nuru', place: 'Crops', detail: 'Offline crop diagnosis in an East African study. Local image data and labels remain the key investment for adaptation.' },
+  // Agriculture pilot: full-text.txt:1594–1614. The comparison with agents and farmers is omitted.
+  { figure: '65% CASSAVA DIAGNOSIS ACCURACY', title: 'PlantVillage Nuru', place: 'Crops', detail: 'The 2020 model achieved this accuracy at identifying cassava disease symptoms in an East African field study. Adapting it for local use would require locally representative, labeled crop images.' },
 ];
 
-// C1–C3: full-text.txt:4480–4488.
+// Cost considerations before piloting or scaling: full-text.txt:4480–4488.
 const BUDGET_PHASES = [
-  ['Upfront development', 'Model training or fine-tuning; system design.'],
-  ['Deployment and rollout', 'Getting the tool into use.'],
-  ['Ongoing maintenance and scaling', 'Keeping it usable as demand changes.'],
+  {
+    index: '01',
+    phase: 'Upfront development',
+    detail: 'Model training or fine-tuning, and system design.',
+  },
+  {
+    index: '02',
+    phase: 'Deployment and rollout',
+    detail: 'Getting the tool into real workflows and use.',
+  },
+  {
+    index: '03',
+    phase: 'Ongoing maintenance and scaling',
+    detail: 'Keeping it usable as demand and context change, including devices, connectivity, compute, and support.',
+  },
+] as const;
+
+const BUDGET_TESTS = [
+  'Do we need AI for this problem, or would a simpler option work?',
+  'How often will people actually use it?',
+  'Will it improve outcomes for the people it is meant to serve?',
+  'What will it cost to keep running over time: devices, internet, compute, and support?',
+  'Could the same money improve services more elsewhere, such as hiring another health worker?',
 ] as const;
 
 const REVEAL_AT = [0.08, 0.20, 0.32, 0.48, 0.66] as const;
@@ -178,15 +198,39 @@ export function AiPilotScene(): ReactElement {
       </section>
 
       <section className={styles.budgetEpilogue} aria-labelledby="budget-title">
-        <h3 id="budget-title">Budget the whole tool</h3>
-        <dl className={styles.budgetPhases}>
-          {BUDGET_PHASES.map(([phase, detail]) => (
-            <div key={phase} className={styles.budgetPhase} data-budget-phase>
-              <dt>{phase}</dt>
-              <dd>{detail}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className={styles.calloutLabel}>Before you scale</p>
+        <div className={styles.budgetIntro}>
+          <h3 id="budget-title">Budget the whole tool</h3>
+          <p className={styles.budgetLede}>Pilots often fail when the full cost is unclear. Budget the whole lifecycle, then weigh it against the problem and the alternatives.</p>
+        </div>
+
+        <div className={styles.budgetGrid}>
+          <div className={styles.budgetLedger}>
+            <p className={styles.budgetPanelLabel}>Lifecycle costs</p>
+            <dl className={styles.budgetPhases}>
+              {BUDGET_PHASES.map(({ index, phase, detail }) => (
+                <div key={phase} className={styles.budgetPhase} data-budget-phase>
+                  <dt className={styles.budgetPhaseTitle}>
+                    <span className={styles.budgetIndex} aria-hidden="true">{index}</span>
+                    <span>{phase}</span>
+                  </dt>
+                  <dd>{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className={styles.budgetTest}>
+            <p className={styles.budgetPanelLabel}>Answer with evidence</p>
+            <p className={styles.budgetTestLead}>A cost-benefit check should also ask about opportunity cost.</p>
+            <ul className={styles.budgetQuestions}>
+              {BUDGET_TESTS.map((question) => (
+                <li key={question}>{question}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
         <p className={styles.budgetQuestion}>Before piloting: do we need AI, and would the same money improve services more elsewhere?</p>
       </section>
     </>

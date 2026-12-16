@@ -78,7 +78,7 @@ export function AiConnectivity() {
             <div><dt>Live in range and don’t use the internet</dt><dd>3.29 million adults</dd></div>
             <div><dt>Live outside network coverage</dt><dd>210,000 adults</dd></div>
           </dl>
-          <figcaption>Each figure represents about 70,000 adults. World Bank estimates from Global Findex 2025 use a different population base and coverage measure from the 4G figure above.</figcaption>
+          <figcaption>Each figure represents about 70,000 adults. World Bank estimates from Global Findex 2025 use a different population base and coverage measure from the 4G figure in the opening chart.</figcaption>
         </figure>
 
         <figure className={styles.budget} aria-labelledby="connectivity-budget-title">
@@ -86,7 +86,7 @@ export function AiConnectivity() {
           <p>Estimated share of monthly income</p>
           <ul className={styles.planKey} role="list">
             <li><strong>1 GB</strong> · Africell, SLE 20</li>
-            <li><strong>5 GB</strong> · Orange, SLE 75</li>
+            <li><strong>5 GB</strong> · Two Orange 2.5 GB bundles, SLE 75 total</li>
           </ul>
           <div className={styles.ticks} aria-hidden="true"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div>
           <ul className={styles.incomePlot} role="list">

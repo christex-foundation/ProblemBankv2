@@ -33,6 +33,15 @@ export function AiReportChapters() {
         </header>
         <AiLanguageExplorer />
         <p className={styles.recordNote}><strong>Public records need preparation too.</strong> Digitizing health and school records is a start. Agencies also need to check for missing entries and agree on common formats and rules for secure sharing.</p>
+        <figure className={styles.evidence} aria-labelledby="data-benchmarks-title">
+          <h3 id="data-benchmarks-title">How ready are the country’s data systems?</h3>
+          <dl className={styles.comparisons}>
+            <div><dt>Statistical performance</dt><dd>Sierra Leone’s score rose from <strong>46 in 2016 to 60 in 2024</strong>, matching the Western and Central Africa benchmark of 60.</dd></div>
+            <div><dt>Data openness</dt><dd>The Open Data Inventory score rose from <strong>27 in 2016 to 43 in 2024/25</strong>, below the regional benchmark of 56.</dd></div>
+            <div><dt>ID ownership</dt><dd><strong>43% in 2024</strong>, compared with 73% for the region. The diagnostic uses ID ownership as a proxy for how complete administrative records are.</dd></div>
+          </dl>
+          <figcaption className={styles.figureNotes}>Source: World Bank diagnostic, Table 1.1 and Chapter 4. These indicators measure different things and do not combine into an AI readiness score.</figcaption>
+        </figure>
       </section>
 
       <section id="connectivity" className={styles.section} aria-labelledby="connectivity-title">
@@ -53,9 +62,9 @@ export function AiReportChapters() {
             <p>About US$14 — roughly 22% of one month’s average income, and 66% for the bottom 10%.</p>
           </div>
           <div className={styles.signalCard}>
-            <span className={styles.signalValue}>82%</span>
-            <span className={styles.signalLabel}>Population in 4G range</span>
-            <p>Coverage is far ahead of actual internet use, showing the gap is also about cost and readiness.</p>
+            <span className={styles.signalValue}>36%</span>
+            <span className={styles.signalLabel}>Population with electricity access (2025)</span>
+            <p>The National Energy Compact under Mission 300 targets nearly 80% access by 2030.</p>
           </div>
         </div>
 
@@ -93,6 +102,16 @@ export function AiReportChapters() {
         </header>
 
         <AiPilotScene />
+        <figure className={styles.evidence} aria-labelledby="use-case-requirements-title">
+          <h3 id="use-case-requirements-title">What would it take to deploy each tool?</h3>
+          <p className={styles.recordNote}>Predictive AI classifies or estimates from data, like identifying signs of crop disease in a photo. Generative AI produces new material, like drafting an answer to a health worker’s question.</p>
+          <dl className={styles.comparisons}>
+            <div><dt>PlantVillage Nuru · Crops</dt><dd>Low governance requirements and medium data requirements. Connectivity, compute, and skills are low to run the offline tool and medium to adapt it.</dd></div>
+            <div><dt>ChileCompra · Procurement</dt><dd>High data requirements: the monitoring system builds on digital procurement records. Governance, connectivity, compute, and skills are rated medium.</dd></div>
+            <div><dt>RBC-Mbaza · Health</dt><dd>High governance and data requirements: the chatbot needs safeguards, reliable clinical content, and local-language support. Connectivity, compute, and skills are rated medium.</dd></div>
+          </dl>
+          <figcaption className={styles.figureNotes}>Source: World Bank diagnostic, Tables 2.2–2.3. The ratings describe what each example requires. The report does not recommend these as priorities for Sierra Leone.</figcaption>
+        </figure>
       </section>
 
       <AiRoadmap />
