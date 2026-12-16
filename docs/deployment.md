@@ -14,14 +14,14 @@ Open `http://localhost:3000`. No database or auth service is required to run the
 Copy `.env.local.example` to `.env.local` for local testing or configure these in Vercel:
 
 ```dotenv
-NEXT_PUBLIC_BASE_URL=https://problem-bankv2.vercel.app
+NEXT_PUBLIC_BASE_URL=https://research.christex.foundation
 AIRTABLE_TOKEN=
 AIRTABLE_BASE_ID=
 AIRTABLE_TABLE_ID=
 AIRTABLE_SUBSCRIPTIONS_TABLE_ID=
 ```
 
-- `NEXT_PUBLIC_BASE_URL` sets the canonical HTTPS origin used by Open Graph metadata, `/sitemap.xml`, `/robots.txt`, `/llms.txt`, and `/api/library` links (defaults to `https://problem-bankv2.vercel.app`).
+- `NEXT_PUBLIC_BASE_URL` sets the canonical HTTPS origin used by Open Graph metadata, `/sitemap.xml`, `/robots.txt`, `/llms.txt`, and `/api/library` links (defaults to `https://research.christex.foundation`).
 - Never expose `AIRTABLE_*` variables with a `NEXT_PUBLIC_` prefix.
 
 ## Airtable Setup

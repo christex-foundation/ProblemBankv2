@@ -58,10 +58,10 @@ If your agent does not use the Skills CLI, copy the [`skills/problem-bank/`](ski
 
 Agents and tools with web access can also read Problem Bank directly without installing anything:
 
-- **Catalog JSON:** `https://problem-bankv2.vercel.app/api/library`
-- **Full Report JSON:** `https://problem-bankv2.vercel.app/api/library/<slug>`
-- **Agent Directory:** `https://problem-bankv2.vercel.app/llms.txt`
-- **Complete Markdown Digest:** `https://problem-bankv2.vercel.app/llms-full.txt`
+- **Catalog JSON:** `https://research.christex.foundation/api/library`
+- **Full Report JSON:** `https://research.christex.foundation/api/library/<slug>`
+- **Agent Directory:** `https://research.christex.foundation/llms.txt`
+- **Complete Markdown Digest:** `https://research.christex.foundation/llms-full.txt`
 
 ---
 

@@ -5,10 +5,10 @@
  * Works on Node.js 18+ using built-in fetch.
  *
  * Environment:
- *   PROBLEM_BANK_BASE_URL  Base origin (default: https://problem-bankv2.vercel.app)
+ *   PROBLEM_BANK_BASE_URL  Base origin (default: https://research.christex.foundation)
  */
 
-const DEFAULT_BASE_URL = 'https://problem-bankv2.vercel.app';
+const DEFAULT_BASE_URL = 'https://research.christex.foundation';
 const READ_TIMEOUT_MS = 15_000;
 const WRITE_TIMEOUT_MS = 25_000;
 

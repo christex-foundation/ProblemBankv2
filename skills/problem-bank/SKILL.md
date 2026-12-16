@@ -14,14 +14,14 @@ compatibility: Works with any agent that can fetch HTTPS URLs (web fetch, curl, 
 metadata:
   author: Christex Foundation
   version: "1.0.0"
-  homepage: https://problem-bankv2.vercel.app
+  homepage: https://research.christex.foundation
 ---
 
 # Problem Bank
 
 Work directly with live data from **Problem Bank** (Christex Foundation's public research library documenting grounded problems in Sierra Leone).
 
-- **Default base URL:** `https://problem-bankv2.vercel.app`
+- **Default base URL:** `https://research.christex.foundation`
 - **Override for local dev or custom domain:** set `PROBLEM_BANK_BASE_URL` (for example `http://localhost:3000`).
 - **Authentication:** None required. Only use the documented public endpoints below; never probe retired or private routes.
 
@@ -32,10 +32,10 @@ Work directly with live data from **Problem Bank** (Christex Foundation's public
 Pick whichever method fits your environment:
 
 1. **Web-fetch-only agents (no shell):**
-   - Catalog JSON (published + upcoming): `GET https://problem-bankv2.vercel.app/api/library`
-   - Full structured entry JSON: `GET https://problem-bankv2.vercel.app/api/library/<slug>`
-   - Concise Markdown index: `GET https://problem-bankv2.vercel.app/llms.txt`
-   - Complete plain-Markdown digest of all reports: `GET https://problem-bankv2.vercel.app/llms-full.txt`
+   - Catalog JSON (published + upcoming): `GET https://research.christex.foundation/api/library`
+   - Full structured entry JSON: `GET https://research.christex.foundation/api/library/<slug>`
+   - Concise Markdown index: `GET https://research.christex.foundation/llms.txt`
+   - Complete plain-Markdown digest of all reports: `GET https://research.christex.foundation/llms-full.txt`
 2. **Shell agents with Node.js 18+ (recommended when available):**
    Run the bundled zero-dependency CLI helper relative to this skill folder:
    ```bash
@@ -47,9 +47,9 @@ Pick whichever method fits your environment:
    ```
 3. **Shell agents with `curl`:**
    ```bash
-   curl -fsSL "https://problem-bankv2.vercel.app/api/library"
-   curl -fsSL "https://problem-bankv2.vercel.app/api/library?sector=Economy&urgency=high"
-   curl -fsSL "https://problem-bankv2.vercel.app/api/library/gig-economy-feasibility"
+   curl -fsSL "https://research.christex.foundation/api/library"
+   curl -fsSL "https://research.christex.foundation/api/library?sector=Economy&urgency=high"
+   curl -fsSL "https://research.christex.foundation/api/library/gig-economy-feasibility"
    ```
 
 For exact schemas, query parameters, field limits, and status codes, read [references/api-reference.md](./references/api-reference.md).
@@ -75,7 +75,7 @@ Follow strict evidence discipline:
 - **Fetch live data first** — never answer from memory when live endpoints are reachable.
 - **Cite exact figures, sample sizes, dates, and units** directly from the payload. Never invent numbers, interpolate missing breakdowns, or blend distinct subgroups (for example, keep Four Communities `n=476` distinct from FBC Students `n=97` and total `n=609` in `community-needs-assessment`; preserve verbatim Annex I ranks in `gig-economy-feasibility`).
 - **Include key caveats & limitations** alongside headline numbers (such as trust barriers from past NGO withdrawal or national connectivity/affordability constraints).
-- **Always link back to the source page** (`entry.url`, e.g. `https://problem-bankv2.vercel.app/library/gig-economy-feasibility`) and credit the publishing organization in `citation.organization`.
+- **Always link back to the source page** (`entry.url`, e.g. `https://research.christex.foundation/library/gig-economy-feasibility`) and credit the publishing organization in `citation.organization`.
 
 ### 3. Builder, Research & Policy Partner Mode
 
@@ -94,7 +94,7 @@ Allowed fields: `topic` (required, max 200 chars), `elaboration` (optional, max 
 
 **Mandatory human-in-the-loop rule:**
 1. Draft the exact fields with the user.
-2. Show the user the exact payload and clearly state that it will be sent privately to Christex Foundation's research review queue (under `https://problem-bankv2.vercel.app/terms`).
+2. Show the user the exact payload and clearly state that it will be sent privately to Christex Foundation's research review queue (under `https://research.christex.foundation/terms`).
 3. **Wait for explicit user confirmation** before sending the `POST` request.
 4. Only after confirmation, submit via `curl` or `node ./scripts/problem-bank.mjs suggest ... --confirm`. (Running `suggest` without `--confirm` prints a safe preview without sending.)
 5. **Never auto-retry on `504` timeouts:** delivery may already have succeeded. Tell the user to wait before retrying so duplicate submissions are avoided.
@@ -119,7 +119,7 @@ Always respond in clear, plain language — never dump raw stack traces or unfor
 - **Unknown slug (`404`):** Read `availableSlugs` and `upcomingMatch` from the JSON response. Tell the user the entry was not found, list the published slugs available right now, and — if `upcomingMatch` is present — explain that the report is upcoming and offer to subscribe them once they confirm.
 - **Invalid filter (`400`):** Use `availableSectors` or `availableUrgencies` from the response to correct the query automatically or explain valid options.
 - **Rate limited (`429`):** Read `Retry-After` and tell the user how long to wait before trying again.
-- **Offline, DNS failure, timeout, or `503`:** Explain plainly that Problem Bank could not be reached right now (do not fabricate cached data), suggest trying again shortly, and provide direct links to `https://problem-bankv2.vercel.app/library` and `https://problem-bankv2.vercel.app/suggest`.
+- **Offline, DNS failure, timeout, or `503`:** Explain plainly that Problem Bank could not be reached right now (do not fabricate cached data), suggest trying again shortly, and provide direct links to `https://research.christex.foundation/library` and `https://research.christex.foundation/suggest`.
 
 ---
 
