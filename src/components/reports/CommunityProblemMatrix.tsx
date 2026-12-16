@@ -355,18 +355,72 @@ export function CommunityProblemMatrix(props: CommunityProblemMatrixProps) {
       )}
 
       <div className={bare ? "" : "px-3 pb-3 pt-1 md:px-4"}>
-        {isMobile ? (
-          <ul
-            className={
-              bare
-                ? "grid grid-cols-2 gap-2"
-                : "grid grid-cols-2 gap-2 px-3 pb-1"
-            }
-          >
+        {isMobile && bare ? (
+          <div>
+            <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-accent">
+              <span>Top issues named</span>
+              <span className="text-muted tabular-nums">
+                {props.series.length} {entity.plural}
+              </span>
+            </div>
+            <ul className="mt-3.5 space-y-3">
+              {listItems.items.slice(0, 4).map((it, idx) => {
+                const val = listItems.metricOf(it);
+                const barPct = Math.max(8, Math.round((val / listItems.maxV) * 100));
+                const big =
+                  metric === "pct" ? `${it.pct}%` : it.count.toLocaleString();
+                return (
+                  <li key={it.id}>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-foreground/80">
+                        {it.label}
+                      </span>
+                      <span className="flex items-baseline gap-1.5 font-mono tabular-nums">
+                        <span
+                          className={`text-xs font-bold ${
+                            idx === 0 ? "text-accent" : "text-foreground"
+                          }`}
+                        >
+                          {big}
+                        </span>
+                        {metric === "count" && it.pct > 0 && (
+                          <span className="text-[10px] text-muted">
+                            ({it.pct}%)
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-1.5 w-full bg-foreground/[0.08]">
+                      <div
+                        className="h-full"
+                        style={{
+                          width: `${barPct}%`,
+                          backgroundColor:
+                            idx === 0 ? "var(--accent)" : "color-mix(in srgb, var(--foreground) 68%, transparent)",
+                        }}
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            {listItems.items.length > 4 && (
+              <div className="mt-4 pt-3 border-t border-foreground/10 flex items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
+                <span>
+                  +{listItems.items.length - 4} more in full report
+                </span>
+                <span className="tabular-nums">
+                  {props.series.reduce((s, c) => s + (c.n ?? 0), 0).toLocaleString()} respondents
+                </span>
+              </div>
+            )}
+          </div>
+        ) : isMobile ? (
+          <ul className="grid grid-cols-2 gap-2 px-3 pb-1">
             {listItems.items.map((it) => {
               const big =
                 metric === "pct" ? it.pct : it.count.toLocaleString();
-              const interactive = !bare && !isDetail;
+              const interactive = !isDetail;
               const drill = () => {
                 if (!interactive) return;
                 const ci = props.categories.indexOf(it.id);
