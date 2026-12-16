@@ -50,7 +50,7 @@ const MOBILE_PROBLEM_LABELS = [
 export default async function LandingPage() {
   return (
     <div className="min-h-dvh flex flex-col bg-background text-foreground">
-      <SiteNav variant="overlay" />
+      <SiteNav variant="overlay" showLibraryLink={false} />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       {/* Physics hero: a centered overlay over a field of drifting words.
