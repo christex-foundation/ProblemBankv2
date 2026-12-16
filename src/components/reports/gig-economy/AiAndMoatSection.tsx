@@ -145,7 +145,32 @@ export function AiAndMoatSection({
                     </span>
                   </div>
 
-                  <div className="flex w-full h-7 overflow-hidden">
+                  {/* Mobile: crisp proportional bar + full untruncated AI vs Human micro-legend */}
+                  <div className="sm:hidden">
+                    <div className="flex w-full h-3 overflow-hidden">
+                      <div
+                        className="bg-[#8E2F22]/70 border-r-2 border-foreground"
+                        style={{
+                          width: stairInView ? `${meta.aiPct}%` : '0%',
+                          transition: reduced ? 'none' : `width 750ms ${EASE} ${idx * 75}ms`,
+                        }}
+                      />
+                      <div className="flex-1 bg-accent/55" />
+                    </div>
+                    <div className="mt-2 grid grid-cols-2 gap-3 font-mono text-[10px] leading-snug">
+                      <div className="text-[#8E2F22]">
+                        <span className="font-bold">{meta.aiPct}% AI · </span>
+                        <span className="text-foreground/75">{meta.aiLabel}</span>
+                      </div>
+                      <div className="text-accent text-right">
+                        <span className="font-bold">{100 - meta.aiPct}% Human · </span>
+                        <span className="text-foreground/75">{meta.humanLabel}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Desktop/Tablet: inline split staircase bar */}
+                  <div className="hidden sm:flex w-full h-7 overflow-hidden">
                     <div
                       className="bg-[#8E2F22]/16 border-r-2 border-foreground flex items-center px-2.5 overflow-hidden"
                       style={{

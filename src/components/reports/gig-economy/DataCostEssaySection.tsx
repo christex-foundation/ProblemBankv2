@@ -27,7 +27,7 @@ export function DataCostEssaySection({
           <strong className="font-semibold text-foreground">$0.71 per gigabyte</strong> looks competitive: it costs less in US dollars than mobile data in eleven of the sixteen countries analyzed, including Côte d’Ivoire ($0.74), Liberia ($0.90), and Cabo Verde ($1.13).
         </p>
 
-        <p className="ml-auto max-w-[42rem] text-right">
+        <p className="md:ml-auto max-w-[42rem] md:text-right">
           Once local earnings are compared across those same 16 nations, Sierra Leone drops to{' '}
           <strong className="font-semibold text-[#8E2F22]">15th out of 16</strong> for data affordability.{' '}
           <strong className="font-semibold text-foreground">
@@ -63,46 +63,49 @@ export function DataCostEssaySection({
               </div>
             </div>
 
-            {/* Compact 2-column 8+8 editorial ledger on desktop so all 16 countries scan cleanly */}
+            {/* Compact 2-column 8+8 editorial ledger on desktop, single seamless list on mobile */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10">
               {[leftHalf, rightHalf].map((group, gIdx) => (
-                <div key={gIdx} className="overflow-x-auto">
-                  <div className="min-w-[360px]">
-                  <div className="grid grid-cols-[36px_1fr_64px_74px_76px] gap-2 py-2.5 border-b border-foreground/15 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-muted">
-                    <span>Rank</span>
+                <div key={gIdx}>
+                  <div
+                    className={`${
+                      gIdx === 1 ? 'hidden lg:grid' : 'grid'
+                    } grid-cols-[28px_1fr_48px_56px_54px] sm:grid-cols-[36px_1fr_64px_74px_76px] gap-1.5 sm:gap-2 py-2.5 border-b border-foreground/15 font-mono text-[8.5px] sm:text-[9px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.15em] text-muted`}
+                  >
+                    <span>#</span>
                     <span>Country</span>
                     <span className="text-right">1 GB</span>
-                    <span className="text-right">GNI / yr</span>
-                    <span className="text-right">% Mo. GNI</span>
+                    <span className="text-right">GNI/yr</span>
+                    <span className="text-right">% GNI</span>
                   </div>
-                  <ol className="divide-y divide-foreground/10">
+                  <ol className="divide-y divide-foreground/10 border-b lg:border-b-0 border-foreground/10 last:border-b-0">
                     {group.map((c) => {
                       const isSl = Boolean(c.isSierraLeone);
                       return (
                         <li
                           key={c.country}
-                          className={`grid grid-cols-[36px_1fr_64px_74px_76px] gap-2 py-2.5 px-1 items-baseline tabular-nums ${
+                          className={`grid grid-cols-[28px_1fr_48px_56px_54px] sm:grid-cols-[36px_1fr_64px_74px_76px] gap-1.5 sm:gap-2 py-2.5 px-1 items-baseline tabular-nums ${
                             isSl ? 'bg-[#8E2F22]/[0.09] text-[#8E2F22] font-bold' : 'text-foreground/80'
                           }`}
                         >
                           <span
-                            className={`font-mono text-[10.5px] ${
+                            className={`font-mono text-[10px] sm:text-[10.5px] ${
                               isSl ? 'text-[#8E2F22] font-bold' : 'text-muted'
                             }`}
                           >
                             #{String(c.rank).padStart(2, '0')}
                           </span>
-                          <span className={`text-[13.5px] ${isSl ? 'font-black' : 'font-semibold'}`}>
+                          <span className={`text-[13px] sm:text-[13.5px] truncate ${isSl ? 'font-black' : 'font-semibold'}`}>
                             {c.country}
                           </span>
-                          <span className="font-mono text-[11.5px] text-right">
+                          <span className="font-mono text-[11px] sm:text-[11.5px] text-right">
                             ${c.costUsd.toFixed(2)}
                           </span>
-                          <span className={`font-mono text-[11.5px] text-right ${isSl ? 'text-[#8E2F22]' : 'text-muted'}`}>
+                          <span className={`font-mono text-[11px] sm:text-[11.5px] text-right ${isSl ? 'text-[#8E2F22]' : 'text-muted'}`}>
                             ${c.gniUsd.toLocaleString('en-US')}
                           </span>
                           <span
-                            className={`font-mono text-[11.5px] text-right font-semibold ${
+                            className={`font-mono text-[11px] sm:text-[11.5px] text-right font-semibold ${
                               isSl
                                 ? 'text-[#8E2F22]'
                                 : c.pctMonthlyGni <= 0.43
@@ -116,7 +119,6 @@ export function DataCostEssaySection({
                       );
                     })}
                   </ol>
-                  </div>
                 </div>
               ))}
             </div>
