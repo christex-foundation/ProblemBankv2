@@ -40,6 +40,13 @@ const PROBLEM_LABELS = [
   "Gender-based violence",
 ];
 
+const MOBILE_PROBLEM_LABELS = [
+  "Education",
+  "Healthcare",
+  "Unemployment",
+  "Poverty",
+];
+
 export default async function LandingPage() {
   return (
     <div className="min-h-dvh flex flex-col bg-background text-foreground">
@@ -48,14 +55,14 @@ export default async function LandingPage() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       {/* Physics hero: a centered overlay over a field of drifting words.
           The floating words are the site's problem labels. */}
-      <SynapserHero words={PROBLEM_LABELS}>
+      <SynapserHero words={PROBLEM_LABELS} mobileWords={MOBILE_PROBLEM_LABELS}>
         <div className="text-[11px] uppercase tracking-[0.22em] text-accent mb-2 font-semibold">
           Christex Foundation &middot; Problem Bank
         </div>
 
         <BuildWhatMattersHeadline />
 
-        <p className="mt-6 w-full max-w-[560px] font-serif text-lg md:text-xl text-foreground/90 leading-[1.5] text-center">
+        <p className="mt-4 sm:mt-6 w-full max-w-[560px] font-serif text-base sm:text-lg md:text-xl text-foreground/90 leading-[1.5] text-center">
           A research library of problems in Sierra Leone, curated by Christex
           Foundation. Each entry explains the problem and the evidence behind
           it.
@@ -64,7 +71,7 @@ export default async function LandingPage() {
         {/* CTA pair. pointer-events-auto re-enables clicks inside the
             SynapserHero overlay (which is pointer-events-none so the word
             physics underneath stays interactive). */}
-        <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 pointer-events-auto">
+        <div className="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 pointer-events-auto">
           <ButtonLink href="/library" variant="accent">
             Browse the library
           </ButtonLink>
