@@ -104,7 +104,7 @@ export default async function LibraryIndexPage({
 
   return (
     <div className="relative bg-background text-foreground min-h-dvh flex flex-col">
-      <SiteNav active="library" showLibraryLink={false} />
+      <SiteNav active="library" />
 
       <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
 
