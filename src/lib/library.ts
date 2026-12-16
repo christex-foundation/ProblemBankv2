@@ -31,10 +31,6 @@ export async function getLibraryEntries(
   let entries = [...SAMPLE_LIBRARY_ENTRIES];
   if (query.sector) entries = entries.filter((e) => e.sector === query.sector);
   if (query.urgency) entries = entries.filter((e) => e.urgency === query.urgency);
-  entries.sort(
-    (a, b) =>
-      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-  );
   return entries;
 }
 

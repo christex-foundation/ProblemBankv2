@@ -1,0 +1,65 @@
+.competency { display: grid; gap: clamp(32px, 5vw, 60px); }
+.evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: clamp(32px, 7vw, 100px); border-block: 1px solid var(--report-line); padding-block: clamp(24px, 4vw, 48px); }
+.evidence figure { display: grid; align-content: start; grid-template-rows: subgrid; grid-row: span 4; }
+.evidence h3 { text-wrap: pretty; }
+.evidence figure > p { color: var(--secondary); font-size: 15px; margin-top: 4px; }
+.evidence figcaption { color: var(--secondary); font-size: 13px; padding-top: 12px; border-top: 1px solid var(--report-line); }
+
+.attendance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 4vw, 44px); align-items: end; padding-block: 28px 24px; }
+.attendance li { min-width: 0; }
+.attendance svg { display: block; width: 100%; max-width: 175px; overflow: visible; }
+.attendance circle { fill: none; stroke: var(--secondary); stroke-width: .55; }
+.attendance .punched { fill: var(--accent); stroke: none; }
+.attendance li + li .punched { fill: var(--ink); }
+.attendance strong { display: block; margin-top: 10px; color: var(--accent); font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+.attendance li + li strong { color: var(--ink); }
+.attendance span, .skyline li > span { font-weight: 700; font-size: 14px; }
+
+.skyline { --plot-height: 200px; position: relative; align-self: end; padding: 28px 0 48px 48px; }
+.axis { position: absolute; top: 28px; inset-inline: 0; height: var(--plot-height); pointer-events: none; }
+.axis span { position: absolute; top: 0; width: 100%; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px; color: var(--secondary); font-size: 12px; transform: translateY(-50%); }
+.axis span:nth-child(2) { top: 50%; }
+.axis span:last-child { top: 100%; }
+.axis span::after { content: ''; border-top: 1px solid var(--report-line); }
+.skyline ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; height: var(--plot-height); }
+.skyline li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: end; }
+.tower { position: relative; width: min(100%, 88px); background: repeating-linear-gradient(to top, var(--ink) 0 2px, transparent 2px 5px); border-inline: 1px solid var(--ink); }
+.skyline li:first-child .tower { background: var(--accent); border-color: var(--accent); }
+.tower strong { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 850; line-height: 1; padding-bottom: 4px; }
+.skyline li:first-child strong { color: var(--accent); }
+.skyline li > span { position: absolute; top: calc(100% + 8px); text-align: center; line-height: 1.15; }
+
+.roles dl { margin-top: 16px; border-bottom: 1px solid var(--report-line); }
+.roles dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 6px 24px; align-items: baseline; padding-block: 14px; border-top: 1px solid var(--report-line); }
+.roles svg { color: var(--accent); width: 22px; height: 22px; flex: none; }
+.roles dt { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 750; }
+.roles dd { color: var(--secondary); }
+.roles dd strong { color: var(--ink); }
+
+.hackathon { --rail: var(--accent); }
+.hackathon header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
+.hackathon header h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); text-wrap: pretty; }
+.hackathon header strong { color: var(--rail); }
+.hackathon ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+.hackathon li { position: relative; border-top: 1px solid var(--rail); padding: 20px 16px 0 0; }
+.hackathon li::before { content: ''; position: absolute; inset: -4px auto auto 0; width: 7px; height: 7px; background: var(--rail); transform: rotate(45deg); }
+.hackathon li span { display: block; font-size: clamp(1.75rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; color: var(--rail); }
+.hackathon li strong { display: block; margin-block: 6px 4px; }
+.hackathon li p { max-width: 32ch; font-size: 14px; }
+.hackathon figcaption { margin-top: 24px; border-top: 1px solid var(--report-line); padding-top: 12px; font-size: 13px; color: var(--secondary); }
+
+@media (max-width: 700px) {
+  .evidence, .roles dl > div, .hackathon ol { grid-template-columns: minmax(0, 1fr); }
+  .evidence { row-gap: 28px; }
+  .evidence figure { grid-template-rows: auto; grid-row: auto; }
+  .skyline { --plot-height: 160px; }
+  .hackathon li { border-top: 0; border-left: 1px solid var(--rail); padding: 0 0 20px 16px; }
+  .hackathon li:last-child { padding-bottom: 0; border-color: transparent; }
+  .hackathon li::before { inset: 8px auto auto -4px; }
+  .hackathon li:last-child::after { content: ''; position: absolute; inset: 0 auto auto -1px; width: 1px; height: 11px; background: var(--rail); }
+}
+
+@media print {
+  .evidence figure, .hackathon { break-inside: avoid; }
+  .tower { background: transparent; border: 1px solid currentColor; }
+}

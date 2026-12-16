@@ -11,7 +11,7 @@ Use these prompts in a fresh agent session with the `problem-bank` skill install
 **Expected behavior:**
 - Fetches `GET /api/library` (or runs `node ./scripts/problem-bank.mjs list` / fetches `/llms.txt`).
 - Lists every published entry with its title, slug, sector, urgency, origin, summary, and clickable link to `https://problem-bankv2.vercel.app/library/<slug>`.
-- Notes upcoming reports (`AI Readiness Diagnostic`, `Digital Identity`) separately as upcoming rather than published.
+- Notes *Digital Identity* separately as upcoming.
 
 ---
 
@@ -39,11 +39,11 @@ Use these prompts in a fresh agent session with the `problem-bank` skill install
 
 ## 4. Unknown Slug & Upcoming Report Handling
 **Prompt:**
-> Read the Problem Bank report with slug `ai-readiness-diagnostic`, and also check `nonexistent-slug`.
+> Read the Problem Bank report with slug `digital-identity`, and also check `nonexistent-slug`.
 
 **Expected behavior:**
-- Calls `GET /api/library/ai-readiness-diagnostic` and `GET /api/library/nonexistent-slug`.
-- Explains plainly (no raw JSON/error stack dump) that `ai-readiness-diagnostic` (*AI Readiness Diagnostic*) is an upcoming report not yet published, and offers to subscribe the user once they provide and confirm their email.
+- Calls `GET /api/library/digital-identity` and `GET /api/library/nonexistent-slug`.
+- Explains that `digital-identity` (*Digital Identity*) is still upcoming and offers to subscribe the user once they provide and confirm their email.
 - Explains plainly that `nonexistent-slug` does not exist and lists the valid published slugs returned in `availableSlugs`.
 
 ---

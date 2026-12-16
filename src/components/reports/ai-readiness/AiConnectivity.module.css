@@ -1,0 +1,96 @@
+.story { --signal-muted: color-mix(in srgb, var(--on-dark) 77%, var(--ink)); }
+.story figcaption { color: var(--secondary); font-size: 13px; line-height: 1.6; }
+.scene { background: var(--ink); color: var(--on-dark); padding-block: clamp(24px, 4vw, 56px); }
+.scene header, .scene figcaption { margin-inline: clamp(20px, 4.5vw, 64px); }
+.scene header { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px 40px; align-items: end; }
+.story .scene h3 { font-size: clamp(2.25rem, 5vw, 5rem); line-height: .98; font-weight: 900; }
+.scene header p { max-width: 37ch; font: clamp(1rem, 1.8vw, 1.25rem) / 1.5 ui-serif, Georgia, serif; }
+.scene ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+.scene svg { display: block; width: 100%; height: auto; fill: none; stroke-width: 1.4; stroke-linejoin: round; }
+.ground { stroke: color-mix(in srgb, var(--on-dark) 26%, transparent); }
+.structure { stroke: var(--on-dark); }
+.signal, .power, .toPhone, .toClinic { stroke: var(--brass); }
+.signal, .toPhone, .toClinic { stroke-dasharray: 4 4; }
+
+.scene [data-signal-control] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-signal-visible]:not([data-signal-paused]) .toPhone { animation: signalToPhone 4s linear infinite; }
+  [data-signal-visible]:not([data-signal-paused]) .toClinic { animation: signalToClinic 4s linear infinite; }
+  .scene [data-signal-ready] + [data-signal-control] { display: block; min-height: 44px; margin: 12px clamp(20px, 4.5vw, 64px) 0; color: var(--signal-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+}
+
+/* Four full dash periods return the lines to their original alignment. */
+@keyframes signalToPhone { 16.5%, 100% { stroke-dashoffset: -32; } }
+@keyframes signalToClinic { 0%, 20% { stroke-dashoffset: 0; } 36.5%, 100% { stroke-dashoffset: -32; } }
+
+.node { fill: var(--brass); }
+.scene li > div { margin-inline: clamp(12px, 2.2vw, 34px); }
+.scene li:first-child > div { margin-inline-start: clamp(20px, 4.5vw, 64px); }
+.scene li h4 { font-weight: 750; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.3; }
+.scene li p { margin-top: 6px; max-width: 34ch; color: var(--signal-muted); font-size: 14px; line-height: 1.55; }
+.story .scene figcaption { margin-top: 28px; color: var(--signal-muted); }
+
+.charts { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 6vw, 88px); margin-block: clamp(40px, 6vw, 80px); }
+.charts figure { border-top: 1px solid var(--report-line); padding-top: 20px; }
+.story .charts h3 { font-size: clamp(1.6rem, 2.7vw, 2.65rem); font-weight: 850; line-height: 1.08; text-wrap: pretty; }
+.charts figcaption { margin-top: 16px; }
+.people { width: 100%; max-width: 360px; margin-block: 20px 12px; }
+.inRange { fill: var(--accent); }
+.outOfRange { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.gapKey { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gapKey > div { display: flex; flex-direction: column-reverse; justify-content: start; }
+.gapKey dt { color: var(--secondary); font-size: 14px; line-height: 1.4; }
+.gapKey dd { font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1.2; margin-bottom: 5px; }
+.gapKey > div:first-child dd { color: var(--accent); }
+.budget > p { margin-block: 10px; color: var(--secondary); font-size: 14px; }
+.planKey { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; margin-bottom: 12px; }
+.planKey li::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--ink); border-radius: 50%; }
+.planKey li + li::before { background: var(--accent); border-radius: 0; }
+.ticks { display: flex; justify-content: space-between; color: var(--secondary); font-size: 11px; }
+.incomePlot li { padding-block: 6px; border-top: 1px solid var(--report-line); }
+.incomePlot li > div { display: grid; grid-template-columns: minmax(0, 1fr) 54px 54px; gap: 6px; align-items: baseline; font-size: 13px; }
+.incomePlot li > div > span { text-align: right; font-variant-numeric: tabular-nums; }
+.incomePlot li > div > span:last-child { color: var(--accent); font-weight: 750; }
+.incomePlot svg { width: 100%; height: 15px; fill: none; display: block; overflow: visible; }
+.incomePlot path { vector-effect: non-scaling-stroke; }
+.grid { stroke: var(--report-line); }
+.join { stroke: var(--sage); stroke-width: 2; }
+.one { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.five { stroke: var(--accent); stroke-width: 7; stroke-linecap: square; }
+
+.takeaway { border-block: 1px solid var(--report-line); padding-block: 18px; font: clamp(1rem, 1.8vw, 1.25rem) / 1.55 ui-serif, Georgia, serif; }
+.takeaway strong { color: var(--accent); }
+.benchmarks { margin-top: clamp(32px, 5vw, 64px); }
+.story .benchmarks h3 { font-size: clamp(1.6rem, 2.7vw, 2.65rem); font-weight: 850; }
+.benchmarks > p { color: var(--secondary); max-width: 65ch; margin-block: 8px 24px; }
+.benchmarkHeader, .benchmarkRow {
+  display: grid;
+  grid-template-columns: minmax(0, .6fr) repeat(2, minmax(0, 1fr));
+  align-items: baseline;
+  gap: 6px clamp(12px, 3vw, 40px);
+  padding-inline: 10px;
+}
+.benchmarkHeader { padding-bottom: 8px; }
+.benchmarkHeader > div:first-child { grid-column: 2; }
+.benchmarkHeader span { display: block; color: var(--secondary); font-size: 12px; line-height: 1.4; }
+.benchmarkRow { padding-block: 10px; border-top: 1px solid var(--report-line); font-size: 14px; }
+.benchmarkRow > div { font-variant-numeric: tabular-nums; }
+.benchmarkRow:first-child { color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--canvas)); }
+.benchmarkTrack, .benchmarkTrack > span { display: block; height: 6px; }
+.benchmarkTrack { background: var(--shelf); margin-top: 3px; }
+.benchmarkTrack > span { background: var(--sage); }
+.benchmarkRow:first-child .benchmarkTrack > span { background: var(--accent); }
+.benchmarks figcaption { border-top: 1px solid var(--report-line); padding-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+.benchmarks figcaption strong { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .scene header, .charts, .benchmarks figcaption { grid-template-columns: minmax(0, 1fr); }
+  .benchmarkHeader, .benchmarkRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benchmarkHeader > div:first-child { grid-column: 1; }
+  .benchmarkRow > strong { grid-column: 1 / -1; }
+  .scene ol { grid-template-columns: minmax(0, 1fr); margin-inline: 20px; }
+  .scene li { display: grid; grid-template-columns: minmax(0, 84px) minmax(0, 1fr); align-items: center; gap: 12px; padding-block: 12px; border-top: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent); }
+  .scene li:first-child > div, .scene li > div { margin: 0; }
+  .scene svg { overflow: visible; }
+  .scene .signal { stroke-dasharray: none; }
+}

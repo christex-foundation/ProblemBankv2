@@ -645,7 +645,7 @@ export function getPublicLibraryDetail(rawSlug: string) {
   const summary = serializeLibrarySummary(match, siteOrigin);
   const citation: PublicCitation = {
     title: match.title,
-    organization: structured?.organization ?? 'Christex Foundation',
+    organization: structured?.organization ?? match.source ?? 'Christex Foundation',
     date: structured?.date ?? match.publishedAt,
     status: structured?.status ?? 'Published library entry',
     url: summary.url,
