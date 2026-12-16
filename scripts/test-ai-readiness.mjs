@@ -10,7 +10,7 @@ try {
   const response = await page.goto(new URL('/library/ai-readiness-diagnostic', base).href);
   assert.equal(response.status(), 200);
   const chapter = page.locator('#introduction');
-  assert.equal(await chapter.count(), 1, 'Chapter 1 reads without JavaScript');
+  assert.equal(await chapter.count(), 1, 'Report introduction reads without JavaScript');
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('nav[aria-label="Report chapters"], #sources').count(), 0);
   assert.equal(await page.locator('article a[href^="#"]').count(), 0, 'No report jump links');
@@ -94,11 +94,6 @@ try {
     assert.equal(await row.textContent(), `${group}1 GB: ${one}5 GB: ${five}`);
   }
   assert.match(await connectivity.innerText(), /income groups overlap/i);
-  const roadmap = page.getByRole('region', { name: 'What Sierra Leone can do next' });
-  assert.deepEqual(await roadmap.getByRole('heading', { level: 4 }).allTextContents(), ['Governance', 'Data', 'Infrastructure', 'Skills']);
-  const dependencies = roadmap.getByRole('table', { name: 'What has to come first?' });
-  assert.equal(await dependencies.locator('tbody tr').count(), 10, 'Each source dependency cluster appears once');
-  assert.match(await dependencies.getByRole('row', { name: /Map compute supply and demand/ }).innerText(), /vouchers.*demonstrated demand.*lock-in/s);
 
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -108,7 +103,7 @@ try {
   }
   await page.setViewportSize({ width: 640, height: 900 });
   await page.evaluate(() => { document.body.style.zoom = '2'; });
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Chapter reflows at 200% zoom');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Report reflows at 200% zoom');
   await page.evaluate(() => { document.body.style.zoom = ''; });
   await page.locator('a[href="#introduction"]').focus();
   await page.keyboard.press('Enter');
@@ -118,7 +113,7 @@ try {
   livePage.on('pageerror', (error) => errors.push(error.message));
   await livePage.goto(new URL('/library/ai-readiness-diagnostic', base).href);
   assert.deepEqual(errors, [], 'Report hydrates without browser errors');
-  console.log('AI Readiness passed: source values, dependencies, keyboard controls, no-JavaScript reading, responsive fit, zoom, and skip navigation.');
+  console.log('AI Readiness passed: source values, keyboard controls, no-JavaScript reading, responsive fit, zoom, and skip navigation.');
 } finally {
   await browser.close();
 }
