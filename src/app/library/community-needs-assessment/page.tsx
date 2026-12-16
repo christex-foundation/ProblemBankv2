@@ -345,7 +345,7 @@ export default function CommunityNeedsAssessmentPage() {
         </Section>
 
         {/* ─── About this survey ──────────────────────────────────── */}
-        <Section pad="md" className="!pt-[6vh] md:!pt-[9vh]">
+        <Section pad="md" className="!pt-[6vh] md:!pt-[9vh] !pb-8 md:!pb-12">
           <Container size="wide">
             <Reveal>
               <Eyebrow tone="accent" size="sm">
@@ -398,14 +398,14 @@ export default function CommunityNeedsAssessmentPage() {
                   { key: 'F / M split', stat: '53 / 47', note: 'female / male' },
                   { key: 'Gendered gaps', stat: '2', note: 'drugs (63/49), jobs (51/39)' },
                 ].map((s, i) => (
-                  <PopIn key={s.key} delay={i * 90} className="bg-accent p-5 text-center">
+                  <PopIn key={s.key} delay={i * 90} className="bg-accent px-5 py-6 text-center">
                     <div className="text-[10px] uppercase tracking-[0.22em] text-background/90">
                       {s.key}
                     </div>
                     <div className="mt-3 text-2xl md:text-3xl font-semibold tracking-[-0.01em] text-background">
                       {s.stat}
                     </div>
-                    <div className="mt-2 text-[11px] leading-snug text-background/90">{s.note}</div>
+                    <div className="mt-2.5 text-xs leading-snug text-background">{s.note}</div>
                   </PopIn>
                 ))}
               </div>
@@ -418,7 +418,7 @@ export default function CommunityNeedsAssessmentPage() {
                 <div className="text-[10px] uppercase tracking-[0.22em] font-semibold text-accent">
                   One note on method
                 </div>
-                <p className="mt-3 text-sm text-foreground/70 leading-relaxed xl:whitespace-nowrap xl:text-[13px]">
+                <p className="mt-3 mx-auto max-w-[78ch] text-sm text-foreground/75 leading-relaxed">
                   {report.method.note}
                 </p>
               </PopIn>
@@ -427,8 +427,7 @@ export default function CommunityNeedsAssessmentPage() {
         </Section>
 
         {/* ─── 01 Problems vs support ────────────────────────────── */}
-        {/* pulled up to tighten the gap after the About-this-survey section */}
-        <Section pad="md" className="md:-mt-[26vh]">
+        <Section pad="md" className="!pt-8 md:!pt-14">
           <Container size="wide">
             {/* Hero-scale headline with the wave rippling through the words —
                 bespoke to this section, so the shared Beat is left untouched. */}
@@ -948,8 +947,7 @@ export default function CommunityNeedsAssessmentPage() {
         </Section>
 
         {/* ─── 06 Trust & barriers ───────────────────────────────── */}
-        {/* pulled up to tighten the gap after the student-notes section */}
-        <Section pad="md" className="md:-mt-[16vh]">
+        <Section pad="md" className="md:-mt-[10vh]">
           <Container size="wide">
             {/* Barriers as a full-size bloom (Figure 6). Headline rides inside
                 the pinned lede so it sits tight above the rose, matching the
