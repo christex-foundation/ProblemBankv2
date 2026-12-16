@@ -547,16 +547,18 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           </p>
         </div>
 
-        {/* Mobile quiet sentence-case key-figure strip (no extra hairline divider) */}
+        {/* Mobile compact single-line stat pills */}
         {mobileFigures && (
-          <div className="md:hidden mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted num">
+          <div className="md:hidden mt-4 flex flex-wrap items-center gap-1.5 text-[11px] num">
             {mobileFigures.map((fig, i) => (
-              <span key={fig.label} className="inline-flex items-baseline gap-1 whitespace-nowrap">
-                {i > 0 && (
-                  <span aria-hidden className="text-foreground/25 mr-1">
-                    ·
-                  </span>
-                )}
+              <span
+                key={fig.label}
+                className={`inline-flex items-baseline gap-1 rounded-full border px-2.5 py-0.5 whitespace-nowrap ${
+                  i === 0
+                    ? 'bg-accent/[0.07] border-accent/20 text-accent/90'
+                    : 'bg-foreground/[0.035] border-foreground/10 text-muted'
+                }`}
+              >
                 <strong className={i === 0 ? 'font-semibold text-accent' : 'font-semibold text-foreground/85'}>
                   {fig.value}
                 </strong>
