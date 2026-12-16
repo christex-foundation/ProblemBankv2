@@ -97,124 +97,115 @@ export default async function LibraryIndexPage({
 
   const totalEntries = publishedEntries.length;
   const totalSectors = new Set(publishedEntries.map((e) => e.sector)).size;
+  const showFilterBar = totalEntries >= 4;
   const showUpcoming =
     upcomingReports.length > 0 && (entries.length === 0 || page === pageCount);
 
   return (
     <div className="relative bg-background text-foreground min-h-dvh flex flex-col">
-      <SiteNav active="library" />
+      <SiteNav active="library" showLibraryLink={false} />
 
       <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
 
       {/* ─── Hero ──────────────────────────────────────────────────── */}
-      <Section pad="sm">
+      <Section pad="sm" className="!pt-8 md:!pt-14 !pb-12 md:!pb-20">
         <Container size="wide">
-          <div className="grid grid-cols-12 gap-6 md:gap-10">
-            <div className="col-span-12 md:col-span-2">
-              <Reveal>
-                <Eyebrow tone="accent" size="sm">
-                  Christex Foundation
-                </Eyebrow>
-                <Eyebrow tone="muted" size="sm" className="mt-2">
-                  Index of problems
-                </Eyebrow>
-                <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-muted num">
-                  Vol. 01 &middot; 2026
-                </p>
-              </Reveal>
-            </div>
+          <div>
+            <Reveal>
+              <LibraryHeadline />
+            </Reveal>
+            <Reveal delay={90}>
+              <Lede
+                tone="muted"
+                className="mt-5 md:mt-8 max-w-[62ch] !text-[16px] sm:!text-xl md:!text-2xl !leading-[1.55]"
+              >
+                A library of Sierra Leone&rsquo;s unsolved problems, bringing
+                together community fieldwork, Christex Foundation research,
+                and published reports from public and partner institutions.
+                Upcoming reports are marked below and are not yet available to
+                read.
+              </Lede>
+            </Reveal>
 
-            <div className="col-span-12 md:col-span-10">
-              <Reveal delay={90}>
-                <LibraryHeadline />
-              </Reveal>
-              <Reveal delay={180}>
-                <Lede tone="muted" className="mt-10 md:mt-12 max-w-[60ch]">
-                  A library of Sierra Leone&rsquo;s unsolved problems, bringing
-                  together community fieldwork, Christex Foundation research,
-                  and published reports from public and partner institutions.
-                  Upcoming reports are marked below and are not yet available to
-                  read.
-                </Lede>
-              </Reveal>
-
-              {/* Stat strip — full column width, directly under the lede. */}
-              <Reveal delay={270} className="mt-10 md:mt-12 grid grid-cols-2 border-t border-foreground/15">
-                <StatCell
-                  value={String(totalEntries).padStart(2, '0')}
-                  label="Entries published"
-                />
-                <StatCell
-                  value={String(totalSectors).padStart(2, '0')}
-                  label="Sectors covered"
-                />
-              </Reveal>
-            </div>
+            {/* Stat strip — full container width, directly under the lede. */}
+            <Reveal delay={160} className="mt-7 md:mt-10 grid grid-cols-2 border-t border-foreground/15">
+              <StatCell
+                value={String(totalEntries).padStart(2, '0')}
+                label="Entries published"
+              />
+              <StatCell
+                value={String(totalSectors).padStart(2, '0')}
+                label="Sectors covered"
+              />
+            </Reveal>
           </div>
 
-          {/* Filter — sticky on scroll so it stays reachable while browsing
-             the shelf below; pinned just under the slim top nav. At 1024px
-             and below the dropdowns collapse behind a "Filters" toggle. */}
-          <div className="sticky top-[calc(56px+env(safe-area-inset-top,0px))] max-[360px]:top-[calc(80px+env(safe-area-inset-top,0px))] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
-          <CollapsibleFilters
-            activeCount={
-              [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
-            }
-          >
-            <FilterDropdown
-              label="Sector"
-              active={sp.sector ?? ''}
-              options={[
-                { value: '', label: 'All', href: href({ ...baseSp, sector: undefined }) },
-                ...SECTORS.map((s) => ({
-                  value: s,
-                  label: s,
-                  href: href({ ...baseSp, sector: s }),
-                })),
-              ]}
-            />
-            <FilterDropdown
-              label="Urgency"
-              active={sp.urgency ?? ''}
-              options={[
-                { value: '', label: 'Any', href: href({ ...baseSp, urgency: undefined }) },
-                ...(Object.keys(URGENCY_LABELS) as UrgencyKey[]).map((u) => ({
-                  value: u,
-                  label: URGENCY_LABELS[u],
-                  href: href({ ...baseSp, urgency: u }),
-                })),
-              ]}
-            />
-            <FilterDropdown
-              label="Source"
-              active={sp.origin ?? ''}
-              options={[
-                { value: '', label: 'Any', href: href({ ...baseSp, origin: undefined }) },
-                {
-                  value: 'research',
-                  label: 'Christex research',
-                  href: href({ ...baseSp, origin: 'research' }),
-                },
-                {
-                  value: 'community',
-                  label: 'Community',
-                  href: href({ ...baseSp, origin: 'community' }),
-                },
-              ]}
-            />
-            <FilterDropdown
-              label="Per page"
-              active={sp.perPage ?? ''}
-              options={[
-                { value: '6', label: '6', href: href({ ...baseSp, perPage: '6' }) },
-                { value: '', label: '12', href: href({ ...baseSp, perPage: undefined }) },
-                { value: '24', label: '24', href: href({ ...baseSp, perPage: '24' }) },
-                { value: 'all', label: 'All', href: href({ ...baseSp, perPage: 'all' }) },
-              ]}
-            />
-          </CollapsibleFilters>
-          <RuleLine tone="strong" className="mt-6 md:mt-8" />
-          </div>
+          {/* Filter — hidden while the published catalog is small; URL query
+             filtering and the empty-state reset stay active for deep links. */}
+          {showFilterBar ? (
+            <div className="sticky top-[calc(49px+env(safe-area-inset-top,0px))] sm:top-[calc(57px+env(safe-area-inset-top,0px))] max-[359px]:top-[calc(76px+env(safe-area-inset-top,0px))] z-20 mt-8 md:mt-12 bg-background/95 backdrop-blur-sm">
+              <CollapsibleFilters
+                activeCount={
+                  [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
+                }
+              >
+                <FilterDropdown
+                  label="Sector"
+                  active={sp.sector ?? ''}
+                  options={[
+                    { value: '', label: 'All', href: href({ ...baseSp, sector: undefined }) },
+                    ...SECTORS.map((s) => ({
+                      value: s,
+                      label: s,
+                      href: href({ ...baseSp, sector: s }),
+                    })),
+                  ]}
+                />
+                <FilterDropdown
+                  label="Urgency"
+                  active={sp.urgency ?? ''}
+                  options={[
+                    { value: '', label: 'Any', href: href({ ...baseSp, urgency: undefined }) },
+                    ...(Object.keys(URGENCY_LABELS) as UrgencyKey[]).map((u) => ({
+                      value: u,
+                      label: URGENCY_LABELS[u],
+                      href: href({ ...baseSp, urgency: u }),
+                    })),
+                  ]}
+                />
+                <FilterDropdown
+                  label="Source"
+                  active={sp.origin ?? ''}
+                  options={[
+                    { value: '', label: 'Any', href: href({ ...baseSp, origin: undefined }) },
+                    {
+                      value: 'research',
+                      label: 'Christex research',
+                      href: href({ ...baseSp, origin: 'research' }),
+                    },
+                    {
+                      value: 'community',
+                      label: 'Community',
+                      href: href({ ...baseSp, origin: 'community' }),
+                    },
+                  ]}
+                />
+                <FilterDropdown
+                  label="Per page"
+                  active={sp.perPage ?? ''}
+                  options={[
+                    { value: '6', label: '6', href: href({ ...baseSp, perPage: '6' }) },
+                    { value: '', label: '12', href: href({ ...baseSp, perPage: undefined }) },
+                    { value: '24', label: '24', href: href({ ...baseSp, perPage: '24' }) },
+                    { value: 'all', label: 'All', href: href({ ...baseSp, perPage: 'all' }) },
+                  ]}
+                />
+              </CollapsibleFilters>
+              <RuleLine tone="strong" className="mt-6 md:mt-8" />
+            </div>
+          ) : (
+            <RuleLine tone="strong" className="mt-2 md:mt-4" />
+          )}
 
           {/* The shelf — kept inside the hero so the cards sit the same
              distance below the rule as the filter sits above it.
@@ -423,7 +414,7 @@ function Pagination({
 function LibraryHeadline() {
   return (
     <div className="@container w-full">
-      <h1 className="font-black leading-[0.84] tracking-[-0.045em] text-[clamp(4.5rem,20cqw,13rem)] text-foreground">
+      <h1 className="font-black leading-[0.86] tracking-[-0.045em] text-[clamp(3.25rem,17cqw,10.5rem)] text-foreground">
         LIBRARY
       </h1>
     </div>
@@ -440,15 +431,15 @@ function StatCell({
   accent?: boolean;
 }) {
   return (
-    <div className="border-l first:border-l-0 border-foreground/15 px-4 py-6 md:px-6 md:py-8 flex flex-col gap-2">
+    <div className="border-l first:border-l-0 border-foreground/15 first:pl-0 pl-5 pr-4 py-4 md:py-7 md:px-6 md:first:pl-0 flex flex-col gap-1.5 md:gap-2">
       <span
-        className={`num text-4xl md:text-6xl font-semibold tracking-[-0.025em] leading-none ${
+        className={`num text-3xl sm:text-4xl md:text-6xl font-semibold tracking-[-0.025em] leading-none ${
           accent ? 'text-accent' : 'text-foreground'
         }`}
       >
         {value}
       </span>
-      <span className="text-[10px] uppercase tracking-[0.22em] text-muted">
+      <span className="text-[10px] uppercase tracking-[0.2em] md:tracking-[0.22em] text-muted">
         {label}
       </span>
     </div>
