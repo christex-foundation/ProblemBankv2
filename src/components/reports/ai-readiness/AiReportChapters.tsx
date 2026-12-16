@@ -1,13 +1,11 @@
-import { AffordabilityChart, StatisticalTrend, AiUseChart, ComputeChart, ResearchChart } from './AiEvidenceCharts';
+import { AiConnectivity } from './AiConnectivity';
+import { AiCompetency } from './AiCompetency';
+import { AiComputeScene } from './AiComputeScene';
+import { ComputeChart } from './AiEvidenceCharts';
+import { AiLanguageExplorer } from './AiLanguageExplorer';
 import { AiPilotScene } from './AiPilotScene';
 import { AiRoadmap } from './AiRoadmap';
 import styles from './AiReadiness.module.css';
-
-// ITU via World Bank WDI (diagnostic Figure 5.1).
-const INTERNET_USE = [
-  ['Sierra Leone', 25.1], ['Benin', 34.0], ['Ghana', 72.2],
-  ['Western and Central Africa', 41.4], ['High-income countries', 91.7],
-] as const;
 
 export function AiReportChapters() {
   return (
@@ -30,64 +28,11 @@ export function AiReportChapters() {
 
       <section id="context" className={styles.section} aria-labelledby="context-title">
         <header className={styles.sectionIntro}>
-          <h2 id="context-title">Context: data that reflects real lives</h2>
-          <p>Better national statistics help. AI still needs usable records and local data that match the task.</p>
+          <h2 id="context-title">What makes local data usable for AI?</h2>
+          <p>Sierra Leone’s broadcasters hold recordings in Krio, Mende, Temne, and other languages. These collections are scattered. A proposed language data library could make them useful for tools like a voice interface for online banking.</p>
         </header>
-        <div className={styles.evidenceSpread}>
-          <div className={styles.contextBody}>
-            <div className={styles.contextBlock}>
-              <span className={styles.calloutLabel}>Health and school records</span>
-              <h3>Make records usable and shareable</h3>
-              <p>Useful data already exists, but many records are incomplete, siloed, or on paper.</p>
-              <ol className={styles.contextFlow} aria-label="Steps to make records usable">
-                <li>
-                  <strong>Digitize</strong>
-                  <p>Start with priority records.</p>
-                </li>
-                <li>
-                  <strong>Connect</strong>
-                  <p>Use shared identifiers and metadata.</p>
-                </li>
-                <li>
-                  <strong>Set standards</strong>
-                  <p>Check quality before sharing or use.</p>
-                </li>
-              </ol>
-            </div>
-
-            <div className={styles.contextBlock}>
-              <span className={styles.calloutLabel}>Local language data library</span>
-              <h3>Build with language communities</h3>
-              <p>Language data should reflect how people actually speak and write, and be built with the people it represents.</p>
-              <div className={styles.contextFactGrid} aria-label="Language data library details">
-                <div className={styles.contextFact}>
-                  <span className={styles.contextFactLabel}>Languages</span>
-                  <div className={styles.contextPills}>
-                    <span className={styles.contextPill} data-tone="accent">Krio</span>
-                    <span className={styles.contextPill} data-tone="accent">Mende</span>
-                    <span className={styles.contextPill}>Other local languages</span>
-                  </div>
-                </div>
-                <div className={styles.contextFact}>
-                  <span className={styles.contextFactLabel}>Formats</span>
-                  <div className={styles.contextPills}>
-                    <span className={styles.contextPill}>Text</span>
-                    <span className={styles.contextPill}>Audio</span>
-                  </div>
-                </div>
-                <div className={styles.contextFact}>
-                  <span className={styles.contextFactLabel}>Built with</span>
-                  <ul className={styles.contextValues}>
-                    <li>Community consent</li>
-                    <li>Fair pay</li>
-                    <li>Representative samples</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <StatisticalTrend />
-        </div>
+        <AiLanguageExplorer />
+        <p className={styles.recordNote}><strong>Public records need preparation too.</strong> Digitizing health and school records is a start. Agencies also need to check for missing entries and agree on common formats and rules for secure sharing.</p>
       </section>
 
       <section id="connectivity" className={styles.section} aria-labelledby="connectivity-title">
@@ -114,29 +59,7 @@ export function AiReportChapters() {
           </div>
         </div>
 
-        <div className={styles.evidenceSpread}>
-          <figure className={styles.peerChart} aria-labelledby="internet-use-title">
-            <h3 id="internet-use-title">Who uses the internet?</h3>
-            <p>Share of individuals, on a 0–100% scale</p>
-            <ul role="list">
-              {INTERNET_USE.map(([label, value]) => (
-                <li key={label}><span>{label}</span><strong>{value.toFixed(1)}%</strong><span className={styles.compareTrack} aria-hidden="true"><span className={styles.compareFill} style={{ width: `${value}%` }} /></span></li>
-              ))}
-            </ul>
-            <figcaption>ITU via World Bank World Development Indicators. Sierra Leone, Benin, and Ghana figures are for 2024. The diagnostic does not specify a reference year for the regional and income-group aggregates in this figure.</figcaption>
-          </figure>
-          <AiUseChart />
-        </div>
-
-        <div className={styles.evidenceSpread}>
-          <AffordabilityChart />
-          <div className={styles.evidenceBody}>
-            <h3>Low prices still bite</h3>
-            <p>Sierra Leone’s cheapest 1 GB plan looks competitive regionally, but for the bottom 10% it takes more than three times the income share it takes at the average. Bigger bundles squeeze household budgets faster.</p>
-            <h3>Make the connection dependable</h3>
-            <p>The report recommends diversifying international links, strengthening domestic internet exchange, and connecting public institutions. Offline-first tools can help where service is unreliable, but they still need devices, updates, and security.</p>
-          </div>
-        </div>
+        <AiConnectivity />
       </section>
 
       <section id="compute" className={styles.section} aria-labelledby="compute-title">
@@ -144,17 +67,15 @@ export function AiReportChapters() {
           <h2 id="compute-title">Compute: match capacity to the task</h2>
           <p>Map demand before buying equipment or subsidizing access. Pick the setup that fits the job.</p>
         </header>
-        <div className={styles.evidenceSpread}>
-          <ComputeChart />
-          <div>
-            <dl className={styles.comparisons}>
-              <div><dt>Rent cloud capacity</dt><dd>Scale without buying equipment upfront. Budget for recurring charges, data transfer, outages, and vendor lock-in.</dd></div>
-              <div><dt>Run small workloads locally</dt><dd>Useful for narrow tasks where connectivity is poor or data must stay on site. Needs reliable power and maintenance.</dd></div>
-              <div><dt>Mix local and cloud</dt><dd>Keep sensitive work local and burst to cloud when needed. No frontier-scale national data center required.</dd></div>
-            </dl>
-            <p className={styles.figureNotes}>Sierra Leone also had no top-500 supercomputing capacity and no notable AI models developed since 1950 in the diagnostic snapshot (Table 1.1) — a sign to focus on adoption and adaptation, not frontier training.</p>
-          </div>
-        </div>
+        <AiComputeScene />
+        <h3>Compute options</h3>
+        <dl className={styles.comparisons}>
+          <div><dt>Rent cloud capacity</dt><dd>Scale without buying equipment upfront. Budget for recurring charges, data transfer, outages, and vendor lock-in.</dd></div>
+          <div><dt>Run small workloads locally</dt><dd>Useful for narrow tasks where connectivity is poor or data must stay on site. Needs reliable power and maintenance.</dd></div>
+          <div><dt>Mix local and cloud</dt><dd>Keep sensitive work local and burst to cloud when needed. No frontier-scale national data center required.</dd></div>
+        </dl>
+        <p className={styles.figureNotes}>Sierra Leone also had no top-500 supercomputing capacity and no notable AI models developed since 1950 in the diagnostic snapshot (Table 1.1) — a sign to focus on adoption and adaptation, not frontier training.</p>
+        <ComputeChart />
       </section>
 
       <section id="competency" className={styles.section} aria-labelledby="competency-title">
@@ -162,19 +83,7 @@ export function AiReportChapters() {
           <h2 id="competency-title">Competency: skills for the work</h2>
           <p>Build on universities, vocational training, and hubs. Tie training to real jobs and real constraints.</p>
         </header>
-        <div className={styles.evidenceSpread}>
-          <ResearchChart />
-          <dl className={styles.comparisons}>
-            <div><dt>Govern AI</dt><dd>Policy and procurement staff need to assess risks, evaluate vendors, protect data, and assign responsibility when things go wrong.</dd></div>
-            <div><dt>Use AI</dt><dd>Frontline workers need to check outputs and know when to escalate or override a recommendation.</dd></div>
-            <div><dt>Develop and adapt AI</dt><dd>Practical skills in data prep, engineering, evaluation, and deployment, linked to paid work and wider access for women and underserved groups.</dd></div>
-          </dl>
-        </div>
-        <div className={styles.callout}>
-          <span className={styles.calloutLabel}>Local example</span>
-          <h3>Big Five hackathon</h3>
-          <p>About <strong>250 participants</strong> joined beginner and developer tracks: a 10-day bootcamp followed by five weeks of mentoring. Useful practice — but a short program on its own can’t build a national skills pipeline.</p>
-        </div>
+        <AiCompetency />
       </section>
 
       <section id="practice" className={styles.section} aria-labelledby="practice-title">

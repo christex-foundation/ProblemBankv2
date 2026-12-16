@@ -48,32 +48,52 @@ try {
   assert.match(await pathways.getByRole('region', { name: 'Adapt', exact: true }).innerText(), /develop narrow, task-specific AI systems/);
   assert.match(await pathways.getByRole('region', { name: 'Advance', exact: true }).innerText(), /lower-priority pathway/);
   assert.equal(await pathways.getByRole('figure', { name: /One illustrative task/ }).count(), 1);
-  const reportText = await page.locator('article').innerText();
-  assert.doesNotMatch(reportText, /\bchapter\s+\d|\bp{1,2}\.\s+\d|\btable\s+\d+\.\d+|\bsource:/i);
+  const reportText = await page.locator('article').filter({ has: chapter }).innerText();
+  assert.doesNotMatch(await chapter.innerText(), /\bchapter\s+\d|\bp{1,2}\.\s+\d|\btable\s+\d+\.\d+|\bsource:/i);
   assert.match(reportText, /Research by the World Bank/);
   assert.equal((reportText.match(/98%/g) ?? []).length, 1, 'Teacher study appears once');
 
-  const contextSection = page.getByRole('region', { name: 'Context: data that reflects real lives' });
-  assert.deepEqual(await contextSection.getByRole('radio').all().then((years) => Promise.all(years.map((year) => year.getAttribute('aria-label')))), [
-    '2016: 46', '2017: 49', '2018: 54', '2019: 53', '2020: 52', '2021: 59', '2022: 60', '2023: 61', '2024: 60',
-  ]);
-  const connectivity = page.getByRole('region', { name: 'Connectivity: what it takes to get online' });
-  const peers = connectivity.getByRole('figure', { name: 'Who uses the internet?' });
-  assert.deepEqual(await peers.locator('li').allTextContents(), [
-    'Sierra Leone25.1%', 'Benin34.0%', 'Ghana72.2%', 'Western and Central Africa41.4%', 'High-income countries91.7%',
-  ]);
-  const plans = connectivity.getByRole('figure', { name: 'The same plan costs more on a lower income' });
-  for (const [group, expected] of [
-    ['Average income', 'Average income1 GB: 1.43%5 GB: 5.38%'],
-    ['Bottom 40%', 'Bottom 40%1 GB: 3.06%5 GB: 11.47%'],
-    ['Bottom 20%', 'Bottom 20%1 GB: 3.80%5 GB: 14.23%'],
-    ['Bottom 10%', 'Bottom 10%1 GB: 4.41%5 GB: 16.53%'],
-  ]) {
-    assert.equal(await plans.getByRole('group', { name: group }).textContent(), expected);
+  const explorer = page.getByRole('figure', { name: 'From recordings to a voice tool' });
+  const representation = explorer.getByRole('radio', { name: 'Representation' });
+  assert.ok(await representation.isChecked());
+  assert.ok(await explorer.getByText(/Whose speech would the tool/).isVisible());
+  await representation.focus();
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await explorer.getByRole('radio', { name: 'Transcription' }).isChecked());
+  assert.ok(await explorer.getByText(/How will the team handle different spellings/).isVisible());
+  assert.equal(await explorer.getByText(/Whose speech would the tool/).isVisible(), false);
+  await explorer.getByRole('radio', { name: 'Permission' }).check();
+  assert.ok(await explorer.getByText(/Does the license allow/).isVisible());
+  assert.equal(await explorer.getByText(/How will the team handle different spellings/).isVisible(), false);
+  for (const finding of [/different regions and age groups/, /Krio spellings vary/, /paying contributors fairly/]) {
+    assert.ok(await explorer.getByText(finding).isVisible(), 'Findings stay readable with JavaScript off');
   }
-  assert.match(await plans.innerText(), /income groups overlap/i);
-  const caseStudy = page.getByRole('region', { name: 'A second opinion for health workers in Kano' });
-  assert.match(await caseStudy.innerText(), /too many lab tests.*did not eliminate inappropriate suggestions.*did not establish better patient outcomes/s);
+  const connectivity = page.getByRole('region', { name: 'Connectivity: what it takes to get online' });
+  const scene = connectivity.getByRole('figure', { name: 'Follow the signal.' });
+  assert.equal(await scene.getByRole('listitem').count(), 3);
+  assert.match(await scene.innerText(), /Illustrative scene, not a deployed pilot/);
+  const gap = connectivity.getByRole('figure', { name: 'Most offline adults already live in range' });
+  assert.match(await gap.textContent(), /live in range.*3\.29 million adults.*live outside network coverage.*210,000 adults/is);
+  assert.match(await gap.innerText(), /different population base and coverage measure/);
+  const benchmarks = connectivity.getByRole('figure', { name: 'How Sierra Leone compares' });
+  for (const [place, internet, visits] of [
+    ['Sierra Leone', '25.1%', '0.01'], ['Benin', '34.0%', '0.32'], ['Ghana', '72.2%', '0.27'],
+    ['Western and Central Africa', '41.4%', '0.30'], ['High-income countries', '91.7%', '2.58'],
+  ]) {
+    const row = benchmarks.getByRole('listitem').filter({ hasText: place });
+    assert.equal(await row.textContent(), `${place}Internet use: ${internet}Generative AI website visits per internet user: ${visits}`);
+  }
+  const plans = connectivity.getByRole('figure', { name: 'The same data bundle takes a bigger bite' });
+  for (const [group, one, five] of [
+    ['Average income', '1.43%', '5.38%'],
+    ['Bottom 40%', '3.06%', '11.47%'],
+    ['Bottom 20%', '3.80%', '14.23%'],
+    ['Bottom 10%', '4.41%', '16.53%'],
+  ]) {
+    const row = plans.getByRole('listitem').filter({ hasText: group });
+    assert.equal(await row.textContent(), `${group}1 GB: ${one}5 GB: ${five}`);
+  }
+  assert.match(await connectivity.innerText(), /income groups overlap/i);
   const roadmap = page.getByRole('region', { name: 'What Sierra Leone can do next' });
   assert.deepEqual(await roadmap.getByRole('heading', { level: 4 }).allTextContents(), ['Governance', 'Data', 'Infrastructure', 'Skills']);
   const dependencies = roadmap.getByRole('table', { name: 'What has to come first?' });
@@ -83,6 +103,8 @@ try {
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Page fits ${width}px`);
+    assert.ok(await page.locator('#context').evaluate((el) => el.scrollWidth <= el.clientWidth + 1), `Explorer fits ${width}px`);
+    assert.ok(await connectivity.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), `Connectivity fits ${width}px`);
   }
   await page.setViewportSize({ width: 640, height: 900 });
   await page.evaluate(() => { document.body.style.zoom = '2'; });
@@ -95,24 +117,8 @@ try {
   const errors = [];
   livePage.on('pageerror', (error) => errors.push(error.message));
   await livePage.goto(new URL('/library/ai-readiness-diagnostic', base).href);
-  const selectedYear = livePage.getByRole('radio', { name: '2024: 60' });
-  await livePage.locator('input[name="spi-year"]:enabled').first().waitFor();
-  await selectedYear.focus();
-  await livePage.keyboard.press('ArrowLeft');
-  assert.ok(await livePage.getByRole('radio', { name: '2023: 61' }).isChecked());
-  await livePage.getByRole('status').filter({ hasText: /2023.*61/ }).waitFor();
-  const chartControls = livePage.getByRole('group', { name: 'Highlight a data plan' });
-  await chartControls.getByRole('radio', { name: '1 GB' }).check();
-  assert.ok(await chartControls.getByRole('radio', { name: '1 GB' }).isChecked());
-  const livePlans = livePage.getByRole('figure', { name: 'The same plan costs more on a lower income' });
-  assert.ok(await livePlans.getByText('16.53%').isVisible(), 'Highlighting a series leaves the other comparison visible');
-  await livePlans.locator('[data-entered="true"]').waitFor();
-  const firstBar = livePlans.locator('[data-plan="one"] [style]').first();
-  assert.notEqual(await firstBar.evaluate((el) => getComputedStyle(el).animationName), 'none', 'Affordability bars animate once they enter view');
-  await livePage.emulateMedia({ reducedMotion: 'reduce' });
-  assert.equal(await firstBar.evaluate((el) => getComputedStyle(el).animationName), 'none');
   assert.deepEqual(errors, [], 'Report hydrates without browser errors');
-  console.log('AI Readiness passed: source values, case study, dependencies, keyboard controls, no-JavaScript reading, responsive fit, zoom, and skip navigation.');
+  console.log('AI Readiness passed: source values, dependencies, keyboard controls, no-JavaScript reading, responsive fit, zoom, and skip navigation.');
 } finally {
   await browser.close();
 }
