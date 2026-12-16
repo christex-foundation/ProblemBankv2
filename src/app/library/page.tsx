@@ -133,7 +133,7 @@ export default async function LibraryIndexPage({
               <Reveal delay={180}>
                 <Lede
                   tone="muted"
-                  className="mt-5 md:mt-12 max-w-[60ch] max-md:!text-[16px] max-md:!leading-[1.55]"
+                  className="mt-5 md:mt-10 max-w-[60ch] max-md:!text-[16px] max-md:!leading-[1.55]"
                 >
                   A library of Sierra Leone&rsquo;s unsolved problems, bringing
                   together community fieldwork, Christex Foundation research,
@@ -142,28 +142,48 @@ export default async function LibraryIndexPage({
                   read.
                 </Lede>
               </Reveal>
-
-              {/* Stat strip — inline pair aligned under the lede (no competing vertical divider). */}
-              <Reveal
-                delay={270}
-                className="mt-7 md:mt-12 pt-5 md:pt-8 border-t border-foreground/15 flex flex-wrap items-baseline gap-x-12 md:gap-x-16 gap-y-5"
-              >
-                <StatCell
-                  value={String(totalEntries).padStart(2, '0')}
-                  label="Entries published"
-                />
-                <StatCell
-                  value={String(totalSectors).padStart(2, '0')}
-                  label="Sectors covered"
-                />
-              </Reveal>
             </div>
           </div>
+
+          {/* Compact 1-line index bar directly above the shelf rule. */}
+          <Reveal
+            delay={220}
+            className="mt-8 md:mt-14 mb-4 md:mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold num"
+          >
+            <span>
+              <span className="text-foreground">
+                {String(totalEntries).padStart(2, '0')}
+              </span>{' '}
+              <span className="text-muted font-medium">Published</span>
+            </span>
+            {UPCOMING_REPORTS.length > 0 && (
+              <>
+                <span aria-hidden className="text-foreground/25">
+                  ·
+                </span>
+                <span>
+                  <span className="text-accent">
+                    {String(UPCOMING_REPORTS.length).padStart(2, '0')}
+                  </span>{' '}
+                  <span className="text-muted font-medium">Upcoming</span>
+                </span>
+              </>
+            )}
+            <span aria-hidden className="text-foreground/25">
+              ·
+            </span>
+            <span>
+              <span className="text-foreground">
+                {String(totalSectors).padStart(2, '0')}
+              </span>{' '}
+              <span className="text-muted font-medium">Sectors</span>
+            </span>
+          </Reveal>
 
           {/* Filter — hidden while the published catalog is small; URL query
              filtering and the empty-state reset stay active for deep links. */}
           {showFilterBar ? (
-            <div className="sticky top-[calc(49px+env(safe-area-inset-top,0px))] sm:top-[calc(57px+env(safe-area-inset-top,0px))] max-[359px]:top-[calc(76px+env(safe-area-inset-top,0px))] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
+            <div className="sticky top-[calc(49px+env(safe-area-inset-top,0px))] sm:top-[calc(57px+env(safe-area-inset-top,0px))] max-[359px]:top-[calc(76px+env(safe-area-inset-top,0px))] z-20 mt-4 bg-background/95 backdrop-blur-sm">
               <CollapsibleFilters
                 activeCount={
                   [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
@@ -224,7 +244,7 @@ export default async function LibraryIndexPage({
               <RuleLine tone="strong" className="mt-6 md:mt-8" />
             </div>
           ) : (
-            <RuleLine tone="strong" className="mt-7 md:mt-12" />
+            <RuleLine tone="strong" />
           )}
 
           {/* The shelf — kept inside the hero so the cards sit the same
@@ -233,7 +253,7 @@ export default async function LibraryIndexPage({
              cells in the last row stay invisible. */}
           {entries.length > 0 ? (
             <>
-              <ul className="mt-2 md:mt-10 grid grid-cols-1">
+              <ul className="mt-2 md:mt-4 grid grid-cols-1">
                 {pageEntries.map((entry, idx) => (
                   <li
                     key={entry.id}
@@ -327,7 +347,7 @@ export default async function LibraryIndexPage({
                         </span>
                       </div>
                     </div>
-                    <div className="hidden md:flex md:col-start-2 md:row-start-1 md:row-span-2 md:border-l md:border-foreground/12 md:p-10 flex-col justify-center items-center">
+                    <div className="hidden md:flex relative md:col-start-2 md:row-start-1 md:row-span-2 md:before:content-[''] md:before:absolute md:before:left-0 md:before:top-10 md:before:bottom-10 md:before:w-px md:before:bg-foreground/15 md:p-10 flex-col justify-center items-center">
                       <UpcomingPreview reportId={report.id} />
                     </div>
                     <div className="pt-2 md:pt-0 md:px-10 md:pb-10 md:col-start-1 md:row-start-2 flex items-end">
@@ -438,31 +458,6 @@ function LibraryHeadline() {
       <h1 className="font-black leading-[0.86] md:leading-[0.84] tracking-[-0.045em] text-[clamp(3.25rem,17cqw,10.5rem)] md:text-[clamp(4.5rem,20cqw,13rem)] text-foreground">
         LIBRARY
       </h1>
-    </div>
-  );
-}
-
-function StatCell({
-  value,
-  label,
-  accent = false,
-}: {
-  value: string;
-  label: string;
-  accent?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-1.5 md:gap-2">
-      <span
-        className={`num text-3xl sm:text-4xl md:text-6xl font-semibold tracking-[-0.025em] leading-none ${
-          accent ? 'text-accent' : 'text-foreground'
-        }`}
-      >
-        {value}
-      </span>
-      <span className="text-[10px] uppercase tracking-[0.2em] md:tracking-[0.22em] text-muted">
-        {label}
-      </span>
     </div>
   );
 }
@@ -618,9 +613,9 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </span>
       </Link>
 
-      {/* Desktop-only right column — independent interactive figure. */}
+      {/* Desktop-only right column — independent interactive figure with inset hairline (no row cross). */}
       {bubbles && (
-        <div className="hidden md:flex md:w-1/2 md:flex-shrink-0 md:border-l border-foreground/12 md:p-6 flex-col justify-center">
+        <div className="hidden md:flex relative md:w-1/2 md:flex-shrink-0 md:before:content-[''] md:before:absolute md:before:left-0 md:before:top-10 md:before:bottom-10 md:before:w-px md:before:bg-foreground/15 md:p-6 flex-col justify-center">
           <CommunityProblemMatrix
             bare
             sizeScale={1.4}
@@ -630,7 +625,7 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </div>
       )}
       {isGigReport && (
-        <div className="hidden md:flex md:w-1/2 md:flex-shrink-0 md:border-l border-foreground/12 md:p-10 flex-col justify-center">
+        <div className="hidden md:flex relative md:w-1/2 md:flex-shrink-0 md:before:content-[''] md:before:absolute md:before:left-0 md:before:top-10 md:before:bottom-10 md:before:w-px md:before:bg-foreground/15 md:p-10 flex-col justify-center">
           <GigShelfPreview />
         </div>
       )}
