@@ -224,7 +224,7 @@ export default async function LibraryIndexPage({
               <RuleLine tone="strong" className="mt-6 md:mt-8" />
             </div>
           ) : (
-            <RuleLine tone="strong" className="mt-2 md:mt-12" />
+            <RuleLine tone="strong" className="mt-7 md:mt-12" />
           )}
 
           {/* The shelf — kept inside the hero so the cards sit the same
@@ -487,11 +487,11 @@ function getMobileKeyFigures(slug: string): Array<{ value: string; label: string
     ];
   }
   if (slug === 'gig-economy-feasibility') {
-    const [youth, , internet] = gigEconomyReport.capacitySteps;
+    const [youth, , internet, active] = gigEconomyReport.capacitySteps;
     return [
       { value: youth?.display ?? '74.5%', label: 'Under 35' },
       { value: internet?.display ?? '26.4%', label: 'Online' },
-      { value: '#15/16', label: 'Data cost' },
+      { value: active?.display ?? '9.0%', label: 'Active' },
     ];
   }
   return null;
@@ -552,13 +552,13 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           </p>
         </div>
 
-        {/* Mobile compact 1-line key-figure strip */}
+        {/* Mobile compact single-line key-figure strip */}
         {mobileFigures && (
-          <div className="md:hidden mt-4 pt-3.5 border-t border-foreground/10 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] tabular-nums">
+          <div className="md:hidden mt-4 pt-3.5 border-t border-foreground/10 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.08em] tabular-nums">
             {mobileFigures.map((fig, i) => (
-              <span key={fig.label} className="inline-flex items-baseline gap-1.5">
+              <span key={fig.label} className="inline-flex items-baseline gap-1 whitespace-nowrap">
                 {i > 0 && (
-                  <span aria-hidden className="text-foreground/25 mr-1.5">
+                  <span aria-hidden className="text-foreground/25 mr-1">
                     ·
                   </span>
                 )}
