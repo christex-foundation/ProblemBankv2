@@ -461,6 +461,7 @@ export default function CommunityNeedsAssessmentPage() {
             {/* Pinned scene: the lede + rose hold on screen while scroll
                 reveals the petals one at a time, then release. */}
             <ProblemRoseScene
+              mobileVariant="mosaic"
               topClassName="mt-[5vh] md:mt-[6vh] lg:mt-[7vh] xl:mt-[11vh]"
               stickyTopClassName="top-30 md:top-[10rem] lg:top-30"
               roseGapClassName="mt-6 lg:-mt-44 xl:-mt-12"
@@ -477,6 +478,7 @@ export default function CommunityNeedsAssessmentPage() {
             {/* Support requested — same pinned scene, mirrored: rose left,
                 copy right, continuing the alternating rhythm. */}
             <ProblemRoseScene
+              mobileVariant="dial"
               mirror
               flip
               topClassName="mt-12 md:-mt-[8vh] lg:-mt-[52vh] xl:-mt-[8vh]"
@@ -953,6 +955,7 @@ export default function CommunityNeedsAssessmentPage() {
                 the pinned lede so it sits tight above the rose, matching the
                 Reach scene. Counts, not percentages. */}
             <ProblemRoseScene
+              mobileVariant="dial"
               items={report.barriers}
               unit=""
               mirror
@@ -1019,6 +1022,7 @@ export default function CommunityNeedsAssessmentPage() {
             {/* Same pinned rose scene as Figure 1: the lede holds on screen
                 while scroll blooms the petals one at a time, then releases. */}
             <ProblemRoseScene
+              mobileVariant="mosaic"
               items={report.reach}
               roseGapClassName="mt-6 md:mt-0 lg:mt-10 xl:-mt-12"
               roseMaxClassName="max-w-[min(1300px,62vh)] xl:max-w-[min(1300px,92vh)]"
