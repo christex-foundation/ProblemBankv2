@@ -465,11 +465,11 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
   const urgency = urgencyBadge(entry.urgency);
   const preview = problemStatementPreview(entry.problemStatement, 320);
   const originLabel =
-    entry.slug === 'gig-economy-feasibility'
+    entry.source ?? (entry.slug === 'gig-economy-feasibility'
       ? 'MoCTI · GoSL'
       : entry.origin === 'community'
         ? 'Community'
-        : 'Christex research';
+        : 'Christex research');
   const bubbles =
     entry.slug === 'community-needs-assessment'
       ? communityNeedsReport.communityProblems
@@ -546,6 +546,11 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
       {isGigReport && (
         <div className="md:w-1/2 md:flex-shrink-0 p-7 md:p-10 md:border-l border-foreground/12 flex flex-col justify-center">
           <GigShelfPreview />
+        </div>
+      )}
+      {entry.slug === 'ai-readiness-diagnostic' && (
+        <div className="md:w-1/2 md:flex-shrink-0 p-7 md:p-10 md:border-l border-foreground/12 flex flex-col justify-center items-center">
+          <UpcomingPreview reportId={entry.slug} />
         </div>
       )}
       </div>

@@ -82,7 +82,7 @@ for (const path of [
 
 const sitemap = await (await fetch(new URL('/sitemap.xml', base))).text();
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-assert.deepEqual(paths, ['/', '/library', ...reports.map((s) => `/library/${s}`), '/terms'].sort());
+assert.deepEqual(paths, ['/', '/library', '/library/ai-readiness-diagnostic', ...reports.map((s) => `/library/${s}`), '/terms'].sort());
 const robots = await (await fetch(new URL('/robots.txt', base))).text();
 assert.match(robots, /Disallow: \/api\//);
 assert.match(robots, /Sitemap: https?:\/\/.*\/sitemap.xml/);
@@ -123,7 +123,7 @@ for (const endpoint of [
     path: '/api/report-subscriptions',
     limit: 10,
     invalidBody: JSON.stringify({ email: 'invalid', reportId: 'missing' }),
-    validBody: JSON.stringify({ email: 'test@example.com', reportId: 'ai-readiness-diagnostic' }),
+    validBody: JSON.stringify({ email: 'test@example.com', reportId: 'digital-identity' }),
     testIp: `2001:db8:58:2::${runSeed.slice(-4)}`,
   },
 ]) {
@@ -214,19 +214,23 @@ try {
   assert.ok(await upcomingList.evaluate((upcoming, published) =>
     Boolean(published.compareDocumentPosition(upcoming) & Node.DOCUMENT_POSITION_FOLLOWING),
     await shelf.elementHandle()), 'Upcoming reports follow published reports');
-  for (const title of ['AI Readiness Diagnostic', 'Digital Identity']) {
-    const heading = upcomingList.getByRole('heading', { name: title });
-    assert.ok(await heading.isVisible(), `Upcoming report visible: ${title}`);
-    assert.equal(await heading.evaluate((el) => Boolean(el.closest('a'))), false, `Upcoming title is not a link: ${title}`);
-  }
+  const aiLink = shelf.getByRole('link', { name: /AI Readiness Diagnostic/ });
+  assert.equal(await aiLink.getAttribute('href'), '/library/ai-readiness-diagnostic');
+  assert.match(await aiLink.innerText(), /^№\s*03\b/);
+  assert.equal(await upcomingList.getByRole('heading', { name: 'AI Readiness Diagnostic' }).count(), 0);
+  await aiLink.click();
+  await page.waitForURL(new URL('/library/ai-readiness-diagnostic', base).href);
+  assert.ok(await page.getByRole('heading', { level: 1, name: 'AI Readiness Diagnostic' }).isVisible());
+  await page.goto(new URL('/library', base).href, { waitUntil: 'networkidle' });
+  const heading = upcomingList.getByRole('heading', { name: 'Digital Identity' });
+  assert.ok(await heading.isVisible(), 'Digital Identity is still upcoming');
+  assert.equal(await heading.evaluate((el) => Boolean(el.closest('a'))), false, 'Upcoming title is not a link');
   const notifyButtons = upcomingList.getByRole('button', { name: 'Notify me when published' });
-  assert.equal(await notifyButtons.count(), 2, 'Two upcoming notification buttons render');
-  for (const [index, title] of ['AI Readiness Diagnostic', 'Digital Identity'].entries()) {
-    await notifyButtons.nth(index).click();
-    const dialog = page.getByRole('dialog');
-    assert.ok((await dialog.innerText()).includes(title), `Signup modal targets ${title}`);
-    await dialog.getByRole('button', { name: 'Close notification signup' }).click();
-  }
+  assert.equal(await notifyButtons.count(), 1, 'One upcoming notification button renders');
+  await notifyButtons.click();
+  const dialog = page.getByRole('dialog');
+  assert.match(await dialog.innerText(), /Digital Identity/);
+  await dialog.getByRole('button', { name: 'Close notification signup' }).click();
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Library fits ${width}px`);

@@ -24,7 +24,7 @@ import { buildPageMetadata, SITE_NAME } from '@/lib/metadata';
 export async function generateStaticParams() {
   // Bespoke reports have their own routes, so they must not also be generated here.
   return SAMPLE_LIBRARY_ENTRIES.filter(
-    (e) => !['community-needs-assessment', 'gig-economy-feasibility'].includes(e.slug),
+    (e) => !['ai-readiness-diagnostic', 'community-needs-assessment', 'gig-economy-feasibility'].includes(e.slug),
   ).map((e) => ({ slug: e.slug }));
 }
 

@@ -27,8 +27,8 @@ Returns all published library entries and upcoming reports, with optional filter
 ```json
 {
   "origin": "https://problem-bankv2.vercel.app",
-  "count": 2,
-  "upcomingCount": 2,
+  "count": 3,
+  "upcomingCount": 1,
   "entries": [
     {
       "id": "lib-community-needs-assessment",
@@ -51,9 +51,9 @@ Returns all published library entries and upcoming reports, with optional filter
   ],
   "upcoming": [
     {
-      "id": "ai-readiness-diagnostic",
-      "title": "AI Readiness Diagnostic",
-      "summary": "Where Sierra Leone stands on AI adoption and what needs to change to put it to work.",
+      "id": "digital-identity",
+      "title": "Digital Identity",
+      "summary": "How people in Sierra Leone could prove who they are online and choose what personal information they share.",
       "sector": "Infrastructure",
       "urgency": "critical",
       "urgencyLabel": "Critical",
@@ -111,13 +111,13 @@ Note: If a future entry has not yet been given a bespoke structured report modul
 {
   "error": "Library entry not found.",
   "slug": "missing-report",
-  "availableSlugs": ["community-needs-assessment", "gig-economy-feasibility"],
-  "upcomingIds": ["ai-readiness-diagnostic", "digital-identity"],
+  "availableSlugs": ["ai-readiness-diagnostic", "community-needs-assessment", "gig-economy-feasibility"],
+  "upcomingIds": ["digital-identity"],
   "hint": "Fetch GET https://problem-bankv2.vercel.app/api/library to list all published entries and upcoming reports."
 }
 ```
 
-If `{slug}` matches an upcoming report ID (for example `ai-readiness-diagnostic`), the `404` payload also includes an `upcomingMatch` object with its title, summary, and subscription instructions.
+If `{slug}` matches an upcoming report ID (for example `digital-identity`), the `404` payload also includes an `upcomingMatch` object with its title, summary, and subscription instructions.
 
 ---
 
@@ -181,7 +181,7 @@ Subscribes an email address to receive a publication notice when an upcoming rep
 ```bash
 curl -sS -X POST "https://problem-bankv2.vercel.app/api/report-subscriptions" \
   -H "Content-Type: application/json" \
-  -d '{"email":"reader@example.com","reportId":"ai-readiness-diagnostic"}'
+  -d '{"email":"reader@example.com","reportId":"digital-identity"}'
 ```
 
 **Status codes:** `200` (`{ "ok": true }`), `400` (invalid email or inactive `reportId`), `403`, `413`, `415`, `429`, `503`, `504` (**do not auto-retry**).
