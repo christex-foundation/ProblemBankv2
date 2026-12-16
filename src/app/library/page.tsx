@@ -108,42 +108,58 @@ export default async function LibraryIndexPage({
       <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
 
       {/* ─── Hero ──────────────────────────────────────────────────── */}
-      <Section pad="sm" className="!pt-8 md:!pt-14 !pb-12 md:!pb-20">
+      <Section pad="sm" className="max-md:!pt-8 max-md:!pb-12">
         <Container size="wide">
-          <div>
-            <Reveal>
-              <LibraryHeadline />
-            </Reveal>
-            <Reveal delay={90}>
-              <Lede
-                tone="muted"
-                className="mt-5 md:mt-8 max-w-[62ch] !text-[16px] sm:!text-xl md:!text-2xl !leading-[1.55]"
-              >
-                A library of Sierra Leone&rsquo;s unsolved problems, bringing
-                together community fieldwork, Christex Foundation research,
-                and published reports from public and partner institutions.
-                Upcoming reports are marked below and are not yet available to
-                read.
-              </Lede>
-            </Reveal>
+          <div className="grid grid-cols-12 gap-6 md:gap-10">
+            <div className="hidden md:block md:col-span-2">
+              <Reveal>
+                <Eyebrow tone="accent" size="sm">
+                  Christex Foundation
+                </Eyebrow>
+                <Eyebrow tone="muted" size="sm" className="mt-2">
+                  Index of problems
+                </Eyebrow>
+                <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-muted num">
+                  Vol. 01 &middot; 2026
+                </p>
+              </Reveal>
+            </div>
 
-            {/* Stat strip — full container width, directly under the lede. */}
-            <Reveal delay={160} className="mt-7 md:mt-10 grid grid-cols-2 border-t border-foreground/15">
-              <StatCell
-                value={String(totalEntries).padStart(2, '0')}
-                label="Entries published"
-              />
-              <StatCell
-                value={String(totalSectors).padStart(2, '0')}
-                label="Sectors covered"
-              />
-            </Reveal>
+            <div className="col-span-12 md:col-span-10">
+              <Reveal delay={90}>
+                <LibraryHeadline />
+              </Reveal>
+              <Reveal delay={180}>
+                <Lede
+                  tone="muted"
+                  className="mt-5 md:mt-12 max-w-[60ch] max-md:!text-[16px] max-md:!leading-[1.55]"
+                >
+                  A library of Sierra Leone&rsquo;s unsolved problems, bringing
+                  together community fieldwork, Christex Foundation research,
+                  and published reports from public and partner institutions.
+                  Upcoming reports are marked below and are not yet available to
+                  read.
+                </Lede>
+              </Reveal>
+
+              {/* Stat strip — full column width, directly under the lede. */}
+              <Reveal delay={270} className="mt-7 md:mt-12 grid grid-cols-2 border-t border-foreground/15">
+                <StatCell
+                  value={String(totalEntries).padStart(2, '0')}
+                  label="Entries published"
+                />
+                <StatCell
+                  value={String(totalSectors).padStart(2, '0')}
+                  label="Sectors covered"
+                />
+              </Reveal>
+            </div>
           </div>
 
           {/* Filter — hidden while the published catalog is small; URL query
              filtering and the empty-state reset stay active for deep links. */}
           {showFilterBar ? (
-            <div className="sticky top-[calc(49px+env(safe-area-inset-top,0px))] sm:top-[calc(57px+env(safe-area-inset-top,0px))] max-[359px]:top-[calc(76px+env(safe-area-inset-top,0px))] z-20 mt-8 md:mt-12 bg-background/95 backdrop-blur-sm">
+            <div className="sticky top-[calc(49px+env(safe-area-inset-top,0px))] sm:top-[calc(57px+env(safe-area-inset-top,0px))] max-[359px]:top-[calc(76px+env(safe-area-inset-top,0px))] z-20 mt-12 md:mt-16 bg-background/95 backdrop-blur-sm">
               <CollapsibleFilters
                 activeCount={
                   [sp.sector, sp.urgency, sp.origin].filter(Boolean).length
@@ -204,7 +220,7 @@ export default async function LibraryIndexPage({
               <RuleLine tone="strong" className="mt-6 md:mt-8" />
             </div>
           ) : (
-            <RuleLine tone="strong" className="mt-2 md:mt-4" />
+            <RuleLine tone="strong" className="mt-2 md:mt-12" />
           )}
 
           {/* The shelf — kept inside the hero so the cards sit the same
@@ -213,7 +229,7 @@ export default async function LibraryIndexPage({
              cells in the last row stay invisible. */}
           {entries.length > 0 ? (
             <>
-              <ul className="mt-2 md:mt-4 grid grid-cols-1">
+              <ul className="mt-2 md:mt-10 grid grid-cols-1">
                 {pageEntries.map((entry, idx) => (
                   <li
                     key={entry.id}
@@ -271,25 +287,30 @@ export default async function LibraryIndexPage({
               {upcomingReports.map((report) => (
                 <li key={report.id} className="border-b border-foreground/15 last:border-b-0 bg-background">
                   <article className="h-full grid grid-cols-1 md:grid-cols-2 md:grid-rows-[1fr_auto] text-foreground/75 py-7 md:py-0">
-                    <div className="flex flex-col pb-5 md:p-8 lg:p-10 md:pb-6">
+                    <div className="flex flex-col pb-5 md:p-10 md:pb-8">
                       <div className="mb-4 md:mb-5 flex items-center justify-between gap-3">
                         <span className="inline-flex items-center bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] leading-tight text-background">
                           Upcoming
                         </span>
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+                        <span className="md:hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
                           {report.source}
                         </span>
                       </div>
-                      <h2 className="font-black tracking-[-0.025em] text-[26px] sm:text-3xl md:text-4xl leading-[1.06] text-foreground/85">
+                      <h2 className="font-black tracking-[-0.025em] text-[26px] sm:text-3xl md:text-4xl leading-[1.06] md:leading-[1.05] text-foreground/85">
                         {report.title}
                       </h2>
-                      <p className="mt-3.5 md:mt-4 font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/70">
-                        {report.summary}
-                      </p>
-                      <div className="mt-5 md:mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.2em]">
+                      <div className="mt-3.5 md:mt-6">
+                        <p className="hidden md:block mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
+                          Summary:
+                        </p>
+                        <p className="font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/70">
+                          {report.summary}
+                        </p>
+                      </div>
+                      <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-2.5 md:gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.2em] md:tracking-[0.22em]">
                         <span
                           title={report.sector}
-                          className="min-w-0 truncate border border-foreground/25 px-2.5 py-1 text-foreground/75"
+                          className="min-w-0 truncate border border-foreground/25 px-2.5 md:px-3 py-1 text-foreground/75"
                         >
                           {report.sector}
                         </span>
@@ -297,12 +318,15 @@ export default async function LibraryIndexPage({
                         <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-muted'}>
                           {URGENCY_LABELS[report.urgency]}
                         </span>
+                        <span className="hidden md:inline ml-auto text-muted">
+                          {report.source}
+                        </span>
                       </div>
                     </div>
-                    <div className="md:col-start-2 md:row-start-1 md:row-span-2 bg-foreground/[0.025] border border-foreground/10 p-5 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-8 lg:p-10 flex flex-col justify-center items-center">
+                    <div className="md:col-start-2 md:row-start-1 md:row-span-2 bg-foreground/[0.025] border border-foreground/10 p-5 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-10 flex flex-col justify-center items-center">
                       <UpcomingPreview reportId={report.id} />
                     </div>
-                    <div className="pt-5 md:pt-0 md:px-8 lg:px-10 md:pb-8 lg:pb-10 md:col-start-1 md:row-start-2 flex items-end">
+                    <div className="pt-5 md:pt-0 md:px-10 md:pb-10 md:col-start-1 md:row-start-2 flex items-end">
                       <ReportSignup reportId={report.id} title={report.title} />
                     </div>
                   </article>
@@ -407,7 +431,7 @@ function Pagination({
 function LibraryHeadline() {
   return (
     <div className="@container w-full">
-      <h1 className="font-black leading-[0.86] tracking-[-0.045em] text-[clamp(3.25rem,17cqw,10.5rem)] text-foreground">
+      <h1 className="font-black leading-[0.86] md:leading-[0.84] tracking-[-0.045em] text-[clamp(3.25rem,17cqw,10.5rem)] md:text-[clamp(4.5rem,20cqw,13rem)] text-foreground">
         LIBRARY
       </h1>
     </div>
@@ -424,7 +448,7 @@ function StatCell({
   accent?: boolean;
 }) {
   return (
-    <div className="border-l first:border-l-0 border-foreground/15 first:pl-0 pl-5 pr-4 py-4 md:py-7 md:px-6 md:first:pl-0 flex flex-col gap-1.5 md:gap-2">
+    <div className="border-l first:border-l-0 border-foreground/15 first:pl-0 pl-5 pr-4 py-4 md:px-6 md:first:pl-6 md:py-8 flex flex-col gap-1.5 md:gap-2">
       <span
         className={`num text-3xl sm:text-4xl md:text-6xl font-semibold tracking-[-0.025em] leading-none ${
           accent ? 'text-accent' : 'text-foreground'
@@ -466,14 +490,14 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
       {/* Left column — the sole clickable report link on desktop. */}
       <Link
         href={`/library/${entry.slug}`}
-        className="group flex flex-1 md:w-1/2 flex-col pb-5 md:p-8 lg:p-10 transition-soft md:hover:bg-foreground/[0.03] active:opacity-80 md:active:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="group flex flex-1 md:w-1/2 flex-col pb-5 md:p-10 transition-soft md:hover:bg-foreground/[0.03] active:opacity-80 md:active:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
         <div className="mb-4 md:mb-5 flex items-center justify-between gap-3">
           <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-muted">
             №&nbsp;{String(index).padStart(2, '0')}
           </span>
           <span
-            className={`text-[10px] uppercase tracking-[0.18em] font-semibold ${
+            className={`md:hidden text-[10px] uppercase tracking-[0.18em] font-semibold ${
               entry.origin === 'community' ? 'text-accent' : 'text-muted'
             }`}
           >
@@ -481,19 +505,24 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           </span>
         </div>
 
-        <h2 className="font-black tracking-[-0.025em] text-[26px] sm:text-3xl md:text-4xl leading-[1.06] group-hover:text-accent transition-soft">
+        <h2 className="font-black tracking-[-0.025em] text-[26px] sm:text-3xl md:text-4xl leading-[1.06] md:leading-[1.05] group-hover:text-accent transition-soft">
           {entry.title}
         </h2>
 
-        <p className="mt-3.5 md:mt-4 font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/75 line-clamp-3">
-          {preview}
-        </p>
+        <div className="mt-3.5 md:mt-6">
+          <p className="hidden md:block text-[10px] uppercase tracking-[0.22em] font-semibold text-muted mb-3">
+            Summary:
+          </p>
+          <p className="font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/75 line-clamp-3 md:line-clamp-2">
+            {preview}
+          </p>
+        </div>
 
-        {/* Sector & urgency tags */}
-        <div className="mt-5 md:mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[10px] uppercase tracking-[0.2em] font-semibold">
+        {/* Footer meta */}
+        <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-2.5 md:gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.2em] md:tracking-[0.22em] font-semibold">
           <span
             title={entry.sector}
-            className="min-w-0 truncate border border-foreground/25 px-2.5 py-1 text-foreground/75 group-hover:border-foreground/60 transition-soft"
+            className="min-w-0 truncate border border-foreground/25 px-2.5 md:px-3 py-1 text-foreground/75 group-hover:border-foreground/60 transition-soft"
           >
             {entry.sector}
           </span>
@@ -506,6 +535,13 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
             }
           >
             {URGENCY_LABELS[entry.urgency]}
+          </span>
+          <span
+            className={`hidden md:inline ml-auto ${
+              entry.origin === 'community' ? 'text-accent' : 'text-muted'
+            }`}
+          >
+            {originLabel}
           </span>
         </div>
 
@@ -541,7 +577,7 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </div>
       )}
       {isGigReport && (
-        <div className="md:w-1/2 md:flex-shrink-0 bg-foreground/[0.025] border border-foreground/10 p-4 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-8 lg:p-10 flex flex-col justify-center">
+        <div className="md:w-1/2 md:flex-shrink-0 bg-foreground/[0.025] border border-foreground/10 p-4 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-10 flex flex-col justify-center">
           <GigShelfPreview />
         </div>
       )}
