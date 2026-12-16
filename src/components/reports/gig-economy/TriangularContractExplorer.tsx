@@ -276,17 +276,145 @@ export function TriangularContractExplorer({
         )}
       </div>
 
-      {/* Main Split: Compact Simultaneous Diagram + Explanation on Mobile, Side-by-Side on Desktop */}
+      {/* Interactive Figure 1 — crisp HTML+SVG triangle on mobile, full SVG on md+ */}
       <div
-        className="mt-4 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center"
+        className="mt-4 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Interactive Figure 1 SVG Triangle */}
         <div className="lg:col-span-7">
+          {/* Mobile-native Triangular Contract Diagram (1:1 crisp typography & comfortable tap targets) */}
+          <div className="md:hidden select-none">
+            {/* Top Apex: Digital Platform */}
+            <button
+              type="button"
+              onClick={() => setPinnedRole((r) => (r === 'platform' ? null : 'platform'))}
+              className="w-full text-center px-3.5 py-3 border transition-soft active:scale-[0.985] cursor-pointer"
+              style={{
+                backgroundColor: focusedRole === 'platform' ? accentColor : '#F4EDE0',
+                borderColor: accentColor,
+                borderWidth: focusedRole === 'platform' ? 2 : 1.5,
+              }}
+            >
+              <span
+                className="block font-mono text-[9.5px] font-bold uppercase tracking-[0.16em]"
+                style={{ color: focusedRole === 'platform' ? '#F4EDE0' : accentColor }}
+              >
+                Digital Platform · {meta.mode}
+              </span>
+              <span
+                className="mt-0.5 block font-bold text-[15px] leading-snug"
+                style={{ color: focusedRole === 'platform' ? '#F4EDE0' : '#16130E' }}
+              >
+                {activeModel.name}
+              </span>
+              <span
+                className="mt-0.5 block font-mono text-[10px]"
+                style={{
+                  color: focusedRole === 'platform' ? 'rgba(244,237,224,0.85)' : 'rgba(22,19,14,0.58)',
+                }}
+              >
+                {activeModel.examples}
+              </span>
+            </button>
+
+            {/* Two directional relationship legs */}
+            <div className="grid grid-cols-2 gap-3 my-2 px-1">
+              <div className="border-l-2 pl-2.5 py-1" style={{ borderColor: accentColor }}>
+                <div
+                  className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em]"
+                  style={{ color: accentColor }}
+                >
+                  ↑ 1 · Demand &amp; Pay
+                </div>
+                <div className="mt-0.5 font-serif text-[13px] leading-snug text-foreground/80">
+                  {meta.clientToPlatform}
+                </div>
+              </div>
+              <div
+                className="border-r-2 pr-2.5 py-1 text-right"
+                style={{ borderColor: accentColor }}
+              >
+                <div
+                  className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em]"
+                  style={{ color: accentColor }}
+                >
+                  2 · Match &amp; Fee ↓
+                </div>
+                <div className="mt-0.5 font-serif text-[13px] leading-snug text-foreground/80">
+                  {meta.platformToWorker}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Two Parties: Client & Worker */}
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPinnedRole((r) => (r === 'client' ? null : 'client'))}
+                className="text-left px-3 py-3 border transition-soft active:scale-[0.98] cursor-pointer"
+                style={{
+                  backgroundColor: focusedRole === 'client' ? '#16130E' : '#F4EDE0',
+                  borderColor: focusedRole === 'client' ? '#16130E' : 'rgba(22,19,14,0.3)',
+                }}
+              >
+                <span
+                  className="block font-mono text-[9px] font-bold uppercase tracking-[0.14em]"
+                  style={{
+                    color: focusedRole === 'client' ? 'rgba(244,237,224,0.75)' : 'rgba(22,19,14,0.55)',
+                  }}
+                >
+                  Party A · Buyer
+                </span>
+                <span
+                  className="mt-0.5 block font-bold text-[14px] leading-tight"
+                  style={{ color: focusedRole === 'client' ? '#F4EDE0' : '#16130E' }}
+                >
+                  Client / Requester
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPinnedRole((r) => (r === 'worker' ? null : 'worker'))}
+                className="text-left px-3 py-3 border transition-soft active:scale-[0.98] cursor-pointer"
+                style={{
+                  backgroundColor: focusedRole === 'worker' ? '#16130E' : '#F4EDE0',
+                  borderColor: focusedRole === 'worker' ? '#16130E' : 'rgba(22,19,14,0.3)',
+                }}
+              >
+                <span
+                  className="block font-mono text-[9px] font-bold uppercase tracking-[0.14em]"
+                  style={{
+                    color: focusedRole === 'worker' ? 'rgba(244,237,224,0.75)' : 'rgba(22,19,14,0.55)',
+                  }}
+                >
+                  Party B · Supplier
+                </span>
+                <span
+                  className="mt-0.5 block font-bold text-[14px] leading-tight"
+                  style={{ color: focusedRole === 'worker' ? '#F4EDE0' : '#16130E' }}
+                >
+                  Gig Worker
+                </span>
+              </button>
+            </div>
+
+            {/* Bottom Delivery Loop: Worker → Client */}
+            <div className="mt-2.5 pt-2 border-t border-dashed border-foreground/30 flex flex-wrap items-baseline justify-between gap-1 text-center">
+              <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">
+                ← 3 · Service Delivery
+              </span>
+              <span className="font-serif text-[13px] text-foreground/80">
+                {meta.workerToClient}
+              </span>
+            </div>
+          </div>
+
+          {/* Desktop Interactive Figure 1 SVG Triangle */}
           <svg
             viewBox="0 0 640 410"
-            className="w-full h-auto max-h-[215px] sm:max-h-[270px] lg:max-h-none mx-auto block select-none"
+            className="hidden md:block w-full h-auto max-h-[340px] lg:max-h-none mx-auto select-none"
             role="img"
             aria-label={`Triangular gig contract diagram for ${activeModel.name}`}
           >
@@ -627,8 +755,9 @@ export function TriangularContractExplorer({
             </g>
           </svg>
 
-          <p className="mt-1 lg:mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
-            Hover or tap Client, Platform, or Worker to see who carries the risk.
+          <p className="mt-2.5 md:mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.15em] sm:tracking-[0.16em] text-muted">
+            <span className="md:hidden">Tap Platform, Client, or Worker to see who carries the risk.</span>
+            <span className="hidden md:inline">Hover or tap Client, Platform, or Worker to see who carries the risk.</span>
           </p>
         </div>
 

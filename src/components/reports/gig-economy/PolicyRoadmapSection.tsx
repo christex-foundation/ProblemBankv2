@@ -162,6 +162,7 @@ export function PolicyRoadmapSection({
                       <li key={item}>
                         {isLeft ? (
                           <>
+                            <span className="md:hidden text-accent mr-2">·</span>
                             <span>{item}</span>
                             <span className="hidden md:inline text-accent ml-2">·</span>
                           </>

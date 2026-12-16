@@ -37,8 +37,10 @@ interface GateSpec {
   y: number;
   openFrac: number; // Exact fraction of 100% population width
   label: string;
+  compactLabel: string;
   pctLabel: string;
   dropLabel: string;
+  compactDrop: string;
   color: string;
   medianFrac?: number;
 }
@@ -49,8 +51,10 @@ const GATES: readonly GateSpec[] = [
     y: 0.30,
     openFrac: 0.667,
     label: 'GATE 01 · MOBILE REACH',
+    compactLabel: '01 · MOBILE',
     pctLabel: '66.7%',
     dropLabel: '−7.8 pts',
+    compactDrop: '−7.8',
     color: EMERALD,
   },
   {
@@ -58,8 +62,10 @@ const GATES: readonly GateSpec[] = [
     y: 0.57,
     openFrac: 0.264,
     label: 'GATE 02 · INTERNET ACCESS',
+    compactLabel: '02 · INTERNET',
     pctLabel: '26.4%',
     dropLabel: '−40.3 pts cliff',
+    compactDrop: '−40.3',
     color: SIGNAL,
     medianFrac: 0.43,
   },
@@ -68,8 +74,10 @@ const GATES: readonly GateSpec[] = [
     y: 0.83,
     openFrac: 0.09,
     label: 'GATE 03 · ACTIVE DIGITAL',
+    compactLabel: '03 · ACTIVE DIGITAL',
     pctLabel: '9.0%',
     dropLabel: '−17.4 pts',
+    compactDrop: '−17.4',
     color: SIGNAL,
   },
 ];
@@ -177,11 +185,10 @@ export function TalentSieveScene({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [reduced, setReduced] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
   const [activeIdx, selectIndex] = useAnchoredScrollIndex({
     trackRef,
     count: steps.length,
-    reduced: reduced || !isDesktop,
+    reduced,
   });
 
   const stateRef = useRef({
@@ -198,16 +205,11 @@ export function TalentSieveScene({
   useEffect(() => {
     if (typeof matchMedia === 'undefined') return;
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    const desktopMq = matchMedia('(min-width: 1024px)');
     setReduced(mq.matches);
-    setIsDesktop(desktopMq.matches);
     const onChange = () => setReduced(mq.matches);
-    const onDesktopChange = () => setIsDesktop(desktopMq.matches);
     mq.addEventListener('change', onChange);
-    desktopMq.addEventListener('change', onDesktopChange);
     return () => {
       mq.removeEventListener('change', onChange);
-      desktopMq.removeEventListener('change', onDesktopChange);
     };
   }, []);
 
@@ -249,6 +251,10 @@ export function TalentSieveScene({
       const funnelLeft = ((1 - FUNNEL_SPAN) / 2) * w;
       const funnelRight = (1 - (1 - FUNNEL_SPAN) / 2) * w;
       const funnelW = funnelRight - funnelLeft;
+      const isCompact = w < 480;
+      const textLeft = isCompact ? 2 : funnelLeft + 4;
+      const textRight = isCompact ? w - 2 : funnelRight - 4;
+      const labelFontPx = isCompact ? 10 : 9.5;
 
       // 1. Subtle 100% population architectural boundary rails
       ctx.save();
@@ -263,7 +269,7 @@ export function TalentSieveScene({
       ctx.stroke();
       ctx.restore();
 
-      // 2. Subtle active-zone highlight wash so scrolling visually spotlights each tier
+      // 2. Subtle active-zone highlight wash + left accent rail so scrolling visibly spotlights each tier
       const zoneBounds: [number, number][] = [
         [0.05, GATES[0].y],
         [GATES[0].y, GATES[1].y],
@@ -272,14 +278,16 @@ export function TalentSieveScene({
       ];
       const [zTop, zBot] = zoneBounds[active] ?? zoneBounds[0];
       ctx.fillStyle =
-        active >= 2 ? 'rgba(200, 68, 42, 0.045)' : 'rgba(21, 97, 68, 0.045)';
+        active >= 2 ? 'rgba(142, 47, 34, 0.065)' : 'rgba(21, 97, 68, 0.065)';
       ctx.fillRect(funnelLeft, zTop * h, funnelW, (zBot - zTop) * h);
+      ctx.fillStyle = active >= 2 ? SIGNAL : EMERALD;
+      ctx.fillRect(funnelLeft, zTop * h, 2.5, (zBot - zTop) * h);
 
       // 3. Top inflow bracket (74.5% Youth Supply)
       const inflowHalfPx = apertureHalf(INFLOW_FRAC) * w;
       const inflowL = w / 2 - inflowHalfPx;
       const inflowR = w / 2 + inflowHalfPx;
-      const inflowY = 0.055 * h;
+      const inflowY = isCompact ? 0.075 * h : 0.055 * h;
       const isYouthActive = active === 0;
 
       ctx.strokeStyle = isYouthActive ? EMERALD : 'rgba(21, 97, 68, 0.45)';
@@ -292,11 +300,11 @@ export function TalentSieveScene({
       ctx.stroke();
 
       ctx.fillStyle = isYouthActive ? EMERALD : 'rgba(14, 14, 13, 0.56)';
-      ctx.font = '600 9.5px "JetBrains Mono", ui-monospace, monospace';
+      ctx.font = `600 ${labelFontPx}px "JetBrains Mono", ui-monospace, monospace`;
       ctx.textAlign = 'left';
-      ctx.fillText('INFLOW · YOUTH < 35', inflowL, inflowY - 8);
+      ctx.fillText(isCompact ? 'YOUTH < 35' : 'INFLOW · YOUTH < 35', inflowL, inflowY - 7);
       ctx.textAlign = 'right';
-      ctx.fillText('74.5%', inflowR, inflowY - 8);
+      ctx.fillText('74.5%', inflowR, inflowY - 7);
 
       // 4. Draw the three physical sieve gates
       GATES.forEach((gate, gi) => {
@@ -314,8 +322,8 @@ export function TalentSieveScene({
 
           // Subtle hatched shortfall band between 26.4% actual opening and 43% Africa median
           ctx.fillStyle = isHighlighted
-            ? 'rgba(200, 68, 42, 0.12)'
-            : 'rgba(200, 68, 42, 0.06)';
+            ? 'rgba(142, 47, 34, 0.14)'
+            : 'rgba(142, 47, 34, 0.06)';
           ctx.fillRect(medL, gy - 5, gapL - medL, 10);
           ctx.fillRect(gapR, gy - 5, medR - gapR, 10);
 
@@ -326,19 +334,23 @@ export function TalentSieveScene({
           ctx.lineWidth = 1.25;
           ctx.setLineDash([3, 3]);
           ctx.beginPath();
-          ctx.moveTo(medL, gy - 14);
-          ctx.lineTo(medL, gy + 14);
-          ctx.moveTo(medR, gy - 14);
-          ctx.lineTo(medR, gy + 14);
+          ctx.moveTo(medL, gy - 12);
+          ctx.lineTo(medL, gy + 12);
+          ctx.moveTo(medR, gy - 12);
+          ctx.lineTo(medR, gy + 12);
           ctx.stroke();
           ctx.restore();
 
           ctx.fillStyle = isHighlighted
             ? 'rgba(14, 14, 13, 0.78)'
-            : 'rgba(14, 14, 13, 0.45)';
-          ctx.font = '500 8.5px "JetBrains Mono", ui-monospace, monospace';
+            : 'rgba(14, 14, 13, 0.48)';
+          ctx.font = `500 ${isCompact ? 9 : 8.5}px "JetBrains Mono", ui-monospace, monospace`;
           ctx.textAlign = 'center';
-          ctx.fillText('43% AFRICA MEDIAN SPAN', w / 2, gy + 24);
+          ctx.fillText(
+            isCompact ? '43% AFRICA MEDIAN' : '43% AFRICA MEDIAN SPAN',
+            w / 2,
+            gy + (isCompact ? 20 : 24),
+          );
         }
 
         // Solid barrier wings left & right of aperture
@@ -360,17 +372,19 @@ export function TalentSieveScene({
         ctx.fillRect(gapR - 1.5, gy - postH / 2, 3.5, postH);
 
         // Gate typography (left: label, right: percentage + drop-off)
-        ctx.font = `${isHighlighted ? '700' : '600'} 9.5px "JetBrains Mono", ui-monospace, monospace`;
+        ctx.font = `${isHighlighted ? '700' : '600'} ${labelFontPx}px "JetBrains Mono", ui-monospace, monospace`;
         ctx.fillStyle = isHighlighted ? gate.color : 'rgba(14, 14, 13, 0.56)';
         ctx.textAlign = 'left';
-        ctx.fillText(gate.label, funnelLeft + 4, gy - 10);
+        ctx.fillText(isCompact ? gate.compactLabel : gate.label, textLeft, gy - 9);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = isHighlighted ? gate.color : 'rgba(14, 14, 13, 0.62)';
         ctx.fillText(
-          `${gate.pctLabel}  ·  ${gate.dropLabel}`,
-          funnelRight - 4,
-          gy - 10,
+          isCompact
+            ? `${gate.pctLabel} (${gate.compactDrop})`
+            : `${gate.pctLabel}  ·  ${gate.dropLabel}`,
+          textRight,
+          gy - 9,
         );
 
         // Faint flow guide lines connecting previous aperture to current aperture
@@ -548,42 +562,44 @@ export function TalentSieveScene({
   return (
     <div
       ref={trackRef}
-      className={reduced ? 'relative py-8' : 'relative py-8 lg:py-0 lg:h-[230vh]'}
+      className={reduced ? 'relative py-8' : 'relative h-[220vh] lg:h-[230vh]'}
     >
       <div
         className={
           reduced
             ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center'
-            : 'lg:sticky lg:top-[64px] lg:min-h-[calc(100vh-64px)] flex items-center lg:py-6'
+            : 'sticky top-[56px] lg:top-[64px] py-3 lg:py-6 lg:min-h-[calc(100vh-64px)] flex items-center'
         }
       >
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Narrative spotlight */}
-          <div className="lg:col-span-5">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center">
+          {/* Narrative spotlight — below fixed-height canvas on mobile so canvas never jumps during scroll */}
+          <div className="order-2 lg:order-1 lg:col-span-5">
             <div key={current.id} className="panel-swap">
-              <div
-                className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors duration-200"
-                style={{ color: isSignal ? SIGNAL : EMERALD }}
-              >
-                {current.eyebrow}
+              <div className="flex items-baseline justify-between gap-3 lg:block">
+                <div
+                  className="font-mono text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] transition-colors duration-200"
+                  style={{ color: isSignal ? SIGNAL : EMERALD }}
+                >
+                  {current.eyebrow}
+                </div>
+
+                <div
+                  className="lg:mt-4 num font-black tracking-[-0.045em] leading-[0.88] text-[2.25rem] sm:text-5xl lg:text-[clamp(3.6rem,7.2vw,6.2rem)] transition-colors duration-200 shrink-0"
+                  style={{ color: isSignal ? SIGNAL : EMERALD }}
+                >
+                  {current.display}
+                </div>
               </div>
 
-              <div
-                className="mt-4 num font-black tracking-[-0.045em] leading-[0.88] text-[clamp(3.6rem,7.2vw,6.2rem)] transition-colors duration-200"
-                style={{ color: isSignal ? SIGNAL : EMERALD }}
-              >
-                {current.display}
-              </div>
-
-              <h2 className="mt-6 font-black tracking-[-0.03em] leading-[1.06] text-[clamp(1.65rem,3vw,2.45rem)] text-foreground">
+              <h2 className="mt-2 sm:mt-3 lg:mt-6 font-black tracking-[-0.03em] leading-[1.1] lg:leading-[1.06] text-[1.15rem] sm:text-2xl lg:text-[clamp(1.65rem,3vw,2.45rem)] text-foreground">
                 {current.headline}
               </h2>
 
-              <p className="mt-5 font-serif text-lg md:text-[20px] leading-[1.58] text-foreground/75 max-w-[44ch]">
+              <p className="mt-2 sm:mt-3 lg:mt-5 font-serif text-[14.5px] sm:text-base lg:text-[20px] leading-[1.48] lg:leading-[1.58] text-foreground/75 max-w-[44ch]">
                 {current.body}
               </p>
 
-              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+              <p className="mt-2 sm:mt-3 lg:mt-4 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-muted">
                 {current.source}
               </p>
             </div>
@@ -592,7 +608,7 @@ export function TalentSieveScene({
             <div
               role="tablist"
               aria-label="National capacity filtration stages"
-              className="mt-8 flex flex-wrap items-center gap-2"
+              className="mt-3.5 sm:mt-5 lg:mt-8 flex flex-wrap items-center gap-1.5 sm:gap-2"
             >
               {steps.map((s, idx) => {
                 const active = idx === activeIdx;
@@ -604,7 +620,7 @@ export function TalentSieveScene({
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleSelectStep(idx)}
-                    className="cursor-pointer px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97]"
+                    className="cursor-pointer min-h-[34px] sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97]"
                     style={
                       active
                         ? {
@@ -626,23 +642,22 @@ export function TalentSieveScene({
             </div>
 
             {!reduced && (
-              <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-muted">
-                <span className="hidden lg:inline">Scroll or tap any gate to inspect the drop-off</span>
-                <span className="lg:hidden">Tap any gate to inspect the drop-off</span>
+              <p className="mt-2.5 lg:mt-4 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">
+                Scroll or tap any gate to inspect the drop-off
               </p>
             )}
           </div>
 
-          {/* Right: Chromeless Live Particle Sieve directly on warm paper */}
-          <div className="lg:col-span-7 flex flex-col items-center">
+          {/* Chromeless Live Particle Sieve directly on warm paper */}
+          <div className="order-1 lg:order-2 lg:col-span-7 flex flex-col items-center">
             <canvas
               ref={canvasRef}
               onClick={handleCanvasClick}
               aria-hidden="true"
-              className="w-full h-[300px] sm:h-[440px] md:h-[520px] block cursor-pointer"
+              className="w-full h-[255px] sm:h-[360px] md:h-[420px] lg:h-[520px] block cursor-pointer"
             />
-            <div className="mt-3 w-full max-w-[88%] flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">
-              <span>Live Talent Sieve · 100% Population Span</span>
+            <div className="mt-1.5 sm:mt-3 w-full max-w-[94%] lg:max-w-[88%] flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-mono text-[9px] sm:text-[9.5px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-muted">
+              <span>Live Talent Sieve · 100% Span</span>
               <span style={{ color: SIGNAL }}>Only 9.0% pass all three gates</span>
             </div>
           </div>

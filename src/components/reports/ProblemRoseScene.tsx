@@ -10,7 +10,11 @@
  */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ProblemRose, type RoseItem } from "./ProblemRose";
+import {
+  ProblemRose,
+  type MobileChartVariant,
+  type RoseItem,
+} from "./ProblemRose";
 
 export function ProblemRoseScene({
   items,
@@ -19,6 +23,7 @@ export function ProblemRoseScene({
   flip = false,
   caption,
   unit = '%',
+  mobileVariant = 'dial',
   topClassName = 'mt-0 md:mt-24',
   roseGapClassName = 'mt-6 md:-mt-44',
   roseMaxClassName = 'max-w-[min(1300px,62vh)] xl:max-w-[min(1300px,80vh)]',
@@ -36,6 +41,8 @@ export function ProblemRoseScene({
   caption?: ReactNode;
   /** Suffix on each petal's value (default '%'; pass '' for raw counts). */
   unit?: string;
+  /** Mobile (<768px) visualization style. */
+  mobileVariant?: MobileChartVariant;
   /** Top-margin utility for the track; override to tighten/loosen the gap
    * above the scene (default 'mt-0 md:mt-24'). */
   topClassName?: string;
@@ -105,11 +112,18 @@ export function ProblemRoseScene({
               shorter laptop screens don't clip the rose or hide the caption;
               it scales the rose up automatically on taller monitors. */}
           <div
-            className={`${roseGapClassName} w-full ${roseMaxClassName} ${
-              mirror ? "mr-auto" : "ml-auto"
+            className={`${roseGapClassName} w-full ${roseMaxClassName} max-md:mx-auto ${
+              mirror ? "md:mr-auto" : "md:ml-auto"
             }`}
           >
-            <ProblemRose items={items} progress={bloom} flip={flip} unit={unit} className="w-full" />
+            <ProblemRose
+              items={items}
+              progress={bloom}
+              flip={flip}
+              unit={unit}
+              mobileVariant={mobileVariant}
+              className="w-full"
+            />
           </div>
           {/* caption sits centered in the viewport, independent of the rose's
               side, when one is provided */}

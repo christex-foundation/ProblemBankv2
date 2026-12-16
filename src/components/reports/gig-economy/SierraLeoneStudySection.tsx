@@ -309,44 +309,81 @@ export function SierraLeoneStudySection({
       {/* 2. Pinned Scroll-Choreographed Sierra Leone 5-Region Map Tour */}
       <div
         ref={trackRef}
-        className={reduced ? 'relative py-6' : 'relative h-[200vh] md:h-[230vh] mt-2'}
+        className={reduced ? 'relative py-6' : 'relative h-[220vh] md:h-[230vh] mt-2'}
       >
         <div
           className={
             reduced
               ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-end'
-              : 'sticky top-[68px] max-[360px]:top-[92px] py-3'
+              : 'sticky top-[56px] sm:top-[64px] py-2 lg:py-3'
           }
         >
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-10 items-end">
             {/* Left/Bottom Corner (5 cols): Editorial Region Explanation */}
-            <div className="lg:col-span-5 order-2 lg:order-1 pb-2">
-              <div className="flex items-center justify-between gap-3">
+            <div className="lg:col-span-5 order-2 lg:order-1 pb-1 lg:pb-2">
+              {/* Compact tappable 5-region switcher on mobile/tablet so touch users can also jump directly */}
+              <div
+                className="lg:hidden mb-2.5 flex items-center gap-1 overflow-x-auto pb-0.5"
+                role="tablist"
+                aria-label="Select Sierra Leone region"
+              >
+                {regions.map((r, idx) => {
+                  const sel = idx === activeIdx;
+                  const shortName = r.name
+                    .replace(' Province', '')
+                    .replace(' Area', '')
+                    .replace('North-Western', 'N-West');
+                  const tone = r.medianAge <= 23 ? SIGNAL : EMERALD;
+                  return (
+                    <button
+                      key={`tab-${r.name}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={sel}
+                      onClick={() => selectIndex(idx)}
+                      className="shrink-0 min-h-[30px] px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] border transition-soft cursor-pointer"
+                      style={
+                        sel
+                          ? { backgroundColor: tone, borderColor: tone, color: '#F4EDE0' }
+                          : {
+                              backgroundColor: 'transparent',
+                              borderColor: 'rgba(14,14,13,0.18)',
+                              color: 'rgba(22,19,14,0.7)',
+                            }
+                      }
+                    >
+                      {shortName}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
-                  className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] transition-colors duration-300"
+                  className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] transition-colors duration-300"
                   style={{ color: activeAccent }}
                 >
-                  Region {String(activeIdx + 1).padStart(2, '0')} of 05 · Fieldwork Tour
+                  Region {String(activeIdx + 1).padStart(2, '0')} of 05
                 </span>
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-muted">
                   Ages {activeRegion.range} · Median {activeRegion.medianApprox}
                 </span>
               </div>
 
-              <div key={activeRegion.name} className="mt-4 panel-swap">
-                <h3 className="font-black tracking-[-0.035em] leading-[0.98] text-[clamp(2rem,4vw,3.1rem)] text-foreground">
+              <div key={activeRegion.name} className="mt-2 sm:mt-3 lg:mt-4 panel-swap">
+                <h3 className="font-black tracking-[-0.035em] leading-[1.02] text-[1.55rem] sm:text-3xl lg:text-[clamp(2rem,4vw,3.1rem)] text-foreground">
                   {activeRegion.name}
                 </h3>
 
-                <p className="mt-5 font-serif text-lg md:text-[20px] leading-[1.55] text-foreground/80 max-w-[42ch]">
+                <p className="mt-2 sm:mt-3 lg:mt-5 font-serif text-[14.5px] sm:text-lg md:text-[20px] leading-[1.48] lg:leading-[1.55] text-foreground/80 max-w-[42ch]">
                   {activeRegion.note}
                 </p>
 
-                <div className="mt-4">
+                <div className="mt-2.5 sm:mt-4">
                   <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
                     Regional Hub Anchors
                   </div>
-                  <div className="mt-1 font-mono text-[11px] leading-relaxed text-foreground/72">
+                  <div className="mt-0.5 sm:mt-1 font-mono text-[10.5px] sm:text-[11px] leading-relaxed text-foreground/72">
                     {activeRegion.hubs}
                   </div>
                 </div>
@@ -359,7 +396,7 @@ export function SierraLeoneStudySection({
                 <svg
                   ref={svgRef}
                   viewBox={`${initCam.x} ${initCam.y} ${initCam.w} ${initCam.h}`}
-                  className="w-full h-auto max-h-[42vh] lg:max-h-[64vh] overflow-hidden select-none"
+                  className="w-full h-auto max-h-[34vh] sm:max-h-[42vh] lg:max-h-[64vh] overflow-hidden select-none"
                   role="img"
                   aria-label="Cartographically accurate administrative map of Sierra Leone panning across all five regions"
                 >
@@ -469,22 +506,22 @@ export function SierraLeoneStudySection({
                           y={pl.y}
                           textAnchor="middle"
                           className="font-mono transition-colors duration-200 motion-reduce:transition-none"
-                          fontSize={isAct ? 9.5 : 8}
+                          fontSize={isAct ? 10.5 : 8.5}
                           fontWeight={isAct ? 800 : 600}
                           letterSpacing="0.09em"
-                          fill={isAct ? '#FAF6EE' : 'rgba(14,14,13,0.5)'}
+                          fill={isAct ? '#FAF6EE' : 'rgba(14,14,13,0.52)'}
                         >
                           {pl.label}
                         </text>
                         {isAct && reg && (
                           <text
                             x={pl.x}
-                            y={pl.y + 11}
+                            y={pl.y + 12}
                             textAnchor="middle"
                             className="font-mono"
-                            fontSize={7.5}
+                            fontSize={8.5}
                             fontWeight={600}
-                            fill="rgba(250,248,243,0.9)"
+                            fill="rgba(250,248,243,0.92)"
                           >
                             median {reg.medianApprox}
                           </text>
@@ -511,7 +548,7 @@ export function SierraLeoneStudySection({
                         x={6}
                         y={292}
                         className="font-mono"
-                        fontSize={activeRegion.name === 'Western Area' ? 9 : 7.8}
+                        fontSize={activeRegion.name === 'Western Area' ? 10 : 8.5}
                         fontWeight={800}
                         letterSpacing="0.08em"
                         fill={activeRegion.name === 'Western Area' ? EMERALD : 'rgba(14,14,13,0.52)'}
@@ -520,10 +557,10 @@ export function SierraLeoneStudySection({
                       </text>
                       <text
                         x={6}
-                        y={303}
+                        y={304}
                         className="font-mono"
-                        fontSize={7.5}
-                        fill="rgba(14,14,13,0.55)"
+                        fontSize={8.5}
+                        fill="rgba(14,14,13,0.58)"
                       >
                         Freetown · ~25 yrs
                       </text>

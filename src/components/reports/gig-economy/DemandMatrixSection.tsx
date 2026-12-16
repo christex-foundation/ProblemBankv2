@@ -50,6 +50,7 @@ export function DemandMatrixSection({
   const wrapRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [mobileSkillIdx, setMobileSkillIdx] = useState<number | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -80,10 +81,88 @@ export function DemandMatrixSection({
     orgs.reduce((sum, org) => sum + ((SKILL_MAP[org.short]?.[colIdx]) ?? 0), 0),
   );
 
+  const mobileOrgs =
+    mobileSkillIdx === null
+      ? orgs
+      : orgs.filter((org) => (SKILL_MAP[org.short]?.[mobileSkillIdx] ?? 0) === 1);
+
   return (
     <div ref={wrapRef}>
-      {/* 1. Zero-Click 12 Buyers × 6 Core Services Dot Matrix */}
-      <div className="overflow-x-auto border-y border-foreground/20">
+      {/* Mobile-native zero-horizontal-scroll Skill Filter + Buyer Index */}
+      <div className="md:hidden">
+        <div
+          className="flex flex-wrap gap-1.5 pb-4 border-b border-foreground/15"
+          role="tablist"
+          aria-label="Filter buyers by skill track"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileSkillIdx === null}
+            onClick={() => setMobileSkillIdx(null)}
+            className={`min-h-[34px] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] border transition-soft cursor-pointer ${
+              mobileSkillIdx === null
+                ? 'bg-accent border-accent text-background font-semibold'
+                : 'border-foreground/18 text-foreground/75'
+            }`}
+          >
+            All ({orgs.length})
+          </button>
+          {SKILL_COLS.map((col, idx) => {
+            const sel = mobileSkillIdx === idx;
+            return (
+              <button
+                key={`m-skill-${col}`}
+                type="button"
+                role="tab"
+                aria-selected={sel}
+                onClick={() => setMobileSkillIdx(sel ? null : idx)}
+                className={`min-h-[34px] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] border transition-soft cursor-pointer tabular-nums ${
+                  sel
+                    ? 'bg-accent border-accent text-background font-semibold'
+                    : 'border-foreground/18 text-foreground/75'
+                }`}
+              >
+                {col} · {colTotals[idx]}
+              </button>
+            );
+          })}
+        </div>
+
+        <ol className="divide-y divide-foreground/12 border-b border-foreground/20">
+          {mobileOrgs.map((org) => {
+            const rowSkills = SKILL_MAP[org.short] ?? [0, 0, 0, 0, 0, 0];
+            const activeSkills = SKILL_COLS.filter((_, idx) => rowSkills[idx] === 1);
+            return (
+              <li key={`m-org-${org.org}`} className="py-4">
+                <div className="font-bold text-[15px] tracking-[-0.01em] text-foreground leading-snug">
+                  {org.org}
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] text-muted leading-snug">
+                  {org.examples}
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {activeSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2 py-0.5 bg-accent/10 text-accent font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-2 font-mono text-[10.5px] text-foreground/65 leading-snug">
+                  <span className="uppercase tracking-[0.12em] text-muted">Hires via: </span>
+                  {org.platforms}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      {/* 1. Desktop Zero-Click 12 Buyers × 6 Core Services Dot Matrix */}
+      <div className="hidden md:block overflow-x-auto border-y border-foreground/20">
         <table className="w-full border-collapse min-w-[760px]">
           <thead>
             <tr className="border-b border-foreground/20 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-muted">

@@ -40,23 +40,30 @@ const PROBLEM_LABELS = [
   "Gender-based violence",
 ];
 
+const MOBILE_PROBLEM_LABELS = [
+  "Education",
+  "Healthcare",
+  "Unemployment",
+  "Poverty",
+];
+
 export default async function LandingPage() {
   return (
     <div className="min-h-dvh flex flex-col bg-background text-foreground">
-      <SiteNav variant="overlay" />
+      <SiteNav variant="overlay" active="home" />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       {/* Physics hero: a centered overlay over a field of drifting words.
           The floating words are the site's problem labels. */}
-      <SynapserHero words={PROBLEM_LABELS}>
+      <SynapserHero words={PROBLEM_LABELS} mobileWords={MOBILE_PROBLEM_LABELS}>
         <div className="text-[11px] uppercase tracking-[0.22em] text-accent mb-2 font-semibold">
           Christex Foundation &middot; Problem Bank
         </div>
 
         <BuildWhatMattersHeadline />
 
-        <p className="mt-6 w-full max-w-[560px] font-serif text-lg md:text-xl text-foreground/90 leading-[1.5] text-center">
-          A research library of problems in Sierra Leone, built by Christex
+        <p className="mt-4 sm:mt-6 w-full max-w-[560px] font-serif text-base sm:text-lg md:text-xl text-foreground/90 leading-[1.5] text-center">
+          A research library of problems in Sierra Leone, curated by Christex
           Foundation. Each entry explains the problem and the evidence behind
           it.
         </p>
@@ -64,7 +71,7 @@ export default async function LandingPage() {
         {/* CTA pair. pointer-events-auto re-enables clicks inside the
             SynapserHero overlay (which is pointer-events-none so the word
             physics underneath stays interactive). */}
-        <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 pointer-events-auto">
+        <div className="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 pointer-events-auto">
           <ButtonLink href="/library" variant="accent">
             Browse the library
           </ButtonLink>
@@ -96,13 +103,12 @@ function GetInformedBuildShip() {
 
         <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-on-dark/75 leading-[1.6]">
           The library is open. Start from the research that&rsquo;s live today,
-          not a blank page. More problems, and the kits that come with them,
-          are landing entry by entry.
+          not a blank page. New reports and problem entries are added one by
+          one.
         </Reveal>
 
         <Reveal delay={135} as="p" className="mt-8 max-w-[560px] text-lg md:text-xl text-on-dark leading-[1.5]">
-          Christex Foundation researches each problem and builds the first
-          proof.{" "}
+          Problem Bank brings the research and evidence into one place.{" "}
           <span className="text-brass font-semibold">
             You take it further.
           </span>
@@ -122,8 +128,8 @@ function GetInformedBuildShip() {
 
 const ENTRIES_ARRIVE_SEGMENTS: ScrollWordSegment[] = [
   "The library fills from ",
-  { text: "two sources", strong: true },
-  ": priorities raised in community fieldwork, and problems Christex Foundation researches directly. Both sources go through the same process: research, evidence, and documentation before the entry is published.",
+  { text: "three sources", strong: true },
+  ": priorities raised in community fieldwork, problems Christex Foundation researches directly, and published reports from public and partner institutions. Every source goes through the same process: verification, evidence, and clear documentation before the entry is published.",
 ];
 
 function TwoPathsOneLibrary() {
@@ -147,7 +153,7 @@ function TwoPathsOneLibrary() {
         </Reveal>
 
         <Reveal as="p" className="mt-16 md:mt-24 font-serif italic text-muted text-2xl md:text-3xl tracking-[0.02em] text-right">
-          Both sources go through the same process.{" "}
+          Every source goes through the same process.{" "}
           <span className="text-accent font-bold not-italic">The same standard.</span>
         </Reveal>
       </div>

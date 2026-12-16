@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-type ActiveKey = 'library' | 'suggest' | null;
+type ActiveKey = 'home' | 'library' | 'suggest' | null;
 type Variant = 'sticky' | 'overlay';
 
 // `sticky` is the default top-of-page bar; `overlay` floats over a hero
@@ -11,17 +11,23 @@ const wrapperByVariant: Record<Variant, string> = {
 };
 
 /**
- * Shared top nav: brand, Library, and topic suggestions. Used by every page so the nav
- * can't drift. Pass `active` to mark the current tab and `variant` to pick
- * sticky vs overlay.
+ * Shared top nav used by every page so the bar can never drift.
+ * Always renders the Problem Bank mark on the left and a single contextual
+ * destination on the right:
+ *   - Home & Library routes -> "Suggest a topic"
+ *   - Suggest, Terms, 404   -> "Library"
  */
 export async function SiteNav({
   active = null,
   variant = 'sticky',
-}: { active?: ActiveKey; variant?: Variant } = {}) {
-  const linkBase = 'inline-flex items-center py-2.5 -my-2.5 transition-soft';
-  const inactive = 'text-foreground/70 hover:text-foreground';
-  const activeCls = 'text-foreground font-semibold';
+}: {
+  active?: ActiveKey;
+  variant?: Variant;
+} = {}) {
+  const navLink =
+    active === 'home' || active === 'library'
+      ? { href: '/suggest', label: 'Suggest a topic' }
+      : { href: '/library', label: 'Library' };
 
   return (
     <header
@@ -29,36 +35,26 @@ export async function SiteNav({
     >
       <nav
         aria-label="Primary"
-        className="px-4 sm:px-6 md:px-10 py-3.5 sm:py-4 flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2.5 items-center justify-between max-w-[1300px] mx-auto w-full"
+        className="px-4 sm:px-6 md:px-10 py-3.5 sm:py-4 flex items-center justify-between gap-4 max-w-[1300px] mx-auto w-full"
       >
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0">
           <img
             src="/brand/mark.svg"
             alt=""
             width={24}
             height={24}
-            className="h-6 w-6"
+            className="h-5 w-5 sm:h-6 sm:w-6"
           />
-          <span className="text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.22em] font-semibold whitespace-nowrap">
+          <span className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] font-semibold whitespace-nowrap">
             Problem Bank
           </span>
         </Link>
-        <div className="flex items-center gap-4 sm:gap-6 text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] whitespace-nowrap">
-          <Link
-            href="/library"
-            className={`${linkBase} ${active === 'library' ? activeCls : inactive}`}
-            aria-current={active === 'library' ? 'page' : undefined}
-          >
-            Library
-          </Link>
-          <Link
-            href="/suggest"
-            className={`${linkBase} ${active === 'suggest' ? activeCls : inactive}`}
-            aria-current={active === 'suggest' ? 'page' : undefined}
-          >
-            Suggest a topic
-          </Link>
-        </div>
+        <Link
+          href={navLink.href}
+          className="inline-flex items-center py-2.5 -my-2.5 text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.22em] whitespace-nowrap text-foreground/75 hover:text-foreground transition-soft"
+        >
+          {navLink.label}
+        </Link>
       </nav>
     </header>
   );

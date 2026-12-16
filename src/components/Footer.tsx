@@ -45,14 +45,14 @@ export function Footer({ tone = "paper" }: { tone?: FooterTone } = {}) {
 
   return (
     <footer
-      className={`relative px-6 md:px-10 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] ${
+      className={`relative px-6 md:px-10 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] border-t ${
         isNavy
-          ? "bg-navy text-on-dark"
-          : "bg-background text-foreground border-t border-foreground/15"
+          ? "bg-navy text-on-dark border-on-dark/15"
+          : "bg-background text-foreground border-foreground/15"
       }`}
     >
-      <div className="max-w-[1200px] mx-auto flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-10">
-        <Link href="/" className="flex items-center gap-3">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+        <Link href="/" className="flex items-center gap-3 w-fit">
           <img
             src={isNavy ? "/brand/mark-inverse.svg" : "/brand/mark.svg"}
             alt=""
@@ -76,7 +76,7 @@ export function Footer({ tone = "paper" }: { tone?: FooterTone } = {}) {
 
         <nav
           aria-label="Social"
-          className="flex flex-wrap items-center gap-0.5 -mx-2.5 md:mx-0"
+          className="flex items-center justify-between -mx-2.5 sm:justify-start sm:gap-1 md:mx-0 md:gap-0.5"
         >
           {SOCIAL_LINKS.map(({ name, href, Icon }) => (
             <a
@@ -85,7 +85,7 @@ export function Footer({ tone = "paper" }: { tone?: FooterTone } = {}) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={name}
-              className={`inline-flex items-center justify-center min-w-11 min-h-11 active:scale-[0.95] transition-soft ${
+              className={`inline-flex items-center justify-center min-w-10 min-h-11 sm:min-w-11 active:scale-[0.95] transition-soft ${
                 isNavy
                   ? "text-on-dark/70 hover:text-on-dark hover:bg-on-dark/[0.08]"
                   : "text-foreground/65 hover:text-foreground hover:bg-foreground/[0.05]"
@@ -96,10 +96,14 @@ export function Footer({ tone = "paper" }: { tone?: FooterTone } = {}) {
           ))}
         </nav>
 
-        <div className="flex flex-col gap-2 md:items-end">
+        <div
+          className={`flex flex-row-reverse flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5 border-t md:flex-col md:items-end md:justify-start md:gap-2 md:pt-0 md:border-t-0 ${
+            isNavy ? "border-on-dark/10" : "border-foreground/10"
+          }`}
+        >
           <Link
             href="/terms"
-            className={`text-[9.5px] uppercase tracking-[0.18em] transition-soft link-underline w-fit ${
+            className={`inline-flex items-center py-2 -my-2 md:py-0 md:my-0 text-[9.5px] uppercase tracking-[0.18em] transition-soft link-underline w-fit ${
               isNavy
                 ? "text-brass hover:text-on-dark"
                 : "text-accent hover:text-foreground"

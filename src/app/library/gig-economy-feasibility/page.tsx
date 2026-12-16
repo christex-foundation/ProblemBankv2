@@ -110,7 +110,7 @@ export default function GigEconomyFeasibilityPage() {
               {/* Width-matched editorial lockup matching Community Survey 2026 */}
               <div className="w-fit flex flex-col items-center">
                 <Reveal delay={120}>
-                  <h1 className="mt-6 font-black tracking-[-0.038em] leading-[0.91] text-[clamp(3rem,9vw,7rem)]">
+                  <h1 className="mt-5 sm:mt-6 font-black tracking-[-0.038em] leading-[0.92] text-[clamp(2.45rem,9vw,7rem)]">
                     <span className="relative inline-block px-[0.1em]">
                       <span
                         aria-hidden
@@ -123,7 +123,7 @@ export default function GigEconomyFeasibilityPage() {
                   </h1>
                 </Reveal>
                 <Reveal delay={200} className="w-0 min-w-full">
-                  <Lede tone="muted" align="center" className="mt-8">
+                  <Lede tone="muted" align="center" className="mt-6 sm:mt-8">
                     {report.lede}
                   </Lede>
                 </Reveal>
@@ -151,18 +151,18 @@ export default function GigEconomyFeasibilityPage() {
         {/* Opening Verdict Prose — alternating ScrollWordReveal, zero card walls */}
         <Section pad="sm" className="!py-8 md:!py-12">
           <Container size="wide">
-            <div className="space-y-8 md:space-y-12">
+            <div className="space-y-6 sm:space-y-8 md:space-y-12">
               <ScrollWordReveal
                 segments={VERDICT_PARA_1}
-                className="max-w-[39rem] font-serif text-2xl md:text-3xl text-foreground/75 leading-[1.5]"
+                className="max-w-[39rem] font-serif text-xl sm:text-2xl md:text-3xl text-foreground/75 leading-[1.52]"
               />
               <ScrollWordReveal
                 segments={VERDICT_PARA_2}
-                className="ml-auto max-w-[42rem] text-right font-serif text-2xl md:text-3xl text-foreground/75 leading-[1.5]"
+                className="md:ml-auto max-w-[42rem] md:text-right font-serif text-xl sm:text-2xl md:text-3xl text-foreground/75 leading-[1.52]"
               />
               <ScrollWordReveal
                 segments={VERDICT_PARA_3}
-                className="max-w-[39rem] font-serif text-2xl md:text-3xl text-foreground/75 leading-[1.5]"
+                className="max-w-[39rem] font-serif text-xl sm:text-2xl md:text-3xl text-foreground/75 leading-[1.52]"
               />
             </div>
           </Container>
@@ -677,7 +677,7 @@ export default function GigEconomyFeasibilityPage() {
                 </summary>
                 <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5 border-t border-foreground/10 pt-5">
                   {report.acronyms.map(([abbr, full]) => (
-                    <div key={abbr} className="grid grid-cols-[74px_1fr] gap-2 items-baseline">
+                    <div key={abbr} className="grid grid-cols-[minmax(74px,auto)_1fr] gap-2.5 items-baseline">
                       <dt className="font-mono text-[11px] font-bold text-accent">{abbr}</dt>
                       <dd className="font-serif text-[13.5px] leading-snug text-foreground/75">{full}</dd>
                     </div>

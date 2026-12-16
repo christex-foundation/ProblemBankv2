@@ -243,7 +243,7 @@ export default async function LibraryEntryPage({
                 </Reveal>
                 <Reveal delay={90}>
                   <p className="mt-5 font-black text-accent text-3xl md:text-4xl tracking-[-0.02em] leading-[1.1] max-w-[22ch]">
-                    Christex builds the first proof. You take it further.
+                    Problem Bank brings the evidence together. You take it further.
                   </p>
                 </Reveal>
               </div>

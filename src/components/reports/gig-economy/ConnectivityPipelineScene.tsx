@@ -99,6 +99,17 @@ function ribbonPath(
   return `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2} L ${x2} ${y2 + h2} C ${cx} ${y2 + h2}, ${cx} ${y1 + h1}, ${x1} ${y1 + h1} Z`;
 }
 
+function vRibbonPath(
+  x1: number,
+  w1: number,
+  x2: number,
+  w2: number,
+  h: number,
+): string {
+  const cy = h * 0.52;
+  return `M ${x1.toFixed(1)} 0 C ${x1.toFixed(1)} ${cy.toFixed(1)}, ${x2.toFixed(1)} ${cy.toFixed(1)}, ${x2.toFixed(1)} ${h} L ${(x2 + w2).toFixed(1)} ${h} C ${(x2 + w2).toFixed(1)} ${cy.toFixed(1)}, ${(x1 + w1).toFixed(1)} ${cy.toFixed(1)}, ${(x1 + w1).toFixed(1)} 0 Z`;
+}
+
 export function ConnectivityPipelineScene({
   mobileTelephonyK,
   mobileInternetK,
@@ -333,22 +344,50 @@ export function ConnectivityPipelineScene({
   const caption = getCaption();
   const isDimmed = (id: InspectId) => focused !== null && focused !== id;
 
+  // Mobile vertical 3-tier pipeline geometry (viewBox width 360 aligns 1:1 with percentage bars)
+  const MW = 360;
+  let m1Cursor = 0;
+  const mobileStage1 = leftInputs.map((d) => {
+    const pct = (d.val / totalBwGbps) * 100;
+    const w = (d.val / totalBwGbps) * MW;
+    const item = { ...d, pct, x: m1Cursor, w };
+    m1Cursor += w;
+    return item;
+  });
+
+  const stage2TotalPct = (activeNet.total / peakNet) * 100;
+  const stage2TotalW = (activeNet.total / peakNet) * MW;
+  let m2Cursor = (MW - stage2TotalW) / 2;
+  const mobileStage2 = midInputs.map((d) => {
+    const sharePct = (d.val / activeNet.total) * 100;
+    const w = (d.val / activeNet.total) * stage2TotalW;
+    const item = { ...d, sharePct, x: m2Cursor, w };
+    m2Cursor += w;
+    return item;
+  });
+
+  const mobileStage3MobileW = MW * 0.955;
+
   return (
     <div ref={wrapRef}>
       <div
         ref={trackRef}
-        className={reduced ? 'relative' : 'relative h-[155vh] md:h-[175vh]'}
+        className={reduced ? 'relative' : 'relative h-[210vh] md:h-[175vh]'}
       >
         <div
           className={
             reduced
               ? 'relative py-2'
-              : 'sticky top-[68px] max-[360px]:top-[92px] py-1'
+              : 'sticky top-[56px] sm:top-[64px] py-2 md:py-1'
           }
         >
           {/* Single quiet top bar: Year pills left, concise live stat right */}
-          <div className="py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
-            <div className="flex items-center gap-1" role="tablist" aria-label="Select NatCA year">
+          <div className="py-1.5 sm:py-2.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 sm:gap-4">
+            <div
+              className="grid grid-cols-5 sm:flex items-center gap-1"
+              role="tablist"
+              aria-label="Select NatCA year"
+            >
               {mobileInternetK.map((item, idx) => {
                 const sel = idx === yearIdx;
                 return (
@@ -361,10 +400,10 @@ export function ConnectivityPipelineScene({
                       selectYear(idx);
                       clearFocus();
                     }}
-                    className={`px-2.5 sm:px-3 py-1.5 min-h-[28px] font-mono text-[10.5px] sm:text-[11px] tabular-nums transition-soft active:scale-[0.97] cursor-pointer ${
+                    className={`px-2 sm:px-3 py-1.5 min-h-[34px] sm:min-h-[28px] font-mono text-[11px] tabular-nums transition-soft active:scale-[0.97] cursor-pointer text-center ${
                       sel
                         ? 'bg-accent text-background font-semibold'
-                        : 'text-muted hover:text-foreground hover:bg-foreground/[0.04]'
+                        : 'text-muted hover:text-foreground bg-foreground/[0.03] sm:bg-transparent hover:bg-foreground/[0.05]'
                     }`}
                   >
                     {item.year}
@@ -373,26 +412,284 @@ export function ConnectivityPipelineScene({
               })}
             </div>
 
-            <div className="font-mono text-[10.5px] sm:text-[11px] tabular-nums text-foreground/65 flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
+            <div className="font-mono text-[11px] tabular-nums text-foreground/70 flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-0.5">
               <span>
                 <strong className="text-accent font-bold">{fmtK(activeNet.total)}</strong> mobile internet
                 {netGrowthPct > 0 ? ` (+${netGrowthPct}%)` : ''}
               </span>
               <span aria-hidden="true" className="text-foreground/30">·</span>
               <span>
-                Voice SIMs: <strong className="text-foreground">{fmtK(activeVoice.total)}</strong>
+                Voice: <strong className="text-foreground">{fmtK(activeVoice.total)}</strong>
               </span>
               {activePen && (
                 <>
                   <span aria-hidden="true" className="text-foreground/30">·</span>
-                  <span>{activePen.market}% penetration</span>
+                  <span>{activePen.market}% pen.</span>
                 </>
               )}
             </div>
           </div>
 
-          {/* Breathing Sankey Pipeline SVG — scaled so diagram and breakdown fit together on mobile */}
-          <div className="py-2 sm:py-3">
+          {/* Mobile-native Vertical 3-Stage Flow Pipeline (1:1 crisp typography on phones) */}
+          <div className="md:hidden pt-2 pb-1 select-none">
+            {/* Stage 1: International Pipe */}
+            <div>
+              <div className="flex items-baseline justify-between gap-2 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-foreground/55">
+                <span>1 · Int’l Pipe (2023)</span>
+                <span className="tabular-nums text-foreground/75">69.13 Gbps</span>
+              </div>
+
+              <div className="mt-1.5 flex w-full h-3.5 gap-[2px] overflow-hidden">
+                {mobileStage1.map((d) => (
+                  <button
+                    key={`m1-bar-${d.id}`}
+                    type="button"
+                    aria-label={`${d.label}: ${d.sub}`}
+                    onClick={() => setPinned((prev) => (prev === d.id ? null : d.id))}
+                    className="h-full cursor-pointer transition-opacity duration-200"
+                    style={{
+                      width: `${d.pct}%`,
+                      backgroundColor: d.color,
+                      opacity: isDimmed(d.id) ? 0.25 : 1,
+                    }}
+                  />
+                ))}
+              </div>
+
+              <div className="mt-1.5 grid grid-cols-4 gap-1">
+                {mobileStage1.map((d) => {
+                  const active = focused === d.id;
+                  return (
+                    <button
+                      key={`m1-lbl-${d.id}`}
+                      type="button"
+                      onClick={() => setPinned((prev) => (prev === d.id ? null : d.id))}
+                      className={`text-left py-0.5 px-1 transition-soft cursor-pointer ${
+                        active ? 'bg-foreground/[0.06]' : ''
+                      }`}
+                      style={{ opacity: isDimmed(d.id) ? 0.4 : 1 }}
+                    >
+                      <span className="flex items-center gap-1 font-mono text-[9.5px] font-bold text-foreground truncate">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 shrink-0"
+                          style={{ backgroundColor: d.color }}
+                        />
+                        {d.id === 'isps' ? 'ISPs' : d.label.replace(' SL', '')}
+                      </span>
+                      <span className="block font-mono text-[9.5px] tabular-nums text-muted">
+                        {d.val.toFixed(1)}G
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Vertical Flow Ribbons: Stage 1 → Stage 2 */}
+            <svg
+              viewBox={`0 0 ${MW} 32`}
+              preserveAspectRatio="none"
+              className="w-full h-7 block my-0.5"
+              aria-hidden="true"
+            >
+              {mobileStage1.slice(0, 3).map((s1, idx) => {
+                const s2 = mobileStage2[idx];
+                const activeFlow = focused === null || focused === s1.id || focused === 'mobile';
+                return (
+                  <path
+                    key={`mv12-${s1.id}`}
+                    d={vRibbonPath(s1.x, s1.w, s2.x, s2.w, 32)}
+                    fill={s1.color}
+                    fillOpacity={inView ? (activeFlow ? 0.26 : 0.05) : 0}
+                    style={ribbonStyle}
+                  />
+                );
+              })}
+            </svg>
+
+            {/* Stage 2: Operator Data Base (scales dynamically across 2019–2023) */}
+            <div>
+              <div className="flex items-baseline justify-between gap-2 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em]">
+                <span className="text-accent">2 · Operator Data Base ({activeNet.year})</span>
+                <span className="tabular-nums text-accent">{fmtK(activeNet.total)}</span>
+              </div>
+
+              <div className="mt-1.5 w-full bg-foreground/[0.05] h-4 flex items-center justify-center">
+                <div
+                  className="h-full flex gap-[2px]"
+                  style={{
+                    width: `${stage2TotalPct}%`,
+                  }}
+                >
+                  {mobileStage2.map((d) => {
+                    const dim = focused !== null && focused !== d.id && focused !== 'mobile';
+                    return (
+                      <button
+                        key={`m2-bar-${d.id}`}
+                        type="button"
+                        aria-label={`${d.label}: ${fmtK(d.val)} mobile internet users in ${activeNet.year}`}
+                        onClick={() => setPinned((prev) => (prev === d.id ? null : d.id))}
+                        className="h-full cursor-pointer transition-opacity duration-200"
+                        style={{
+                          width: `${d.sharePct}%`,
+                          backgroundColor: d.color,
+                          opacity: dim ? 0.25 : 1,
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                {mobileStage2.map((d) => {
+                  const active = focused === d.id;
+                  const dim = focused !== null && focused !== d.id && focused !== 'mobile';
+                  return (
+                    <button
+                      key={`m2-lbl-${d.id}`}
+                      type="button"
+                      onClick={() => setPinned((prev) => (prev === d.id ? null : d.id))}
+                      className={`text-left py-1 px-1.5 border transition-soft cursor-pointer ${
+                        active
+                          ? 'border-foreground/45 bg-foreground/[0.05]'
+                          : 'border-foreground/10'
+                      }`}
+                      style={{ opacity: dim ? 0.4 : 1 }}
+                    >
+                      <span className="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 shrink-0"
+                          style={{ backgroundColor: d.color }}
+                        />
+                        {d.label}
+                      </span>
+                      <span className="block font-mono text-[13px] font-bold tabular-nums text-foreground leading-tight mt-0.5">
+                        {fmtK(d.val)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Vertical Flow Ribbons: Stage 2 → Stage 3 */}
+            <svg
+              viewBox={`0 0 ${MW} 26`}
+              preserveAspectRatio="none"
+              className="w-full h-6 block my-0.5"
+              aria-hidden="true"
+            >
+              {(() => {
+                let offset = 0;
+                return mobileStage2.map((s2) => {
+                  const targetW = (s2.val / activeNet.total) * mobileStage3MobileW;
+                  const d = vRibbonPath(s2.x, s2.w, offset, targetW, 26);
+                  offset += targetW;
+                  const activeFlow = focused === null || focused === s2.id || focused === 'mobile';
+                  return (
+                    <path
+                      key={`mv23-${s2.id}`}
+                      d={d}
+                      fill={s2.color}
+                      fillOpacity={inView ? (activeFlow ? 0.26 : 0.05) : 0}
+                      style={ribbonStyle}
+                    />
+                  );
+                });
+              })()}
+            </svg>
+
+            {/* Stage 3: How It Reaches People */}
+            <div>
+              <div className="flex items-baseline justify-between gap-2 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-foreground/55">
+                <span>3 · How It Reaches People</span>
+                <span className="text-[#8E2F22] tabular-nums">99% cellular</span>
+              </div>
+
+              <div className="mt-1.5 flex w-full h-3.5 gap-[2px] overflow-hidden">
+                <button
+                  type="button"
+                  aria-label={`Mobile Internet: ${rMobile.stat}`}
+                  onClick={() => setPinned((prev) => (prev === 'mobile' ? null : 'mobile'))}
+                  className="h-full cursor-pointer transition-opacity duration-200"
+                  style={{
+                    width: '95.5%',
+                    backgroundColor: EMERALD,
+                    opacity: isDimmed('mobile') ? 0.25 : 1,
+                  }}
+                />
+                <button
+                  type="button"
+                  aria-label={`Fixed and WLL: ${rFixed.stat}`}
+                  onClick={() => setPinned((prev) => (prev === 'fixed' ? null : 'fixed'))}
+                  className="h-full cursor-pointer transition-opacity duration-200"
+                  style={{
+                    width: '3.2%',
+                    backgroundColor: AMBER,
+                    opacity: isDimmed('fixed') ? 0.25 : 1,
+                  }}
+                />
+                <button
+                  type="button"
+                  aria-label={`Fiber FTTH: ${rFtth.stat}`}
+                  onClick={() => setPinned((prev) => (prev === 'ftth' ? null : 'ftth'))}
+                  className="h-full cursor-pointer transition-opacity duration-200"
+                  style={{
+                    width: '1.3%',
+                    backgroundColor: SIGNAL,
+                    opacity: isDimmed('ftth') ? 0.25 : 1,
+                  }}
+                />
+              </div>
+
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                {[
+                  { id: 'mobile' as const, name: 'Mobile', count: fmtK(activeNet.total), pct: `${mobilePctShare.toFixed(1)}%`, color: EMERALD },
+                  { id: 'fixed' as const, name: 'Fixed / WLL', count: '22,606', pct: '1.0%', color: AMBER },
+                  { id: 'ftth' as const, name: 'Fiber FTTH', count: '1,619', pct: '0.07%', color: SIGNAL },
+                ].map((tier) => {
+                  const active = focused === tier.id;
+                  return (
+                    <button
+                      key={`m3-${tier.id}`}
+                      type="button"
+                      onClick={() => setPinned((prev) => (prev === tier.id ? null : tier.id))}
+                      className={`text-left py-1 px-1.5 border transition-soft cursor-pointer ${
+                        active
+                          ? 'border-foreground/45 bg-foreground/[0.05]'
+                          : tier.id === 'ftth'
+                            ? 'border-[#8E2F22]/35 bg-[#8E2F22]/[0.05]'
+                            : 'border-foreground/10'
+                      }`}
+                      style={{ opacity: isDimmed(tier.id) ? 0.4 : 1 }}
+                    >
+                      <span
+                        className="block font-mono text-[9px] font-bold uppercase tracking-[0.06em] truncate"
+                        style={{ color: tier.id === 'ftth' ? SIGNAL : undefined }}
+                      >
+                        {tier.name}
+                      </span>
+                      <span
+                        className="block font-mono text-[12px] font-bold tabular-nums leading-tight mt-0.5"
+                        style={{ color: tier.color }}
+                      >
+                        {tier.count}
+                      </span>
+                      <span className="block font-mono text-[9.5px] tabular-nums text-muted">
+                        {tier.pct}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop Horizontal Sankey Pipeline SVG */}
+          <div className="hidden md:block py-3">
             <svg
               viewBox={`0 0 ${W} ${H}`}
               preserveAspectRatio="xMidYMid meet"
@@ -596,7 +893,7 @@ export function ConnectivityPipelineScene({
           {/* ONE single focused plain-English explanation visible simultaneously below the graph */}
           <div
             key={focused ?? `year-${activeNet.year}`}
-            className="mt-3.5 sm:mt-5 panel-swap max-w-3xl"
+            className="mt-2.5 md:mt-5 panel-swap max-w-3xl"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
               <span
@@ -615,14 +912,14 @@ export function ConnectivityPipelineScene({
                     Reset view
                   </button>
                 ) : (
-                  'Scroll through years or tap any bar · NatCA (2019–2023)'
+                  'Scroll years or tap any bar · NatCA'
                 )}
               </span>
             </div>
-            <h3 className="mt-1.5 font-bold tracking-[-0.02em] leading-[1.22] text-base sm:text-lg text-foreground">
+            <h3 className="mt-1 md:mt-1.5 font-bold tracking-[-0.02em] leading-[1.22] text-[15px] sm:text-lg text-foreground">
               {caption.headline}
             </h3>
-            <p className="mt-1.5 font-serif text-[14.5px] sm:text-[16px] leading-[1.52] sm:leading-[1.58] text-foreground/75">
+            <p className="mt-1 md:mt-1.5 font-serif text-[13.5px] sm:text-[16px] leading-[1.48] sm:leading-[1.58] text-foreground/75">
               {caption.body}
             </p>
           </div>

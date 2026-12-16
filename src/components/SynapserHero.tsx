@@ -5,6 +5,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 type Props = {
   children?: ReactNode;
   words?: string[];
+  /** Subset of `words` shown on compact (<640px) viewports so the hero stays
+   * breathable and legible on phones. Defaults to the first 4 words. */
+  mobileWords?: string[];
   caption?: string;
   /** Reserved space at the top of the hero (e.g. for a fixed nav). Words
    * cannot drift above this y offset. */
@@ -34,6 +37,9 @@ const DEFAULT_WORDS = [
 
 type Body = {
   el: HTMLDivElement;
+  word: string;
+  mobileSlot: number; // -1 if hidden on compact viewports; 0..3 otherwise
+  active: boolean;
   x: number;
   y: number;
   vx: number;
@@ -49,6 +55,7 @@ type Body = {
 export default function SynapserHero({
   children,
   words = DEFAULT_WORDS,
+  mobileWords,
   caption = "Scroll to Explore",
   topInset = 72,
 }: Props) {
@@ -80,15 +87,14 @@ export default function SynapserHero({
     const bodies: Body[] = [];
     let width = 0;
     let height = 0;
+    let isCompact = false;
+    let edgePad = 20;
+    let bottomInset = 72;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     // Title box: tight rectangle covering the visible centered content
-    // (eyebrow + headline + paragraph). Computed as the union of the
-    // overlay's direct children's bounding boxes so the box hugs the actual
-    // text rather than the wider centering wrapper. Lines are ray-clipped to
-    // its perimeter on the start side and to each word's box on the end
-    // side; words are AABB-collided against it so they can never land
-    // inside any readable text.
+    // (eyebrow + headline + paragraph + CTA) plus breathing margin so neither
+    // words nor hairline spokes touch readable text or the button.
     const title = { cx: 0, cy: 0, hw: 0, hh: 0 };
     const updateTitle = () => {
       const crect = container.getBoundingClientRect();
@@ -119,16 +125,43 @@ export default function SynapserHero({
         right = r.right;
         bottom = r.bottom;
       }
+      const padX = isCompact ? 18 : 16;
+      const padY = isCompact ? 20 : 16;
       title.cx = (left + right) / 2 - crect.left;
       title.cy = (top + bottom) / 2 - crect.top;
-      title.hw = (right - left) / 2;
-      title.hh = (bottom - top) / 2;
+      title.hw = (right - left) / 2 + padX;
+      title.hh = (bottom - top) / 2 + padY;
+    };
+
+    const syncActiveBodies = () => {
+      const hideAll = isCompact && height < 520;
+      for (const b of bodies) {
+        const shouldBeActive = hideAll
+          ? false
+          : isCompact
+            ? b.mobileSlot >= 0
+            : true;
+        b.active = shouldBeActive;
+        b.el.style.display = shouldBeActive ? "" : "none";
+        if (shouldBeActive) {
+          const rect = b.el.getBoundingClientRect();
+          b.w = rect.width;
+          b.h = rect.height;
+        }
+      }
     };
 
     const measure = () => {
       const rect = container.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
+      isCompact = width < 640;
+      edgePad = isCompact ? 18 : 20;
+      const capRect = captionEl?.getBoundingClientRect();
+      bottomInset =
+        capRect && capRect.height > 0
+          ? Math.max(64, height - (capRect.top - rect.top) + 18)
+          : 72;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -136,21 +169,45 @@ export default function SynapserHero({
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       updateTitle();
+      syncActiveBodies();
     };
 
     // Words keep a clear gap around each other; the title keeps its own
     // larger inset. Every frame runs the same pairwise pass, so two words
     // never share pixels even while drifting, repelling or being dragged.
-    const WORD_GAP_X = 14;
-    const WORD_GAP_Y = 10;
+    const WORD_GAP_X = 16;
+    const WORD_GAP_Y = 12;
+
+    const getCompactBand = (b: Body) => {
+      const titleTop = title.cy - title.hh;
+      const titleBottom = title.cy + title.hh;
+      if (b.mobileSlot < 2) {
+        const minY = topInset;
+        const maxY = Math.max(minY, titleTop - b.h);
+        return { minY, maxY };
+      }
+      const maxY = Math.max(topInset, height - bottomInset - b.h);
+      const minY = Math.min(maxY, titleBottom);
+      return { minY, maxY };
+    };
 
     const resolveTitle = (b: Body) => {
-      if (title.hw <= 0 || title.hh <= 0) return;
+      if (!b.active || title.hw <= 0 || title.hh <= 0) return;
       const wx = b.x + b.w / 2;
       const wy = b.y + b.h / 2;
       const overlapX = title.hw + b.w / 2 - Math.abs(wx - title.cx);
       const overlapY = title.hh + b.h / 2 - Math.abs(wy - title.cy);
       if (overlapX <= 0 || overlapY <= 0) return;
+      if (isCompact) {
+        if (b.mobileSlot < 2) {
+          b.y = Math.min(b.y, title.cy - title.hh - b.h);
+          b.vy = -Math.abs(b.vy);
+        } else {
+          b.y = Math.max(b.y, title.cy + title.hh);
+          b.vy = Math.abs(b.vy);
+        }
+        return;
+      }
       if (overlapX < overlapY) {
         if (wx >= title.cx) {
           b.x += overlapX;
@@ -169,18 +226,24 @@ export default function SynapserHero({
     };
 
     const clampToEdges = (b: Body) => {
-      if (b.x <= 0) {
-        b.x = 0;
+      if (!b.active) return;
+      const minX = edgePad;
+      const maxX = Math.max(minX, width - edgePad - b.w);
+      if (b.x <= minX) {
+        b.x = minX;
         b.vx = Math.abs(b.vx);
-      } else if (b.x + b.w >= width) {
-        b.x = width - b.w;
+      } else if (b.x >= maxX) {
+        b.x = maxX;
         b.vx = -Math.abs(b.vx);
       }
-      if (b.y <= topInset) {
-        b.y = topInset;
+      const { minY, maxY } = isCompact
+        ? getCompactBand(b)
+        : { minY: topInset, maxY: Math.max(topInset, height - bottomInset - b.h) };
+      if (b.y <= minY) {
+        b.y = minY;
         b.vy = Math.abs(b.vy);
-      } else if (b.y + b.h >= height) {
-        b.y = height - b.h;
+      } else if (b.y >= maxY) {
+        b.y = maxY;
         b.vy = -Math.abs(b.vy);
       }
     };
@@ -190,8 +253,10 @@ export default function SynapserHero({
         let moved = false;
         for (let i = 0; i < bodies.length; i++) {
           const a = bodies[i];
+          if (!a.active) continue;
           for (let j = i + 1; j < bodies.length; j++) {
             const b = bodies[j];
+            if (!b.active) continue;
             const dx = b.x + b.w / 2 - (a.x + a.w / 2);
             const dy = b.y + b.h / 2 - (a.y + a.h / 2);
             const overlapX =
@@ -220,6 +285,7 @@ export default function SynapserHero({
           }
         }
         for (const b of bodies) {
+          if (!b.active) continue;
           resolveTitle(b);
           clampToEdges(b);
         }
@@ -230,16 +296,36 @@ export default function SynapserHero({
     const seed = () => {
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i];
+        if (!b.active) continue;
         const rect = b.el.getBoundingClientRect();
         b.w = rect.width;
         b.h = rect.height;
-        // Place outside the title rectangle and below the top inset. Retry a
-        // few times before falling back to a forced push-out.
+
+        if (isCompact) {
+          // Place 2 words in the upper band (left/right) and 2 in the lower
+          // band (left/right) so mobile starts balanced and airy.
+          const { minY, maxY } = getCompactBand(b);
+          const col = b.mobileSlot % 2;
+          const halfW = (width - edgePad * 2) / 2;
+          const colMinX = edgePad + col * halfW;
+          const colMaxX = Math.max(colMinX, colMinX + halfW - b.w);
+          const spanX = Math.max(0, colMaxX - colMinX);
+          const spanY = Math.max(0, maxY - minY);
+          b.x = colMinX + spanX * (0.2 + Math.random() * 0.6);
+          b.y = minY + spanY * (0.25 + Math.random() * 0.5);
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.16 + Math.random() * 0.22;
+          b.vx = Math.cos(angle) * speed;
+          b.vy = Math.sin(angle) * speed;
+          continue;
+        }
+
+        // Place outside the title rectangle and inside the vertical safe bands.
+        const maxY = Math.max(topInset, height - bottomInset - b.h);
+        const maxX = Math.max(edgePad, width - edgePad - b.w);
         for (let attempt = 0; attempt < 20; attempt++) {
-          b.x = Math.random() * Math.max(1, width - b.w);
-          b.y =
-            topInset +
-            Math.random() * Math.max(1, height - b.h - topInset);
+          b.x = edgePad + Math.random() * Math.max(1, maxX - edgePad);
+          b.y = topInset + Math.random() * Math.max(1, maxY - topInset);
           if (title.hw <= 0 || title.hh <= 0) break;
           const wx = b.x + b.w / 2;
           const wy = b.y + b.h / 2;
@@ -255,13 +341,18 @@ export default function SynapserHero({
       }
     };
 
-    measure();
+    const mobileSet = mobileWords ?? words.slice(0, 4);
 
-    for (const el of wordRefs.current) {
+    for (let i = 0; i < wordRefs.current.length; i++) {
+      const el = wordRefs.current[i];
       if (!el) continue;
+      const word = words[i] ?? "";
       const rect = el.getBoundingClientRect();
       bodies.push({
         el,
+        word,
+        mobileSlot: mobileSet.indexOf(word),
+        active: true,
         x: 0,
         y: 0,
         vx: 0,
@@ -275,6 +366,8 @@ export default function SynapserHero({
       });
       el.style.opacity = "0";
     }
+
+    measure();
     seed();
     // Settle the initial field before the first paint so words never start
     // stacked on top of each other.
@@ -331,12 +424,13 @@ export default function SynapserHero({
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (motionQuery.matches || drag.body) return;
+      // Keep touch gestures dedicated to vertical page scroll.
+      if (e.pointerType !== "mouse" || motionQuery.matches || drag.body) return;
       const target = e.target as HTMLElement | null;
       const idx = target ? wordRefs.current.indexOf(target as HTMLDivElement) : -1;
       if (idx < 0) return;
       const body = bodies[idx];
-      if (!body) return;
+      if (!body || !body.active) return;
       const p = localPoint(e.clientX, e.clientY);
       drag.body = body;
       drag.pointerId = e.pointerId;
@@ -376,8 +470,12 @@ export default function SynapserHero({
     window.addEventListener("pointercancel", onPointerEnd);
 
     const onResize = () => {
+      const wasCompact = isCompact;
       measure();
-      separateWords(24);
+      if (isCompact !== wasCompact) {
+        seed();
+      }
+      separateWords(32);
       applyScrollFade();
       syncAnimation();
     };
@@ -387,6 +485,7 @@ export default function SynapserHero({
     // (web font swaps, layout settles). Re-measure on the next frame.
     const titleRaf = requestAnimationFrame(() => {
       updateTitle();
+      separateWords(16);
       syncAnimation();
     });
 
@@ -428,6 +527,7 @@ export default function SynapserHero({
         ? Infinity
         : now - startedAt - ENTER_DELAY;
       for (const b of bodies) {
+        if (!b.active) continue;
         const p = Math.max(
           0,
           Math.min(1, (elapsed - b.delay) / ENTER_DURATION),
@@ -438,8 +538,10 @@ export default function SynapserHero({
         if (!b.grabbed) b.el.style.opacity = String(eased);
       }
 
+      const minSpeed = isCompact ? 0.2 : MIN_SPEED;
+
       for (const b of bodies) {
-        if (b.grabbed) continue;
+        if (!b.active || b.grabbed) continue;
         if (mouse.active && !motionQuery.matches) {
           const cx = b.x + b.w / 2;
           const cy = b.y + b.h / 2;
@@ -460,14 +562,14 @@ export default function SynapserHero({
         if (sp > MAX_SPEED) {
           b.vx = (b.vx / sp) * MAX_SPEED;
           b.vy = (b.vy / sp) * MAX_SPEED;
-        } else if (sp < MIN_SPEED) {
+        } else if (sp < minSpeed) {
           if (sp < 0.0001) {
             const a = Math.random() * Math.PI * 2;
-            b.vx = Math.cos(a) * MIN_SPEED;
-            b.vy = Math.sin(a) * MIN_SPEED;
+            b.vx = Math.cos(a) * minSpeed;
+            b.vy = Math.sin(a) * minSpeed;
           } else {
-            b.vx = (b.vx / sp) * MIN_SPEED;
-            b.vy = (b.vy / sp) * MIN_SPEED;
+            b.vx = (b.vx / sp) * minSpeed;
+            b.vy = (b.vy / sp) * minSpeed;
           }
         }
 
@@ -492,6 +594,7 @@ export default function SynapserHero({
       if (mouse.active && !motionQuery.matches) {
         let best = HOVER_RADIUS * HOVER_RADIUS;
         for (const b of bodies) {
+          if (!b.active) continue;
           const cx = b.x + b.w / 2;
           const cy = b.y + b.h / 2;
           const dx = cx - mouse.x;
@@ -510,10 +613,13 @@ export default function SynapserHero({
       // letters never "hide" a center hub because the line geometrically
       // emerges from the title's perimeter.
       ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = "rgba(83,83,82,0.85)";
+      ctx.strokeStyle = isCompact
+        ? "rgba(83,83,82,0.45)"
+        : "rgba(83,83,82,0.85)";
       ctx.lineWidth = 0.5;
       ctx.beginPath();
       for (const b of bodies) {
+        if (!b.active) continue;
         const wx = b.x + b.w / 2;
         const wy = b.y + b.h / 2;
         const whw = b.w / 2;
@@ -566,7 +672,7 @@ export default function SynapserHero({
         const fhw = focused.w / 2;
         const fhh = focused.h / 2;
         for (const b of bodies) {
-          if (b === focused) continue;
+          if (!b.active || b === focused) continue;
           const bx = b.x + b.w / 2;
           const by = b.y + b.h / 2;
           const dx = bx - fx;
@@ -609,6 +715,7 @@ export default function SynapserHero({
       }
 
       for (const b of bodies) {
+        if (!b.active) continue;
         b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0)`;
       }
 
@@ -672,7 +779,7 @@ export default function SynapserHero({
       container.removeEventListener("pointerleave", onPointerLeave);
       container.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [words, topInset]);
+  }, [words, mobileWords, topInset]);
 
   return (
     <div className="relative" style={{ height: "200vh" }}>
@@ -692,8 +799,8 @@ export default function SynapserHero({
             wordRefs.current[i] = el;
           }}
           data-hero-word
-          className="absolute top-0 left-0 font-serif italic text-base sm:text-lg md:text-xl text-foreground/80 z-10 cursor-grab active:cursor-grabbing whitespace-nowrap"
-          style={{ touchAction: "none", willChange: "transform" }}
+          className="absolute top-0 left-0 font-serif italic text-[13px] sm:text-lg md:text-xl text-foreground/65 sm:text-foreground/80 z-10 pointer-events-none [@media(hover:hover)_and_(pointer:fine)]:pointer-events-auto [@media(hover:hover)_and_(pointer:fine)]:cursor-grab [@media(hover:hover)_and_(pointer:fine)]:active:cursor-grabbing [@media(hover:hover)_and_(pointer:fine)]:touch-none whitespace-nowrap"
+          style={{ willChange: "transform" }}
         >
           {w}
         </div>
@@ -709,7 +816,7 @@ export default function SynapserHero({
 
       <div
         ref={captionRef}
-        className="absolute bottom-8 left-0 right-0 z-20 text-center text-[10px] sm:text-xs uppercase tracking-[0.22em] text-muted pointer-events-none motion-reduce:transition-none!"
+        className="absolute bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-8 left-0 right-0 z-20 text-center text-[10px] sm:text-xs uppercase tracking-[0.22em] text-muted pointer-events-none motion-reduce:transition-none!"
         style={{ opacity: 0, transition: "opacity 900ms var(--motion-ease-standard)" }}
       >
         {caption}

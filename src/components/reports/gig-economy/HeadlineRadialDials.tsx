@@ -104,7 +104,7 @@ export function HeadlineRadialDials({
       ref={containerRef}
       role="list"
       aria-label="Key headline indicators"
-      className="mt-12 w-full max-w-[960px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10 md:gap-x-8"
+      className="mt-10 sm:mt-12 w-full max-w-[960px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10 md:gap-x-8"
     >
       {items.map((item, i) => {
         const isSignal = item.tone === 'terracotta';
@@ -124,7 +124,7 @@ export function HeadlineRadialDials({
             role="listitem"
             className="flex flex-col items-center text-center"
           >
-            <div className="relative w-[132px] h-[132px] md:w-[144px] md:h-[144px]">
+            <div className="relative w-[116px] h-[116px] sm:w-[136px] sm:h-[136px] md:w-[144px] md:h-[144px]">
               <svg
                 viewBox="0 0 152 152"
                 className="w-full h-full overflow-visible"
@@ -180,7 +180,7 @@ export function HeadlineRadialDials({
               {/* Center numeral readout */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <span
-                  className="num font-black tracking-[-0.035em] text-[24px] md:text-[27px] leading-none"
+                  className="num font-black tracking-[-0.035em] text-[21px] sm:text-[24px] md:text-[27px] leading-none"
                   style={{ color: valueColor }}
                 >
                   {item.stat}
