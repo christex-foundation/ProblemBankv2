@@ -16,7 +16,7 @@ type SocialItem = {
   Icon: ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
 };
 
-const SOCIAL_LINKS: SocialItem[] = [
+export const SOCIAL_LINKS: SocialItem[] = [
   { name: "Discord", href: "https://discord.gg/NbfwJRMcz", Icon: SiDiscord },
   {
     name: "WhatsApp",
