@@ -213,7 +213,7 @@ export default async function LibraryIndexPage({
              cells in the last row stay invisible. */}
           {entries.length > 0 ? (
             <>
-              <ul className="mt-8 md:mt-10 grid grid-cols-1">
+              <ul className="mt-2 md:mt-4 grid grid-cols-1">
                 {pageEntries.map((entry, idx) => (
                   <li
                     key={entry.id}
@@ -247,7 +247,7 @@ export default async function LibraryIndexPage({
               <EmptyState hasFilters={hasFilters} />
             </div>
           ) : hasFilters ? (
-            <div className="mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-foreground/15 px-7 pb-6 text-sm text-foreground/65 md:px-10">
+            <div className="mt-6 md:mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-foreground/15 py-5 text-sm text-foreground/65">
               <p>No published entries match these filters. Upcoming reports matching your selection appear below.</p>
               <Link
                 href="/library"
@@ -262,7 +262,7 @@ export default async function LibraryIndexPage({
               aria-label="Upcoming reports"
               className={
                 entries.length === 0 && !hasFilters
-                  ? 'mt-8 md:mt-10'
+                  ? 'mt-2 md:mt-4'
                   : pageCount > 1
                     ? 'mt-8 border-t border-foreground/15'
                     : ''
@@ -270,46 +270,39 @@ export default async function LibraryIndexPage({
             >
               {upcomingReports.map((report) => (
                 <li key={report.id} className="border-b border-foreground/15 last:border-b-0 bg-background">
-                  <article className="h-full flex flex-col text-foreground/75">
-                    <div className="flex flex-1 flex-col md:flex-row">
-                      <div className="flex flex-1 flex-col p-7 md:p-10">
-                        <div className="mb-5 flex items-center gap-3">
-                          <span className="inline-flex items-center bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] leading-tight text-background">
-                            Upcoming
-                          </span>
-                        </div>
-                        <h2 className="font-black tracking-[-0.025em] text-3xl md:text-4xl leading-[1.05] text-foreground/85">
-                          {report.title}
-                        </h2>
-                        <div className="mt-6">
-                          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
-                            Summary:
-                          </p>
-                          <p className="font-serif text-base md:text-[17px] leading-[1.55] text-foreground/70">
-                            {report.summary}
-                          </p>
-                        </div>
-                        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.22em]">
-                          <span
-                            title={report.sector}
-                            className="min-w-0 truncate border border-foreground/25 px-3 py-1 text-foreground/75"
-                          >
-                            {report.sector}
-                          </span>
-                          <span aria-hidden className="text-foreground/20">·</span>
-                          <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-muted'}>
-                            {URGENCY_LABELS[report.urgency]}
-                          </span>
-                          <span className="ml-auto text-muted">
-                            {report.source}
-                          </span>
-                        </div>
+                  <article className="h-full grid grid-cols-1 md:grid-cols-2 md:grid-rows-[1fr_auto] text-foreground/75 py-7 md:py-0">
+                    <div className="flex flex-col pb-5 md:p-8 lg:p-10 md:pb-6">
+                      <div className="mb-4 md:mb-5 flex items-center justify-between gap-3">
+                        <span className="inline-flex items-center bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] leading-tight text-background">
+                          Upcoming
+                        </span>
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+                          {report.source}
+                        </span>
                       </div>
-                      <div className="md:w-1/2 md:flex-shrink-0 p-7 md:p-10 md:border-l border-foreground/12 flex flex-col justify-center items-center">
-                        <UpcomingPreview reportId={report.id} />
+                      <h2 className="font-black tracking-[-0.025em] text-[26px] sm:text-3xl md:text-4xl leading-[1.06] text-foreground/85">
+                        {report.title}
+                      </h2>
+                      <p className="mt-3.5 md:mt-4 font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/70">
+                        {report.summary}
+                      </p>
+                      <div className="mt-5 md:mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.2em]">
+                        <span
+                          title={report.sector}
+                          className="min-w-0 truncate border border-foreground/25 px-2.5 py-1 text-foreground/75"
+                        >
+                          {report.sector}
+                        </span>
+                        <span aria-hidden className="text-foreground/20">·</span>
+                        <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-muted'}>
+                          {URGENCY_LABELS[report.urgency]}
+                        </span>
                       </div>
                     </div>
-                    <div className="px-7 md:px-10 pb-7 md:pb-10">
+                    <div className="md:col-start-2 md:row-start-1 md:row-span-2 bg-foreground/[0.025] border border-foreground/10 p-5 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-8 lg:p-10 flex flex-col justify-center items-center">
+                      <UpcomingPreview reportId={report.id} />
+                    </div>
+                    <div className="pt-5 md:pt-0 md:px-8 lg:px-10 md:pb-8 lg:pb-10 md:col-start-1 md:row-start-2 flex items-end">
                       <ReportSignup reportId={report.id} title={report.title} />
                     </div>
                   </article>
@@ -447,11 +440,11 @@ function StatCell({
 }
 
 /**
- * Horizontal shelf card. Left (the clickable link): serial, display title,
- * the summary stacked directly beneath it (matched width), then footer meta
- * (sector, urgency, origin). Right: the problem-bubble viz for
- * entries that carry one, kept a sibling of the link so bubble interactions
- * don't fight the card's navigation. Stacks vertically on small screens.
+ * Horizontal shelf card. Left (the clickable link): serial + source eyebrow,
+ * display title, concise summary, sector/urgency tags, and desktop "Read more"
+ * CTA. Hover styling stays strictly on this clickable left half so it never
+ * falsely signals clickability on the right figure. Right: interactive/visual
+ * preview panel, independent of navigation. Stacks cleanly on mobile.
  */
 function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
   const urgency = urgencyBadge(entry.urgency);
@@ -469,37 +462,38 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
   const isGigReport = entry.slug === 'gig-economy-feasibility';
 
   return (
-    <article className="group h-full flex flex-col transition-soft hover:bg-foreground/[0.03]">
-      {/* Text + stats row; the read-more link sits below it. */}
-      <div className="flex flex-1 flex-col md:flex-row">
-      {/* Left column — the link. Title, summary beneath it, then footer meta. */}
+    <article className="h-full flex flex-col md:flex-row py-7 md:py-0">
+      {/* Left column — the sole clickable report link on desktop. */}
       <Link
         href={`/library/${entry.slug}`}
-        className="flex flex-1 flex-col p-7 md:p-10 transition-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="group flex flex-1 md:w-1/2 flex-col pb-5 md:p-8 lg:p-10 transition-soft md:hover:bg-foreground/[0.03] active:opacity-80 md:active:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
-        <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-muted mb-5">
-          №&nbsp;{String(index).padStart(2, '0')}
-        </span>
+        <div className="mb-4 md:mb-5 flex items-center justify-between gap-3">
+          <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-muted">
+            №&nbsp;{String(index).padStart(2, '0')}
+          </span>
+          <span
+            className={`text-[10px] uppercase tracking-[0.18em] font-semibold ${
+              entry.origin === 'community' ? 'text-accent' : 'text-muted'
+            }`}
+          >
+            {originLabel}
+          </span>
+        </div>
 
-        <h2 className="font-black tracking-[-0.025em] text-3xl md:text-4xl leading-[1.05] group-hover:text-accent transition-soft">
+        <h2 className="font-black tracking-[-0.025em] text-[26px] sm:text-3xl md:text-4xl leading-[1.06] group-hover:text-accent transition-soft">
           {entry.title}
         </h2>
 
-        {/* Summary, under the title, same width as the title. */}
-        <div className="mt-6">
-          <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-muted mb-3">
-            Summary:
-          </p>
-          <p className="font-serif text-base md:text-[17px] leading-[1.55] text-foreground/75 line-clamp-2">
-            {preview}
-          </p>
-        </div>
+        <p className="mt-3.5 md:mt-4 font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/75 line-clamp-3">
+          {preview}
+        </p>
 
-        {/* Footer meta */}
-        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.22em] font-semibold">
+        {/* Sector & urgency tags */}
+        <div className="mt-5 md:mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[10px] uppercase tracking-[0.2em] font-semibold">
           <span
             title={entry.sector}
-            className="min-w-0 truncate border border-foreground/25 px-3 py-1 text-foreground/75 group-hover:border-foreground/60 transition-soft"
+            className="min-w-0 truncate border border-foreground/25 px-2.5 py-1 text-foreground/75 group-hover:border-foreground/60 transition-soft"
           >
             {entry.sector}
           </span>
@@ -513,20 +507,31 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           >
             {URGENCY_LABELS[entry.urgency]}
           </span>
-          <span
-            className={`ml-auto ${
-              entry.origin === 'community' ? 'text-accent' : 'text-muted'
-            }`}
-          >
-            {originLabel}
-          </span>
         </div>
+
+        {/* Desktop Read more — inside the left clickable column. */}
+        <span className="hidden md:inline-flex items-center gap-1.5 mt-auto pt-8 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent">
+          Read more
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="transition-soft group-hover:translate-x-1"
+            aria-hidden
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
       </Link>
 
-      {/* Right column — compact preview figure for reports that carry one, kept
-         a sibling of the link so interactions stay independent of navigation. */}
+      {/* Right column — independent preview figure (never inherits card hover). */}
       {bubbles && (
-        <div className="md:w-1/2 md:flex-shrink-0 p-5 md:p-6 md:border-l border-foreground/12 flex flex-col justify-center">
+        <div className="md:w-1/2 md:flex-shrink-0 bg-foreground/[0.025] border border-foreground/10 p-4 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-6 flex flex-col justify-center">
           <CommunityProblemMatrix
             bare
             sizeScale={1.4}
@@ -536,16 +541,15 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </div>
       )}
       {isGigReport && (
-        <div className="md:w-1/2 md:flex-shrink-0 p-7 md:p-10 md:border-l border-foreground/12 flex flex-col justify-center">
+        <div className="md:w-1/2 md:flex-shrink-0 bg-foreground/[0.025] border border-foreground/10 p-4 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-8 lg:p-10 flex flex-col justify-center">
           <GigShelfPreview />
         </div>
       )}
-      </div>
 
-      {/* Read more — its own link, below the text and the stats. */}
+      {/* Mobile Read more — crisp tap target directly below the preview figure. */}
       <Link
         href={`/library/${entry.slug}`}
-        className="inline-flex items-center gap-1.5 px-7 md:px-10 pb-7 md:pb-10 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent transition-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="group md:hidden mt-4 inline-flex min-h-11 -mb-2 w-fit items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent transition-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Read more
         <svg
@@ -571,37 +575,44 @@ function GigShelfPreview() {
   const steps = gigEconomyReport.capacitySteps;
   return (
     <div>
-      <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#156144]">
+      <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#156144]">
         National Digital Capacity Funnel · MoCTI 2025
       </div>
-      <div className="mt-4 space-y-3">
+      <div className="mt-3.5 sm:mt-4 space-y-3">
         {steps.map((s) => {
           const isTerracotta = s.tone === 'terracotta';
+          const label = s.eyebrow.replace(/^\d+\s*·\s*/, '');
+          const barColor = isTerracotta ? 'var(--accent)' : '#156144';
           return (
-            <div key={s.id} className="grid grid-cols-[126px_1fr_52px] gap-3 items-center">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-foreground/65 truncate">
-                {s.eyebrow.replace(/^\d+\s*·\s*/, '')}
-              </span>
-              <div className="h-2.5 bg-foreground/[0.08]">
+            <div
+              key={s.id}
+              className="flex flex-col gap-1.5 sm:grid sm:grid-cols-[172px_1fr_48px] sm:gap-3 sm:items-center"
+            >
+              <div className="flex items-baseline justify-between gap-2 sm:contents">
+                <span className="font-mono text-[10.5px] sm:text-[10px] font-medium sm:font-normal uppercase tracking-[0.12em] text-foreground/75 sm:text-foreground/65 sm:truncate">
+                  {label}
+                </span>
+                <span
+                  className="font-mono text-xs sm:text-[11px] font-bold tabular-nums sm:order-3 sm:text-right"
+                  style={{ color: barColor }}
+                >
+                  {s.display}
+                </span>
+              </div>
+              <div className="h-1.5 sm:h-2.5 w-full bg-foreground/[0.08] sm:order-2">
                 <div
                   className="h-full"
                   style={{
                     width: `${s.pct}%`,
-                    backgroundColor: isTerracotta ? 'var(--accent)' : '#156144',
+                    backgroundColor: barColor,
                   }}
                 />
               </div>
-              <span
-                className="font-mono text-[11px] font-bold tabular-nums text-right"
-                style={{ color: isTerracotta ? 'var(--accent)' : '#156144' }}
-              >
-                {s.display}
-              </span>
             </div>
           );
         })}
       </div>
-      <div className="mt-5 pt-3.5 border-t border-foreground/12 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted tabular-nums">
+      <div className="mt-4 sm:mt-5 pt-3 border-t border-foreground/10 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-muted tabular-nums">
         <span>Data cost: #15 / 16 West Africa</span>
         <span className="text-[#156144] font-semibold">$1.70T global by 2031</span>
       </div>
