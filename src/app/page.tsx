@@ -56,7 +56,7 @@ export default async function LandingPage() {
         <BuildWhatMattersHeadline />
 
         <p className="mt-6 w-full max-w-[560px] font-serif text-lg md:text-xl text-foreground/90 leading-[1.5] text-center">
-          A research library of problems in Sierra Leone, built by Christex
+          A research library of problems in Sierra Leone, curated by Christex
           Foundation. Each entry explains the problem and the evidence behind
           it.
         </p>
@@ -96,13 +96,12 @@ function GetInformedBuildShip() {
 
         <Reveal delay={90} as="p" className="mt-12 md:mt-16 max-w-[560px] text-base md:text-lg text-on-dark/75 leading-[1.6]">
           The library is open. Start from the research that&rsquo;s live today,
-          not a blank page. More problems, and the kits that come with them,
-          are landing entry by entry.
+          not a blank page. New reports and problem entries are added one by
+          one.
         </Reveal>
 
         <Reveal delay={135} as="p" className="mt-8 max-w-[560px] text-lg md:text-xl text-on-dark leading-[1.5]">
-          Christex Foundation researches each problem and builds the first
-          proof.{" "}
+          Problem Bank brings the research and evidence into one place.{" "}
           <span className="text-brass font-semibold">
             You take it further.
           </span>
@@ -122,8 +121,8 @@ function GetInformedBuildShip() {
 
 const ENTRIES_ARRIVE_SEGMENTS: ScrollWordSegment[] = [
   "The library fills from ",
-  { text: "two sources", strong: true },
-  ": priorities raised in community fieldwork, and problems Christex Foundation researches directly. Both sources go through the same process: research, evidence, and documentation before the entry is published.",
+  { text: "three sources", strong: true },
+  ": priorities raised in community fieldwork, problems Christex Foundation researches directly, and published reports from public and partner institutions. Every source goes through the same process: verification, evidence, and clear documentation before the entry is published.",
 ];
 
 function TwoPathsOneLibrary() {
@@ -147,7 +146,7 @@ function TwoPathsOneLibrary() {
         </Reveal>
 
         <Reveal as="p" className="mt-16 md:mt-24 font-serif italic text-muted text-2xl md:text-3xl tracking-[0.02em] text-right">
-          Both sources go through the same process.{" "}
+          Every source goes through the same process.{" "}
           <span className="text-accent font-bold not-italic">The same standard.</span>
         </Reveal>
       </div>

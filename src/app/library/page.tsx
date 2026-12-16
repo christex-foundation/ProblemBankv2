@@ -130,10 +130,11 @@ export default async function LibraryIndexPage({
               </Reveal>
               <Reveal delay={180}>
                 <Lede tone="muted" className="mt-10 md:mt-12 max-w-[60ch]">
-                  A library of Sierra Leone&rsquo;s unsolved problems.
-                  The library brings together Christex Foundation research and
-                  priorities raised in community fieldwork. Upcoming reports
-                  are marked below and are not yet available to read.
+                  A library of Sierra Leone&rsquo;s unsolved problems, bringing
+                  together community fieldwork, Christex Foundation research,
+                  and published reports from public and partner institutions.
+                  Upcoming reports are marked below and are not yet available to
+                  read.
                 </Lede>
               </Reveal>
 

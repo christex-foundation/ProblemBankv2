@@ -5,7 +5,7 @@ import { type ReactNode } from "react";
 import { ScrollWordReveal, type ScrollWordSegment } from "@/design";
 
 const BODY_SEGMENTS: ScrollWordSegment[] = [
-  "Every entry in the library is a problem that has been raised in the field or researched by Christex Foundation. We ",
+  "Every entry in the library starts from community fieldwork, Christex Foundation research, or a published report from a public or partner institution. We ",
   { text: "check", strong: true },
   " each one against the evidence, write down what is known and what is missing, and ",
   { text: "document", strong: true },
