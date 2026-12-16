@@ -8,7 +8,6 @@ import {
   FiArrowUp,
   FiArrowUpRight,
   FiCheck,
-  FiLock,
 } from 'react-icons/fi';
 
 const STARTER_PROMPTS = [
@@ -203,6 +202,32 @@ export function SuggestTopicForm() {
   const progressPct = step === 4 ? 100 : Math.round(((step + 1) / totalSteps) * 100);
   const contactSummary = [name.trim(), email.trim(), phone.trim()].filter(Boolean).join(' · ');
 
+  const stepControls = (
+    <div className="ml-auto inline-flex items-center gap-2 shrink-0">
+      <span className="num text-[10px] uppercase tracking-[0.18em] text-muted mr-1">
+        {String(step + 1).padStart(2, '0')} / {String(totalSteps).padStart(2, '0')}
+      </span>
+      <button
+        type="button"
+        onClick={stepBack}
+        disabled={step === 0 || sending}
+        aria-label="Previous question"
+        className="size-10 border border-foreground/20 inline-flex items-center justify-center text-foreground hover:border-foreground hover:bg-foreground/[0.04] active:scale-[0.95] disabled:opacity-30 disabled:cursor-default transition-soft cursor-pointer"
+      >
+        <FiArrowUp size={15} aria-hidden />
+      </button>
+      <button
+        type="button"
+        onClick={stepForward}
+        disabled={step >= 2 || sending}
+        aria-label="Next question"
+        className="size-10 border border-foreground/20 inline-flex items-center justify-center text-foreground hover:border-foreground hover:bg-foreground/[0.04] active:scale-[0.95] disabled:opacity-30 disabled:cursor-default transition-soft cursor-pointer"
+      >
+        <FiArrowDown size={15} aria-hidden />
+      </button>
+    </div>
+  );
+
   return (
     <div className="flex-1 flex flex-col">
       {/* Slim 2px oxblood progress hairline */}
@@ -223,7 +248,7 @@ export function SuggestTopicForm() {
           else if (step === 1) goToStep(2);
           else if (step === 3) void submitSuggestion(true);
         }}
-        className="flex-1 flex flex-col justify-between px-6 md:px-10 pt-10 pb-8 md:pt-14 md:pb-10"
+        className="flex-1 flex flex-col justify-center px-6 md:px-10 py-10 md:py-16"
       >
         {/* Honeypot field for spam detection */}
         <div hidden>
@@ -239,7 +264,7 @@ export function SuggestTopicForm() {
         </div>
 
         {/* Centered Typeform question stage */}
-        <div className="flex-1 flex items-center py-6 md:py-10">
+        <div className="w-full">
           <fieldset disabled={sending} className="w-full max-w-[660px] mx-auto min-w-0">
             <legend className="sr-only">Research suggestion</legend>
 
@@ -314,6 +339,7 @@ export function SuggestTopicForm() {
                   <span className="hidden sm:inline text-xs text-muted">
                     press <strong className="font-semibold text-foreground">Enter ↵</strong>
                   </span>
+                  {stepControls}
                 </div>
               </div>
             )}
@@ -385,6 +411,7 @@ export function SuggestTopicForm() {
                   >
                     &larr; Back
                   </button>
+                  {stepControls}
                 </div>
               </div>
             )}
@@ -473,6 +500,7 @@ export function SuggestTopicForm() {
                     press <strong className="font-semibold text-foreground">A</strong> or{' '}
                     <strong className="font-semibold text-foreground">B</strong>
                   </span>
+                  {stepControls}
                 </div>
 
                 <p className="mt-5 text-xs leading-relaxed text-muted max-w-[52ch]">
@@ -597,6 +625,7 @@ export function SuggestTopicForm() {
                   >
                     &larr; Back
                   </button>
+                  {stepControls}
                 </div>
 
                 <p className="mt-5 text-xs leading-relaxed text-muted max-w-[52ch]">
@@ -679,40 +708,6 @@ export function SuggestTopicForm() {
               </div>
             )}
           </fieldset>
-        </div>
-
-        {/* Calm Typeform bottom utility rail */}
-        <div className="max-w-[1200px] mx-auto w-full border-t border-foreground/10 pt-4 flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-muted">
-            <FiLock size={12} aria-hidden className="text-accent shrink-0" />
-            <span>Private review &middot; Anonymous by default</span>
-          </span>
-
-          <div className="inline-flex items-center gap-2 shrink-0">
-            <span className="num text-[10px] uppercase tracking-[0.18em] text-muted mr-1">
-              {step < 4
-                ? `${String(step + 1).padStart(2, '0')} / ${String(totalSteps).padStart(2, '0')}`
-                : 'Done'}
-            </span>
-            <button
-              type="button"
-              onClick={stepBack}
-              disabled={step === 0 || step === 4 || sending}
-              aria-label="Previous question"
-              className="size-9 border border-foreground/20 inline-flex items-center justify-center text-foreground hover:border-foreground hover:bg-foreground/[0.04] active:scale-[0.95] disabled:opacity-30 disabled:cursor-default transition-soft cursor-pointer"
-            >
-              <FiArrowUp size={15} aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={stepForward}
-              disabled={step >= 2 || sending}
-              aria-label="Next question"
-              className="size-9 border border-foreground/20 inline-flex items-center justify-center text-foreground hover:border-foreground hover:bg-foreground/[0.04] active:scale-[0.95] disabled:opacity-30 disabled:cursor-default transition-soft cursor-pointer"
-            >
-              <FiArrowDown size={15} aria-hidden />
-            </button>
-          </div>
         </div>
       </form>
     </div>
