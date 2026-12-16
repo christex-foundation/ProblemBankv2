@@ -20,7 +20,7 @@ type Brick = {
 const COMMUNITY_BRICKS: Brick[] = [
   {
     id: "c1",
-    label: "Raised in community fieldwork",
+    label: "Raised in fieldwork",
     width: 280,
     studs: 5,
     threshold: 0.12,
@@ -37,13 +37,19 @@ const COMMUNITY_BRICKS: Brick[] = [
 // Christex-originated entries skip the fieldwork stages and enter the
 // shared pipeline directly, so this column has a single input brick.
 const CHRISTEX_BRICKS: Brick[] = [
-  { id: "x1", label: "Names a problem", width: 280, studs: 5, threshold: 0.24 },
+  { id: "x1", label: "Scoped in-house", width: 280, studs: 5, threshold: 0.24 },
+];
+
+// Published studies from public and partner institutions (e.g. government
+// ministries, World Bank) enter the same review and documentation pipeline.
+const INSTITUTIONAL_BRICKS: Brick[] = [
+  { id: "i1", label: "Published report", width: 280, studs: 5, threshold: 0.24 },
 ];
 
 const CHUTES_THRESHOLD = 0.36;
 
 const MERGED_BRICKS: Brick[] = [
-  { id: "m1", label: "Research", width: 360, studs: 6, threshold: 0.46 },
+  { id: "m1", label: "Research & review", width: 360, studs: 6, threshold: 0.46 },
   {
     id: "m2",
     label: "Checked & documented",
@@ -113,14 +119,13 @@ export default function LegoBuild() {
       ref={ref}
       className="w-full max-w-[1100px] mx-auto flex flex-col items-stretch"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-16">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
         <InputColumn
           title="Community Research"
           subtitle="Raised in the field"
           bricks={COMMUNITY_BRICKS}
           passed={passed}
           reduced={reduced}
-          align="end"
         />
         <InputColumn
           title="Christex Foundation"
@@ -128,7 +133,13 @@ export default function LegoBuild() {
           bricks={CHRISTEX_BRICKS}
           passed={passed}
           reduced={reduced}
-          align="start"
+        />
+        <InputColumn
+          title="Institutional Reports"
+          subtitle="Public & partner bodies"
+          bricks={INSTITUTIONAL_BRICKS}
+          passed={passed}
+          reduced={reduced}
         />
       </div>
 
@@ -150,22 +161,16 @@ function InputColumn({
   bricks,
   passed,
   reduced,
-  align,
 }: {
   title: string;
   subtitle: string;
   bricks: Brick[];
   passed: (t: number) => boolean;
   reduced: boolean;
-  align: "start" | "end";
 }) {
-  const itemsAlign =
-    align === "end" ? "items-center sm:items-end" : "items-center sm:items-start";
-  const textAlign =
-    align === "end" ? "text-center sm:text-right" : "text-center sm:text-left";
   return (
-    <div className={`flex flex-col ${itemsAlign} gap-5 h-full`}>
-      <div className={textAlign}>
+    <div className="flex flex-col items-center gap-5 h-full">
+      <div className="text-center">
         <div className="text-[10px] uppercase tracking-[0.22em] text-accent font-semibold">
           {title}
         </div>
@@ -173,7 +178,7 @@ function InputColumn({
           {subtitle}
         </div>
       </div>
-      <div className="flex-1 min-h-4" />
+      <div className="flex-1 min-h-2 md:min-h-4" />
       <BrickStack bricks={bricks} passed={passed} reduced={reduced} />
     </div>
   );
@@ -192,7 +197,7 @@ function BrickStack({
   // brick gets studs (the ones below are covered).
   const topmostVisibleIdx = bricks.findIndex((b) => passed(b.threshold));
   return (
-    <div className="flex flex-col pt-3">
+    <div className="w-full flex flex-col items-center pt-3">
       {bricks.map((brick, i) => (
         <BrickEl
           key={brick.id}
@@ -310,7 +315,7 @@ function ConvergeChutes({ visible, reduced }: { visible: boolean; reduced: boole
           </marker>
         </defs>
         <path
-          d="M 378 4 C 378 75, 550 80, 550 134"
+          d="M 173 4 C 173 78, 550 76, 550 134"
           fill="none"
           stroke="var(--foreground)"
           strokeWidth="1.5"
@@ -322,7 +327,19 @@ function ConvergeChutes({ visible, reduced }: { visible: boolean; reduced: boole
           }}
         />
         <path
-          d="M 722 4 C 722 75, 550 80, 550 134"
+          d="M 550 4 L 550 134"
+          fill="none"
+          stroke="var(--foreground)"
+          strokeWidth="1.5"
+          strokeDasharray="5 6"
+          markerEnd="url(#lego-arrow)"
+          style={{
+            opacity: visible ? 0.55 : 0,
+            transition: reduced ? "none" : "opacity 360ms cubic-bezier(0.23, 1, 0.32, 1) 40ms",
+          }}
+        />
+        <path
+          d="M 927 4 C 927 78, 550 76, 550 134"
           fill="none"
           stroke="var(--foreground)"
           strokeWidth="1.5"
