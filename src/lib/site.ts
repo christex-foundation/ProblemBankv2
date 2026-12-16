@@ -1,4 +1,4 @@
-export const PRODUCTION_ORIGIN = 'https://problem-bankv2.vercel.app';
+export const PRODUCTION_ORIGIN = 'https://research.christex.foundation';
 
 function isLocalHostname(hostname: string): boolean {
   const lower = hostname.toLowerCase();
@@ -22,9 +22,8 @@ function parseOrigin(raw: string | undefined): URL | null {
  * Canonical public site origin used by metadataBase, Open Graph tags, sitemap.xml,
  * and robots.txt.
  *
- * Uses NEXT_PUBLIC_BASE_URL when set to a non-local public origin, otherwise
- * VERCEL_PROJECT_PRODUCTION_URL on Vercel, and finally PRODUCTION_ORIGIN so
- * production metadata never resolves to localhost.
+ * Uses NEXT_PUBLIC_BASE_URL when configured; production ignores local origins.
+ * Otherwise uses the public research domain, even on Vercel deployments.
  */
 export function getSiteOrigin(): string {
   const configured = parseOrigin(process.env.NEXT_PUBLIC_BASE_URL);
@@ -32,11 +31,6 @@ export function getSiteOrigin(): string {
     if (process.env.NODE_ENV !== 'production' || !isLocalHostname(configured.hostname)) {
       return configured.origin;
     }
-  }
-
-  const vercelProduction = parseOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL);
-  if (vercelProduction && !isLocalHostname(vercelProduction.hostname)) {
-    return vercelProduction.origin;
   }
 
   return PRODUCTION_ORIGIN;
