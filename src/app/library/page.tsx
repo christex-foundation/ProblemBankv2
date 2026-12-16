@@ -133,13 +133,10 @@ export default async function LibraryIndexPage({
               <Reveal delay={180}>
                 <Lede
                   tone="muted"
-                  className="mt-5 md:mt-10 max-w-[60ch] max-md:!text-[16px] max-md:!leading-[1.55]"
+                  className="mt-4 md:mt-10 max-w-[56ch] max-md:!text-[16px] max-md:!leading-[1.55]"
                 >
-                  A library of Sierra Leone&rsquo;s unsolved problems, bringing
-                  together community fieldwork, Christex Foundation research,
-                  and published reports from public and partner institutions.
-                  Upcoming reports are marked below and are not yet available to
-                  read.
+                  Researched problems in Sierra Leone, drawing from community
+                  fieldwork, Christex Foundation, and public institutions.
                 </Lede>
               </Reveal>
             </div>
@@ -253,7 +250,7 @@ export default async function LibraryIndexPage({
              cells in the last row stay invisible. */}
           {entries.length > 0 ? (
             <>
-              <ul className="mt-2 md:mt-4 grid grid-cols-1">
+              <ul className="mt-4 grid grid-cols-1">
                 {pageEntries.map((entry, idx) => (
                   <li
                     key={entry.id}
@@ -310,9 +307,9 @@ export default async function LibraryIndexPage({
             >
               {upcomingReports.map((report) => (
                 <li key={report.id} className="border-b border-foreground/15 last:border-b-0 bg-background">
-                  <article className="h-full grid grid-cols-1 md:grid-cols-2 md:grid-rows-[1fr_auto] text-foreground/75 py-7 md:py-0">
-                    <div className="flex flex-col pb-5 md:p-10 md:pb-8">
-                      <div className="mb-4 md:mb-5 flex items-center justify-between gap-3">
+                  <article className="h-full grid grid-cols-1 md:grid-cols-2 md:grid-rows-[1fr_auto] text-foreground/75 py-8 md:py-0">
+                    <div className="flex flex-col pb-4 md:p-10 md:pb-8">
+                      <div className="mb-3.5 md:mb-5 flex items-center justify-between gap-3">
                         <span className="inline-flex items-center bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] leading-tight text-background">
                           Upcoming
                         </span>
@@ -323,22 +320,22 @@ export default async function LibraryIndexPage({
                       <h2 className="font-black tracking-[-0.025em] text-[26px] sm:text-3xl md:text-4xl leading-[1.06] md:leading-[1.05] text-foreground/85">
                         {report.title}
                       </h2>
-                      <div className="mt-3.5 md:mt-6">
+                      <div className="mt-3 md:mt-6">
                         <p className="hidden md:block mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
                           Summary:
                         </p>
-                        <p className="font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/70">
+                        <p className="font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/70 line-clamp-2 md:line-clamp-none">
                           {report.summary}
                         </p>
                       </div>
-                      <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-2.5 md:gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.2em] md:tracking-[0.22em]">
+                      <div className="mt-4 md:mt-8 flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-2 text-[11px] md:text-[10px] font-medium md:font-semibold md:uppercase md:tracking-[0.22em]">
                         <span
                           title={report.sector}
-                          className="min-w-0 truncate border border-foreground/25 px-2.5 md:px-3 py-1 text-foreground/75"
+                          className="min-w-0 truncate text-muted md:border md:border-foreground/25 md:px-3 md:py-1 md:text-foreground/75"
                         >
                           {report.sector}
                         </span>
-                        <span aria-hidden className="text-foreground/20">·</span>
+                        <span aria-hidden className="text-foreground/25 md:text-foreground/20">·</span>
                         <span className={urgencyBadge(report.urgency).tone === 'accent' ? 'text-accent' : 'text-muted'}>
                           {URGENCY_LABELS[report.urgency]}
                         </span>
@@ -476,17 +473,17 @@ function getMobileKeyFigures(slug: string): Array<{ value: string; label: string
       })
       .sort((a, b) => b.pct - a.pct);
     return [
-      { value: `${ranked[0]?.pct ?? 0}%`, label: ranked[0]?.label ?? 'Water' },
-      { value: `${ranked[1]?.pct ?? 0}%`, label: ranked[1]?.label ?? 'Drug abuse' },
-      { value: totalN.toLocaleString(), label: 'Surveyed' },
+      { value: `${ranked[0]?.pct ?? 0}%`, label: (ranked[0]?.label ?? 'water').toLowerCase() },
+      { value: `${ranked[1]?.pct ?? 0}%`, label: (ranked[1]?.label ?? 'drug abuse').toLowerCase() },
+      { value: totalN.toLocaleString(), label: 'surveyed' },
     ];
   }
   if (slug === 'gig-economy-feasibility') {
     const [youth, , internet, active] = gigEconomyReport.capacitySteps;
     return [
-      { value: youth?.display ?? '74.5%', label: 'Under 35' },
-      { value: internet?.display ?? '26.4%', label: 'Online' },
-      { value: active?.display ?? '9.0%', label: 'Active' },
+      { value: youth?.display ?? '74.5%', label: 'under 35' },
+      { value: internet?.display ?? '26.4%', label: 'online' },
+      { value: active?.display ?? '9.0%', label: 'active' },
     ];
   }
   return null;
@@ -519,9 +516,9 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
       {/* Whole card on mobile; clickable left half on desktop. */}
       <Link
         href={`/library/${entry.slug}`}
-        className="group flex flex-1 md:w-1/2 flex-col py-7 md:p-10 transition-soft md:hover:bg-foreground/[0.03] active:bg-foreground/[0.03] md:active:bg-foreground/[0.04] active:scale-[0.995] md:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="group flex flex-1 md:w-1/2 flex-col py-8 md:p-10 transition-soft md:hover:bg-foreground/[0.03] active:bg-foreground/[0.03] md:active:bg-foreground/[0.04] active:scale-[0.995] md:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
-        <div className="mb-4 md:mb-5 flex items-center justify-between gap-3">
+        <div className="mb-3.5 md:mb-5 flex items-center justify-between gap-3">
           <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-muted">
             №&nbsp;{String(index).padStart(2, '0')}
           </span>
@@ -538,18 +535,18 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           {entry.title}
         </h2>
 
-        <div className="mt-3.5 md:mt-6">
+        <div className="mt-3 md:mt-6">
           <p className="hidden md:block text-[10px] uppercase tracking-[0.22em] font-semibold text-muted mb-3">
             Summary:
           </p>
-          <p className="font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/75 line-clamp-3 md:line-clamp-2">
+          <p className="font-serif text-[15px] md:text-[17px] leading-[1.55] text-foreground/75 line-clamp-2">
             {preview}
           </p>
         </div>
 
-        {/* Mobile compact single-line key-figure strip */}
+        {/* Mobile quiet sentence-case key-figure strip (no extra hairline divider) */}
         {mobileFigures && (
-          <div className="md:hidden mt-4 pt-3.5 border-t border-foreground/10 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.08em] tabular-nums">
+          <div className="md:hidden mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted num">
             {mobileFigures.map((fig, i) => (
               <span key={fig.label} className="inline-flex items-baseline gap-1 whitespace-nowrap">
                 {i > 0 && (
@@ -557,24 +554,24 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
                     ·
                   </span>
                 )}
-                <strong className={i === 0 ? 'font-bold text-accent' : 'font-bold text-foreground'}>
+                <strong className={i === 0 ? 'font-semibold text-accent' : 'font-semibold text-foreground/85'}>
                   {fig.value}
                 </strong>
-                <span className="text-muted">{fig.label}</span>
+                <span>{fig.label}</span>
               </span>
             ))}
           </div>
         )}
 
-        {/* Footer meta */}
-        <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-2.5 md:gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.2em] md:tracking-[0.22em] font-semibold">
+        {/* Footer meta — combines Sector · Urgency + Read → on one calm mobile row; original layout on desktop. */}
+        <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-2 text-xs md:text-[10px] font-medium md:font-semibold md:uppercase md:tracking-[0.22em]">
           <span
             title={entry.sector}
-            className="min-w-0 truncate border border-foreground/25 px-2.5 md:px-3 py-1 text-foreground/75 group-hover:border-foreground/60 transition-soft"
+            className="min-w-0 truncate text-muted md:border md:border-foreground/25 md:px-3 md:py-1 md:text-foreground/75 md:group-hover:border-foreground/60 transition-soft"
           >
             {entry.sector}
           </span>
-          <span aria-hidden className="text-foreground/20">
+          <span aria-hidden className="text-foreground/25 md:text-foreground/20">
             ·
           </span>
           <span
@@ -591,10 +588,26 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           >
             {originLabel}
           </span>
+          <span className="md:hidden ml-auto inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] font-semibold text-accent">
+            Read
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
 
-        {/* Read more — inside the single clickable card link. */}
-        <span className="inline-flex items-center gap-1.5 mt-5 md:mt-auto md:pt-8 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent">
+        {/* Desktop Read more — inside the clickable left column. */}
+        <span className="hidden md:inline-flex items-center gap-1.5 mt-auto pt-8 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent">
           Read more
           <svg
             width="12"
