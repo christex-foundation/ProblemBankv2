@@ -20,6 +20,7 @@ import { FilterDropdown } from '@/components/library/FilterDropdown';
 import { CollapsibleFilters } from '@/components/library/CollapsibleFilters';
 import { ReportSignup } from '@/components/library/ReportSignup';
 import { UpcomingPreview } from '@/components/library/UpcomingPreview';
+import { GigShelfPreview } from '@/components/library/GigShelfPreview';
 import { Reveal } from '@/design/motion';
 import { CommunityProblemMatrix } from '@/components/reports/CommunityProblemMatrix';
 import { report as communityNeedsReport } from '@/data/reports/community-needs-assessment';
@@ -142,8 +143,11 @@ export default async function LibraryIndexPage({
                 </Lede>
               </Reveal>
 
-              {/* Stat strip — full column width, directly under the lede. */}
-              <Reveal delay={270} className="mt-7 md:mt-12 grid grid-cols-2 border-t border-foreground/15">
+              {/* Stat strip — inline pair aligned under the lede (no competing vertical divider). */}
+              <Reveal
+                delay={270}
+                className="mt-7 md:mt-12 pt-5 md:pt-8 border-t border-foreground/15 flex flex-wrap items-baseline gap-x-12 md:gap-x-16 gap-y-5"
+              >
                 <StatCell
                   value={String(totalEntries).padStart(2, '0')}
                   label="Entries published"
@@ -323,10 +327,10 @@ export default async function LibraryIndexPage({
                         </span>
                       </div>
                     </div>
-                    <div className="md:col-start-2 md:row-start-1 md:row-span-2 bg-foreground/[0.025] border border-foreground/10 p-5 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-10 flex flex-col justify-center items-center">
+                    <div className="hidden md:flex md:col-start-2 md:row-start-1 md:row-span-2 md:border-l md:border-foreground/12 md:p-10 flex-col justify-center items-center">
                       <UpcomingPreview reportId={report.id} />
                     </div>
-                    <div className="pt-5 md:pt-0 md:px-10 md:pb-10 md:col-start-1 md:row-start-2 flex items-end">
+                    <div className="pt-2 md:pt-0 md:px-10 md:pb-10 md:col-start-1 md:row-start-2 flex items-end">
                       <ReportSignup reportId={report.id} title={report.title} />
                     </div>
                   </article>
@@ -448,7 +452,7 @@ function StatCell({
   accent?: boolean;
 }) {
   return (
-    <div className="border-l first:border-l-0 border-foreground/15 first:pl-0 pl-5 pr-4 py-4 md:px-6 md:first:pl-6 md:py-8 flex flex-col gap-1.5 md:gap-2">
+    <div className="flex flex-col gap-1.5 md:gap-2">
       <span
         className={`num text-3xl sm:text-4xl md:text-6xl font-semibold tracking-[-0.025em] leading-none ${
           accent ? 'text-accent' : 'text-foreground'
@@ -463,12 +467,41 @@ function StatCell({
   );
 }
 
+function getMobileKeyFigures(slug: string): Array<{ value: string; label: string }> | null {
+  if (slug === 'community-needs-assessment') {
+    const { categories, series } = communityNeedsReport.communityProblems;
+    const totalN = series.reduce((sum, s) => sum + (s.n ?? 0), 0);
+    const ranked = categories
+      .map((label, ci) => {
+        const count = series.reduce(
+          (sum, s) => sum + Math.round(((s.values[ci] ?? 0) / 100) * (s.n ?? 0)),
+          0,
+        );
+        return { label, pct: totalN ? Math.round((count / totalN) * 100) : 0 };
+      })
+      .sort((a, b) => b.pct - a.pct);
+    return [
+      { value: `${ranked[0]?.pct ?? 0}%`, label: ranked[0]?.label ?? 'Water' },
+      { value: `${ranked[1]?.pct ?? 0}%`, label: ranked[1]?.label ?? 'Drug abuse' },
+      { value: totalN.toLocaleString(), label: 'Surveyed' },
+    ];
+  }
+  if (slug === 'gig-economy-feasibility') {
+    const [youth, , internet] = gigEconomyReport.capacitySteps;
+    return [
+      { value: youth?.display ?? '74.5%', label: 'Under 35' },
+      { value: internet?.display ?? '26.4%', label: 'Online' },
+      { value: '#15/16', label: 'Data cost' },
+    ];
+  }
+  return null;
+}
+
 /**
- * Horizontal shelf card. Left (the clickable link): serial + source eyebrow,
- * display title, concise summary, sector/urgency tags, and desktop "Read more"
- * CTA. Hover styling stays strictly on this clickable left half so it never
- * falsely signals clickability on the right figure. Right: interactive/visual
- * preview panel, independent of navigation. Stacks cleanly on mobile.
+ * Horizontal shelf card. On mobile (<md), the entire card is a single clickable
+ * link with a compact key-figure strip (no nested dead chart box). On desktop
+ * (md+), the left column is the clickable link (with left-only hover) and the
+ * right column holds an independent interactive figure.
  */
 function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
   const urgency = urgencyBadge(entry.urgency);
@@ -484,13 +517,14 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
       ? communityNeedsReport.communityProblems
       : null;
   const isGigReport = entry.slug === 'gig-economy-feasibility';
+  const mobileFigures = getMobileKeyFigures(entry.slug);
 
   return (
-    <article className="h-full flex flex-col md:flex-row py-7 md:py-0">
-      {/* Left column — the sole clickable report link on desktop. */}
+    <article className="h-full flex flex-col md:flex-row">
+      {/* Whole card on mobile; clickable left half on desktop. */}
       <Link
         href={`/library/${entry.slug}`}
-        className="group flex flex-1 md:w-1/2 flex-col pb-5 md:p-10 transition-soft md:hover:bg-foreground/[0.03] active:opacity-80 md:active:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="group flex flex-1 md:w-1/2 flex-col py-7 md:p-10 transition-soft md:hover:bg-foreground/[0.03] active:bg-foreground/[0.03] md:active:bg-foreground/[0.04] active:scale-[0.995] md:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
         <div className="mb-4 md:mb-5 flex items-center justify-between gap-3">
           <span className="num text-[10px] uppercase tracking-[0.22em] font-semibold text-muted">
@@ -517,6 +551,25 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
             {preview}
           </p>
         </div>
+
+        {/* Mobile compact 1-line key-figure strip */}
+        {mobileFigures && (
+          <div className="md:hidden mt-4 pt-3.5 border-t border-foreground/10 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] tabular-nums">
+            {mobileFigures.map((fig, i) => (
+              <span key={fig.label} className="inline-flex items-baseline gap-1.5">
+                {i > 0 && (
+                  <span aria-hidden className="text-foreground/25 mr-1.5">
+                    ·
+                  </span>
+                )}
+                <strong className={i === 0 ? 'font-bold text-accent' : 'font-bold text-foreground'}>
+                  {fig.value}
+                </strong>
+                <span className="text-muted">{fig.label}</span>
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Footer meta */}
         <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-2.5 md:gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.2em] md:tracking-[0.22em] font-semibold">
@@ -545,8 +598,8 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
           </span>
         </div>
 
-        {/* Desktop Read more — inside the left clickable column. */}
-        <span className="hidden md:inline-flex items-center gap-1.5 mt-auto pt-8 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent">
+        {/* Read more — inside the single clickable card link. */}
+        <span className="inline-flex items-center gap-1.5 mt-5 md:mt-auto md:pt-8 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent">
           Read more
           <svg
             width="12"
@@ -565,9 +618,9 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </span>
       </Link>
 
-      {/* Right column — independent preview figure (never inherits card hover). */}
+      {/* Desktop-only right column — independent interactive figure. */}
       {bubbles && (
-        <div className="md:w-1/2 md:flex-shrink-0 bg-foreground/[0.025] border border-foreground/10 p-4 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-6 flex flex-col justify-center">
+        <div className="hidden md:flex md:w-1/2 md:flex-shrink-0 md:border-l border-foreground/12 md:p-6 flex-col justify-center">
           <CommunityProblemMatrix
             bare
             sizeScale={1.4}
@@ -577,82 +630,11 @@ function ShelfCard({ entry, index }: { entry: LibraryEntry; index: number }) {
         </div>
       )}
       {isGigReport && (
-        <div className="md:w-1/2 md:flex-shrink-0 bg-foreground/[0.025] border border-foreground/10 p-4 md:bg-transparent md:border-0 md:border-l md:border-foreground/12 md:p-10 flex flex-col justify-center">
+        <div className="hidden md:flex md:w-1/2 md:flex-shrink-0 md:border-l border-foreground/12 md:p-10 flex-col justify-center">
           <GigShelfPreview />
         </div>
       )}
-
-      {/* Mobile Read more — crisp tap target directly below the preview figure. */}
-      <Link
-        href={`/library/${entry.slug}`}
-        className="group md:hidden mt-4 inline-flex min-h-11 -mb-2 w-fit items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-accent transition-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-      >
-        Read more
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="transition-soft group-hover:translate-x-1"
-          aria-hidden
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </Link>
     </article>
-  );
-}
-
-function GigShelfPreview() {
-  const steps = gigEconomyReport.capacitySteps;
-  return (
-    <div>
-      <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#156144]">
-        National Digital Capacity Funnel · MoCTI 2025
-      </div>
-      <div className="mt-3.5 sm:mt-4 space-y-3">
-        {steps.map((s) => {
-          const isTerracotta = s.tone === 'terracotta';
-          const label = s.eyebrow.replace(/^\d+\s*·\s*/, '');
-          const barColor = isTerracotta ? 'var(--accent)' : '#156144';
-          return (
-            <div
-              key={s.id}
-              className="flex flex-col gap-1.5 sm:grid sm:grid-cols-[172px_1fr_48px] sm:gap-3 sm:items-center"
-            >
-              <div className="flex items-baseline justify-between gap-2 sm:contents">
-                <span className="font-mono text-[10.5px] sm:text-[10px] font-medium sm:font-normal uppercase tracking-[0.12em] text-foreground/75 sm:text-foreground/65 sm:truncate">
-                  {label}
-                </span>
-                <span
-                  className="font-mono text-xs sm:text-[11px] font-bold tabular-nums sm:order-3 sm:text-right"
-                  style={{ color: barColor }}
-                >
-                  {s.display}
-                </span>
-              </div>
-              <div className="h-1.5 sm:h-2.5 w-full bg-foreground/[0.08] sm:order-2">
-                <div
-                  className="h-full"
-                  style={{
-                    width: `${s.pct}%`,
-                    backgroundColor: barColor,
-                  }}
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="mt-4 sm:mt-5 pt-3 border-t border-foreground/10 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-muted tabular-nums">
-        <span>Data cost: #15 / 16 West Africa</span>
-        <span className="text-[#156144] font-semibold">$1.70T global by 2031</span>
-      </div>
-    </div>
   );
 }
 
