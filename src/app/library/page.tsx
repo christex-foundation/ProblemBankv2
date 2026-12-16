@@ -133,10 +133,13 @@ export default async function LibraryIndexPage({
               <Reveal delay={180}>
                 <Lede
                   tone="muted"
-                  className="mt-4 md:mt-10 max-w-[56ch] max-md:!text-[16px] max-md:!leading-[1.55]"
+                  className="mt-5 md:mt-10 max-w-[60ch] max-md:!text-[16px] max-md:!leading-[1.55]"
                 >
-                  Researched problems in Sierra Leone, drawing from community
-                  fieldwork, Christex Foundation, and public institutions.
+                  A library of Sierra Leone&rsquo;s unsolved problems, bringing
+                  together community fieldwork, Christex Foundation research,
+                  and published reports from public and partner institutions.
+                  Upcoming reports are marked below and are not yet available to
+                  read.
                 </Lede>
               </Reveal>
             </div>
