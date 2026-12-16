@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { FiArrowRight, FiArrowUpRight, FiCheck, FiLock } from 'react-icons/fi';
+import {
+  FiArrowDown,
+  FiArrowRight,
+  FiArrowUp,
+  FiArrowUpRight,
+  FiCheck,
+  FiLock,
+} from 'react-icons/fi';
 
 const STARTER_PROMPTS = [
   'Power reliability outside Freetown',
@@ -32,8 +39,8 @@ export function SuggestTopicForm() {
   const elabInputRef = useRef<HTMLTextAreaElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
-  // Focus active step input only after the user starts navigating between steps
-  // (avoids unexpectedly popping the software keyboard on mobile page load).
+  // Focus active step input only after the user starts moving between steps
+  // so mobile keyboards don't unexpectedly pop open on initial page load.
   useEffect(() => {
     if (!hasNavigatedRef.current) return;
     const id = window.requestAnimationFrame(() => {
@@ -131,6 +138,17 @@ export function SuggestTopicForm() {
     goToStep(1);
   }
 
+  function stepBack() {
+    if (step === 1) goToStep(0);
+    else if (step === 2) goToStep(1);
+    else if (step === 3) goToStep(2);
+  }
+
+  function stepForward() {
+    if (step === 0) advanceFromTopic();
+    else if (step === 1) goToStep(2);
+  }
+
   function chooseAnonymous() {
     if (sending) return;
     setWantsFollowUp(false);
@@ -156,7 +174,7 @@ export function SuggestTopicForm() {
     setStep(0);
   }
 
-  // Desktop keyboard shortcuts A / B on the privacy step.
+  // Desktop keyboard shortcuts A / B on the privacy choice step.
   useEffect(() => {
     if (step !== 2 || sending) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -183,155 +201,46 @@ export function SuggestTopicForm() {
 
   const totalSteps = wantsFollowUp ? 4 : 3;
   const progressPct = step === 4 ? 100 : Math.round(((step + 1) / totalSteps) * 100);
-
-  const railSteps: Array<{ idx: Step; name: string; preview: string }> = [
-    { idx: 0, name: 'Topic', preview: topic.trim() || 'Required' },
-    { idx: 1, name: 'Context', preview: elaboration.trim() || 'Optional background' },
-    {
-      idx: 2,
-      name: 'Privacy',
-      preview:
-        wantsFollowUp === false
-          ? 'Anonymous'
-          : wantsFollowUp === true
-            ? 'Follow-up requested'
-            : 'Your choice',
-    },
-    ...(wantsFollowUp
-      ? [
-          {
-            idx: 3 as Step,
-            name: 'Contact',
-            preview: email.trim() || name.trim() || phone.trim() || 'All fields optional',
-          },
-        ]
-      : []),
-  ];
-
   const contactSummary = [name.trim(), email.trim(), phone.trim()].filter(Boolean).join(' · ');
 
   return (
-    <div className="flex-1 grid grid-cols-1 lg:grid-cols-2">
-      {/* ─── Left 50% Deep Navy Mission & Live Dossier Rail ─── */}
-      <aside className="bg-navy text-on-dark px-6 pt-5 pb-6 sm:px-8 lg:px-14 xl:px-20 lg:py-16 flex flex-col justify-between gap-6 lg:gap-12">
-        <div className="w-full max-w-[460px] lg:ml-auto lg:mr-4">
-          <div className="text-[10px] uppercase tracking-[0.22em] font-semibold text-brass">
-            Research Intake
-          </div>
-          <h1 className="mt-2.5 text-2xl sm:text-3xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.04] text-on-dark text-balance">
-            Shape what we <span className="text-brass">research next.</span>
-          </h1>
-          <p className="hidden lg:block mt-5 font-serif text-lg leading-[1.55] text-on-dark/75 max-w-[36ch]">
-            A question you keep coming back to, a local issue in Sierra Leone,
-            or a gap in public data.
-          </p>
+    <div className="flex-1 flex flex-col">
+      {/* Slim 2px oxblood progress hairline */}
+      <div className="h-[2px] w-full bg-foreground/10 shrink-0">
+        <div
+          className="h-full bg-accent transition-[width] duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
 
-          {/* Live stepped progress rail */}
-          <ol
-            aria-label="Form progress"
-            className="mt-5 lg:mt-10 flex flex-row flex-wrap gap-2 lg:flex-col lg:gap-4"
-          >
-            {railSteps.map((item) => {
-              const isActive = step === item.idx;
-              const isDone = step > item.idx;
-              const canJump = isDone && step < 4 && !sending;
-              return (
-                <li key={item.name} className="min-w-0">
-                  <button
-                    type="button"
-                    disabled={!canJump}
-                    onClick={() => canJump && goToStep(item.idx)}
-                    aria-current={isActive ? 'step' : undefined}
-                    className={`flex items-start gap-2.5 lg:gap-3.5 text-left transition-soft ${
-                      isActive
-                        ? 'opacity-100'
-                        : isDone
-                          ? 'opacity-80 hover:opacity-100 cursor-pointer'
-                          : 'opacity-40 cursor-default'
-                    }`}
-                  >
-                    <span
-                      className={`num shrink-0 size-6 border flex items-center justify-center text-[10px] font-bold transition-soft ${
-                        isActive
-                          ? 'border-brass bg-brass text-foreground'
-                          : isDone
-                            ? 'border-brass/70 text-brass'
-                            : 'border-on-dark/30 text-on-dark/70'
-                      }`}
-                    >
-                      {isDone ? (
-                        <FiCheck size={12} aria-hidden />
-                      ) : (
-                        String(item.idx + 1).padStart(2, '0')
-                      )}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] leading-6 lg:leading-tight">
-                        {item.name}
-                      </span>
-                      <span className="hidden lg:block mt-1 text-xs text-on-dark/60 truncate max-w-[26ch]">
-                        {item.preview}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        {/* Private-by-design pledge (desktop rail footer) */}
-        <div className="hidden lg:flex items-start gap-3 border-t border-on-dark/15 pt-6 w-full max-w-[460px] lg:ml-auto lg:mr-4">
-          <FiLock className="mt-0.5 shrink-0 text-brass" size={16} aria-hidden />
-          <div>
-            <p className="text-xs font-semibold tracking-[0.02em] text-on-dark">
-              Your idea. Your choice to stay anonymous.
-            </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-on-dark/65">
-              No account needed. Leave contact details blank to stay anonymous.
-              Submissions go to Christex Foundation for private review, never a
-              public board.
-            </p>
-          </div>
-        </div>
-      </aside>
-
-      {/* ─── Right 50% Warm Paper Typeform Stage ─── */}
-      <section className="flex flex-col bg-background text-foreground">
-        {/* Slim 2px oxblood progress hairline */}
-        <div className="h-[2px] w-full bg-foreground/10 shrink-0">
-          <div
-            className="h-full bg-accent transition-[width] duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
-            style={{ width: `${progressPct}%` }}
+      <form
+        aria-label="Suggest a research topic"
+        aria-busy={sending}
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (step === 0) advanceFromTopic();
+          else if (step === 1) goToStep(2);
+          else if (step === 3) void submitSuggestion(true);
+        }}
+        className="flex-1 flex flex-col justify-between px-6 md:px-10 pt-10 pb-8 md:pt-14 md:pb-10"
+      >
+        {/* Honeypot field for spam detection */}
+        <div hidden>
+          <label htmlFor="website">Leave this field empty</label>
+          <input
+            id="website"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            autoComplete="off"
+            tabIndex={-1}
           />
         </div>
 
-        <form
-          aria-label="Suggest a research topic"
-          aria-busy={sending}
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (step === 0) advanceFromTopic();
-            else if (step === 1) goToStep(2);
-            else if (step === 3) void submitSuggestion(true);
-          }}
-          className="flex-1 flex flex-col justify-center px-6 py-10 sm:px-10 md:px-14 lg:px-14 xl:px-20"
-        >
-          {/* Honeypot field for spam detection */}
-          <div hidden>
-            <label htmlFor="website">Leave this field empty</label>
-            <input
-              id="website"
-              name="website"
-              value={website}
-              onChange={(e) => setWebsite(e.target.value)}
-              autoComplete="off"
-              tabIndex={-1}
-            />
-          </div>
-
-          <fieldset disabled={sending} className="w-full max-w-[520px] mx-auto lg:mx-0 lg:ml-4 min-w-0">
+        {/* Centered Typeform question stage */}
+        <div className="flex-1 flex items-center py-6 md:py-10">
+          <fieldset disabled={sending} className="w-full max-w-[660px] mx-auto min-w-0">
             <legend className="sr-only">Research suggestion</legend>
 
             {step === 0 && (
@@ -339,12 +248,12 @@ export function SuggestTopicForm() {
                 <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   01 &rarr; Required
                 </div>
-                <h2 className="mt-3.5 text-2xl sm:text-3xl md:text-4xl font-black tracking-[-0.025em] leading-[1.1] text-foreground">
+                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   What should Problem Bank research next?
-                </h2>
-                <p className="mt-3 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
-                  Name a problem in your community or a question about Sierra
-                  Leone that deserves rigorous evidence.
+                </h1>
+                <p className="mt-4 font-serif text-base sm:text-lg md:text-xl leading-[1.55] text-muted max-w-[48ch]">
+                  A question you keep coming back to, a local issue in Sierra
+                  Leone, or a data gap that deserves a closer look.
                 </p>
 
                 <label htmlFor="topic" className="sr-only">
@@ -364,7 +273,7 @@ export function SuggestTopicForm() {
                     if (error) setError('');
                   }}
                   placeholder="Type a problem or question…"
-                  className="mt-7 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-3 text-lg sm:text-2xl text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
+                  className="mt-8 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-3 text-lg sm:text-2xl text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
                 />
 
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -414,10 +323,10 @@ export function SuggestTopicForm() {
                 <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   02 &rarr; <span className="text-muted font-medium">Optional</span>
                 </div>
-                <h2 className="mt-3.5 text-2xl sm:text-3xl md:text-4xl font-black tracking-[-0.025em] leading-[1.1] text-foreground">
+                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   Why does it matter — and who does it affect?
-                </h2>
-                <p className="mt-3 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[48ch]">
+                </h1>
+                <p className="mt-4 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[48ch]">
                   A few sentences help our researchers scope where to begin.
                   Please avoid sensitive personal details.
                 </p>
@@ -440,11 +349,11 @@ export function SuggestTopicForm() {
                     }
                   }}
                   placeholder="Where is this happening? What evidence is missing?"
-                  className="mt-6 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-3 text-base sm:text-lg leading-relaxed text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none resize-y min-h-28 transition-soft"
+                  className="mt-7 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-3 text-base sm:text-xl leading-relaxed text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none resize-y min-h-28 transition-soft"
                 />
                 <div className="mt-2 flex items-center justify-between text-[11px] text-muted num">
-                  <span>Shift + Enter for a new line</span>
-                  <span>{elaboration.length} / 2000</span>
+                  <span className="hidden sm:inline">Shift + Enter for a new line</span>
+                  <span className="sm:ml-auto">{elaboration.length} / 2000</span>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -485,15 +394,15 @@ export function SuggestTopicForm() {
                 <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   03 &rarr; <span className="text-muted font-medium">Privacy</span>
                 </div>
-                <h2 className="mt-3.5 text-2xl sm:text-3xl md:text-4xl font-black tracking-[-0.025em] leading-[1.1] text-foreground">
+                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   Would you like Christex to follow up?
-                </h2>
-                <p className="mt-3 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
-                  Suggestions are reviewed privately by Christex Foundation,
+                </h1>
+                <p className="mt-4 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
+                  Submissions are reviewed privately by Christex Foundation —
                   never posted publicly.
                 </p>
 
-                <div className="mt-7 flex flex-col gap-3 max-w-[500px]">
+                <div className="mt-7 flex flex-col gap-3 max-w-[520px]">
                   <button
                     type="button"
                     onClick={chooseAnonymous}
@@ -585,10 +494,10 @@ export function SuggestTopicForm() {
                 <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   04 &rarr; <span className="text-muted font-medium">All fields optional</span>
                 </div>
-                <h2 className="mt-3.5 text-2xl sm:text-3xl md:text-4xl font-black tracking-[-0.025em] leading-[1.1] text-foreground">
+                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   How can our team reach you?
-                </h2>
-                <p className="mt-3 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
+                </h1>
+                <p className="mt-4 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
                   Share whichever details you prefer — everything stays private.
                 </p>
 
@@ -709,9 +618,9 @@ export function SuggestTopicForm() {
                 <div className="size-11 bg-accent text-paper flex items-center justify-center">
                   <FiCheck size={22} aria-hidden />
                 </div>
-                <h2 className="mt-5 text-3xl sm:text-4xl font-black tracking-[-0.025em] leading-[1.08] text-foreground">
+                <h1 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground">
                   Received for review.
-                </h2>
+                </h1>
                 <p className="mt-3 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
                   Thank you. Your suggestion has been sent privately to Christex
                   Foundation’s research team.
@@ -770,8 +679,42 @@ export function SuggestTopicForm() {
               </div>
             )}
           </fieldset>
-        </form>
-      </section>
+        </div>
+
+        {/* Calm Typeform bottom utility rail */}
+        <div className="max-w-[1200px] mx-auto w-full border-t border-foreground/10 pt-4 flex items-center justify-between gap-4">
+          <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-muted">
+            <FiLock size={12} aria-hidden className="text-accent shrink-0" />
+            <span>Private review &middot; Anonymous by default</span>
+          </span>
+
+          <div className="inline-flex items-center gap-2 shrink-0">
+            <span className="num text-[10px] uppercase tracking-[0.18em] text-muted mr-1">
+              {step < 4
+                ? `${String(step + 1).padStart(2, '0')} / ${String(totalSteps).padStart(2, '0')}`
+                : 'Done'}
+            </span>
+            <button
+              type="button"
+              onClick={stepBack}
+              disabled={step === 0 || step === 4 || sending}
+              aria-label="Previous question"
+              className="size-9 border border-foreground/20 inline-flex items-center justify-center text-foreground hover:border-foreground hover:bg-foreground/[0.04] active:scale-[0.95] disabled:opacity-30 disabled:cursor-default transition-soft cursor-pointer"
+            >
+              <FiArrowUp size={15} aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={stepForward}
+              disabled={step >= 2 || sending}
+              aria-label="Next question"
+              className="size-9 border border-foreground/20 inline-flex items-center justify-center text-foreground hover:border-foreground hover:bg-foreground/[0.04] active:scale-[0.95] disabled:opacity-30 disabled:cursor-default transition-soft cursor-pointer"
+            >
+              <FiArrowDown size={15} aria-hidden />
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   );
 }
