@@ -248,7 +248,7 @@ export function SuggestTopicForm() {
           else if (step === 1) goToStep(2);
           else if (step === 3) void submitSuggestion(true);
         }}
-        className="flex-1 flex flex-col justify-center px-6 md:px-10 py-10 md:py-16"
+        className="flex-1 flex flex-col justify-center px-6 md:px-10 py-5 sm:py-8 md:py-16"
       >
         {/* Honeypot field for spam detection */}
         <div hidden>
@@ -270,13 +270,13 @@ export function SuggestTopicForm() {
 
             {step === 0 && (
               <div key="step-0" className="panel-swap">
-                <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+                <div className="num text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   01 &rarr; Required
                 </div>
-                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
+                <h1 className="mt-2.5 sm:mt-3.5 text-[26px] sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   What should Problem Bank research next?
                 </h1>
-                <p className="mt-4 font-serif text-base sm:text-lg md:text-xl leading-[1.55] text-muted max-w-[48ch]">
+                <p className="mt-2.5 sm:mt-4 font-serif text-[15px] sm:text-lg md:text-xl leading-[1.5] text-muted max-w-[48ch]">
                   A question you keep coming back to, a local issue in Sierra
                   Leone, or a data gap that deserves a closer look.
                 </p>
@@ -298,10 +298,10 @@ export function SuggestTopicForm() {
                     if (error) setError('');
                   }}
                   placeholder="Type a problem or question…"
-                  className="mt-8 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-3 text-lg sm:text-2xl text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
+                  className="mt-5 sm:mt-8 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-2.5 sm:py-3 text-lg sm:text-2xl text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
                 />
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-3.5 sm:mt-4 flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {STARTER_PROMPTS.map((prompt) => (
                     <button
                       key={prompt}
@@ -311,7 +311,7 @@ export function SuggestTopicForm() {
                         setError('');
                         topicInputRef.current?.focus();
                       }}
-                      className="rounded-full border border-foreground/15 bg-foreground/[0.025] px-3 py-1.5 text-xs text-foreground/75 hover:border-accent hover:text-accent hover:bg-accent/[0.05] active:scale-[0.97] transition-soft cursor-pointer"
+                      className="shrink-0 rounded-full border border-foreground/15 bg-foreground/[0.025] px-3 py-1.5 text-xs text-foreground/75 hover:border-accent hover:text-accent hover:bg-accent/[0.05] active:scale-[0.97] transition-soft cursor-pointer whitespace-nowrap"
                     >
                       {prompt}
                     </button>
@@ -319,15 +319,15 @@ export function SuggestTopicForm() {
                 </div>
 
                 {error && (
-                  <p role="alert" className="mt-3 text-sm font-medium text-accent">
+                  <p role="alert" className="mt-2.5 text-sm font-medium text-accent">
                     {error}
                   </p>
                 )}
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
                     type="submit"
-                    className="group inline-flex min-h-12 items-center justify-center gap-3 bg-accent px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper hover:bg-foreground active:scale-[0.97] transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="group inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-3 bg-accent px-6 sm:px-7 py-3 sm:py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper hover:bg-foreground active:scale-[0.97] transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     Continue
                     <FiArrowRight
@@ -346,13 +346,13 @@ export function SuggestTopicForm() {
 
             {step === 1 && (
               <div key="step-1" className="panel-swap">
-                <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+                <div className="num text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   02 &rarr; <span className="text-muted font-medium">Optional</span>
                 </div>
-                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
+                <h1 className="mt-2.5 sm:mt-3.5 text-[26px] sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   Why does it matter — and who does it affect?
                 </h1>
-                <p className="mt-4 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[48ch]">
+                <p className="mt-2.5 sm:mt-4 font-serif text-[15px] sm:text-lg leading-[1.5] text-muted max-w-[48ch]">
                   A few sentences help our researchers scope where to begin.
                   Please avoid sensitive personal details.
                 </p>
@@ -364,7 +364,7 @@ export function SuggestTopicForm() {
                   ref={elabInputRef}
                   id="elaboration"
                   name="elaboration"
-                  rows={4}
+                  rows={3}
                   maxLength={2000}
                   value={elaboration}
                   onChange={(e) => setElaboration(e.target.value)}
@@ -375,17 +375,17 @@ export function SuggestTopicForm() {
                     }
                   }}
                   placeholder="Where is this happening? What evidence is missing?"
-                  className="mt-7 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-3 text-base sm:text-xl leading-relaxed text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none resize-y min-h-28 transition-soft"
+                  className="mt-4 sm:mt-7 w-full min-w-0 bg-transparent border-0 border-b-2 border-foreground/25 py-2.5 sm:py-3 text-base sm:text-xl leading-relaxed text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none resize-y min-h-24 sm:min-h-28 transition-soft"
                 />
-                <div className="mt-2 flex items-center justify-between text-[11px] text-muted num">
+                <div className="mt-1.5 flex items-center justify-between text-[11px] text-muted num">
                   <span className="hidden sm:inline">Shift + Enter for a new line</span>
                   <span className="sm:ml-auto">{elaboration.length} / 2000</span>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
                     type="submit"
-                    className="group inline-flex min-h-12 items-center justify-center gap-3 bg-accent px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper hover:bg-foreground active:scale-[0.97] transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="group inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-3 bg-accent px-6 sm:px-7 py-3 sm:py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper hover:bg-foreground active:scale-[0.97] transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     Continue
                     <FiArrowRight
@@ -407,7 +407,7 @@ export function SuggestTopicForm() {
                   <button
                     type="button"
                     onClick={() => goToStep(0)}
-                    className="min-h-11 px-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted hover:text-foreground transition-soft cursor-pointer"
+                    className="hidden sm:inline-flex items-center min-h-11 px-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted hover:text-foreground transition-soft cursor-pointer"
                   >
                     &larr; Back
                   </button>
@@ -418,29 +418,29 @@ export function SuggestTopicForm() {
 
             {step === 2 && (
               <div key="step-2" className="panel-swap">
-                <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+                <div className="num text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   03 &rarr; <span className="text-muted font-medium">Privacy</span>
                 </div>
-                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
+                <h1 className="mt-2.5 sm:mt-3.5 text-[26px] sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   Would you like Christex to follow up?
                 </h1>
-                <p className="mt-4 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
+                <p className="mt-2.5 sm:mt-4 font-serif text-[15px] sm:text-lg leading-[1.5] text-muted max-w-[46ch]">
                   Submissions are reviewed privately by Christex Foundation —
                   never posted publicly.
                 </p>
 
-                <div className="mt-7 flex flex-col gap-3 max-w-[520px]">
+                <div className="mt-5 sm:mt-7 flex flex-col gap-2.5 sm:gap-3 max-w-[520px]">
                   <button
                     type="button"
                     onClick={chooseAnonymous}
                     disabled={sending}
-                    className="group w-full border border-foreground/22 bg-paper/80 px-4 py-4 flex items-center gap-4 text-left hover:border-accent hover:bg-accent/[0.05] active:scale-[0.985] disabled:opacity-60 disabled:cursor-wait transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="group w-full border border-foreground/22 bg-paper/80 px-4 py-3.5 sm:py-4 flex items-center gap-3.5 sm:gap-4 text-left hover:border-accent hover:bg-accent/[0.05] active:scale-[0.985] disabled:opacity-60 disabled:cursor-wait transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <span className="size-7 shrink-0 border border-foreground/30 bg-background flex items-center justify-center text-xs font-bold text-foreground group-hover:border-accent group-hover:bg-accent group-hover:text-paper transition-soft">
                       A
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold text-foreground">
+                      <span className="block text-[14.5px] sm:text-[15px] font-semibold text-foreground">
                         {sending && wantsFollowUp === false
                           ? 'Sending suggestion…'
                           : 'Stay anonymous & send now'}
@@ -460,13 +460,13 @@ export function SuggestTopicForm() {
                     type="button"
                     onClick={chooseFollowUp}
                     disabled={sending}
-                    className="group w-full border border-foreground/22 bg-paper/80 px-4 py-4 flex items-center gap-4 text-left hover:border-accent hover:bg-accent/[0.05] active:scale-[0.985] disabled:opacity-60 transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="group w-full border border-foreground/22 bg-paper/80 px-4 py-3.5 sm:py-4 flex items-center gap-3.5 sm:gap-4 text-left hover:border-accent hover:bg-accent/[0.05] active:scale-[0.985] disabled:opacity-60 transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <span className="size-7 shrink-0 border border-foreground/30 bg-background flex items-center justify-center text-xs font-bold text-foreground group-hover:border-accent group-hover:bg-accent group-hover:text-paper transition-soft">
                       B
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold text-foreground">
+                      <span className="block text-[14.5px] sm:text-[15px] font-semibold text-foreground">
                         Leave my contact details
                       </span>
                       <span className="mt-0.5 block text-xs text-muted">
@@ -483,12 +483,12 @@ export function SuggestTopicForm() {
                 </div>
 
                 {error && (
-                  <p role="alert" className="mt-4 text-sm font-medium text-accent">
+                  <p role="alert" className="mt-3 text-sm font-medium text-accent">
                     {error}
                   </p>
                 )}
 
-                <div className="mt-6 flex flex-wrap items-center gap-5">
+                <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-5">
                   <button
                     type="button"
                     onClick={() => goToStep(1)}
@@ -503,7 +503,7 @@ export function SuggestTopicForm() {
                   {stepControls}
                 </div>
 
-                <p className="mt-5 text-xs leading-relaxed text-muted max-w-[52ch]">
+                <p className="mt-4 sm:mt-5 text-[11.5px] sm:text-xs leading-relaxed text-muted max-w-[52ch]">
                   Shared privately with Christex via Airtable. Suggesting a
                   topic does not guarantee a report. Read our{' '}
                   <Link
@@ -519,17 +519,17 @@ export function SuggestTopicForm() {
 
             {step === 3 && (
               <div key="step-3" className="panel-swap">
-                <div className="num text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+                <div className="num text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                   04 &rarr; <span className="text-muted font-medium">All fields optional</span>
                 </div>
-                <h1 className="mt-3.5 text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
+                <h1 className="mt-2.5 sm:mt-3.5 text-[26px] sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-foreground text-balance">
                   How can our team reach you?
                 </h1>
-                <p className="mt-4 font-serif text-base sm:text-lg leading-[1.55] text-muted max-w-[46ch]">
+                <p className="mt-2 sm:mt-4 font-serif text-[15px] sm:text-lg leading-[1.5] text-muted max-w-[46ch]">
                   Share whichever details you prefer — everything stays private.
                 </p>
 
-                <div className="mt-7 space-y-5">
+                <div className="mt-5 sm:mt-7 space-y-4 sm:space-y-5">
                   <div>
                     <label
                       htmlFor="name"
@@ -547,11 +547,11 @@ export function SuggestTopicForm() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="mt-1.5 w-full min-w-0 bg-transparent border-0 border-b border-foreground/25 py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
+                      className="mt-1 w-full min-w-0 bg-transparent border-0 border-b border-foreground/25 py-2 sm:py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     <div>
                       <label
                         htmlFor="email"
@@ -573,7 +573,7 @@ export function SuggestTopicForm() {
                           if (error) setError('');
                         }}
                         placeholder="you@example.com"
-                        className="mt-1.5 w-full min-w-0 bg-transparent border-0 border-b border-foreground/25 py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
+                        className="mt-1 w-full min-w-0 bg-transparent border-0 border-b border-foreground/25 py-2 sm:py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
                       />
                     </div>
                     <div>
@@ -593,23 +593,23 @@ export function SuggestTopicForm() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+232 …"
-                        className="mt-1.5 w-full min-w-0 bg-transparent border-0 border-b border-foreground/25 py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
+                        className="mt-1 w-full min-w-0 bg-transparent border-0 border-b border-foreground/25 py-2 sm:py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none transition-soft"
                       />
                     </div>
                   </div>
                 </div>
 
                 {error && (
-                  <p role="alert" className="mt-4 text-sm font-medium text-accent">
+                  <p role="alert" className="mt-3 text-sm font-medium text-accent">
                     {error}
                   </p>
                 )}
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
                     type="submit"
                     disabled={sending}
-                    className="group w-full sm:w-auto inline-flex min-h-12 items-center justify-center gap-3 bg-accent px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper hover:bg-foreground active:scale-[0.97] disabled:opacity-60 disabled:cursor-wait transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="group inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-3 bg-accent px-6 sm:px-7 py-3 sm:py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper hover:bg-foreground active:scale-[0.97] disabled:opacity-60 disabled:cursor-wait transition-soft cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     {sending ? 'Sending…' : 'Send suggestion'}
                     <FiArrowUpRight
@@ -621,14 +621,14 @@ export function SuggestTopicForm() {
                   <button
                     type="button"
                     onClick={() => goToStep(2)}
-                    className="min-h-11 px-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted hover:text-foreground transition-soft cursor-pointer"
+                    className="hidden sm:inline-flex items-center min-h-11 px-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted hover:text-foreground transition-soft cursor-pointer"
                   >
                     &larr; Back
                   </button>
                   {stepControls}
                 </div>
 
-                <p className="mt-5 text-xs leading-relaxed text-muted max-w-[52ch]">
+                <p className="mt-4 sm:mt-5 text-[11.5px] sm:text-xs leading-relaxed text-muted max-w-[52ch]">
                   Stored privately in Airtable for Christex Foundation review.
                   Suggesting a topic does not guarantee a report. Read our{' '}
                   <Link
