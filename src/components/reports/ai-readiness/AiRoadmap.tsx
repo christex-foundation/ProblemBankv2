@@ -1,5 +1,6 @@
 import styles from './AiReadiness.module.css';
 import { AiDependencyMap, type Dependency } from './AiDependencyMap';
+import { AiNextSteps } from './AiNextSteps';
 
 const HORIZONS = ['Quick wins / Short term', 'Medium term', 'Long term'] as const;
 
@@ -99,8 +100,8 @@ export function AiRoadmap() {
   return (
     <section id="roadmap" className={styles.section} aria-labelledby="roadmap-title">
       <header className={styles.sectionIntro}>
-        <h2 id="roadmap-title">What Sierra Leone can do next</h2>
-        <p>The World Bank groups its recommendations into three time horizons: short, medium, and long term. Each covers governance, data, infrastructure, and skills. Open any action for details.</p>
+        <h2 id="roadmap-title">What happens first, and who carries it forward?</h2>
+        <p>Start by assigning responsibility, preparing records and widening access. Later work builds on those foundations. The World Bank groups its recommendations into short, medium and long term; these are proposed horizons, not funded commitments. Open any action for details.</p>
       </header>
 
       <div className={styles.roadmapPlan}>
@@ -146,6 +147,7 @@ export function AiRoadmap() {
       </section>
 
       <p className={styles.figureNotes}>Adapted from the World Bank’s 2026 AI Readiness Diagnostic, Tables 9.1 and 9.4. The horizons show a suggested order, and some actions can run in parallel.</p>
+      <AiNextSteps />
     </section>
   );
 }

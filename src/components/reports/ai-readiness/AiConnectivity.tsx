@@ -63,6 +63,11 @@ export function AiConnectivity() {
         <figcaption>Illustrative scene, not a deployed pilot. Based on the World Bank diagnostic’s connectivity findings.</figcaption>
       </figure>
 
+      <div className={styles.takeaway}>
+        <h3>How the network connects</h3>
+        <p><strong>International connection (ACE cable) → domestic fibre backbone → local networks and services.</strong></p>
+        <p>The internet exchange lets providers exchange local traffic locally. In the report’s snapshot, SL-IXP existed but was not fully operational. International capacity relied heavily on ACE; satellite service had launched, while another submarine cable was planned. Additional routes can help connections withstand disruption.</p>
+      </div>
       <div className={styles.charts}>
         <figure className={styles.gap} aria-labelledby="connectivity-gap-title">
           <h3 id="connectivity-gap-title">Most offline adults already live in range</h3>

@@ -75,6 +75,11 @@ export function AiCompetency() {
         </ol>
         <figcaption>Source: World Bank diagnostic, Box 7.1. A short program gives people practice. A national skills pipeline needs sustained training, links to paid work, and wider access for women and rural learners.</figcaption>
       </figure>
+      <section className={styles.roles} aria-labelledby="inclusion-title">
+        <h3 id="inclusion-title">Who could still be left out?</h3>
+        <p>Women entrepreneurs face barriers to finance and business support; rural learners face distance and connectivity constraints; people with disabilities can face inaccessible services. The report notes gaps in gender data beyond school, so the school chart alone cannot describe the whole skills pipeline.</p>
+        <p>Training and services should offer accessible formats, support within reach, and affordable devices and connections. These are design recommendations, not measured outcomes.</p>
+      </section>
     </div>
   );
 }

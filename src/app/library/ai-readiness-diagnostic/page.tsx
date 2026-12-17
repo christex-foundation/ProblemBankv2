@@ -4,7 +4,6 @@ import { LuArrowLeft } from 'react-icons/lu';
 import { SiteNav } from '@/components/SiteNav';
 import { Footer } from '@/components/Footer';
 import { Lede } from '@/design/typography';
-import { AiPathwayExplorer } from '@/components/reports/ai-readiness/AiPathwayExplorer';
 import { AiReportChapters } from '@/components/reports/ai-readiness/AiReportChapters';
 import { AiIntroduction } from '@/components/reports/ai-readiness/AiIntroduction';
 import { ReadinessLandscape } from '@/components/reports/ai-readiness/AiReportVisuals';
@@ -27,20 +26,22 @@ export default function AiReadinessDiagnosticPage() {
           <Link href="/library" className={styles.back}><LuArrowLeft aria-hidden="true" />Back to the Library</Link>
           <section className={styles.hero} aria-labelledby="report-title">
             <header className={styles.heroHeading}>
+              <p className={styles.heroEyebrow}>World Bank · Research diagnostic</p>
               <h1 id="report-title"><span className={styles.titleHighlight}>AI Readiness</span>{' '}<span>Diagnostic</span></h1>
-              <p className={styles.location}><span className={styles.flag} aria-hidden="true" />Sierra Leone <span aria-hidden="true">·</span> 2026</p>
             </header>
             <div className={styles.heroCopy}>
-              <Lede className={styles.heroDescription}>A practical path to AI.<br />Rooted in local needs.<br />Built on stronger foundations.</Lede>
-              <p className={styles.byline}>Research by the World Bank · Visual adaptation by Problem Bank</p>
+              <Lede className={styles.heroDescription}>
+                What would it take for AI to improve everyday services in Sierra Leone? This diagnostic examines the access, local data, skills and safeguards needed, and which foundations deserve attention first.
+              </Lede>
             </div>
-            <ReadinessLandscape />
+            <div className={styles.heroDiagram}>
+              <ReadinessLandscape />
+            </div>
           </section>
         </div>
 
         <div className={styles.wrap}>
           <AiIntroduction />
-          <section id="pathways" className={styles.section}><AiPathwayExplorer /></section>
           <AiReportChapters />
         </div>
       </article>

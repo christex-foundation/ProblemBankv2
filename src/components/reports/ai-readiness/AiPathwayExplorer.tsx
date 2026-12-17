@@ -39,7 +39,7 @@ export function AiPathwayExplorer() {
     <div>
       <header className={styles.pathwayOpening}>
         <div className={styles.pathwayLead}>
-          <h2>Start with a job to do.</h2>
+          <h2 id="pathway-title">Use what exists. Adapt where needed.</h2>
           <p>The World Bank recommends using existing AI tools in Sierra Leone and tailoring them to local languages, data, and workflows where needed.</p>
         </div>
         <figure className={styles.pathwayMap}>
