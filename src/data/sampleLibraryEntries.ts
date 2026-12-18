@@ -20,6 +20,25 @@ export interface SampleLibraryEntry {
 
 export const SAMPLE_LIBRARY_ENTRIES: SampleLibraryEntry[] = [
   {
+    id: 'lib-digital-identity',
+    slug: 'digital-identity',
+    title: 'Sierra Leone ID4D Diagnostic',
+    problemStatement: `
+      <p>The World Bank’s October 2025 Identification for Development (ID4D) Diagnostic
+      evaluates Sierra Leone’s civil registration and digital identity ecosystem across all
+      16 districts. While 6.42 million citizens hold a National Identification Number (73%),
+      only 455,591 (5%) hold a valid post-2023 National ID card, 527,061 records are
+      duplicates, and only 3 of 23 global legal safeguards are fully reflected in the 2016 Act.</p>
+    `,
+    sector: 'Infrastructure',
+    urgency: 'critical',
+    origin: 'research',
+    publishedAt: '2025-10-01',
+    kitUrl: null,
+    demoUrl: null,
+    infographicUrl: null,
+  },
+  {
     id: 'lib-gig-economy-feasibility',
     slug: 'gig-economy-feasibility',
     title: 'Gig Economy Feasibility Report',

@@ -19,13 +19,4 @@ export const UPCOMING_REPORTS: UpcomingReport[] = [
     urgency: 'critical',
     source: 'World Bank',
   },
-  {
-    id: 'digital-identity',
-    title: 'Digital Identity',
-    summary:
-      'How people in Sierra Leone could prove who they are online and choose what personal information they share.',
-    sector: 'Infrastructure',
-    urgency: 'critical',
-    source: 'World Bank',
-  },
 ];
