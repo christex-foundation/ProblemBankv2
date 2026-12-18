@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { AiSignalSteps } from './AiSignalSteps';
 import styles from './AiConnectivity.module.css';
 
@@ -18,7 +19,7 @@ const benchmarks = [
   ['High-income countries', 91.7, 2.58],
 ] as const;
 
-export function AiConnectivity() {
+export function AiConnectivity({ children }: { children: ReactNode }) {
   return (
     <div className={styles.story}>
       <figure className={styles.scene} aria-labelledby="connectivity-scene-title">
@@ -62,6 +63,8 @@ export function AiConnectivity() {
         </AiSignalSteps>
         <figcaption>Illustrative scene, not a deployed pilot. Based on the World Bank diagnostic’s connectivity findings.</figcaption>
       </figure>
+
+      {children}
 
       <div className={styles.takeaway}>
         <h3>How the network connects</h3>

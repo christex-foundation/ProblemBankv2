@@ -147,6 +147,17 @@ export function AiRoadmap() {
       </section>
 
       <p className={styles.figureNotes}>Adapted from the World Bank’s 2026 AI Readiness Diagnostic, Tables 9.1 and 9.4. The horizons show a suggested order, and some actions can run in parallel.</p>
+      <div className={styles.evidence}>
+        <h3>Who would do what?</h3>
+        <p>In the diagnostic’s snapshot, these roles were proposed and their full allocation still needed clarification:</p>
+        <dl className={styles.comparisons}>
+          <div><dt>Central digital governance body</dt><dd>Coordinate data governance and common standards across government.</dd></div>
+          <div><dt>Agency digital transformation units</dt><dd>Put shared policies into practice and help steward their agencies’ data.</dd></div>
+          <div><dt>Data Protection Authority</dt><dd>Provide privacy oversight under the proposed data protection law. The report says it did not yet exist.</dd></div>
+        </dl>
+        <h3>Protecting people from AI scams</h3>
+        <p>Stakeholders raised deepfake impersonation, phishing and mobile-money fraud. The report recommends public education to recognize scams, verify claims through trusted channels and report incidents. It also calls for cooperation and escalation procedures with banks, mobile-money providers and telecoms, alongside stronger security for public systems.</p>
+      </div>
       <AiNextSteps />
     </section>
   );

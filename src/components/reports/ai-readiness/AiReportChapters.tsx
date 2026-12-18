@@ -5,18 +5,15 @@ import { ComputeChart } from './AiEvidenceCharts';
 import { AiLanguageExplorer } from './AiLanguageExplorer';
 import { AccessChart } from './AiReportVisuals';
 import { AiPathwayExplorer } from './AiPathwayExplorer';
-import { AiPilotScene } from './AiPilotScene';
+import { AiPilotBudget, AiPilotCases, AiPilotScene } from './AiPilotScene';
 import { AiRoadmap } from './AiRoadmap';
 import styles from './AiReadiness.module.css';
 
 export function AiReportChapters() {
   return (
     <>
-      <section id="connectivity" className={styles.section} aria-labelledby="connectivity-title">
-        <header className={styles.sectionIntro}>
-          <h2 id="connectivity-title">Can people actually use it?</h2>
-          <p>About four in five people live within 4G coverage, but only one in four uses the internet. Reaching a signal is only the start: devices, data, power and skills determine who can use a service.</p>
-        </header>
+      <section id="pathways" className={styles.section} aria-labelledby="pathway-title">
+        <AiPathwayExplorer />
         <aside className={styles.evidence} aria-labelledby="framework-title">
           <h3 id="framework-title">A framework for reading the evidence</h3>
           <p>The World Bank’s 4Cs+R framework connects four foundations for useful AI: can people reach it, does it fit local information, can it run reliably, and can people use and check it?</p>
@@ -28,31 +25,35 @@ export function AiReportChapters() {
           </dl>
           <p>Responsible AI underpins all four: protect privacy, manage bias and security risks, hold institutions accountable, and involve affected communities.</p>
         </aside>
-        <AccessChart />
-        <div className={styles.signalGrid} aria-label="Key connectivity signals">
-          <div className={styles.signalCard}>
-            <span className={styles.signalValue}>28.5%</span>
-            <span className={styles.signalLabel}>Adult smartphone ownership</span>
-            <p>Global Findex 2025. A phone is the main entry point for most people.</p>
-          </div>
-          <div className={styles.signalCard}>
-            <span className={styles.signalValue}>SLE 300</span>
-            <span className={styles.signalLabel}>Cheapest 4G device (Apr 2024)</span>
-            <p>About US$14 — roughly 22% of one month’s average income, and 66% for the bottom 10%.</p>
-          </div>
-          <div className={styles.signalCard}>
-            <span className={styles.signalValue}>36%</span>
-            <span className={styles.signalLabel}>Population with electricity access (2025)</span>
-            <p>The National Energy Compact under Mission 300 targets nearly 80% access by 2030.</p>
-          </div>
-        </div>
-        <AiConnectivity />
-        <p className={styles.recordNote}>Affordable, reliable access gets people to the tool. Relevant information and capable staff determine whether it can help them.</p>
+        <p className={styles.recordNote}>Using an existing tool reduces the work of building it. People still need affordable access before it can become an everyday service.</p>
       </section>
 
-      <section id="pathways" className={styles.section} aria-labelledby="pathway-title">
-        <AiPathwayExplorer />
-        <p className={styles.recordNote}>Using an existing tool reduces the work of building it. People still need affordable access before it can become an everyday service.</p>
+      <section id="connectivity" className={styles.section} aria-labelledby="connectivity-title">
+        <header className={styles.sectionIntro}>
+          <h2 id="connectivity-title">Can people actually use it?</h2>
+          <p>About four in five people live within 4G coverage, but only one in four uses the internet. Reaching a signal is only the start: devices, data, power and skills determine who can use a service.</p>
+        </header>
+        <AccessChart />
+        <AiConnectivity>
+          <div className={styles.signalGrid} aria-label="Key connectivity signals">
+            <div className={styles.signalCard}>
+              <span className={styles.signalValue}>28.5%</span>
+              <span className={styles.signalLabel}>Adult smartphone ownership</span>
+              <p>Global Findex 2025. A phone is the main entry point for most people.</p>
+            </div>
+            <div className={styles.signalCard}>
+              <span className={styles.signalValue}>SLE 300</span>
+              <span className={styles.signalLabel}>Cheapest 4G device (Apr 2024)</span>
+              <p>About US$14 — roughly 22% of one month’s average income, and 66% for the bottom 10%.</p>
+            </div>
+            <div className={styles.signalCard}>
+              <span className={styles.signalValue}>36%</span>
+              <span className={styles.signalLabel}>Population with electricity access (2025)</span>
+              <p>The National Energy Compact under Mission 300 targets nearly 80% access by 2030.</p>
+            </div>
+          </div>
+        </AiConnectivity>
+        <p className={styles.recordNote}>Affordable, reliable access gets people to the tool. Relevant information and capable staff determine whether it can help them.</p>
       </section>
 
       <section id="local-fit" className={styles.section} aria-labelledby="local-fit-title">
@@ -122,17 +123,6 @@ export function AiReportChapters() {
             </ul>
           </div>
         </div>
-        <div className={styles.evidence}>
-          <h3>Who would do what?</h3>
-          <p>In the diagnostic’s snapshot, these roles were proposed and their full allocation still needed clarification:</p>
-          <dl className={styles.comparisons}>
-            <div><dt>Central digital governance body</dt><dd>Coordinate data governance and common standards across government.</dd></div>
-            <div><dt>Agency digital transformation units</dt><dd>Put shared policies into practice and help steward their agencies’ data.</dd></div>
-            <div><dt>Data Protection Authority</dt><dd>Provide privacy oversight under the proposed data protection law. The report says it did not yet exist.</dd></div>
-          </dl>
-          <h3>Protecting people from AI scams</h3>
-          <p>Stakeholders raised deepfake impersonation, phishing and mobile-money fraud. The report recommends public education to recognize scams, verify claims through trusted channels and report incidents. It also calls for cooperation and escalation procedures with banks, mobile-money providers and telecoms, alongside stronger security for public systems.</p>
-        </div>
       </section>
 
       <section id="practice" className={styles.section} aria-labelledby="practice-title">
@@ -148,17 +138,20 @@ export function AiReportChapters() {
           <p><strong>98% less estimated response cost.</strong> The 2025 figure compares mobile-data and AI-compute costs for getting an AI response with loading one web page. It does not establish better learning or cheaper education.</p>
           <p>The study shows a possibility worth testing. A dependable service still needs human review, evidence of outcomes, running costs and support after the pilot.</p>
         </aside>
-        <figure className={styles.evidence} aria-labelledby="use-case-requirements-title">
-          <h3 id="use-case-requirements-title">What would it take to deploy each tool?</h3>
-          <p className={styles.recordNote}>Predictive AI classifies or estimates from data, like identifying signs of crop disease in a photo. Generative AI produces new material, like drafting an answer to a health worker’s question.</p>
-          <dl className={styles.comparisons}>
-            <div><dt>PlantVillage Nuru · Crops</dt><dd>Low governance requirements and medium data requirements. Connectivity, compute, and skills are low to run the offline tool and medium to adapt it.</dd></div>
-            <div><dt>ChileCompra · Procurement</dt><dd>High data requirements: the monitoring system builds on digital procurement records. Governance, connectivity, compute, and skills are rated medium.</dd></div>
-            <div><dt>RBC-Mbaza · Health</dt><dd>High governance and data requirements: the chatbot needs safeguards, reliable clinical content, and local-language support. Connectivity, compute, and skills are rated medium.</dd></div>
-          </dl>
-          <figcaption className={styles.figureNotes}>Source: World Bank diagnostic, Tables 2.2–2.3. The ratings describe what each example requires. The report does not recommend these as priorities for Sierra Leone.</figcaption>
-        </figure>
-        <p className={styles.recordNote}>These examples require different foundations. The roadmap puts that preparation in order, so investment follows the work a service actually needs.</p>
+        <AiPilotBudget />
+        <AiPilotCases>
+          <figure className={styles.evidence} aria-labelledby="use-case-requirements-title">
+            <h3 id="use-case-requirements-title">What would it take to deploy each tool?</h3>
+            <p className={styles.recordNote}>Predictive AI classifies or estimates from data, like identifying signs of crop disease in a photo. Generative AI produces new material, like drafting an answer to a health worker’s question.</p>
+            <dl className={styles.comparisons}>
+              <div><dt>PlantVillage Nuru · Crops</dt><dd>Low governance requirements and medium data requirements. Connectivity, compute, and skills are low to run the offline tool and medium to adapt it.</dd></div>
+              <div><dt>ChileCompra · Procurement</dt><dd>High data requirements: the monitoring system builds on digital procurement records. Governance, connectivity, compute, and skills are rated medium.</dd></div>
+              <div><dt>RBC-Mbaza · Health</dt><dd>High governance and data requirements: the chatbot needs safeguards, reliable clinical content, and local-language support. Connectivity, compute, and skills are rated medium.</dd></div>
+            </dl>
+            <figcaption className={styles.figureNotes}>Source: World Bank diagnostic, Tables 2.2–2.3. The ratings describe what each example requires. The report does not recommend these as priorities for Sierra Leone.</figcaption>
+          </figure>
+          <p className={styles.recordNote}>These examples require different foundations. The roadmap puts that preparation in order, so investment follows the work a service actually needs.</p>
+        </AiPilotCases>
       </section>
 
       <AiRoadmap />

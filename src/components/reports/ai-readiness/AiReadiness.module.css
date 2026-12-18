@@ -362,6 +362,32 @@
 @keyframes roadmapDrift { from { translate: 0 var(--roadmap-drift); } to { translate: 0 calc(-1 * var(--roadmap-drift)); } }
 
 @media (max-width: 760px) {
+  .wrap { padding-inline: clamp(18px, 5vw, 32px); }
+  .back { padding-top: 20px; }
+  .hero { padding-block: 36px 40px; }
+  .heroEyebrow { margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(2.375rem, 9vw, 4.25rem); line-height: 1.02; }
+  .heroCopy { margin-top: 20px; }
+  .heroDiagram { margin-top: 28px; padding-top: 12px; }
+  .landscape { max-width: 460px; }
+  .landscapeKey { display: block; margin-bottom: 4px; font-size: 13px; }
+  .chapter, .section { padding-block: 40px; }
+  .section .section { padding-block: 32px; }
+  .report .introductionCopy h2 { margin-bottom: 16px; }
+  .introductionCopy p, .introductionUses { font-size: 16px; }
+  .introductionCopy p + p { margin-top: 12px; }
+  .sectionIntro, .pathwayOpening, .pathwayRow, .governance { grid-template-columns: minmax(0, 1fr); }
+  .sectionIntro { gap: 12px; margin-bottom: 24px; }
+  .sectionIntro > p, .dependencyIntro > p { font-size: 18px; }
+  .report .sectionIntro h2, .report .governance h2 { font-size: clamp(1.875rem, 6vw, 2.5rem); }
+  .pathwayOpening, .governance { gap: 24px; padding: clamp(20px, 4vw, 32px); }
+  .report .pathwayLead h2 { font-size: clamp(2rem, 7vw, 3.25rem); max-width: none; text-wrap: balance; }
+  .pathwayLead p, .governance .governanceLead { margin-top: 12px; }
+  .pathwayRow { gap: 12px; padding-block: 20px; }
+  .accessChart { margin-block: 24px; }
+  .populationComparison { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .populationValue { font-size: clamp(3rem, 8vw, 4rem); margin-block: 8px 12px; }
+  .section .signalGrid { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
   .roadmapActions { grid-template-columns: minmax(0, 1fr); }
   .roadmapBackdrop svg { width: 100%; }
   .nextStepsGrid { grid-template-columns: minmax(0, 1fr); }
@@ -393,12 +419,6 @@
 .signalLabel { display: block; margin-top: 10px; font-weight: 700; font-size: 15px; }
 .signalCard p { margin-top: 8px; color: var(--secondary); font-size: 14px; line-height: 1.55; }
 .chartNoteInline { color: var(--secondary); font-size: 12px; }
-
-@media (max-width: 760px) {
-  .section[id='connectivity'] { padding-block: 56px; }
-  .section[id='connectivity'] > .sectionIntro { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 24px; }
-  .signalGrid { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
-}
 
 .callout { display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; align-items: baseline; background: var(--shelf); border-top: 2px solid var(--accent); padding: clamp(20px, 3vw, 36px); margin-top: 40px; }
 .calloutLabel { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--accent); }
@@ -455,11 +475,6 @@
 @media (width < 1024px) or (height < 720px) {
   .sceneSteps { max-width: 68ch; }
   .sceneLede { font-size: 19px; }
-}
-
-@media (width < 768px) {
-  .section[id='practice'] { margin-inline: -16px; padding-block: 56px; }
-  .section[id='practice'] > .sectionIntro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
 }
 
 @media screen and (min-width: 1024px) and (min-height: 720px) {
@@ -532,13 +547,17 @@
 
 .nearbyCases, .budgetEpilogue { border-top: 1px solid var(--report-line); padding-top: 28px; }
 .report :is(.nearbyCases, .budgetEpilogue) h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 900; line-height: 1.08; }
+.nearbyCases > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; list-style: none; cursor: pointer; }
+.nearbyCases > summary::-webkit-details-marker { display: none; }
+.nearbyCases > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.nearbyCases[open] > summary .roadmapToggle::after { display: none; }
 .caseGrid { display: grid; gap: 24px; margin-top: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .caseCard { border-top: 1px solid var(--report-line); padding-top: 14px; }
 .caseCard h4 { font-size: 16px; font-weight: 750; line-height: 1.35; }
 .caseCard p:not(.caseFigure) { color: var(--secondary); font-size: 15px; line-height: 1.55; margin-top: 6px; }
 .caseFigure { margin-bottom: 10px; color: var(--accent); font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 900; line-height: 1.12; letter-spacing: -.025em; }
 
-.budgetEpilogue { margin-top: clamp(40px, 6vw, 80px); }
+.budgetEpilogue, .budgetEpilogue + .nearbyCases { margin-top: clamp(40px, 6vw, 80px); }
 .budgetIntro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px 40px; align-items: end; margin-top: 10px; }
 .budgetLede { max-width: 38ch; color: var(--secondary); font: 18px / 1.55 ui-serif, Georgia, serif; justify-self: end; }
 .budgetGrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: 32px 56px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--report-line); }
@@ -614,8 +633,6 @@
 }
 
 @media (max-width: 700px) {
-  .section[id='competency'] > .sectionIntro { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 24px; }
-  .section[id='context'] > .sectionIntro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
   .languageLenses { grid-template-columns: 1fr; gap: 16px; }
   .languageLens label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 5.5rem); align-items: center; gap: 8px; border-top: 1px solid var(--language-rule); }
   .languageLens label:has(input:checked) { border-color: var(--brass); }

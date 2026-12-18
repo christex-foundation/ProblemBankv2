@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactElement, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactElement, type ReactNode, type RefObject } from 'react';
 import styles from './AiReadiness.module.css';
 
 type PilotStep = { index: string; title: string; detail: string; note?: string };
@@ -182,57 +182,69 @@ export function AiPilotScene(): ReactElement {
           </div>
         </div>
       </section>
-
-      <section className={styles.nearbyCases} aria-labelledby="nearby-title">
-        <h3 id="nearby-title">Other cases, same question</h3>
-        <div className={styles.caseGrid}>
-          {SATELLITE_CASES.map(({ figure, title, place, detail }) => (
-            <div className={styles.caseCard} key={title}>
-              <p className={styles.caseFigure} data-case-figure>{figure}</p>
-              <h4>{title} · {place}</h4>
-              <p>{detail}</p>
-            </div>
-          ))}
-        </div>
-        <p className={styles.figureNotes}>Sources: <cite>AI Readiness Diagnostic Sierra Leone</cite>, Box 8.2 and Chapter 2 use-case notes. Figures are from the cited studies, not Sierra Leone pilot results.</p>
-      </section>
-
-      <section className={styles.budgetEpilogue} aria-labelledby="budget-title">
-        <p className={styles.calloutLabel}>Before you scale</p>
-        <div className={styles.budgetIntro}>
-          <h3 id="budget-title">Budget the whole tool</h3>
-          <p className={styles.budgetLede}>Pilots often fail when the full cost is unclear. Budget the whole lifecycle, then weigh it against the problem and the alternatives.</p>
-        </div>
-
-        <div className={styles.budgetGrid}>
-          <div className={styles.budgetLedger}>
-            <p className={styles.budgetPanelLabel}>Lifecycle costs</p>
-            <dl className={styles.budgetPhases}>
-              {BUDGET_PHASES.map(({ index, phase, detail }) => (
-                <div key={phase} className={styles.budgetPhase} data-budget-phase>
-                  <dt className={styles.budgetPhaseTitle}>
-                    <span className={styles.budgetIndex} aria-hidden="true">{index}</span>
-                    <span>{phase}</span>
-                  </dt>
-                  <dd>{detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className={styles.budgetTest}>
-            <p className={styles.budgetPanelLabel}>Answer with evidence</p>
-            <p className={styles.budgetTestLead}>A cost-benefit check should also ask about opportunity cost.</p>
-            <ul className={styles.budgetQuestions}>
-              {BUDGET_TESTS.map((question) => (
-                <li key={question}>{question}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <p className={styles.budgetQuestion}>Before piloting: do we need AI, and would the same money improve services more elsewhere?</p>
-      </section>
     </>
+  );
+}
+
+export function AiPilotCases({ children }: { children: ReactNode }) {
+  return (
+    <details className={styles.nearbyCases}>
+      <summary>
+        <h3 id="nearby-title">Other cases, same question</h3>
+        <span className={styles.roadmapToggle} aria-hidden="true" />
+      </summary>
+      <div className={styles.caseGrid}>
+        {SATELLITE_CASES.map(({ figure, title, place, detail }) => (
+          <div className={styles.caseCard} key={title}>
+            <p className={styles.caseFigure} data-case-figure>{figure}</p>
+            <h4>{title} · {place}</h4>
+            <p>{detail}</p>
+          </div>
+        ))}
+      </div>
+      <p className={styles.figureNotes}>Sources: <cite>AI Readiness Diagnostic Sierra Leone</cite>, Box 8.2 and Chapter 2 use-case notes. Figures are from the cited studies, not Sierra Leone pilot results.</p>
+      {children}
+    </details>
+  );
+}
+
+export function AiPilotBudget() {
+  return (
+    <section className={styles.budgetEpilogue} aria-labelledby="budget-title">
+      <p className={styles.calloutLabel}>Before you scale</p>
+      <div className={styles.budgetIntro}>
+        <h3 id="budget-title">Budget the whole tool</h3>
+        <p className={styles.budgetLede}>Pilots often fail when the full cost is unclear. Budget the whole lifecycle, then weigh it against the problem and the alternatives.</p>
+      </div>
+
+      <div className={styles.budgetGrid}>
+        <div className={styles.budgetLedger}>
+          <p className={styles.budgetPanelLabel}>Lifecycle costs</p>
+          <dl className={styles.budgetPhases}>
+            {BUDGET_PHASES.map(({ index, phase, detail }) => (
+              <div key={phase} className={styles.budgetPhase} data-budget-phase>
+                <dt className={styles.budgetPhaseTitle}>
+                  <span className={styles.budgetIndex} aria-hidden="true">{index}</span>
+                  <span>{phase}</span>
+                </dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className={styles.budgetTest}>
+          <p className={styles.budgetPanelLabel}>Answer with evidence</p>
+          <p className={styles.budgetTestLead}>A cost-benefit check should also ask about opportunity cost.</p>
+          <ul className={styles.budgetQuestions}>
+            {BUDGET_TESTS.map((question) => (
+              <li key={question}>{question}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p className={styles.budgetQuestion}>Before piloting: do we need AI, and would the same money improve services more elsewhere?</p>
+    </section>
   );
 }
