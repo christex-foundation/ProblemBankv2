@@ -107,14 +107,17 @@
 .report .evidenceTitle { font-size: 16px; line-height: 1.4; font-weight: 600; letter-spacing: 0; margin-bottom: 16px; }
 .evidenceBody { color: var(--secondary); max-width: 75ch; }
 .evidenceBody p + p { margin-top: 16px; }
-.accessChart { margin-block: 40px 32px; max-width: 36rem; }
+.accessChart { margin-block: 40px 32px; }
+.populationComparison { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.coveragePopulation { color: var(--sage); }
+.internetPopulation { color: var(--accent); }
+.populationLabel { display: flex; justify-content: space-between; gap: 16px; color: var(--ink); font-size: 15px; }
+.populationLabel > span + span { color: var(--secondary); font-size: 12px; }
+.populationValue { display: block; font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.1; font-weight: 750; letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin-block: 12px 24px; }
+.coveragePopulation .populationValue { color: var(--ink); }
+.populationGrid { display: block; width: 100%; height: auto; }
+.populationEmpty { fill: var(--shelf); }
 .accessChart figcaption { font-size: 14px; color: var(--secondary); margin-bottom: 20px; max-width: 72ch; }
-.populationComparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.populationComparison li { padding-top: 16px; border-top: 1px solid var(--report-line); }
-.populationPie { width: min(100%, clamp(6.5rem, 12vw, 10rem)); aspect-ratio: 1; border-radius: 50%; color: var(--sage); }
-.populationLabel { display: grid; gap: 4px; margin-top: 12px; font-size: 15px; }
-.populationLabel strong { font-size: clamp(1.375rem, 2.5vw, 2rem); font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.populationComparison li + li :is(.populationPie, strong) { color: var(--accent); }
 .pathwayOpening {
   --route-line: color-mix(in srgb, var(--on-dark) 36%, transparent);
   --route-copy: color-mix(in srgb, var(--on-dark) 80%, var(--ink));
@@ -382,6 +385,8 @@
   .pathwayLead p, .governance .governanceLead { margin-top: 12px; }
   .pathwayRow { gap: 12px; padding-block: 20px; }
   .accessChart { margin-block: 24px; }
+  .populationComparison { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .populationValue { margin-block: 8px 12px; }
   .section .signalGrid { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
   .roadmapActions { grid-template-columns: minmax(0, 1fr); }
   .roadmapBackdrop svg { width: 100%; }

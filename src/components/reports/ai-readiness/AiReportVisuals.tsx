@@ -50,19 +50,27 @@ export function ReadinessLandscape() {
 
 export function AccessChart() {
   return (
-    <figure className={styles.accessChart} aria-labelledby="access-chart-caption">
-      <figcaption id="access-chart-caption">Share of the population in 2024. Separate indicators, not a tracked group.</figcaption>
-      <ul className={styles.populationComparison} role="list">
+    <figure className={styles.accessChart} aria-label="4G population coverage: approximately 82 percent. Internet use: 25.1 percent. Both indicators refer to 2024; they are not a tracked cohort.">
+      <figcaption>Separate indicators, not a tracked group. Each full square represents 1% of the population; the final filled square may be partial.</figcaption>
+      <div className={styles.populationComparison}>
         {[
-          { label: 'Within 4G coverage', value: 82, display: '≈82%' },
-          { label: 'Using the internet', value: 25.1, display: '25.1%' },
+          { label: 'Within 4G coverage', value: 82, display: '≈82%', className: styles.coveragePopulation },
+          { label: 'Using the internet', value: 25.1, display: '25.1%', className: styles.internetPopulation },
         ].map((indicator) => (
-          <li key={indicator.label}>
-            <div className={styles.populationPie} aria-hidden="true" style={{ backgroundImage: `conic-gradient(currentColor ${indicator.value}%, var(--shelf) 0)` }} />
-            <div className={styles.populationLabel}><strong>{indicator.display}</strong><span>{indicator.label}</span></div>
-          </li>
+          <div key={indicator.label} className={indicator.className}>
+            <div className={styles.populationLabel}><span>{indicator.label}</span><span>2024</span></div>
+            <strong className={styles.populationValue}>{indicator.display}</strong>
+            <svg viewBox="0 0 398 92" aria-hidden="true" className={styles.populationGrid}>
+              {Array.from({ length: 100 }, (_, index) => {
+                const x = index % 20 * 20;
+                const y = Math.floor(index / 20) * 20;
+                const share = Math.max(0, Math.min(1, indicator.value - index));
+                return <g key={index}><rect x={x} y={y} width="12" height="12" className={styles.populationEmpty} /><rect x={x} y={y} width={12 * share} height="12" fill="currentColor" /></g>;
+              })}
+            </svg>
+          </div>
         ))}
-      </ul>
+      </div>
     </figure>
   );
 }
