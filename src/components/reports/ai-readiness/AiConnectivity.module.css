@@ -32,7 +32,7 @@
 
 .charts { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 6vw, 88px); margin-block: clamp(40px, 6vw, 80px); }
 .charts figure { border-top: 1px solid var(--report-line); padding-top: 20px; }
-.story .charts h3 { font-size: clamp(1.6rem, 2.7vw, 2.65rem); font-weight: 850; line-height: 1.08; text-wrap: pretty; }
+.story .charts h3 { font-size: clamp(1.6rem, 2.7vw, 2.65rem); font-weight: 650; line-height: 1.08; text-wrap: pretty; }
 .charts figcaption { margin-top: 16px; }
 .people { width: 100%; max-width: 360px; margin-block: 20px 12px; }
 .inRange { fill: var(--accent); }
