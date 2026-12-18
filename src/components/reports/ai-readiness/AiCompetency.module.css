@@ -11,7 +11,7 @@
 .attendance circle { fill: none; stroke: var(--secondary); stroke-width: .55; }
 .attendance .punched { fill: var(--accent); stroke: none; }
 .attendance li + li .punched { fill: var(--ink); }
-.attendance strong { display: block; margin-top: 10px; color: var(--accent); font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+.attendance strong { display: block; margin-top: 10px; color: var(--accent); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
 .attendance li + li strong { color: var(--ink); }
 .attendance span, .skyline li > span { font-weight: 700; font-size: 14px; }
 
