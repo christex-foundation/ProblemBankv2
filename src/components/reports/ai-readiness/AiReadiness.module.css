@@ -113,7 +113,7 @@
 .internetPopulation { color: var(--accent); }
 .populationLabel { display: flex; justify-content: space-between; gap: 16px; color: var(--ink); font-size: 15px; }
 .populationLabel > span + span { color: var(--secondary); font-size: 12px; }
-.populationValue { display: block; font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.1; font-weight: 750; letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin-block: 12px 24px; }
+.populationValue { display: block; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.1; font-weight: 750; letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin-block: 12px 24px; }
 .coveragePopulation .populationValue { color: var(--ink); }
 .populationGrid { display: block; width: 100%; height: auto; }
 .populationEmpty { fill: var(--shelf); }
