@@ -14,8 +14,8 @@ Problem Bank gathers grounded, evidence-backed research in one public place so b
 
 ## What You Can Do on Problem Bank
 
-- **[Explore the Library](https://research.christex.foundation/library)** — Read deep, visual research reports grounded in fieldwork and national studies, including *Community Survey 2026* (609 residents and students across Freetown) and the *Gig Economy Feasibility Report* (MoCTI / SLDTP). Every report lays out the findings, numbers, methodology, and caveats clearly.
-- **Follow Upcoming Research** — See which reports are currently in preparation (including the *AI Readiness Diagnostic* and *Digital Identity*) and leave your email to be notified the moment a report goes live.
+- **[Explore the Library](https://research.christex.foundation/library)** — Read deep, visual research reports grounded in fieldwork and national studies, including *Community Survey 2026* (609 residents and students across Freetown), the *Gig Economy Feasibility Report* (MoCTI / SLDTP), and the *Sierra Leone ID4D Diagnostic* (World Bank). Every report lays out the findings, numbers, methodology, and caveats clearly.
+- **Follow Upcoming Research** — See which reports are currently in preparation (including the *AI Readiness Diagnostic*) and leave your email to be notified the moment a report goes live.
 - **[Suggest a Topic](https://research.christex.foundation/suggest)** — Point our research team toward an under-documented problem or sector in Sierra Leone that deserves closer study.
 
 ---

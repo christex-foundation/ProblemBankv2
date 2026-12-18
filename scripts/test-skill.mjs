@@ -48,15 +48,15 @@ const catalogRes = await fetch(new URL('/api/library', base));
 assert.equal(catalogRes.status, 200, 'GET /api/library status');
 assert.equal(catalogRes.headers.get('access-control-allow-origin'), '*', 'GET /api/library CORS');
 const catalog = await catalogRes.json();
-assert.equal(catalog.count, 2, 'Published entry count');
-assert.equal(catalog.upcomingCount, 2, 'Upcoming report count');
+assert.equal(catalog.count, 3, 'Published entry count');
+assert.equal(catalog.upcomingCount, 1, 'Upcoming report count');
 assert.deepEqual(
   catalog.entries.map((e) => e.slug).sort(),
-  ['community-needs-assessment', 'gig-economy-feasibility'],
+  ['community-needs-assessment', 'digital-identity', 'gig-economy-feasibility'],
 );
 assert.deepEqual(
   catalog.upcoming.map((u) => u.id).sort(),
-  ['ai-readiness-diagnostic', 'digital-identity'],
+  ['ai-readiness-diagnostic'],
 );
 for (const entry of catalog.entries) {
   assert.ok(entry.title && entry.summary && entry.sector && entry.urgency && entry.origin);
@@ -75,14 +75,14 @@ assert.equal(economy.upcoming.length, 0);
 const criticalRes = await fetch(new URL('/api/library?urgency=critical', base));
 assert.equal(criticalRes.status, 200);
 const critical = await criticalRes.json();
-assert.deepEqual(critical.entries.map((e) => e.slug), ['community-needs-assessment']);
-assert.equal(critical.upcoming.length, 2);
+assert.deepEqual(critical.entries.map((e) => e.slug).sort(), ['community-needs-assessment', 'digital-identity']);
+assert.equal(critical.upcoming.length, 1);
 
 const searchKroobay = await (await fetch(new URL('/api/library?q=Kroobay', base))).json();
 assert.deepEqual(searchKroobay.entries.map((e) => e.slug), ['community-needs-assessment']);
 
 const searchNassit = await (await fetch(new URL('/api/library?q=NASSIT', base))).json();
-assert.deepEqual(searchNassit.entries.map((e) => e.slug), ['gig-economy-feasibility']);
+assert.deepEqual(searchNassit.entries.map((e) => e.slug).sort(), ['digital-identity', 'gig-economy-feasibility']);
 
 const searchEmpty = await (await fetch(new URL('/api/library?q=zzz-no-such-match-xyz', base))).json();
 assert.equal(searchEmpty.count, 0);
@@ -128,11 +128,24 @@ const cnaJsonText = JSON.stringify(cna);
 assert.doesNotMatch(cnaJsonText, /bg-accent/, 'No Tailwind UI classes in API payload');
 assert.doesNotMatch(cnaJsonText, /Enumerator Name|Respondent Age/, 'No raw responses.tsv leakage');
 
+const id4dRes = await fetch(new URL('/api/library/digital-identity', base));
+assert.equal(id4dRes.status, 200);
+assert.equal(id4dRes.headers.get('access-control-allow-origin'), '*');
+const id4d = await id4dRes.json();
+assert.equal(id4d.entry.slug, 'digital-identity');
+assert.equal(id4d.report.headline.length, 4, 'ID4D cover strip has four headline figures');
+assert.equal(id4d.report.roadmap.goals.length, 4, 'ID4D roadmap preserves all 4 strategic goals');
+assert.equal(id4d.report.roadmap.recommendations.length, 41, 'ID4D roadmap preserves all 41 recommendations');
+assert.equal('arcPct' in id4d.report.headline[0], false, 'UI presentation tokens stripped');
+const id4dJsonText = JSON.stringify(id4d);
+assert.doesNotMatch(id4dJsonText, /bg-accent|text-accent|md:grid-cols/, 'No Tailwind UI classes in API payload');
+
 const missingRes = await fetch(new URL('/api/library/nonexistent-slug', base));
 assert.equal(missingRes.status, 404);
 const missing = await missingRes.json();
 assert.ok(missing.availableSlugs.includes('gig-economy-feasibility'));
 assert.ok(missing.availableSlugs.includes('community-needs-assessment'));
+assert.ok(missing.availableSlugs.includes('digital-identity'));
 assert.equal(missing.upcomingMatch, undefined);
 
 const upcomingSlugRes = await fetch(new URL('/api/library/ai-readiness-diagnostic', base));
@@ -163,6 +176,8 @@ assert.match(llmsFullRes.headers.get('content-type') || '', /^text\/plain\b/i);
 const llmsFull = await llmsFullRes.text();
 assert.match(llmsFull, /Community Survey 2026/);
 assert.match(llmsFull, /Gig Economy Feasibility Report/);
+assert.match(llmsFull, /Sierra Leone ID4D Diagnostic/);
+assert.match(llmsFull, /527,061/);
 assert.match(llmsFull, /Kroobay/);
 assert.match(llmsFull, /\$0\.71/);
 assert.match(llmsFull, /AI Readiness Diagnostic/);
@@ -224,7 +239,7 @@ assert.match(helpOut.stdout, /Problem Bank CLI/);
 const listOut = await runCli(['list', '--json']);
 assert.equal(listOut.code, 0, `CLI list exits 0: ${listOut.stderr}`);
 const listJson = JSON.parse(listOut.stdout);
-assert.equal(listJson.count, 2);
+assert.equal(listJson.count, 3);
 
 const searchOut = await runCli(['search', 'Kroobay', '--json']);
 assert.equal(searchOut.code, 0, `CLI search exits 0: ${searchOut.stderr}`);
@@ -232,11 +247,15 @@ assert.deepEqual(JSON.parse(searchOut.stdout).entries.map((e) => e.slug), ['comm
 
 const upcomingOut = await runCli(['upcoming', '--json']);
 assert.equal(upcomingOut.code, 0);
-assert.equal(JSON.parse(upcomingOut.stdout).upcoming.length, 2);
+assert.equal(JSON.parse(upcomingOut.stdout).upcoming.length, 1);
 
 const getOut = await runCli(['get', 'gig-economy-feasibility', '--json']);
 assert.equal(getOut.code, 0, `CLI get exits 0: ${getOut.stderr}`);
 assert.equal(JSON.parse(getOut.stdout).entry.slug, 'gig-economy-feasibility');
+
+const id4dGetOut = await runCli(['get', 'digital-identity', '--json']);
+assert.equal(id4dGetOut.code, 0, `CLI get digital-identity exits 0: ${id4dGetOut.stderr}`);
+assert.equal(JSON.parse(id4dGetOut.stdout).entry.slug, 'digital-identity');
 
 const unknownOut = await runCli(['get', 'does-not-exist']);
 assert.equal(unknownOut.code, 1, 'CLI unknown slug exits 1');
