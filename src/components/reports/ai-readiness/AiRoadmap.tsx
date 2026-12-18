@@ -107,12 +107,6 @@ export function AiRoadmap() {
       <div className={styles.roadmapPlan}>
         {HORIZONS.map((horizon, index) => (
           <section className={styles.roadmapHorizon} key={horizon} aria-labelledby={`roadmap-horizon-${index}`}>
-            <div className={styles.roadmapBackdrop} aria-hidden="true">
-              <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" focusable="false">
-                <path d="M-60 460C70 338 107 362 235 286S381 129 665 160M-60 412C70 290 107 314 235 238S381 81 665 112M-60 364C70 242 107 266 235 190S381 33 665 64M-60 316C70 194 107 218 235 142S381-15 665 16" />
-              </svg>
-              <span>0{index + 1}</span>
-            </div>
             <h3 id={`roadmap-horizon-${index}`}><span aria-hidden="true">0{index + 1}</span>{horizon}</h3>
             <div className={styles.roadmapActions}>
               {ROADMAP.map(({ objective, headlines, actions }) => (

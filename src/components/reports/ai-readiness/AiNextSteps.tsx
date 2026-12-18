@@ -29,9 +29,8 @@ export function AiNextSteps() {
       </header>
 
       <div className={styles.nextStepsGrid}>
-        {STEPS.map((step, index) => (
+        {STEPS.map((step) => (
           <article key={step.title} className={styles.nextStep}>
-            <span aria-hidden="true" className={styles.nextStepNumber}>{String(index + 1).padStart(2, '0')}</span>
             <h4>{step.title}</h4>
             <p>{step.body}</p>
           </article>
