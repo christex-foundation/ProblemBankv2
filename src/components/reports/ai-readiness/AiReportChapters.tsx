@@ -12,11 +12,6 @@ import styles from './AiReadiness.module.css';
 export function AiReportChapters() {
   return (
     <>
-      <section id="pathways" className={styles.section} aria-labelledby="pathway-title">
-        <AiPathwayExplorer />
-        <p className={styles.recordNote}>Using an existing tool reduces the work of building it. People still need affordable access before it can become an everyday service.</p>
-      </section>
-
       <section id="connectivity" className={styles.section} aria-labelledby="connectivity-title">
         <header className={styles.sectionIntro}>
           <h2 id="connectivity-title">Can people actually use it?</h2>
@@ -53,6 +48,11 @@ export function AiReportChapters() {
         </div>
         <AiConnectivity />
         <p className={styles.recordNote}>Affordable, reliable access gets people to the tool. Relevant information and capable staff determine whether it can help them.</p>
+      </section>
+
+      <section id="pathways" className={styles.section} aria-labelledby="pathway-title">
+        <AiPathwayExplorer />
+        <p className={styles.recordNote}>Using an existing tool reduces the work of building it. People still need affordable access before it can become an everyday service.</p>
       </section>
 
       <section id="local-fit" className={styles.section} aria-labelledby="local-fit-title">
