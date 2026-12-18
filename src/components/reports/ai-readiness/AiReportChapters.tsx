@@ -135,7 +135,7 @@ export function AiReportChapters() {
         <aside className={styles.evidence} aria-labelledby="teacher-study-title">
           <h3 id="teacher-study-title">A teacher still in charge</h3>
           <p>Teachers in a Sierra Leone study rated WhatsApp AI chatbot responses more relevant, helpful, and correct than individual web-search extracts.</p>
-          <p><strong>98% less estimated response cost.</strong> The 2025 figure compares mobile-data and AI-compute costs for getting an AI response with loading one web page. It does not establish better learning or cheaper education.</p>
+          <p>In 2025, the estimated mobile-data and compute cost of getting one AI response was 98% lower than the cost of loading one web page. It does not establish better learning or cheaper education.</p>
           <p>The study shows a possibility worth testing. A dependable service still needs human review, evidence of outcomes, running costs and support after the pilot.</p>
         </aside>
         <AiPilotBudget />

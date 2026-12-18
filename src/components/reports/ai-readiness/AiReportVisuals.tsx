@@ -51,6 +51,7 @@ export function ReadinessLandscape() {
 export function AccessChart() {
   return (
     <figure className={styles.accessChart} aria-label="4G population coverage: approximately 82 percent. Internet use: 25.1 percent. Both indicators refer to 2024; they are not a tracked cohort.">
+      <figcaption>Separate indicators, not a tracked group. Each full square represents 1% of the population; the final filled square may be partial.</figcaption>
       <div className={styles.populationComparison}>
         {[
           { label: 'Within 4G coverage', value: 82, display: '≈82%', className: styles.coveragePopulation },
@@ -70,7 +71,6 @@ export function AccessChart() {
           </div>
         ))}
       </div>
-      <figcaption>Each full square represents 1% of the population; the final filled square may be partial. Separate indicators, not a tracked group.</figcaption>
     </figure>
   );
 }
