@@ -6,9 +6,9 @@ import type {
   CoverageMethodology,
 } from '@/data/reports/digital-identity';
 
-const CIVIC = '#183B56';
-const BRASS = '#9B6B22';
-const SIGNAL = '#8E2F22';
+const CIVIC = '#2F3A2C';
+const BRASS = '#6C7F8A';
+const SIGNAL = '#D4662A';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 function fmtMillions(n: number): string {
@@ -269,7 +269,7 @@ export function CoveragePyramidExplorer({
                       />
                       <div
                         className="h-full flex-1"
-                        style={{ backgroundColor: 'rgba(24,59,86,0.45)' }}
+                        style={{ backgroundColor: 'rgba(47,58,44,0.45)' }}
                         title={`Male: ${b.male.toLocaleString('en-US')}`}
                       />
                     </div>
@@ -287,7 +287,7 @@ export function CoveragePyramidExplorer({
 
         {/* Right 5 cols: The Paid-Card Gender Gap */}
         <div className="lg:col-span-5 lg:border-l lg:border-foreground/15 lg:pl-8">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#8E2F22]">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#D4662A]">
             Where the Gender Gap Opens
           </div>
           <h3 className="mt-2 font-black tracking-[-0.025em] leading-[1.12] text-xl sm:text-2xl text-foreground">

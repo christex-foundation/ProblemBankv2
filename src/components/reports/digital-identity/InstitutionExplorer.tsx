@@ -131,7 +131,7 @@ export function InstitutionExplorer({
             </ol>
 
             <div className="mt-5 pt-4 border-t border-foreground/10 flex flex-wrap items-baseline gap-3">
-              <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#9B6B22]">
+              <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#6C7F8A]">
                 Pending MOU:
               </span>
               <span className="font-serif text-[14px] text-foreground/80">

@@ -1,0 +1,131 @@
+/* Field Dossier branding — scoped to the ID4D report only. */
+.id4d-dossier {
+  --background: #EDE8DC;
+  --paper: #F5F1E8;
+  --shelf: #D9D2C2;
+  --foreground: #2F3A2C;
+  --muted: #586150;
+  --rule: #2F3A2C;
+  --accent: #2F3A2C;
+  --accent-on-dark: #D9D2C2;
+  --line: rgba(47, 58, 44, 0.28);
+  --brass: #6C7F8A;
+  --sage: #5E7A57;
+  --navy: #2F3A2C;
+  --on-dark: #EDE8DC;
+  --surface-dark: #2F3A2C;
+  --surface-dark-raised: #3A4637;
+  --surface-dark-sunken: #242D22;
+
+  --id-brass: #6C7F8A;
+  --id-signal: #D4662A;
+  --id-verified: #5E7A57;
+  --id-topo: #6C7F8A;
+
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dossier-body), "Avenir Next", "Segoe UI", sans-serif;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(47, 58, 44, 0.025) 3px 4px);
+}
+
+/* Topographic/grid field underlay */
+.id4d-dossier .dossier-field {
+  background-color: var(--background);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(108, 127, 138, 0.11) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(108, 127, 138, 0.11) 0 1px, transparent 1px 34px),
+    repeating-radial-gradient(circle at 18% 42%, transparent 0 28px, rgba(108, 127, 138, 0.14) 29px 30px, transparent 31px 58px, rgba(108, 127, 138, 0.12) 59px 60px, transparent 61px 96px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(47, 58, 44, 0.02) 3px 4px);
+}
+
+.id4d-dossier .font-serif {
+  font-family: var(--font-dossier-body), "Avenir Next", "Segoe UI", sans-serif;
+}
+.id4d-dossier .font-mono {
+  font-family: var(--font-dossier-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.id4d-dossier h1,
+.id4d-dossier h2,
+.id4d-dossier h3,
+.id4d-dossier .dossier-display {
+  font-family: var(--font-dossier-display), "Arial Narrow", Impact, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.id4d-dossier h1 { line-height: 0.9; letter-spacing: -0.02em; }
+.id4d-dossier h2 { line-height: 0.96; }
+
+/* Eyebrow/labels become field annotations */
+.id4d-dossier .dossier-label,
+.id4d-dossier [class*="tracking-[0.22em]"] {
+  font-family: var(--font-dossier-mono), ui-monospace, monospace;
+}
+
+/* Section rules: field-sheet dividers */
+.id4d-dossier .border-foreground\/15,
+.id4d-dossier .border-foreground\/20,
+.id4d-dossier .border-foreground\/12 {
+  border-color: rgba(47, 58, 44, 0.35) !important;
+}
+
+/* Make "paper" sections feel like manila sheets */
+.id4d-dossier .dossier-sheet {
+  background: #E5DDCD;
+  border: 1px solid rgba(47, 58, 44, 0.38);
+  box-shadow: 8px 8px 0 rgba(47, 58, 44, 0.1);
+}
+
+/* Stamp treatment for hero keyword */
+.id4d-dossier .dossier-stamp {
+  display: inline-block;
+  padding: 0.08em 0.22em;
+  border: 3px solid var(--id-signal);
+  color: var(--id-signal);
+  transform: rotate(-1.8deg);
+  background: transparent;
+  box-shadow: 3px 3px 0 rgba(47, 58, 44, 0.12);
+}
+.id4d-dossier .dossier-stamp-inner {
+  display: inline-block;
+  transform: rotate(1.2deg);
+}
+
+/* Cover figure / meter blocks */
+.id4d-dossier .border-y.border-foreground\/20 {
+  border-top-width: 2px;
+  border-bottom-width: 2px;
+}
+
+/* Muted text still legible on manila */
+.id4d-dossier .text-muted { color: #586150; }
+.id4d-dossier .text-foreground\/78,
+.id4d-dossier .text-foreground\/75,
+.id4d-dossier .text-foreground\/72,
+.id4d-dossier .text-foreground\/70,
+.id4d-dossier .text-foreground\/68,
+.id4d-dossier .text-foreground\/65 { color: #465044; }
+
+.id4d-dossier .bg-foreground { background-color: #2F3A2C !important; }
+.id4d-dossier .text-paper { color: #EDE8DC !important; }
+.id4d-dossier .bg-background { background-color: transparent; }
+.id4d-dossier section.bg-background,
+.id4d-dossier .bg-background.dossier-field { background-color: var(--background); }
+
+.id4d-dossier .dossier-case-no {
+  font-family: var(--font-dossier-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #586150;
+}
+
+.id4d-dossier .dossier-rule {
+  border-top: 1px solid rgba(47, 58, 44, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id4d-dossier .dossier-stamp { transform: none; }
+  .id4d-dossier .dossier-stamp-inner { transform: none; }
+}

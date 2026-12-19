@@ -15,19 +15,19 @@ const STATUS_STYLE: Record<
   { bg: string; fg: string; border: string }
 > = {
   'Live NCRA API': {
-    bg: 'rgba(36, 99, 76, 0.13)',
-    fg: '#24634C',
-    border: 'rgba(36, 99, 76, 0.35)',
+    bg: 'rgba(94, 122, 87, 0.13)',
+    fg: '#5E7A57',
+    border: 'rgba(94, 122, 87, 0.35)',
   },
   'Linked / Emerging': {
-    bg: 'rgba(155, 107, 34, 0.14)',
-    fg: '#8A5A12',
-    border: 'rgba(155, 107, 34, 0.38)',
+    bg: 'rgba(108, 127, 138, 0.14)',
+    fg: '#5F6F7A',
+    border: 'rgba(108, 127, 138, 0.38)',
   },
   'Manual / Siloed': {
-    bg: 'rgba(142, 47, 34, 0.12)',
-    fg: '#8E2F22',
-    border: 'rgba(142, 47, 34, 0.32)',
+    bg: 'rgba(212, 102, 42, 0.12)',
+    fg: '#D4662A',
+    border: 'rgba(212, 102, 42, 0.32)',
   },
 };
 
@@ -127,7 +127,7 @@ export function SystemsInteroperabilityLedger({
                 <p className="mt-1.5 font-serif text-[15px] leading-[1.56] text-foreground/80">
                   {sys.detail}
                 </p>
-                <p className="mt-2 font-serif text-[14px] leading-[1.5] text-[#8E2F22]">
+                <p className="mt-2 font-serif text-[14px] leading-[1.5] text-[#D4662A]">
                   <strong className="font-mono text-[9.5px] uppercase tracking-[0.15em] mr-1.5">
                     Key Gap:
                   </strong>

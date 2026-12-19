@@ -182,9 +182,9 @@ export function IdRoadmapExplorer({
           {visible.map((rec) => {
             const pColor =
               rec.priority === 'High'
-                ? '#8E2F22'
+                ? '#D4662A'
                 : rec.priority === 'Medium'
-                  ? '#8A5A12'
+                  ? '#5F6F7A'
                   : 'rgba(22,19,14,0.6)';
             return (
               <li

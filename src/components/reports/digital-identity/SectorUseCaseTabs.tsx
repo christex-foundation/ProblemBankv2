@@ -89,7 +89,7 @@ export function SectorUseCaseTabs({
               className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
             >
               <div className="md:col-span-4 flex items-baseline gap-2.5">
-                <span className="font-mono text-[10px] font-semibold tabular-nums text-[#8E2F22]">
+                <span className="font-mono text-[10px] font-semibold tabular-nums text-[#D4662A]">
                   0{idx + 1}
                 </span>
                 <span className="font-bold text-[15px] text-foreground">

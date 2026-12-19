@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { IdHeadlineStat } from '@/data/reports/digital-identity';
 
 const TONE_COLOR: Record<IdHeadlineStat['tone'], string> = {
-  civic: '#183B56',
-  brass: '#9B6B22',
-  terracotta: '#8E2F22',
+  civic: '#2F3A2C',
+  brass: '#6C7F8A',
+  terracotta: '#D4662A',
 };
 
 /**

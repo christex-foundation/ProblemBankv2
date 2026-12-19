@@ -8,7 +8,7 @@ const METERS = [
     label: 'Citizen NINs',
     display: '73%',
     pct: 73,
-    color: '#183B56',
+    color: '#2F3A2C',
     finding: '6.42M deduplicated citizen NINs out of 8.79M population (Findex admin).',
   },
   {
@@ -16,7 +16,7 @@ const METERS = [
     label: 'Valid NID Cards',
     display: '5%',
     pct: 5.2,
-    color: '#8E2F22',
+    color: '#D4662A',
     finding: 'Only 455,591 new biometric cards issued since Jan 2023; prior cards void.',
   },
   {
@@ -24,7 +24,7 @@ const METERS = [
     label: 'Legal Safeguards',
     display: '3 / 23',
     pct: 13,
-    color: '#9B6B22',
+    color: '#6C7F8A',
     finding: 'Only 3 of 23 global ID good practices are fully reflected in the 2016 Act.',
   },
   {
@@ -32,7 +32,7 @@ const METERS = [
     label: 'CRVS Digitized',
     display: '10%',
     pct: 10,
-    color: '#8E2F22',
+    color: '#D4662A',
     finding: '90% of paper civil registries remain un-digitized; <5% of clinics linked.',
   },
 ] as const;
@@ -52,7 +52,7 @@ export function DigitalIdentityShelfPreview() {
         if (e.pointerType === 'mouse') setHoveredId(null);
       }}
     >
-      <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#183B56]">
+      <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#2F3A2C]">
         National Identity Readiness Ledger &middot; World Bank 2025
       </div>
 
@@ -114,7 +114,7 @@ export function DigitalIdentityShelfPreview() {
         ) : (
           <>
             <span>527,061 duplicate records</span>
-            <span className="text-[#183B56] font-semibold">
+            <span className="text-[#2F3A2C] font-semibold">
               145 nLe ($6.33) card fee
             </span>
           </>

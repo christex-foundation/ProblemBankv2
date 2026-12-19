@@ -90,7 +90,7 @@ export function CitizenJourneyTracker({
                       Wait: {s.wait}
                     </span>
                     {s.cost && (
-                      <span className="px-2 py-0.5 bg-[#9B6B22]/12 text-[#8A5A12] font-semibold">
+                      <span className="px-2 py-0.5 bg-[#6C7F8A]/12 text-[#5F6F7A] font-semibold">
                         {s.cost}
                       </span>
                     )}
@@ -102,7 +102,7 @@ export function CitizenJourneyTracker({
                 </p>
 
                 {s.friction && (
-                  <p className="mt-2.5 pl-3 border-l-2 border-[#8E2F22] font-serif text-[14px] leading-[1.5] text-[#8E2F22]">
+                  <p className="mt-2.5 pl-3 border-l-2 border-[#D4662A] font-serif text-[14px] leading-[1.5] text-[#D4662A]">
                     <strong className="font-mono text-[9.5px] uppercase tracking-[0.16em] mr-1.5">
                       Friction:
                     </strong>

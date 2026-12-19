@@ -19,23 +19,23 @@ const STATUS_META: Record<
   full: {
     label: 'Fully Reflected',
     short: 'Full',
-    bg: 'rgba(36, 99, 76, 0.13)',
-    fg: '#24634C',
-    border: 'rgba(36, 99, 76, 0.35)',
+    bg: 'rgba(94, 122, 87, 0.13)',
+    fg: '#5E7A57',
+    border: 'rgba(94, 122, 87, 0.35)',
   },
   partial: {
     label: 'Partially Reflected',
     short: 'Partial',
-    bg: 'rgba(155, 107, 34, 0.14)',
-    fg: '#8A5A12',
-    border: 'rgba(155, 107, 34, 0.38)',
+    bg: 'rgba(108, 127, 138, 0.14)',
+    fg: '#5F6F7A',
+    border: 'rgba(108, 127, 138, 0.38)',
   },
   none: {
     label: 'Not Reflected',
     short: 'Absent',
-    bg: 'rgba(142, 47, 34, 0.13)',
-    fg: '#8E2F22',
-    border: 'rgba(142, 47, 34, 0.35)',
+    bg: 'rgba(212, 102, 42, 0.13)',
+    fg: '#D4662A',
+    border: 'rgba(212, 102, 42, 0.35)',
   },
   'no-amendment': {
     label: 'No Amendment Proposed',
@@ -93,28 +93,28 @@ export function LegalGapMatrix({
         <div>
           <div className="flex items-baseline justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
             <span className="font-bold text-foreground">2016 Civil Registration Act</span>
-            <span className="text-[#8E2F22] font-bold tabular-nums">
+            <span className="text-[#D4662A] font-bold tabular-nums">
               {act2016Full} / 23 Full
             </span>
           </div>
           <div className="mt-2.5 h-3.5 w-full flex overflow-hidden gap-[2px]">
             <div
-              style={{ width: `${(act2016Full / 23) * 100}%`, backgroundColor: '#24634C' }}
+              style={{ width: `${(act2016Full / 23) * 100}%`, backgroundColor: '#5E7A57' }}
               title={`Fully reflected: ${act2016Full}`}
             />
             <div
-              style={{ width: `${(act2016Partial / 23) * 100}%`, backgroundColor: '#9B6B22' }}
+              style={{ width: `${(act2016Partial / 23) * 100}%`, backgroundColor: '#6C7F8A' }}
               title={`Partially reflected: ${act2016Partial}`}
             />
             <div
-              style={{ width: `${(act2016None / 23) * 100}%`, backgroundColor: '#8E2F22' }}
+              style={{ width: `${(act2016None / 23) * 100}%`, backgroundColor: '#D4662A' }}
               title={`Not reflected: ${act2016None}`}
             />
           </div>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] tabular-nums text-muted">
-            <span className="text-[#24634C] font-semibold">{act2016Full} Full</span>
-            <span className="text-[#8A5A12] font-semibold">{act2016Partial} Partial</span>
-            <span className="text-[#8E2F22] font-semibold">{act2016None} Absent</span>
+            <span className="text-[#5E7A57] font-semibold">{act2016Full} Full</span>
+            <span className="text-[#5F6F7A] font-semibold">{act2016Partial} Partial</span>
+            <span className="text-[#D4662A] font-semibold">{act2016None} Absent</span>
           </div>
         </div>
 
@@ -127,15 +127,15 @@ export function LegalGapMatrix({
           </div>
           <div className="mt-2.5 h-3.5 w-full flex overflow-hidden gap-[2px]">
             <div
-              style={{ width: `${(amendFull / 23) * 100}%`, backgroundColor: '#24634C' }}
+              style={{ width: `${(amendFull / 23) * 100}%`, backgroundColor: '#5E7A57' }}
               title={`Fully reflected: ${amendFull}`}
             />
             <div
-              style={{ width: `${(amendPartial / 23) * 100}%`, backgroundColor: '#9B6B22' }}
+              style={{ width: `${(amendPartial / 23) * 100}%`, backgroundColor: '#6C7F8A' }}
               title={`Partially reflected: ${amendPartial}`}
             />
             <div
-              style={{ width: `${(amendNone / 23) * 100}%`, backgroundColor: '#8E2F22' }}
+              style={{ width: `${(amendNone / 23) * 100}%`, backgroundColor: '#D4662A' }}
               title={`Not reflected: ${amendNone}`}
             />
             <div
@@ -147,9 +147,9 @@ export function LegalGapMatrix({
             />
           </div>
           <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 font-mono text-[10px] tabular-nums text-muted">
-            <span className="text-[#24634C] font-semibold">{amendFull} Full</span>
-            <span className="text-[#8A5A12] font-semibold">{amendPartial} Partial</span>
-            <span className="text-[#8E2F22] font-semibold">{amendNone} Absent</span>
+            <span className="text-[#5E7A57] font-semibold">{amendFull} Full</span>
+            <span className="text-[#5F6F7A] font-semibold">{amendPartial} Partial</span>
+            <span className="text-[#D4662A] font-semibold">{amendNone} Absent</span>
             <span>{amendNoneProposed} No Amend.</span>
           </div>
         </div>
@@ -189,7 +189,7 @@ export function LegalGapMatrix({
           aria-pressed={gapsOnly}
           className={`min-h-[34px] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] border transition-soft cursor-pointer ${
             gapsOnly
-              ? 'bg-[#8E2F22] border-[#8E2F22] text-paper font-semibold'
+              ? 'bg-[#D4662A] border-[#D4662A] text-paper font-semibold'
               : 'border-foreground/20 text-foreground/75 hover:border-foreground/45'
           }`}
         >
@@ -289,7 +289,7 @@ export function LegalGapMatrix({
                     </p>
                   </div>
                   <div className="pt-2.5">
-                    <div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#8E2F22]">
+                    <div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#D4662A]">
                       Remaining Gap
                     </div>
                     <p className="mt-1 font-serif text-[13.5px] leading-relaxed text-foreground/82">
