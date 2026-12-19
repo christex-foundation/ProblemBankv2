@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const base = process.env.TEST_URL || 'http://localhost:3000';
-const reports = ['community-needs-assessment', 'gig-economy-feasibility'];
+const reports = ['community-needs-assessment', 'digital-identity', 'gig-economy-feasibility'];
 const publicRoutes = ['/', '/library', '/suggest', '/terms', ...reports.map((s) => `/library/${s}`)];
 const checkedOgImages = new Set();
 
@@ -188,7 +188,13 @@ try {
   });
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (msg) => {
-    if (msg.type() === 'error') consoleErrors.push(msg.text());
+    if (msg.type() !== 'error') return;
+    // Vercel Web Analytics injects /_vercel/insights/script.js, which is only
+    // served on Vercel's platform. Locally it 404s; ignore that known noise.
+    const url = msg.location().url || '';
+    if (url.includes('/_vercel/insights/script.js')) return;
+    if (msg.text().includes('/_vercel/insights/script.js')) return;
+    consoleErrors.push(msg.text());
   });
   page.on('request', (request) => {
     if (new URL(request.url()).pathname.startsWith('/api/auth')) authRequests.push(request.url());
@@ -214,14 +220,14 @@ try {
   assert.ok(await upcomingList.evaluate((upcoming, published) =>
     Boolean(published.compareDocumentPosition(upcoming) & Node.DOCUMENT_POSITION_FOLLOWING),
     await shelf.elementHandle()), 'Upcoming reports follow published reports');
-  for (const title of ['AI Readiness Diagnostic', 'Digital Identity']) {
+  for (const title of ['AI Readiness Diagnostic']) {
     const heading = upcomingList.getByRole('heading', { name: title });
     assert.ok(await heading.isVisible(), `Upcoming report visible: ${title}`);
     assert.equal(await heading.evaluate((el) => Boolean(el.closest('a'))), false, `Upcoming title is not a link: ${title}`);
   }
   const notifyButtons = upcomingList.getByRole('button', { name: 'Notify me when published' });
-  assert.equal(await notifyButtons.count(), 2, 'Two upcoming notification buttons render');
-  for (const [index, title] of ['AI Readiness Diagnostic', 'Digital Identity'].entries()) {
+  assert.equal(await notifyButtons.count(), 1, 'One upcoming notification button renders');
+  for (const [index, title] of ['AI Readiness Diagnostic'].entries()) {
     await notifyButtons.nth(index).click();
     const dialog = page.getByRole('dialog');
     assert.ok((await dialog.innerText()).includes(title), `Signup modal targets ${title}`);

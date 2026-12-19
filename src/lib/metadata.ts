@@ -38,6 +38,13 @@ export const SUGGEST_OG_IMAGE: SocialImage = {
 };
 
 export const REPORT_OG_IMAGES = {
+  'digital-identity': {
+    url: '/og/digital-identity.png',
+    width: 1200,
+    height: 630,
+    alt: 'Sierra Leone ID4D Diagnostic — World Bank assessment of civil registration and digital identity on Problem Bank',
+    type: 'image/png',
+  },
   'gig-economy-feasibility': {
     url: '/og/gig-economy-feasibility.png',
     width: 1200,

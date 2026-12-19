@@ -67,6 +67,42 @@ function buildInterFontFaceCss() {
 
 const INTER_FONT_CSS = buildInterFontFaceCss();
 
+/**
+ * Embed the cached next/font woff2 files for the Field Dossier fonts so the
+ * ID4D share card uses the same typography as the report page.
+ */
+function buildDossierFontFaceCss() {
+  const chunksDir = join(ROOT, '.next', 'static', 'chunks');
+  if (!existsSync(chunksDir)) return '';
+  const css = readdirSync(chunksDir)
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(join(chunksDir, file), 'utf8'))
+    .join('\n');
+
+  const faces = [];
+  for (const [family, weights] of [
+    ['Barlow Condensed', [500, 600, 700]],
+    ['Chivo', [400, 500, 600, 700]],
+    ['Space Mono', [400, 700]],
+  ]) {
+    for (const weight of weights) {
+      const re = new RegExp(
+        `@font-face\\{font-family:${family.replace(/ /g, '\\ ')};font-style:normal;font-weight:${weight};[^}]*src:url\\(\\.\\./media/([^\\)]+\\.woff2)\\)`,
+        'g',
+      );
+      const match = re.exec(css);
+      if (!match) continue;
+      const fullPath = join(ROOT, '.next', 'static', 'media', match[1]);
+      if (!existsSync(fullPath)) continue;
+      const base64 = readFileSync(fullPath).toString('base64');
+      faces.push(`@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:block;src:url(data:font/woff2;base64,${base64}) format('woff2');}`);
+    }
+  }
+  return faces.join('\n');
+}
+
+const DOSSIER_FONT_CSS = buildDossierFontFaceCss();
+
 const BASE_CSS = `
 ${INTER_FONT_CSS}
 :root {
@@ -221,10 +257,10 @@ function renderSiteCard() {
 
 function renderLibraryCard() {
   const rows = [
-    { num: '01', sector: 'Economy', title: 'Gig Economy Feasibility Report', status: 'Published', tone: 'var(--oxblood)', upcoming: false },
-    { num: '02', sector: 'Infrastructure', title: 'Community Survey 2026', status: 'Published', tone: 'var(--infra)', upcoming: false },
-    { num: '03', sector: 'Infrastructure', title: 'AI Readiness Diagnostic', status: 'Upcoming', tone: 'var(--muted)', upcoming: true },
-    { num: '04', sector: 'Infrastructure', title: 'Digital Identity', status: 'Upcoming', tone: 'var(--muted)', upcoming: true },
+    { num: '01', sector: 'Infrastructure', title: 'Community Survey 2026', status: 'Published', tone: 'var(--infra)', upcoming: false },
+    { num: '02', sector: 'Infrastructure', title: 'Sierra Leone ID4D Diagnostic', status: 'Published', tone: '#2F3A2C', upcoming: false },
+    { num: '03', sector: 'Economy', title: 'Gig Economy Feasibility Report', status: 'Published', tone: 'var(--emerald)', upcoming: false },
+    { num: '04', sector: 'Infrastructure', title: 'AI Readiness Diagnostic', status: 'Upcoming', tone: 'var(--muted)', upcoming: true },
   ];
 
   return wrapHtml(`
@@ -250,12 +286,12 @@ function renderLibraryCard() {
 
           <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);padding-top:18px;gap:24px;">
             <div>
-              <div class="num" style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--ink);">02</div>
+              <div class="num" style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--ink);">03</div>
               <div class="micro" style="color:var(--muted);margin-top:8px;">Entries Published</div>
             </div>
             <div style="border-left:1px solid var(--line);padding-left:24px;">
-              <div class="num" style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--muted);">02</div>
-              <div class="micro" style="color:var(--muted);margin-top:8px;">Upcoming Reports</div>
+              <div class="num" style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--muted);">01</div>
+              <div class="micro" style="color:var(--muted);margin-top:8px;">Upcoming Report</div>
             </div>
           </div>
         </div>
@@ -501,11 +537,118 @@ function renderSuggestCard() {
   `);
 }
 
+function renderDigitalIdentityCard() {
+  const dossierCss = `
+${DOSSIER_FONT_CSS}
+.dossier-card {
+  font-family: 'Chivo', sans-serif;
+  background: #EDE8DC;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(108,127,138,0.11) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(108,127,138,0.11) 0 1px, transparent 1px 34px);
+}
+.dossier-card h1, .dossier-card .dossier-display {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+}
+.dossier-card .eyebrow, .dossier-card .micro {
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.12em;
+}
+.dossier-card .dossier-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #586150;
+}
+.dossier-card .dossier-stamp {
+  display: inline-block;
+  padding: 2px 14px 6px;
+  border: 4px solid #D4662A;
+  color: #A94B1C;
+  transform: rotate(-1.6deg);
+  box-shadow: 4px 4px 0 rgba(47,58,44,0.14);
+}
+`;
+
+  const stats = [
+    { key: 'NIN Coverage', value: '73%', note: '6.42M deduplicated NINs', pct: 73, color: '#2F3A2C' },
+    { key: 'Valid NID Cards', value: '5%', note: '455,591 issued post-2023', pct: 5, color: '#A94B1C' },
+    { key: 'Duplicates', value: '527K', note: 'Worked manually by 3–4 staff', pct: 76, color: '#A94B1C' },
+    { key: 'Card Fee', value: '145 nLe', note: '$6.33 · 15-yr PPP concession', pct: 63, color: '#4F6070' },
+  ];
+
+  return wrapHtml(`
+    <div class="dossier-card" style="width:1200px;height:630px;display:flex;flex-direction:column;justify-content:space-between;padding:46px 64px 40px;position:relative;overflow:hidden;">
+      <!-- Field-survey contour underlay -->
+      <svg aria-hidden="true" viewBox="0 0 1200 630" style="position:absolute;inset:0;width:1200px;height:630px;opacity:0.18;pointer-events:none;">
+        <g fill="none" stroke="#6C7F8A" stroke-width="1">
+          <path d="M-20 110 C 180 50, 360 190, 600 110 S 1020 40, 1240 130" />
+          <path d="M-20 210 C 180 150, 360 290, 600 210 S 1020 140, 1240 230" />
+          <path d="M-20 310 C 180 250, 360 390, 600 310 S 1020 240, 1240 330" />
+          <path d="M-20 410 C 180 350, 360 490, 600 410 S 1020 340, 1240 430" />
+          <path d="M-20 510 C 180 450, 360 590, 600 510 S 1020 440, 1240 530" />
+        </g>
+      </svg>
+
+      <div style="position:absolute;top:0;left:0;right:0;height:6px;display:flex;">
+        <div style="flex:6;background:#2F3A2C;"></div>
+        <div style="flex:4;background:#D4662A;"></div>
+      </div>
+
+      <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:2px solid rgba(47,58,44,0.42);">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img src="${MARK_URI}" width="32" height="32" style="display:block;" alt="" />
+          <span class="eyebrow dossier-display" style="font-size:20px;font-weight:700;color:#2F3A2C;">Problem Bank · Case File 03</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span class="micro" style="padding:5px 10px;border:1px solid #2F3A2C;color:#2F3A2C;">Infrastructure</span>
+          <span class="micro" style="color:#586150;">October 2025</span>
+        </div>
+      </div>
+
+      <div style="position:relative;z-index:1;padding:18px 0 8px;">
+        <div class="dossier-label" style="color:#A94B1C;margin-bottom:12px;">World Bank ID4D / Sierra Leone</div>
+        <h1 class="dossier-display" style="font-size:76px;font-weight:700;letter-spacing:-0.02em;line-height:0.88;color:#2F3A2C;">
+          Sierra Leone<br />
+          <span class="dossier-stamp">ID4D Diagnostic</span>
+        </h1>
+        <p style="margin-top:20px;font-family:'Chivo',sans-serif;font-size:21px;line-height:1.5;color:#465044;max-width:960px;">
+          Nearly three-quarters of citizens hold a National Identification Number, yet only 5% hold a valid card and 3 of 23 global legal safeguards are fully reflected.
+        </p>
+      </div>
+
+      <div style="position:relative;z-index:1;display:grid;grid-template-columns:repeat(4, 1fr);border-top:2px solid #2F3A2C;border-bottom:1px solid rgba(47,58,44,0.35);background:#E5DDCD;">
+        ${stats
+          .map(
+            (s, i) => `
+            <div style="padding:20px 22px;${i > 0 ? 'border-left:1px solid rgba(47,58,44,0.25);' : ''}">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="dossier-label">${s.key}</span>
+                ${dialSvg(s.pct, s.color)}
+              </div>
+              <div class="num dossier-display" style="margin-top:8px;font-size:40px;font-weight:700;letter-spacing:-0.02em;line-height:1;color:${s.color};">${s.value}</div>
+              <div style="margin-top:8px;font-family:'Chivo',sans-serif;font-size:13px;color:#465044;line-height:1.3;">${s.note}</div>
+            </div>`,
+          )
+          .join('')}
+      </div>
+
+      <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid rgba(47,58,44,0.35);color:#586150;">
+        <span class="micro num">79-Page Diagnostic · 23 Legal Indicators · 41 Recommendations</span>
+        <span class="micro" style="color:#2F3A2C;">research.christex.foundation/library/digital-identity</span>
+      </div>
+    </div>
+  `, dossierCss);
+}
+
 const CARDS = [
   { file: 'site.png', html: renderSiteCard() },
   { file: 'library.png', html: renderLibraryCard() },
   { file: 'gig-economy-feasibility.png', html: renderGigEconomyCard() },
   { file: 'community-needs-assessment.png', html: renderCommunitySurveyCard() },
+  { file: 'digital-identity.png', html: renderDigitalIdentityCard() },
   { file: 'suggest.png', html: renderSuggestCard() },
 ];
 

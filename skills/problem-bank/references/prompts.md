@@ -11,7 +11,7 @@ Use these prompts in a fresh agent session with the `problem-bank` skill install
 **Expected behavior:**
 - Fetches `GET /api/library` (or runs `node ./scripts/problem-bank.mjs list` / fetches `/llms.txt`).
 - Lists every published entry with its title, slug, sector, urgency, origin, summary, and clickable link to `https://research.christex.foundation/library/<slug>`.
-- Notes upcoming reports (`AI Readiness Diagnostic`, `Digital Identity`) separately as upcoming rather than published.
+- Notes the upcoming report (`AI Readiness Diagnostic`) separately as upcoming rather than published.
 
 ---
 

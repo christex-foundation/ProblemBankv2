@@ -1,4 +1,5 @@
 import { report as communityNeedsReport } from '@/data/reports/community-needs-assessment';
+import { digitalIdentityReport } from '@/data/reports/digital-identity';
 import { gigEconomyReport } from '@/data/reports/gig-economy-feasibility';
 import {
   SAMPLE_LIBRARY_ENTRIES,
@@ -460,9 +461,121 @@ function buildGigEconomyStructured(): StructuredReportRecord {
   };
 }
 
+function buildDigitalIdentityStructured(): StructuredReportRecord {
+  const headline: PublicHeadlineStat[] = digitalIdentityReport.headline.map((h) => ({
+    key: h.key,
+    stat: h.stat,
+    note: h.note,
+  }));
+
+  const data = {
+    slug: digitalIdentityReport.slug,
+    eyebrow: digitalIdentityReport.eyebrow,
+    programme: digitalIdentityReport.programme,
+    title: digitalIdentityReport.title,
+    date: digitalIdentityReport.date,
+    status: digitalIdentityReport.status,
+    lede: digitalIdentityReport.lede,
+    headline,
+    context: digitalIdentityReport.context,
+    legal: digitalIdentityReport.legal,
+    institutions: digitalIdentityReport.institutions,
+    journeys: digitalIdentityReport.journeys,
+    architecture: digitalIdentityReport.architecture,
+    publicSystems: digitalIdentityReport.publicSystems,
+    exclusion: {
+      fees: digitalIdentityReport.exclusion.fees.map(({ service, localFee, usdApprox, note }) => ({
+        service,
+        localFee,
+        usdApprox,
+        note,
+      })),
+      barriers: digitalIdentityReport.exclusion.barriers,
+    },
+    sectors: digitalIdentityReport.sectors,
+    roadmap: digitalIdentityReport.roadmap,
+    acronyms: digitalIdentityReport.acronyms.map(([acronym, meaning]) => ({ acronym, meaning })),
+    references: digitalIdentityReport.references,
+    colophon: digitalIdentityReport.colophon,
+  };
+
+  const toMarkdown = (canonicalUrl: string): string => {
+    const c = digitalIdentityReport.context;
+    const lines: string[] = [
+      `## ${digitalIdentityReport.title}`,
+      '',
+      `- **Slug:** \`${digitalIdentityReport.slug}\``,
+      `- **Source:** ${digitalIdentityReport.eyebrow} (${digitalIdentityReport.programme})`,
+      `- **Date:** ${digitalIdentityReport.date} (${digitalIdentityReport.status})`,
+      `- **URL:** ${canonicalUrl}`,
+      '',
+      digitalIdentityReport.lede,
+      '',
+      '### Headline Figures',
+      ...headline.map((h) => `- **${h.key}:** ${h.stat} — ${h.note}`),
+      '',
+      '### Coverage Reality & Annex 3 Raw NCRA 2024 Data',
+      `- Population (2023 UN): ${c.population2023.toLocaleString('en-US')} (Female: ${c.populationFemale.toLocaleString('en-US')}, Male: ${c.populationMale.toLocaleString('en-US')})`,
+      `- Valid Citizen NINs (deduplicated): ${c.citizenNins.toLocaleString('en-US')} (73% Findex admin coverage)`,
+      `- Total NCRA Records: ${c.totalRecords.toLocaleString('en-US')} (Female: ${c.totalRecordsFemale.toLocaleString('en-US')}, Male: ${c.totalRecordsMale.toLocaleString('en-US')}); Duplicates: ${c.duplicates.toLocaleString('en-US')}; Non-citizens: ${c.nonCitizens.total.toLocaleString('en-US')}`,
+      `- Post-2023 Valid National ID Cards: ${c.nidCards.total.toLocaleString('en-US')} (Female: ${c.nidCards.female.toLocaleString('en-US')}, Male: ${c.nidCards.male.toLocaleString('en-US')}); ECOWAS Cards: ${c.ecowasCards.total.toLocaleString('en-US')} (Female: ${c.ecowasCards.female.toLocaleString('en-US')}, Male: ${c.ecowasCards.male.toLocaleString('en-US')})`,
+      ...c.ageBrackets.map(
+        (b) =>
+          `- **${b.label}** (${b.capture}): ${b.total.toLocaleString('en-US')} (F: ${b.female.toLocaleString('en-US')}, M: ${b.male.toLocaleString('en-US')})`,
+      ),
+      `- ${c.genderNote}`,
+      ...c.methodologies.map((m) => `- **${m.source} (${m.metric}):** ${m.value} — ${m.basis}. ${m.note}`),
+      '',
+      '### Legal Gap Audit (23 Global Good Practices — Table 3 & Annex 2)',
+      `- 2016 Civil Registration Act: 3 Fully Reflected, 6 Partially Reflected, 14 Not Reflected.`,
+      `- If Proposed Amendments Pass: 6 Fully Reflected, 3 Partially Reflected, 1 Not Reflected (Independent Institutional Oversight), 13 No Amendment Proposed.`,
+      ...digitalIdentityReport.legal.indicators.map(
+        (i) =>
+          `- **${i.code} [${i.pillar}] ${i.practice}:** 2016=${i.status2016}, Amended=${i.statusAmended}. Gap: ${i.remainingGap}`,
+      ),
+      '',
+      '### Ten Public Identity Systems',
+      ...digitalIdentityReport.publicSystems.map(
+        (s) => `- **${s.name} (${s.agency} · ${s.integration}):** ${s.scale}. ${s.detail} Gap: ${s.risk}`,
+      ),
+      '',
+      '### Fees & Exclusion Barriers',
+      ...digitalIdentityReport.exclusion.fees.map(
+        (f) => `- **${f.service}:** ${f.localFee} (${f.usdApprox}) — ${f.note}`,
+      ),
+      ...digitalIdentityReport.exclusion.barriers.map(
+        (b) => `- **${b.title} (${b.stat}):** ${b.body}`,
+      ),
+      '',
+      '### Priority Sector Use Cases',
+      ...digitalIdentityReport.sectors.map(
+        (sec) => `- **${sec.label}:** ${sec.headline} ${sec.lede} Momentum: ${sec.momentum}`,
+      ),
+      '',
+      '### Actionable Roadmap (41 Recommendations — Table 9 & §5.1–5.4)',
+      ...digitalIdentityReport.roadmap.recommendations.map(
+        (r) =>
+          `- **REC-${String(r.num).padStart(2, '0')} [Goal ${r.goalNum} · ${r.priority} · ${r.timeframe}]:** ${r.text}`,
+      ),
+    ];
+    return lines.join('\n');
+  };
+
+  return {
+    slug: digitalIdentityReport.slug,
+    organization: 'World Bank (ID4D) in collaboration with MoCTI, NCRA & SLDTP',
+    date: digitalIdentityReport.date,
+    status: digitalIdentityReport.status,
+    headline,
+    data,
+    toMarkdown,
+  };
+}
+
 const STRUCTURED_REPORTS: Record<string, StructuredReportRecord> = {
   [communityNeedsReport.slug]: buildCommunityNeedsStructured(),
   [gigEconomyReport.slug]: buildGigEconomyStructured(),
+  [digitalIdentityReport.slug]: buildDigitalIdentityStructured(),
 };
 
 function sortPublishedEntries(entries: SampleLibraryEntry[]): SampleLibraryEntry[] {

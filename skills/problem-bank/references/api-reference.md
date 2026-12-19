@@ -27,8 +27,8 @@ Returns all published library entries and upcoming reports, with optional filter
 ```json
 {
   "origin": "https://research.christex.foundation",
-  "count": 2,
-  "upcomingCount": 2,
+  "count": 3,
+  "upcomingCount": 1,
   "entries": [
     {
       "id": "lib-community-needs-assessment",
@@ -111,8 +111,8 @@ Note: If a future entry has not yet been given a bespoke structured report modul
 {
   "error": "Library entry not found.",
   "slug": "missing-report",
-  "availableSlugs": ["community-needs-assessment", "gig-economy-feasibility"],
-  "upcomingIds": ["ai-readiness-diagnostic", "digital-identity"],
+  "availableSlugs": ["community-needs-assessment", "digital-identity", "gig-economy-feasibility"],
+  "upcomingIds": ["ai-readiness-diagnostic"],
   "hint": "Fetch GET https://research.christex.foundation/api/library to list all published entries and upcoming reports."
 }
 ```
